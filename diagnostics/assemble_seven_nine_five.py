@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repackage five immutable, separately proved Lean obligations and link them.
 
-Source proof bodies are unchanged; only the colliding final theorem name
+Source proof bodies are unchanged; only the helper namespace and final theorem name
 OMA.solution is renamed so all five proof modules can be imported.
 No theorem statement is weakened and no untrusted axiom is introduced.
 """
@@ -37,6 +37,14 @@ def repack(label: str, source: Path, destination: Path) -> None:
         raise ValueError("forbidden proof construct")
     if EXPECTED_TARGETS[label] + " := by" not in s:
         raise ValueError("theorem target does not match split: " + label)
+    # All five original proof modules define public helpers under the same
+    # namespace. Give each helper namespace a unique module-local name;
+    # this is alpha-renaming, not a change to proof statements or tactics.
+    old_ns = "OMA.SevenNineBoolBridge"
+    new_ns = "OMA.SevenNineBoolBridge_" + label
+    if "namespace " + old_ns not in s:
+        raise ValueError("expected helper namespace missing")
+    s = s.replace(old_ns, new_ns)
     name = "OMA.SevenNineQuarter" + label
     s = s.replace("theorem OMA.solution :", "theorem " + name + " :", 1)
     s += "\n#print axioms " + name + "\n"
