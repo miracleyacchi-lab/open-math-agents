@@ -78,3 +78,44 @@ Hence the even family grows optimally from \`m=28\`. For odd m the 29-seed +7 co
 At the exceptional 83→85 step, attempting to add **only six points** through the same width-2 Cross scheme is dimensionally impossible: the cross target has \`7·2·2=28\` independent coordinates, but six points offer only \`6·(2+2)=24\` variation columns. Thus an alternative construction or a new base is required, not merely adjusting the existing seven-point induction.
 
 This arithmetic/growth result does **not** establish the full Friedland conjecture.
+
+
+## Exact stabilization criterion (sharper than the universal sufficient bound)
+
+Continue with \`s=a−2\`, \`D=2m+s\`, \`N=a m²\`. Divide
+
+\[
+a(2m-s)=4p+r,\qquad 0\le r<4.
+\]
+
+The identity \`4N=D(4p+r)+as²\` gives \`N>pD\` for every \`a≥3\`. Therefore the exact necessary-and-sufficient condition for \`R(a,m)=p+1\` is
+
+\[
+\boxed{as^2 \le (4-r)(2m+s)}.
+\]
+
+Since \`r=a(2m-s)\bmod4\` is unchanged by \`m\mapsto m+2\`, once this inequality becomes true it remains true forever for the same parity. Thus the **first admissible m of each parity** satisfying this inequality is the exact onset of the stable +a step pattern.
+
+Moreover:
+
+- if \`a\` is even, then \`r=0\` for **both** parities; the condition is \`2m+s≥as²/4\`;
+- if \`a\` is odd and \`m\` even, then \`r=1\`; the condition is \`2m+s≥as²/3\`;
+- if \`a\` and \`m\` are both odd, then \`r=3\`; the condition is \`2m+s≥as²\`.
+
+This explains the asymmetry between the even and odd base dimensions for odd \`a\`.
+
+| First dimension a | First even m with stable increment | First odd m with stable increment |
+|---:|---:|---:|
+| 3 | 4 | 3 |
+| 4 | 4 | 5 |
+| 5 | 6 | 21 |
+| 6 | 10 | 11 |
+| 7 | **28** | **85** |
+| 8 | 34 | 33 |
+| 9 | 70 | 217 |
+| 10 | 76 | 77 |
+| 11 | 144 | 441 |
+
+In particular, \`a=7,m=28\` is not just a convenient even seed: it is **the exact beginning** of the stable even parity tail. The odd parity tail begins at \`m=85\`, not \`m=29\`. This criterion was checked symbolically and with exact integer arithmetic for \`3≤a≤20\` and 100 further same-parity increments.
+
+The 6×10/11 seeds already used by the project's existing six-slice growth proof also coincide with these exact parity thresholds.
