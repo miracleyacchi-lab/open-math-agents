@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             data
             diagnostics/CrossAllFin.lean
+            diagnostics/CrossSmallCert.lean
       - name: Pinned formal-conjectures
         id: fc
         shell: bash
@@ -66,13 +67,19 @@ jobs:
             /mnt/oma/elan
             /mnt/oma/fc/.lake
           key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
-      - name: Kernel-check direct-sum closure for all finite Cross cases
+      - name: Kernel-check direct-sum closure and small integral certificates
         shell: bash
         run: |
           set -euo pipefail
           cp diagnostics/CrossAllFin.lean "$OMA_FC/CrossAllFin.lean"
+          cp diagnostics/CrossSmallCert.lean "$OMA_FC/CrossSmallCert.lean"
           cd "$OMA_FC"
-          timeout 1500 "$ELAN_HOME/bin/lake" env lean CrossAllFin.lean > /tmp/cross.log 2>&1 || {
+          mkdir -p .lake/build/lib/lean
+          "$ELAN_HOME/bin/lake" env lean -o .lake/build/lib/lean/CrossAllFin.olean CrossAllFin.lean > /tmp/cross_base.log 2>&1 || {
+            cat /tmp/cross_base.log
+            exit 1
+          }
+          timeout 1500 "$ELAN_HOME/bin/lake" env lean CrossSmallCert.lean > /tmp/cross.log 2>&1 || {
             cat /tmp/cross.log
             exit 1
           }
@@ -81,7 +88,7 @@ jobs:
           import re
           import sys
           log = open(sys.argv[1], encoding="utf-8").read()
-          name = "OMA.CrossAll.cross_all_of_two_three"
+          name = "OMA.CrossSmall.crossAll"
           m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", log, re.S)
           if m is None:
               if f"'{name}' does not depend on any axioms" not in log:
@@ -92,4 +99,4 @@ jobs:
                   sys.exit("Unexpected axioms: " + str(axioms))
           print("CROSS_ALL_FIN_AXIOM_AUDIT_ACCEPTED")
           PY_AUDIT
-          echo "CROSS_ALL_FIN_LEAN_ACCEPTED"
+          echo "CROSS_ALL_FIN_AND_SMALL_LEAN_ACCEPTED"
