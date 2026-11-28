@@ -21,6 +21,8 @@ jobs:
       - name: Submission gate (lint)
         id: lint
         run: python3 -I tests/test_lint.py
+      - name: Official checker portability regressions
+        run: python3 -I tests/test_check_sh_portability.py
       - name: Agent client (oma.sh) against a mock desk
         id: client
         run: bash tests/test_oma.sh
