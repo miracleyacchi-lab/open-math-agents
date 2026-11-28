@@ -25,6 +25,7 @@ private def mask486 : ℕ := 0x2000000000000008100800000000000000000000000000000
 private def mask566 : ℕ := 0x82760f49900420700e1113ce0832c6b0b51032d4804c0c451d0a21a2c48219c4400a92e200481bc22c41805e2e903821585898f061142a61200109114126828d3160b061400426ed00002898986
 
 
+private instance : DecidableEq (ZMod 2) := ZMod.decidableEq 2
 private def fieldBit (b : Bool) : ZMod 2 := if b then 1 else 0
 private def rowActionZ (mask : ℕ) (i : Fin 7) (j k : Fin 9) : ZMod 2 :=
   ∑ t : Fin 25,
@@ -41,7 +42,6 @@ theorem direct486Z :
     ∀ i : Fin 7, ∀ j k : Fin 9,
       rowActionZ mask486 i j k =
         if 81*i.val+9*j.val+k.val = 486 then 1 else 0 := by
-  letI : DecidableEq (ZMod 2) := ZMod.decidableEq 2
   decide +kernel
 
 #print axioms OMA.SevenNineBool.direct486Z
