@@ -96,7 +96,7 @@ theorem surj_reindex
   change (∑ j : C, A (rowEquiv i) (colEquiv j) * v (colEquiv j)) = T i
   calc
     _ = ∑ j : Fin 303, A (rowEquiv i) j * v j := by
-      exact (colEquiv.sum_comp (fun j : Fin 303 => A (rowEquiv i) j * v j)).symm
+      exact colEquiv.sum_comp (fun j : Fin 303 => A (rowEquiv i) j * v j)
     _ = T i := by
       simpa only [Equiv.symm_apply_apply] using (congrFun hv (rowEquiv i))
 
