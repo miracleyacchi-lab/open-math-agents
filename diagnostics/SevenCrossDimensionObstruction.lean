@@ -38,6 +38,58 @@ theorem critical_odd_transition :
     critical7 83 = 283 ∧ critical7 85 = 289 ∧ critical7 87 = 296 := by
   decide +kernel
 
+/-- The six-point cross hypothesis at seven first-axis coordinates.
+The two variation vectors have dimension 6×2×2 = 24. -/
+def CrossSevenTwoSix : Prop :=
+  ∃ x1 x2 : Fin 6 → Fin 7 → ℂ,
+    ∃ y z : Fin 6 → Fin 2 → ℂ,
+      ∀ T : Fin 7 → Fin 2 → Fin 2 → ℂ,
+        ∃ v w : Fin 6 → Fin 2 → ℂ,
+          ∀ i j k,
+            T i j k = ∑ t, (x2 t i * (v t j * z t k) +
+              x1 t i * (y t j * w t k))
+
+/-- The obvious six-point adaptation cannot span the 7×2×2 cross
+tensor. No assumption about any special values of its coefficients. -/
+theorem no_cross_seven_two_six : ¬ CrossSevenTwoSix := by
+  rintro ⟨x1, x2, y, z, hw⟩
+  let A : Matrix (Fin 7 × Fin 2 × Fin 2)
+      (Fin 6 × (Fin 2 ⊕ Fin 2)) ℂ :=
+    fun (i,j,k) (t,d) =>
+      match d with
+      | .inl jj => if jj=j then x2 t i * z t k else 0
+      | .inr kk => if kk=k then x1 t i * y t j else 0
+  have onto : Function.Surjective A.mulVec := by
+    intro T
+    obtain ⟨v,w,hv⟩ := hw (fun i j k => T (i,j,k))
+    refine ⟨fun (t,d) => d.elim (v t) (w t), ?_⟩
+    funext ⟨i,j,k⟩
+    change (∑ q : Fin 6 × (Fin 2 ⊕ Fin 2),
+      A (i,j,k) q * q.2.elim (v q.1) (w q.1)) = T (i,j,k)
+    calc
+      _ = ∑ t : Fin 6,
+          (x2 t i * (v t j * z t k) +
+            x1 t i * (y t j * w t k)) := by
+          simp [A, Fintype.sum_prod_type, Fintype.sum_sum_type,
+            apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
+          apply Finset.sum_congr rfl
+          intro t _
+          ring
+      _ = T (i,j,k) := (hv i j k).symm
+  have hlin : Function.Surjective A.mulVecLin := by
+    simpa only [Matrix.coe_mulVecLin] using onto
+  have dimBound := LinearMap.finrank_le_finrank_of_surjective hlin
+  have hrows : Module.finrank ℂ
+      ((Fin 7 × Fin 2 × Fin 2) → ℂ) = 28 := by
+    simp [Module.finrank_pi]
+  have hcols : Module.finrank ℂ
+      ((Fin 6 × (Fin 2 ⊕ Fin 2)) → ℂ) = 24 := by
+    simp [Module.finrank_pi]
+  rw [hrows, hcols] at dimBound
+  omega
+
+#print axioms OMA.SevenCrossObstruction.no_cross_seven_two_six
+
 #print axioms OMA.SevenCrossObstruction.no_28_by_24_surjection
 #print axioms OMA.SevenCrossObstruction.critical_odd_transition
 
