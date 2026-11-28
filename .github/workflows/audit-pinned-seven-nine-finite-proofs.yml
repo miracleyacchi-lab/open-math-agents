@@ -1,0 +1,36 @@
+name: audit-pinned-seven-nine-finite-proofs
+on:
+  push:
+    branches: ["research/7x9-independent-567-certificate-audit-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            diagnostics
+      - name: Materialize actual submitted Lean files at pinned commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin 22a8982735d862780701bc529c5a82789db1b005
+          git show '22a8982735d862780701bc529c5a82789db1b005:reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.lean' > "/tmp/seven-nine-PARENT.lean"
+          git fetch -q --depth 1 origin 18ef166768cc78a79a8ca612510b2858474bac8b
+          git show '18ef166768cc78a79a8ca612510b2858474bac8b:proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H1.lean' > "/tmp/seven-nine-H1.lean"
+          git fetch -q --depth 1 origin ac567f67411ee224e165120f5f0db872bbc298d1
+          git show 'ac567f67411ee224e165120f5f0db872bbc298d1:proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H2.lean' > "/tmp/seven-nine-H2.lean"
+          git fetch -q --depth 1 origin c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0
+          git show 'c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0:proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H3.lean' > "/tmp/seven-nine-H3.lean"
+          git fetch -q --depth 1 origin a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000
+          git show 'a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000:proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H4.lean' > "/tmp/seven-nine-H4.lean"
+      - name: Independently reconstruct all 625 columns and all 567 inverse masks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I diagnostics/audit_seven_nine_substeps.py /tmp/seven-nine-PARENT.lean /tmp/seven-nine-H1.lean /tmp/seven-nine-H2.lean /tmp/seven-nine-H3.lean /tmp/seven-nine-H4.lean
