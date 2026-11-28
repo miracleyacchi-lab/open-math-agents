@@ -9,7 +9,11 @@ from certify_seven_odd_13_15_17_gf2 import F13, F15, F17, full_rows
 from certify_seven_eleven_full_rank_gf2 import BASE_X, BASE_Y, BASE_Z, NEW_X, NEW_Y, NEW_Z
 F11 = tuple(zip(BASE_X, (y << 2 for y in BASE_Y), (z << 2 for z in BASE_Z))) + tuple(zip(NEW_X, NEW_Y, NEW_Z))
 m = int(sys.argv[1])
-factors = {11:F11, 13:F13, 15:F15, 17:F17}[m]
+if m in (10,28):
+    from certify_seven_even_10_28 import base_factors
+    factors = base_factors(m)
+else:
+    factors = {11:F11, 13:F13, 15:F15, 17:F17}[m]
 n = 7*m*m
 d = 7+2*m
 p = len(factors)*d
