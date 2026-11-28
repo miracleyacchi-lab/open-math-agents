@@ -411,20 +411,163 @@ private def rightMasks : Array ℕ := #[
 private def colWord (j : ℕ) : ℕ := colWords[j]?.getD 0
 private def rightMask (i : ℕ) : ℕ := rightMasks[i]?.getD 0
 
+/-! Each block checks 81 of 567 rows to reduce the size of one kernel reduction.
+The same GF(2) certificate data is retained verbatim. -/
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
-private theorem column_identity :
-    ∀ i : Fin 567, ∀ j : Fin 625,
-      tangent (rowEquiv.symm i) (colEquiv.symm j) =
-        intBit ((colWord j.val).testBit i.val) := by
+private theorem column_identity_0 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((0 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((0 : Fin 7),j,k)).val) := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
+private theorem column_identity_1 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((1 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((1 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem column_identity_2 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((2 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((2 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem column_identity_3 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((3 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((3 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem column_identity_4 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((4 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((4 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem column_identity_5 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((5 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((5 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem column_identity_6 :
+    ∀ j k : Fin 9, ∀ col : Fin 625,
+      tangent ((6 : Fin 7), j, k) (colEquiv.symm col) =
+        intBit ((colWord col.val).testBit (rowEquiv ((6 : Fin 7),j,k)).val) := by
+  decide +kernel
+
+private theorem column_identity :
+    ∀ i : Fin 567, ∀ j : Fin 625,
+      tangent (rowEquiv.symm i) (colEquiv.symm j) =
+        intBit ((colWord j.val).testBit i.val) := by
+  intro idx col
+  obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
+  fin_cases i
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_0 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_1 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_2 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_3 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_4 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_5 j k col
+
+  · simpa only [Equiv.symm_apply_apply] using column_identity_6 j k col
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_0 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((0 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((0 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_1 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((1 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((1 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_2 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((2 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((2 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_3 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((3 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((3 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_4 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((4 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((4 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_5 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((5 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((5 : Fin 7),j,k)).val := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+private theorem inverse_certificate_6 :
+    ∀ j k : Fin 9,
+      xorColumns colWord (rightMask (rowEquiv ((6 : Fin 7),j,k)).val) 625 =
+        2 ^ (rowEquiv ((6 : Fin 7),j,k)).val := by
+  decide +kernel
+
 private theorem inverse_certificate :
     ∀ i : Fin 567, xorColumns colWord (rightMask i.val) 625 =
       2 ^ i.val := by
-  decide +kernel
+  intro idx
+  obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
+  fin_cases i
+
+  · exact inverse_certificate_0 j k
+
+  · exact inverse_certificate_1 j k
+
+  · exact inverse_certificate_2 j k
+
+  · exact inverse_certificate_3 j k
+
+  · exact inverse_certificate_4 j k
+
+  · exact inverse_certificate_5 j k
+
+  · exact inverse_certificate_6 j k
 
 private theorem tangent_surj :
     Function.Surjective (tangent.map (Int.castRingHom ℂ)).mulVec := by
