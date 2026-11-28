@@ -103,7 +103,10 @@ theorem actual_grouped_eq : actualGrouped = proposedGrouped := by
         simp [proposedGrouped,groupedMatrix,he]
     · exact newMatch g r l j
     · by_cases he : h=g ∧ j=r
-      · obtain ⟨rfl,rfl⟩ := he
+      · have hh := he.1
+        have hj := he.2
+        subst h
+        subst j
         exact longMatch g r l
       · rw [offLong g h r j l he]
         simp [proposedGrouped,groupedMatrix,he]
@@ -139,6 +142,7 @@ theorem exact_border_of_arms
     rw [original_matrix_eq]
     exact original_surj_of_grouped proposedGrouped
       (grouped_surjective P0 P1 Q0 Q1 rowSlope H h)
+  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
   have hc := OMA.GrowthFieldLift.complex_of_mod_surj 11 actualInt hs
   apply OMA.BorderLinearBridge.border_of_surj
     (fun t i => (nxInt t i : ℂ)) (fun t j => (nyInt t j : ℂ))
