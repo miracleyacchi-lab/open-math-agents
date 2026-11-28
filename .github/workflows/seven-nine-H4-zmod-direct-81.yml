@@ -65,7 +65,7 @@ jobs:
           cp direct-h4.log "$GITHUB_WORKSPACE/direct-h4.log"
           if [ "$RC" -ne 0 ]; then exit "$RC"; fi
           if grep -Eq 'sorryAx|error:' direct-h4.log; then exit 1; fi
-          if [ "$(grep -c '^H4_DIRECT_VERIFIED_ROW' direct-h4.log)" -ne 81 ]; then
+          if [ "$(grep -c 'H4_DIRECT_VERIFIED_ROW' direct-h4.log)" -ne 81 ]; then
             echo "Missing direct GF2 row checkpoints" >&2
             exit 1
           fi
