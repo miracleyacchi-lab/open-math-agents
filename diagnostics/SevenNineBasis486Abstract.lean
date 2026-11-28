@@ -118,7 +118,7 @@ private theorem generic_basis (T : Matrix Rows Cols ℤ)
     ((T (er.symm i) (ec.symm j) : ℤ) : ZMod 2) *
       fieldBit (mask.testBit j.val))
   simp only [Equiv.symm_apply_apply] at he
-  rw [he]
+  rw [← he]
   simpa only [Equiv.apply_symm_apply] using h (er.symm i)
 
 set_option maxRecDepth 100000 in
@@ -133,13 +133,21 @@ theorem matrixBasis486 :
         fieldBit (mask486.testBit (colEquiv c).val)) =
       if rowEquiv r = (486 : Fin 567) then 1 else 0 := by
     intro r
-    obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective r
+    rcases r with ⟨i,j,k⟩
     rw [bridge]
     have hv : (rowEquiv (i,j,k)).val =
-        81*i.val+9*j.val+k.val := by rfl
+        81*i.val+9*j.val+k.val := by
+      simp [rowEquiv, prodFin, finProdFinEquiv]
+      omega
     simpa only [Fin.ext_iff, hv] using direct486Z i j k
-  exact generic_basis tangent rowEquiv colEquiv
+  obtain ⟨v, hv⟩ := generic_basis tangent rowEquiv colEquiv
     mask486 (486 : Fin 567) hb
+  refine ⟨v, ?_⟩
+  funext i
+  have hi := congrFun hv i
+  change (((packedA.map (Int.castRingHom (ZMod 2))).mulVec
+      (fun j => (v j : ZMod 2))) i) = (if i = (486 : Fin 567) then 1 else 0) at hi
+  simpa only [Fin.ext_iff] using hi
 
 #print axioms OMA.SevenNineBoolBridge.matrixBasis486
 
