@@ -22,7 +22,7 @@ jobs:
         with:
           sparse-checkout: |
             data
-            diagnostics/CrossSevenGF3.lean
+            diagnostics/TensorSevenCrossUnimodular.lean
       - name: Pinned formal-conjectures
         id: fc
         shell: bash
@@ -66,19 +66,30 @@ jobs:
             /mnt/oma/elan
             /mnt/oma/fc/.lake
           key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
-      - name: Kernel-check explicit 28x28 GF(3) inverse and Cross(7,2,7)
+      - name: Kernel-check integral 28x28 inverse and Cross(7,2,7)
         shell: bash
         run: |
           set -euo pipefail
-          cp diagnostics/CrossSevenGF3.lean "$OMA_FC/CrossSevenGF3.lean"
+          cp diagnostics/TensorSevenCrossUnimodular.lean "$OMA_FC/TensorSevenCrossUnimodular.lean"
           cd "$OMA_FC"
-          timeout 1500 "$ELAN_HOME/bin/lake" env lean CrossSevenGF3.lean > /tmp/cross.log 2>&1 || {
+          timeout 1500 "$ELAN_HOME/bin/lake" env lean TensorSevenCrossUnimodular.lean > /tmp/cross.log 2>&1 || {
             cat /tmp/cross.log
             exit 1
           }
           cat /tmp/cross.log
-          grep -q "'OMA.CrossSevenGF3.cross_seven' depends on axioms: \[propext, Classical.choice, Quot.sound\]" /tmp/cross.log || {
-            echo "Axiom audit does not match exactly: inspect the log" >&2
-            exit 1
-          }
+          python3 -I -X utf8 - /tmp/cross.log <<'PY_AUDIT'
+          import re
+          import sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "TensorSevenCrossUnimodular.witness"
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \\[(.*?)\\]", log, re.S)
+          if m is None:
+              if f"'{name}' does not depend on any axioms" not in log:
+                  sys.exit("Missing axiom audit for " + name)
+          else:
+              axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+                  sys.exit("Unexpected axioms: " + str(axioms))
+          print("CROSS_INTEGRAL_AXIOM_AUDIT_ACCEPTED")
+          PY_AUDIT
           echo "CROSS_SEVEN_LEAN_KERNEL_ACCEPTED"
