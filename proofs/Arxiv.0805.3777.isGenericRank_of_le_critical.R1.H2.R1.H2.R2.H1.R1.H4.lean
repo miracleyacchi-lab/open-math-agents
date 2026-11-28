@@ -1338,9 +1338,12 @@ private theorem inverse_certificate_H4 (row : Fin 567)
     (hrow : 486 ≤ row.val) :
     xorColumns colWord (rightMask row.val) 625 = 2 ^ row.val := by
   obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective row
+  have hindex_all :
+      ∀ a : Fin 7, ∀ b c : Fin 9,
+        (rowEquiv (a,b,c)).val = a.val * 81 + b.val * 9 + c.val := by
+    decide +kernel
   have hindex : (rowEquiv (i,j,k)).val =
-      i.val * 81 + j.val * 9 + k.val := by
-    rfl
+      i.val * 81 + j.val * 9 + k.val := hindex_all i j k
   have hi : i = (6 : Fin 7) := by
     apply Fin.ext
     omega
