@@ -1224,3 +1224,309 @@ theorem typed_complex_border_surjective :
 #print axioms OMA.SevenNineBorderKernel.typed_complex_border_surjective
 
 end OMA.SevenNineBorderKernel
+
+
+/-!
+# General exact Border formula from a surjective typed tangent matrix
+
+The copied Border predicate is textually equivalent to the privately scoped
+`SixSliceTensor.Border` in the upstream R1.H2.R2 reduction.
+No finite arithmetic certificate is assumed: surjectivity is an explicit
+hypothesis, to be filled by the independently checked 280×303 matrix.
+-/
+
+namespace OMA.BorderLinearBridge
+
+/-- Exact mathematical predicate appearing privately in the upstream reduction. -/
+def Border (a d h base extra : ℕ) : Prop :=
+  ∃ X : Fin extra → Fin a → ℂ, ∃ Y Z : Fin extra → (Fin h ⊕ Fin d) → ℂ,
+  ∃ x : Fin base → Fin a → ℂ, ∃ y z : Fin base → Fin d → ℂ,
+    ∀ T : Fin a → (Fin h ⊕ Fin d) → (Fin h ⊕ Fin d) → ℂ,
+    ∃ U : Fin extra → Fin a → ℂ, ∃ V W : Fin extra → (Fin h ⊕ Fin d) → ℂ,
+    ∃ v w : Fin base → Fin h → ℂ, ∀ i j k, (j.isLeft=true ∨ k.isLeft=true) →
+      T i j k =
+        (∑ t, (U t i*(Y t j*Z t k) + X t i*(V t j*Z t k) + X t i*(Y t j*W t k))) +
+        ∑ t, (x t i*(j.elim (v t) (fun _ => 0) * k.elim (fun _ => 0) (z t)) +
+          x t i*(j.elim (fun _ => 0) (y t) * k.elim (w t) (fun _ => 0)))
+
+private abbrev Rows (a d h : ℕ) :=
+  Fin a × ((Fin h × (Fin h ⊕ Fin d)) ⊕ (Fin d × Fin h))
+private abbrev Cols (a d h base extra : ℕ) :=
+  (Fin extra × (Fin a ⊕ ((Fin h ⊕ Fin d) ⊕ (Fin h ⊕ Fin d)))) ⊕
+    (Fin base × (Fin h ⊕ Fin h))
+
+private def jk {a d h : ℕ} (r : Rows a d h) :
+    (Fin h ⊕ Fin d) × (Fin h ⊕ Fin d) :=
+  match r.2 with
+  | .inl (j,k) => (.inl j,k)
+  | .inr (j,k) => (.inr j,.inl k)
+
+/-- Exact border Jacobian; only available derivatives are used. -/
+def tangent {a d h base extra : ℕ}
+    (X : Fin extra → Fin a → ℂ)
+    (Y Z : Fin extra → (Fin h ⊕ Fin d) → ℂ)
+    (x : Fin base → Fin a → ℂ)
+    (y z : Fin base → Fin d → ℂ) :
+    Matrix (Rows a d h) (Cols a d h base extra) ℂ :=
+  fun row col =>
+    let i := row.1
+    let j := (jk row).1
+    let k := (jk row).2
+    match col with
+    | .inl (t,.inl ii) => if ii=i then Y t j * Z t k else 0
+    | .inl (t,.inr (.inl jj)) => if jj=j then X t i * Z t k else 0
+    | .inl (t,.inr (.inr kk)) => if kk=k then X t i * Y t j else 0
+    | .inr (t,.inl jj) =>
+        match row.2 with
+        | .inl (jnew,.inr kold) => if jj=jnew then x t i * z t kold else 0
+        | _ => 0
+    | .inr (t,.inr kk) =>
+        match row.2 with
+        | .inr (jold,knew) => if kk=knew then x t i * y t jold else 0
+        | _ => 0
+
+/-- Tangent spanning proves the exact Border existential, with no
+unproved lemma or weaker substitute for the original Border statement. -/
+theorem border_of_surj {a d h base extra : ℕ}
+    (X : Fin extra → Fin a → ℂ)
+    (Y Z : Fin extra → (Fin h ⊕ Fin d) → ℂ)
+    (x : Fin base → Fin a → ℂ)
+    (y z : Fin base → Fin d → ℂ)
+    (hs : Function.Surjective (tangent X Y Z x y z).mulVec) :
+    Border a d h base extra := by
+  classical
+  refine ⟨X,Y,Z,x,y,z,?_⟩
+  intro T
+  let data : Rows a d h → ℂ
+    | (i,.inl (j,k)) => T i (.inl j) k
+    | (i,.inr (j,k)) => T i (.inr j) (.inl k)
+  obtain ⟨b,hb⟩ := hs data
+  refine ⟨fun t i => b (.inl (t,.inl i)),
+    fun t j => b (.inl (t,.inr (.inl j))),
+    fun t k => b (.inl (t,.inr (.inr k))),
+    fun t j => b (.inr (t,.inl j)),
+    fun t k => b (.inr (t,.inr k)), ?_⟩
+  intro i j k hboundary
+  rcases j with j | j
+  · have he := congrFun hb (i,.inl (j,k))
+    change (∑ c : Cols a d h base extra,
+      tangent X Y Z x y z (i,.inl (j,k)) c * b c) = T i (.inl j) k at he
+    simp only [Fintype.sum_sum_type, Fintype.sum_prod_type] at he
+    cases k with
+    | inl k =>
+        simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
+          mul_comm, mul_left_comm, mul_assoc, add_assoc] using he.symm
+    | inr k =>
+        simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
+          mul_comm, mul_left_comm, mul_assoc, add_assoc] using he.symm
+  · rcases k with k | k
+    · have he := congrFun hb (i,.inr (j,k))
+      change (∑ c : Cols a d h base extra,
+        tangent X Y Z x y z (i,.inr (j,k)) c * b c) =
+          T i (.inr j) (.inl k) at he
+      simp only [Fintype.sum_sum_type, Fintype.sum_prod_type] at he
+      simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
+        mul_comm, mul_left_comm, mul_assoc, add_assoc] using he.symm
+    · simp at hboundary
+
+#print axioms OMA.BorderLinearBridge.border_of_surj
+
+end OMA.BorderLinearBridge
+
+namespace OMA.BorderLinearBridge
+
+/-- Exactly the same boundary Jacobian as `tangent`, now over the integers. -/
+def tangentInt {a d h base extra : ℕ}
+    (X : Fin extra → Fin a → ℤ)
+    (Y Z : Fin extra → (Fin h ⊕ Fin d) → ℤ)
+    (x : Fin base → Fin a → ℤ)
+    (y z : Fin base → Fin d → ℤ) :
+    Matrix (Rows a d h) (Cols a d h base extra) ℤ :=
+  fun row col =>
+    let i := row.1
+    let j := (jk row).1
+    let k := (jk row).2
+    match col with
+    | .inl (t,.inl ii) => if ii=i then Y t j * Z t k else 0
+    | .inl (t,.inr (.inl jj)) => if jj=j then X t i * Z t k else 0
+    | .inl (t,.inr (.inr kk)) => if kk=k then X t i * Y t j else 0
+    | .inr (t,.inl jj) =>
+        match row.2 with
+        | .inl (jnew,.inr kold) => if jj=jnew then x t i * z t kold else 0
+        | _ => 0
+    | .inr (t,.inr kk) =>
+        match row.2 with
+        | .inr (jold,knew) => if kk=knew then x t i * y t jold else 0
+        | _ => 0
+
+/-- Integer border Jacobians with arbitrary factors commute with casting
+to the complex numbers. This is symbolic, not an enumerated certificate. -/
+theorem tangent_cast {a d h base extra : ℕ}
+    (X : Fin extra → Fin a → ℤ)
+    (Y Z : Fin extra → (Fin h ⊕ Fin d) → ℤ)
+    (x : Fin base → Fin a → ℤ)
+    (y z : Fin base → Fin d → ℤ) :
+    tangent (fun t i => (X t i : ℂ))
+      (fun t j => (Y t j : ℂ)) (fun t k => (Z t k : ℂ))
+      (fun t i => (x t i : ℂ))
+      (fun t j => (y t j : ℂ)) (fun t k => (z t k : ℂ)) =
+      (tangentInt X Y Z x y z).map (Int.castRingHom ℂ) := by
+  classical
+  ext r c
+  rcases r with ⟨i, s⟩
+  rcases s with ⟨j,k⟩ | ⟨j,k⟩
+  · rcases k with k | k <;>
+      rcases c with ⟨t,ii | jj | kk⟩ | ⟨t,jj | kk⟩ <;>
+      simp [tangent, tangentInt, jk] <;>
+      split_ifs <;> simp_all
+  · rcases c with ⟨t,ii | jj | kk⟩ | ⟨t,jj | kk⟩ <;>
+      simp [tangent, tangentInt, jk] <;>
+      split_ifs <;> simp_all
+
+#print axioms OMA.BorderLinearBridge.tangent_cast
+end OMA.BorderLinearBridge
+
+
+/-!
+# Exact equivalences from the upstream Border type's sum axes to the
+packed 280×303 matrix's Fin 11 axes.
+
+These are coordinate-preserving bijections, not arbitrary permutations.
+They supply the missing link between the full GF(2) certificate and
+the literal Sum-indexed Border polynomial in the upstream reduction.
+-/
+
+namespace OMA.SevenNineBorderAxes
+
+private abbrev Axis := Fin 2 ⊕ Fin 9
+
+private abbrev RowsSum :=
+  Fin 7 × ((Fin 2 × Axis) ⊕ (Fin 9 × Fin 2))
+private abbrev RowsFin :=
+  Fin 7 × ((Fin 2 × Fin 11) ⊕ (Fin 9 × Fin 2))
+
+private abbrev ColsSum :=
+  (Fin 7 × (Fin 7 ⊕ (Axis ⊕ Axis))) ⊕
+    (Fin 25 × (Fin 2 ⊕ Fin 2))
+private abbrev ColsFin :=
+  (Fin 7 × (Fin 7 ⊕ (Fin 11 ⊕ Fin 11))) ⊕
+    (Fin 25 × (Fin 2 ⊕ Fin 2))
+
+def axis : Axis ≃ Fin 11 := finSumFinEquiv
+
+def rowAxis : RowsSum ≃ RowsFin :=
+  (Equiv.refl (Fin 7)).prodCongr
+    (((Equiv.refl (Fin 2)).prodCongr axis).sumCongr
+      (Equiv.refl (Fin 9 × Fin 2)))
+
+def colAxis : ColsSum ≃ ColsFin :=
+  (((Equiv.refl (Fin 7)).prodCongr
+      ((Equiv.refl (Fin 7)).sumCongr (axis.sumCongr axis))).sumCongr
+      (Equiv.refl (Fin 25 × (Fin 2 ⊕ Fin 2))))
+
+/-- The exact Sum-style boundary rows of the parent Border, without
+duplicating any (new,new) row. -/
+theorem row_axis_surjective : Function.Surjective rowAxis := rowAxis.surjective
+
+/-- Every tangent variation column of the parent Border is carried
+to the packed Fin 11 indexing exactly once. -/
+theorem col_axis_injective : Function.Injective colAxis := colAxis.injective
+
+#print axioms OMA.SevenNineBorderAxes.rowAxis
+#print axioms OMA.SevenNineBorderAxes.colAxis
+#print axioms OMA.SevenNineBorderAxes.row_axis_surjective
+#print axioms OMA.SevenNineBorderAxes.col_axis_injective
+
+end OMA.SevenNineBorderAxes
+
+
+
+namespace OMA.SevenNineBorderKernel
+
+private abbrev SumAxis := Fin 2 ⊕ Fin 9
+private abbrev SumRows := Fin 7 × ((Fin 2 × SumAxis) ⊕ (Fin 9 × Fin 2))
+private abbrev SumCols :=
+  (Fin 7 × (Fin 7 ⊕ (SumAxis ⊕ SumAxis))) ⊕ (Fin 25 × (Fin 2 ⊕ Fin 2))
+
+private def bitInt (a : Array ℕ) (t j : ℕ) : ℤ :=
+  if b a t j then 1 else 0
+
+private def newX (t : Fin 7) (i : Fin 7) : ℤ := bitInt nx t.val i.val
+private def newY (t : Fin 7) (j : SumAxis) : ℤ :=
+  bitInt ny t.val (OMA.SevenNineBorderAxes.axis j).val
+private def newZ (t : Fin 7) (j : SumAxis) : ℤ :=
+  bitInt nz t.val (OMA.SevenNineBorderAxes.axis j).val
+private def oldX (t : Fin 25) (i : Fin 7) : ℤ := bitInt bx t.val i.val
+private def oldY (t : Fin 25) (j : Fin 9) : ℤ := bitInt bys t.val j.val
+private def oldZ (t : Fin 25) (j : Fin 9) : ℤ := bitInt bz t.val j.val
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 30000000 in
+/-- Check the actual integer tangent entries from the six original factor arrays.
+The check uses the upstream Sum-indexed boundary formula, with precisely the
+coordinate bijections used by the typed complex matrix. -/
+private theorem exact_sum_entries :
+    ∀ r : SumRows, ∀ c : SumCols,
+      OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ r c =
+      (if OMA.SevenNineBorderTypedEntry.typedEntry
+        (OMA.SevenNineBorderAxes.rowAxis r)
+        (OMA.SevenNineBorderAxes.colAxis c) then (1 : ℤ) else 0) := by
+  decide +kernel
+
+private theorem sum_complex_matrix :
+    OMA.BorderLinearBridge.tangent
+      (fun t i => (newX t i : ℂ))
+      (fun t j => (newY t j : ℂ))
+      (fun t k => (newZ t k : ℂ))
+      (fun t i => (oldX t i : ℂ))
+      (fun t j => (oldY t j : ℂ))
+      (fun t k => (oldZ t k : ℂ)) =
+      (fun r c => typedA (OMA.SevenNineBorderAxes.rowAxis r)
+        (OMA.SevenNineBorderAxes.colAxis c)) := by
+  rw [OMA.BorderLinearBridge.tangent_cast]
+  ext r c
+  change ((OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ r c : ℤ) : ℂ) = _
+  rw [exact_sum_entries r c]
+  unfold typedA
+  split_ifs <;> simp
+
+/-- Transport surjectivity from the already checked Fin-indexed matrix to the
+literal Sum-indexed border derivative. -/
+private theorem sum_complex_surjective :
+    Function.Surjective (OMA.BorderLinearBridge.tangent
+      (fun t i => (newX t i : ℂ))
+      (fun t j => (newY t j : ℂ))
+      (fun t k => (newZ t k : ℂ))
+      (fun t i => (oldX t i : ℂ))
+      (fun t j => (oldY t j : ℂ))
+      (fun t k => (oldZ t k : ℂ))).mulVec := by
+  rw [sum_complex_matrix]
+  intro T
+  let er := OMA.SevenNineBorderAxes.rowAxis
+  let ec := OMA.SevenNineBorderAxes.colAxis
+  obtain ⟨v,hv⟩ := typed_complex_border_surjective (fun r => T (er.symm r))
+  refine ⟨fun c => v (ec c), ?_⟩
+  funext r
+  change (∑ c : SumCols, typedA (er r) (ec c) * v (ec c)) = T r
+  calc
+    _ = ∑ c : TypedCols, typedA (er r) c * v c :=
+      ec.sum_comp (fun c : TypedCols => typedA (er r) c * v c)
+    _ = T r := by
+      have h := congrFun hv (er r)
+      change (∑ c : TypedCols, typedA (er r) c * v c) = T (er.symm (er r)) at h
+      simpa only [Equiv.symm_apply_apply] using h
+
+/-- Exact existential formula, using the same factors as the GF(2) certificate.
+This is a diagnostic theorem; linking to the private upstream lemma and the
+official proof target is still a separate step. -/
+theorem exact_border_seven_nine : OMA.BorderLinearBridge.Border 7 9 2 25 7 :=
+  OMA.BorderLinearBridge.border_of_surj
+    (fun t i => (newX t i : ℂ))
+    (fun t j => (newY t j : ℂ))
+    (fun t k => (newZ t k : ℂ))
+    (fun t i => (oldX t i : ℂ))
+    (fun t j => (oldY t j : ℂ))
+    (fun t k => (oldZ t k : ℂ)) sum_complex_surjective
+
+#print axioms OMA.SevenNineBorderKernel.exact_border_seven_nine
+end OMA.SevenNineBorderKernel
