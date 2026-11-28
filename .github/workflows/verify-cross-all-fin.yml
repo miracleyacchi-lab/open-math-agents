@@ -24,6 +24,7 @@ jobs:
             data
             diagnostics/CrossAllFin.lean
             diagnostics/CrossSmallCert.lean
+            diagnostics/SevenGrowthArithmetic.lean
       - name: Pinned formal-conjectures
         id: fc
         shell: bash
@@ -100,3 +101,21 @@ jobs:
           print("CROSS_ALL_FIN_AXIOM_AUDIT_ACCEPTED")
           PY_AUDIT
           echo "CROSS_ALL_FIN_AND_SMALL_LEAN_ACCEPTED"
+          echo "=== SEVEN-SLICE CEILING LEMMAS ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/SevenGrowthArithmetic.lean" "$OMA_FC/SevenGrowthArithmetic.lean"
+          "$ELAN_HOME/bin/lake" env lean SevenGrowthArithmetic.lean > /tmp/arithmetic.log 2>&1 || {
+            cat /tmp/arithmetic.log
+            exit 1
+          }
+          cat /tmp/arithmetic.log
+          if grep -q 'sorryAx\|error:' /tmp/arithmetic.log; then
+            echo "Arithmetic proof has an error or sorry axiom" >&2
+            exit 1
+          fi
+          for n in even_ceiling odd_large_ceiling odd_small_ceiling; do
+            grep -q "'OMA.SevenSquareArithmetic.$n' depends on axioms:" /tmp/arithmetic.log || {
+              echo "No axiom report for $n" >&2
+              exit 1
+            }
+          done
+          echo "SEVEN_GROWTH_CEILING_LEAN_ACCEPTED"
