@@ -12,11 +12,6 @@ tensor coefficients or losing any of the 567 basis equations.
 
 namespace OMA.SevenNineLink
 
-private abbrev Root :=
-  OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1
-private abbrev Child :=
-  OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1_H1_R1
-
 /-- The original bounded 7x9x9 tangent spanning proposition follows
 from all five finite row-group obligations by the two accepted reductions. -/
 theorem finite_case_of_five
