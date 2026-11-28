@@ -127,6 +127,8 @@ def H4 : Prop :=
     (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
       fun i => if i = row then 1 else 0
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
 theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.H1 := by
   classical
   intro h1 h2 h3 h4
@@ -183,10 +185,10 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_o
   have hAB : A.map (Int.castRingHom (ZMod 2)) *
       B.map (Int.castRingHom (ZMod 2)) = 1 := by
     ext i j
-    have h := congrFun (Classical.choose_spec (hrows j)) i
+    rw [Matrix.mul_apply, Matrix.one_apply]
     change (∑ k : Fin 625, ((A i k : ℤ) : ZMod 2) *
-      ((B k j : ℤ) : ZMod 2)) = (if i = j then 1 else 0) at h
-    simpa only [Matrix.mul_apply, Matrix.one_apply] using h
+      ((B k j : ℤ) : ZMod 2)) = (if i = j then 1 else 0)
+    exact congrFun (Classical.choose_spec (hrows j)) i
   have surjA : Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec := by
     let C := A * B
     have hd : ((C.det : ℤ) : ZMod 2) = 1 := by
@@ -248,10 +250,10 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_o
     refine (congrFun hb (i,j,k)).symm.trans ?_
     change (∑ t : Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)),
       ((tangent (i,j,k) t : ℤ) : ℂ)*b t) = _
-    simp [tangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
-      apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
+    simp only [Fintype.sum_prod_type, Fintype.sum_sum_type]
     apply Finset.sum_congr rfl
     intro t _
+    simp [tangent, apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
     ring
   exact CriticalReduction.bounded_of_witness hw
 
