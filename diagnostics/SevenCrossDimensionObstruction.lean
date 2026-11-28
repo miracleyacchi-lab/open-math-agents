@@ -142,6 +142,16 @@ theorem cross_dimension_necessary (a h e : ℕ)
   rw [hrows, hcols] at dimBound
   exact dimBound
 
+/-- Width-two cross spanning needs at least as many summands
+as first-axis coordinates. The previously Lean-verified Cross(a,2,a)
+construction is therefore dimension-optimal within this ansatz. -/
+theorem cross_two_lower_bound (a e : ℕ)
+    (hc : CrossGeneral a 2 e) : a ≤ e := by
+  have h := cross_dimension_necessary a 2 e hc
+  omega
+
+#print axioms OMA.SevenCrossObstruction.cross_two_lower_bound
+
 #print axioms OMA.SevenCrossObstruction.cross_dimension_necessary
 
 #print axioms OMA.SevenCrossObstruction.no_cross_seven_two_six
