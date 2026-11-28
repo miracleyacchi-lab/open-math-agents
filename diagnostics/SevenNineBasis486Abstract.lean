@@ -139,7 +139,8 @@ theorem matrixBasis486 :
         81*i.val+9*j.val+k.val := by
       simp [rowEquiv, prodFin, finProdFinEquiv]
       omega
-    simpa only [Fin.ext_iff, hv] using direct486Z i j k
+    have h486 : (486 : Fin 567).val = 486 := rfl
+    simpa only [Fin.ext_iff, hv, h486] using direct486Z i j k
   obtain ⟨v, hv⟩ := generic_basis tangent rowEquiv colEquiv
     mask486 (486 : Fin 567) hb
   refine ⟨v, ?_⟩
@@ -147,7 +148,8 @@ theorem matrixBasis486 :
   have hi := congrFun hv i
   change (((packedA.map (Int.castRingHom (ZMod 2))).mulVec
       (fun j => (v j : ZMod 2))) i) = (if i = (486 : Fin 567) then 1 else 0) at hi
-  simpa only [Fin.ext_iff] using hi
+  have h486 : (486 : Fin 567).val = 486 := rfl
+  simpa only [Fin.ext_iff, h486] using hi
 
 #print axioms OMA.SevenNineBoolBridge.matrixBasis486
 
