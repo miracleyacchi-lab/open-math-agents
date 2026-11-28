@@ -60,4 +60,38 @@ theorem solve_blocks
   rw [he, hw, sub_add_cancel]
 
 #print axioms solve_blocks
+
+/-- Restore the eliminated short-coordinate-zero arm using its independent
+long-axis variation. No rank assumption beyond the stated quotient identity. -/
+theorem restore_arms
+    (P0 P1 : Group → LocalOld → LocalRow → F)
+    (Q0 Q1 : Group → New → LocalRow → F)
+    (s : Group → LocalRow → F)
+    (H : Matrix Center New F)
+    (hq : ∀ b : Group → LocalRow → F, ∀ c : Center → F,
+      ∃ u : Group → LocalOld → F, ∃ z : New → F,
+        (∀ g r, (∑ j, (P1 g j r - s g r * P0 g j r) * u g j) +
+          (∑ j, (Q1 g j r - s g r * Q0 g j r) * z j) = b g r) ∧
+        H.mulVec z = c)
+    (b0 b1 : Group → LocalRow → F) (c : Center → F) :
+    ∃ u : Group → LocalOld → F, ∃ z : New → F, ∃ w : Group → LocalRow → F,
+      (∀ g r, (∑ j, P0 g j r * u g j) + (∑ j, Q0 g j r * z j) +
+        w g r = b0 g r) ∧
+      (∀ g r, (∑ j, P1 g j r * u g j) + (∑ j, Q1 g j r * z j) +
+        s g r * w g r = b1 g r) ∧ H.mulVec z = c := by
+  obtain ⟨u,z,hu,hz⟩ := hq (fun g r => b1 g r - s g r * b0 g r) c
+  let w : Group → LocalRow → F := fun g r =>
+    b0 g r - ((∑ j, P0 g j r * u g j) + (∑ j, Q0 g j r * z j))
+  refine ⟨u,z,w,?_,?_,hz⟩
+  · intro g r
+    dsimp [w]
+    ring
+  · intro g r
+    have h := hu g r
+    simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum] at h
+    dsimp [w]
+    linear_combination h
+
+#print axioms restore_arms
+
 end OMA.Border85Blocks
