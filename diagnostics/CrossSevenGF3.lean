@@ -89,6 +89,7 @@ private theorem certificate :
       inverse.map (Int.castRingHom (ZMod 3)) = 1 := by
   apply Matrix.ext
   intro row col
+  classical
   letI : DecidableEq (ZMod 3) := ZMod.decidableEq 3
   have verified :
       ∀ r c : Fin 28,
