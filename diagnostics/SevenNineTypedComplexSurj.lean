@@ -1462,16 +1462,27 @@ private def oldZ (t : Fin 25) (j : Fin 9) : ℤ := bitInt bz t.val j.val
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-/-- Check the actual integer tangent entries from the six original factor arrays.
-The check uses the upstream Sum-indexed boundary formula, with precisely the
-coordinate bijections used by the typed complex matrix. -/
+/-- Check every entry through the already verified typed finite coordinate
+enumeration. Using the Fin-axis types avoids the deeper Sum-axis Fintype
+decidability synthesis; the values are still from the exact Sum tangent. -/
+private theorem exact_sum_entries_typed :
+    ∀ r : TypedRows, ∀ c : TypedCols,
+      OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ
+        (OMA.SevenNineBorderAxes.rowAxis.symm r)
+        (OMA.SevenNineBorderAxes.colAxis.symm c) =
+      (if OMA.SevenNineBorderTypedEntry.typedEntry r c then (1 : ℤ) else 0) := by
+  decide +kernel
+
 private theorem exact_sum_entries :
     ∀ r : SumRows, ∀ c : SumCols,
       OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ r c =
       (if OMA.SevenNineBorderTypedEntry.typedEntry
         (OMA.SevenNineBorderAxes.rowAxis r)
         (OMA.SevenNineBorderAxes.colAxis c) then (1 : ℤ) else 0) := by
-  decide +kernel
+  intro r c
+  have he := exact_sum_entries_typed
+    (OMA.SevenNineBorderAxes.rowAxis r) (OMA.SevenNineBorderAxes.colAxis c)
+  simpa only [Equiv.symm_apply_apply] using he
 
 private theorem sum_complex_matrix :
     OMA.BorderLinearBridge.tangent
