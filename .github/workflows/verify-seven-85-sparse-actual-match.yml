@@ -70,13 +70,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv /tmp/cert-venv
-          /tmp/cert-venv/bin/pip install numpy
-          /tmp/cert-venv/bin/python diagnostics/generate_border85_actual_match.py "$OMA_FC/Border85ActualMatchAudit.lean"
+          /tmp/cert-venv/bin/pip install numpy==2.3.5
+          /tmp/cert-venv/bin/python diagnostics/generate_border85_actual_match.py "$OMA_FC/Border85ActualMatchAudit.lean" --full
           cd "$OMA_FC"
-          timeout 9300 "$ELAN_HOME/bin/lake" env lean Border85ActualMatchAudit.lean > /tmp/match.log 2>&1 || { cat /tmp/match.log; exit 1; }
-          cat /tmp/match.log
+          timeout 9300 "$ELAN_HOME/bin/lake" env lean Border85ActualMatchAudit.lean 2>&1 | tee /tmp/match.log
           if grep -q 'sorryAx\|error:' /tmp/match.log; then exit 1; fi
           grep -Fq 'actual_grouped_eq' /tmp/match.log
           grep -Fq 'original_matrix_eq' /tmp/match.log
           grep -Fq 'exact_border_of_arms' /tmp/match.log
-          echo BORDER85_SPARSE_ACTUAL_MATCH_KERNEL_ACCEPTED
+          grep -Fq "'OMA.Border85Blocks.exact_border_seven_eighty_five' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/match.log
+          echo BORDER85_COMPLETE_KERNEL_ACCEPTED
