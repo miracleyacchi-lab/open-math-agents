@@ -52,12 +52,36 @@ for i in 0 1 2 3 4 5 6; do
 done
 printf 'CHECKING TensorSevenNineComplete (imports 63 verified chunks)\n'
 rm -f TensorSevenNineComplete.olean
-if ! timeout --signal=TERM --kill-after=5s 600s lake env lean -o TensorSevenNineComplete.olean TensorSevenNineComplete.lean; then
+if ! timeout --signal=TERM --kill-after=5s 600s lake env lean -o TensorSevenNineComplete.olean TensorSevenNineComplete.lean > TensorSevenNineComplete.audit.log 2>&1; then
+  cat TensorSevenNineComplete.audit.log
   rm -f TensorSevenNineComplete.olean
-  echo "FAILED: final proof linker or axiom audit" >&2
+  echo "FAILED: proof linker or axiom audit" >&2
   exit 1
 fi
-[[ -s TensorSevenNineComplete.olean ]] || { echo 'FAILED: final .olean missing' >&2; exit 1; }
+cat TensorSevenNineComplete.audit.log
+[[ -s TensorSevenNineComplete.olean ]] || { echo "FAILED: final .olean missing" >&2; exit 1; }
+
+# Successful elaboration does not exclude extra axioms; independently audit them.
+python3 -I -X utf8 - <<'PY'
+from pathlib import Path
+import re
+import sys
+
+log = Path("TensorSevenNineComplete.audit.log").read_text(encoding="utf-8")
+if re.search(r"(?m)(^|:)\d+:\d+: error:", log):
+    sys.exit("FAILED: Lean reported compiler errors")
+if "'OMA.solution' does not depend on any axioms" in log:
+    print("AXIOM_AUDIT_ACCEPTED: none")
+    sys.exit(0)
+match = re.search(r"'OMA\.solution' depends on axioms: \[(.*?)\]", log, re.S)
+if not match:
+    sys.exit("FAILED: no OMA.solution axiom report")
+actual = {a.strip() for a in match.group(1).replace("\n", " ").split(",") if a.strip()}
+bad = actual - {"propext", "Classical.choice", "Quot.sound"}
+if bad:
+    sys.exit(f"FAILED: forbidden axioms {sorted(bad)}")
+print("AXIOM_AUDIT_ACCEPTED:", ", ".join(sorted(actual)))
+PY
 printf 'ACCEPTED TensorSevenNineComplete\n'
-printf '%s\n' 'ALL 63 CHUNKS AND LINKED OMA.solution CHECKED'
-printf '%s\n' 'This is a modular diagnostic only; the official checker must still pass the single-file proof.'
+printf '%s\n' 'ALL 63 CHUNKS AND LINKED OMA.solution KERNEL-CHECKED'
+printf '%s\n' 'Modular diagnostic only; official single-file proof still needs project checker.'
