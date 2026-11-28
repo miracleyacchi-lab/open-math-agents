@@ -28,13 +28,52 @@ esac
 
 cd "$ROOT"
 git fetch origin "$BRANCH"
-WT="$ROOT/../oma-seven-nine-official-$(date +%Y%m%d%H%M%S)-$$"
-git worktree add --detach "$WT" "origin/$BRANCH"
+if [[ -n "${OMA_SEVEN_NINE_WT:-}" ]]; then
+  WT=$(cd "$OMA_SEVEN_NINE_WT" && pwd)
+  expected=$(git rev-parse "origin/$BRANCH")
+  actual=$(git -C "$WT" rev-parse HEAD)
+  if [[ "$actual" != "$expected" ]]; then
+    echo "Existing worktree head does not match current PR branch; refusing to reuse" >&2
+    exit 2
+  fi
+  if [[ -n "$(git -C "$WT" diff --cached --name-only)" ]]; then
+    echo "Existing worktree has staged changes; refusing to reuse" >&2
+    exit 2
+  fi
+  echo "REUSING_WORKTREE=$WT"
+else
+  WT="$ROOT/../oma-seven-nine-official-$(date +%Y%m%d%H%M%S)-$"
+  git worktree add --detach "$WT" "origin/$BRANCH"
+fi
 cp "$SOURCE" "$WT/$PROOF"
 cd "$WT"
 
 echo '=== OFFICIAL LINT ==='
 python3 -I tools/lint.py "$PROOF" data/catalog.json | tee lint_seven_nine.json
+
+echo '=== GIT BASH / WINDOWS PYTHON PATH COMPATIBILITY ==='
+# tools/check.sh builds a Python expression containing a POSIX /c/... path.
+# Native Windows Python does NOT translate paths embedded inside -c source.
+# Change only that one catalog-read expression in this uncommitted worktree.
+# The pinned checkout comparison and every other official check remain intact.
+python3 -I - <<'PY_COMPAT'
+from pathlib import Path
+import sys
+
+p = Path("tools/check.sh")
+lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+replacement = '''WANT="$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"\n'''
+matches = [i for i, line in enumerate(lines)
+           if line.startswith('WANT="$(python3 -I -c ')
+           and 'upstreamCommit' in line]
+if len(matches) != 1:
+    sys.exit("Unexpected official check.sh layout: cannot safely apply path compatibility fix")
+i = matches[0]
+if lines[i] != replacement:
+    lines[i] = replacement
+    p.write_text("".join(lines), encoding="utf-8")
+print("CHECKER_CATALOG_PATH_COMPATIBLE")
+PY_COMPAT
 
 echo '=== OFFICIAL CHECKER ==='
 # Do not create a fresh checkout or assume the current source checkout matches
