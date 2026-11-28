@@ -749,6 +749,17 @@ theorem first_ten_tangent_columns_match :
       (cols[c.val]?.getD 0).testBit r.val = entry r.val c.val := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- Every packed tangent bit is exactly the coefficient reconstructed
+from the explicit seven-extra and 25-base tensor factors. -/
+theorem all_tangent_columns_match :
+    ∀ c : Fin 303, ∀ r : Fin 280,
+      (cols[c.val]?.getD 0).testBit r.val = entry r.val c.val := by
+  decide +kernel
+
+#print axioms OMA.SevenNineBorderKernel.all_tangent_columns_match
+
 #print axioms OMA.SevenNineBorderKernel.first_ten_tangent_columns_match
 
 #print axioms OMA.SevenNineBorderKernel.inverse_all
