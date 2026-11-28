@@ -1454,13 +1454,13 @@ set_option maxHeartbeats 10000000 in
 theorem OMA.solution :
     OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1.H2 := by
   classical
+  let AA : Matrix (Fin 567) (Fin 625) ℤ :=
+    fun i j => OMA.TensorSevenNine.tangent
+      (OMA.TensorSevenNine.rowEquiv.symm i)
+      (OMA.TensorSevenNine.colEquiv.symm j)
   change ∀ row : Fin 567, (162 ≤ row.val ∧ row.val < 324) →
     ∃ v : Fin 625 → ℤ,
-      (((fun i j =>
-        OMA.TensorSevenNine.tangent
-          (OMA.TensorSevenNine.rowEquiv.symm i)
-          (OMA.TensorSevenNine.colEquiv.symm j)) : Matrix (Fin 567) (Fin 625) ℤ).map
-        (Int.castRingHom (ZMod 2))).mulVec
+      (AA.map (Int.castRingHom (ZMod 2))).mulVec
         (fun j => (v j : ZMod 2)) =
       fun i => if i = row then 1 else 0
   intro row hrow
