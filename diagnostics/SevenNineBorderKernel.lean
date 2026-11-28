@@ -668,6 +668,81 @@ theorem inverse_first_40 :
     ∀ r : Fin 40, action (inv[r.val]?.getD 0) = 2 ^ r.val := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_40_79 :
+    ∀ r : Fin 40, action (inv[r.val + 40]?.getD 0) = 2 ^ (r.val + 40) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_80_119 :
+    ∀ r : Fin 40, action (inv[r.val + 80]?.getD 0) = 2 ^ (r.val + 80) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_120_159 :
+    ∀ r : Fin 40, action (inv[r.val + 120]?.getD 0) = 2 ^ (r.val + 120) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_160_199 :
+    ∀ r : Fin 40, action (inv[r.val + 160]?.getD 0) = 2 ^ (r.val + 160) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_200_239 :
+    ∀ r : Fin 40, action (inv[r.val + 200]?.getD 0) = 2 ^ (r.val + 200) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem inverse_240_279 :
+    ∀ r : Fin 40, action (inv[r.val + 240]?.getD 0) = 2 ^ (r.val + 240) := by
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- Full 280-column GF(2) right-inverse computation, assembled from seven
+independently kernel-checked blocks of 40 basis columns. -/
+theorem inverse_all (r : Fin 280) :
+    action (inv[r.val]?.getD 0) = 2 ^ r.val := by
+  by_cases h0 : r.val < 40
+  · simpa using (inverse_first_40 ⟨r.val, h0⟩)
+  by_cases h40 : r.val < 80
+  · have hr : r.val - 40 < 40 := by omega
+    have h := inverse_40_79 ⟨r.val - 40, hr⟩
+    have he : r.val - 40 + 40 = r.val := by omega
+    simpa only [he] using h
+  by_cases h80 : r.val < 120
+  · have hr : r.val - 80 < 40 := by omega
+    have h := inverse_80_119 ⟨r.val - 80, hr⟩
+    have he : r.val - 80 + 80 = r.val := by omega
+    simpa only [he] using h
+  by_cases h120 : r.val < 160
+  · have hr : r.val - 120 < 40 := by omega
+    have h := inverse_120_159 ⟨r.val - 120, hr⟩
+    have he : r.val - 120 + 120 = r.val := by omega
+    simpa only [he] using h
+  by_cases h160 : r.val < 200
+  · have hr : r.val - 160 < 40 := by omega
+    have h := inverse_160_199 ⟨r.val - 160, hr⟩
+    have he : r.val - 160 + 160 = r.val := by omega
+    simpa only [he] using h
+  by_cases h200 : r.val < 240
+  · have hr : r.val - 200 < 40 := by omega
+    have h := inverse_200_239 ⟨r.val - 200, hr⟩
+    have he : r.val - 200 + 200 = r.val := by omega
+    simpa only [he] using h
+  have hr : r.val - 240 < 40 := by omega
+  have h := inverse_240_279 ⟨r.val - 240, hr⟩
+  have he : r.val - 240 + 240 = r.val := by omega
+  simpa only [he] using h
+
+#print axioms OMA.SevenNineBorderKernel.inverse_all
+
 #print axioms OMA.SevenNineBorderKernel.inverse_first_40
 
 #print axioms OMA.SevenNineBorderKernel.first_column_matches
