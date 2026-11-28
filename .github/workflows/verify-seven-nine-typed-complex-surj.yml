@@ -1,14 +1,14 @@
 # Independent validation job for the Cross(7,2,7) finite tangent certificate.
 # Kept off the formal one-file proof PR; needs no secrets or write token.
-name: verify-seven-nine-typed-complex-surj
+name: verify-seven-nine-border-exact-link
 on:
   push:
-    branches: ["research/seven-nine-typed-complex-surj-20261129"]
+    branches: ["research/seven-nine-border-exact-link-20261129"]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: verify-seven-nine-typed-complex-surj
+  group: verify-seven-nine-border-exact-link
   cancel-in-progress: true
 jobs:
   check:
@@ -66,7 +66,7 @@ jobs:
             /mnt/oma/elan
             /mnt/oma/fc/.lake
           key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
-      - name: Kernel-check first direct GF(2) matrix product column
+      - name: Kernel-check exact sum-indexed Border witness
         shell: bash
         run: |
           set -euo pipefail
@@ -78,8 +78,8 @@ jobs:
           }
           cat /tmp/probe.log
           if grep -q 'sorryAx\|error:' /tmp/probe.log; then exit 1; fi
-          grep -Fq "'OMA.SevenNineBorderKernel.typed_complex_border_surjective' depends on axioms:" /tmp/probe.log || {
-            echo "Missing GF2 matrix column axiom report" >&2
+          grep -Fq "'OMA.SevenNineBorderKernel.exact_border_seven_nine' depends on axioms:" /tmp/probe.log || {
+            echo "Missing exact Border axiom report" >&2
             exit 1
           }
-          echo "TYPED_BORDER_COMPLEX_SURJ_KERNEL_ACCEPTED"
+          echo "EXACT_BORDER_SEVEN_NINE_KERNEL_ACCEPTED"
