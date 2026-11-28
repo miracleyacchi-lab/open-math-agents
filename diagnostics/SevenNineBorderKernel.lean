@@ -661,6 +661,15 @@ set_option maxHeartbeats 10000000 in
 theorem inverse_column_2 : action (inv[2]?.getD 0) = 4 := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- Kernel-checked exact GF(2) inverse on the first forty basis columns. -/
+theorem inverse_first_40 :
+    ∀ r : Fin 40, action (inv[r.val]?.getD 0) = 2 ^ r.val := by
+  decide +kernel
+
+#print axioms OMA.SevenNineBorderKernel.inverse_first_40
+
 #print axioms OMA.SevenNineBorderKernel.first_column_matches
 #print axioms OMA.SevenNineBorderKernel.inverse_column_0
 #print axioms OMA.SevenNineBorderKernel.inverse_column_1
