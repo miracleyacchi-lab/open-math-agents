@@ -1,0 +1,128 @@
+name: seven-nine-sparse-factors-kernel
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-sparse-factors-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-nine-sparse-factors-kernel
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+            reductions
+            diagnostics/TensorSevenNineSparseFactors.lean
+            diagnostics/verify_sparse_factors_tensor_seven_nine.py
+      - name: Independently check all factor and inverse entries
+        run: python3 -I diagnostics/verify_sparse_factors_tensor_seven_nine.py
+      - name: Official proof lint on unchanged mathematical theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROOF='proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.lean'
+          mkdir -p proofs
+          sed '/^#print axioms OMA.solution$/d' diagnostics/TensorSevenNineSparseFactors.lean > "$PROOF"
+          python3 -I tools/lint.py "$PROOF" data/catalog.json
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned Lean toolchain cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Prepare reduction import
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"
+            ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          if ! grep -q 'name = "OMAReductions"' "$OMA_FC/lakefile.toml"; then
+            cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          fi
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2
+      - name: Kernel-check profile with 126 explicit progress markers
+        shell: bash
+        run: |
+          set -uo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd "$OMA_FC"
+          python3 -I -X utf8 - <<'PY'
+          from pathlib import Path
+          s = Path(__import__("os").environ["GITHUB_WORKSPACE"], "diagnostics/TensorSevenNineSparseFactors.lean").read_text(encoding="utf-8")
+          count = s.count("  decide +kernel\n")
+          if count != 126:
+              raise SystemExit(f"Expected 126 kernel certificate blocks, got {count}")
+          for i in range(count, 0, -1):
+              marker = "  decide +kernel\n"
+              before, sep, after = s.rpartition(marker)
+              if not sep:
+                  raise SystemExit("missing kernel decision block")
+              s = before + marker + f'#eval "SPARSE_FACTOR_BLOCK {i}/126"\n' + after
+          Path("TensorSevenNineSparseFactorsProfile.lean").write_text(s, encoding="utf-8")
+          PY
+          set +e
+          /usr/bin/time -f 'TIME_SEC=%e PEAK_RSS_KB=%M' timeout --signal=TERM --kill-after=10s 1750s lake env lean TensorSevenNineSparseFactorsProfile.lean 2>&1 | tee seven-nine-sparse-factor-profile.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          echo "LEAN_EXIT=$RC"
+          echo "COMPLETED CERTIFICATE BLOCKS:"
+          grep 'SPARSE_FACTOR_BLOCK' seven-nine-sparse-factor-profile.log | tail -12 || true
+          cp seven-nine-sparse-factor-profile.log "$GITHUB_WORKSPACE/seven-nine-sparse-factor-profile.log"
+          if [ "$RC" -ne 0 ]; then exit "$RC"; fi
+          grep -Fq "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" seven-nine-sparse-factor-profile.log || exit 1
+          echo "SPARSE_FACTOR_7_9_KERNEL_ACCEPTED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seven-nine-sparse-factor-profile
+          path: seven-nine-sparse-factor-profile.log
+          if-no-files-found: warn
