@@ -1,0 +1,15 @@
+name: verify-seven-fifteen-full-rank-gf2
+on:
+  push:
+    branches: ["research/seven-fifteen-direct-gf2-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and rank the 1575x1665 binary tangent matrix
+        run: python3 -I -B -X utf8 diagnostics/certify_seven_fifteen_full_rank_gf2.py
