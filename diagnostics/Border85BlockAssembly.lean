@@ -43,10 +43,13 @@ theorem solve_blocks
   have hw0 (g : Group) : w g 0 = 0 := by
     have hh : w g = (L g).mulVec (b g) - (L g).mulVec ((E g).mulVec z) := by
       funext i
-      simp [w, Matrix.mulVec, dotProduct, mul_sub, Finset.sum_sub_distrib]
+      change (∑ j, L g i j * (b g j - (E g).mulVec z j)) =
+        (∑ j, L g i j * b g j) - (∑ j, L g i j * (E g).mulVec z j)
+      simp only [mul_sub, Finset.sum_sub_distrib]
     rw [hh, Pi.sub_apply, Matrix.mulVec_mulVec, hz0, sub_self]
   have hw (g : Group) : (A g).mulVec (w g) = b g - (E g).mulVec z := by
-    rw [w, Matrix.mulVec_mulVec, hA, Matrix.one_mulVec]
+    change (A g).mulVec ((L g).mulVec (b g - (E g).mulVec z)) = _
+    rw [Matrix.mulVec_mulVec, hA, Matrix.one_mulVec]
   refine ⟨fun g i => w g i.succ, z, ?_, hzc⟩
   intro g
   have he : (Fin.cases 0 (fun i : LocalOld => w g i.succ) : LocalRow → F) = w g := by
