@@ -138,6 +138,33 @@ private theorem resInvCheck{i} : ∀ j : Fin 62,
   fin_cases i
 """+ "\n".join("  · exact resInvCheck"+str(i)+" j" for i in range(62)))
     s=Path(template).read_text(encoding="utf-8").replace("-- DATA",data).replace("-- CHECKS","\n\n".join(checks))
+    # The symbolic ring/omega proof over large reducible arrays can exceed
+    # the Lean timeout. Check precisely the same coefficient equalities in
+    # small finite groups; no change to the quotient or arm proposition.
+    coeff=[]
+    for name, typ, lhs, rhs in [
+        ("old_coeff_matches", "LocalOld", "P1", "P0"),
+        ("new_coeff_matches", "New", "Q1", "Q0"),
+    ]:
+        raw="rawM" if typ=="LocalOld" else "rawE"
+        for g in range(34):
+            coeff.append(f"""set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem {name}_{g} : ∀ (j : {typ}) (r : LocalRow),
+    {lhs} {g} j r - rowSlope {g} r * {rhs} {g} j r =
+      ({raw} {g} r.val j.val : F) := by
+  decide +kernel
+""")
+        coeff.append(f"""private theorem {name} (g : Group) (j : {typ}) (r : LocalRow) :
+    {lhs} g j r - rowSlope g r * {rhs} g j r =
+      ({raw} g.val r.val j.val : F) := by
+  fin_cases g
+"""+ "\n".join(f"  · exact {name}_{g} j r" for g in range(34)))
+    start=s.index("private theorem old_coeff_matches ")
+    end=s.index("/-- All 2380 original arm coordinates",start)
+    s=s[:start]+"\n\n".join(coeff)+"\n\n"+s[end:]
+    s=s.replace("  simp_rw [old_coeff_matches, new_coeff_matches]\n  exact hh",
+        "  simp only [old_coeff_matches, new_coeff_matches]\n  exact hh")
     Path(out).write_text(s,encoding="utf-8")
     print("LEAN_STRUCTURED_CERTIFICATE_GENERATED",out,flush=True)
 
