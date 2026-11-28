@@ -134,6 +134,7 @@ theorem cross_dimension_necessary (a h e : ℕ)
   have hrows : Module.finrank ℂ
       ((Fin a × Fin h × Fin h) → ℂ) = a*h*h := by
     simp [Module.finrank_pi]
+    ring
   have hcols : Module.finrank ℂ
       ((Fin e × (Fin h ⊕ Fin h)) → ℂ) = 2*e*h := by
     simp [Module.finrank_pi]
