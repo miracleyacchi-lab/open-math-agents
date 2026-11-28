@@ -76,17 +76,15 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 private theorem column_identity :
     ∀ i j : Fin 28, A i j = bitAt columns j.val i.val := by
-  decide +kernel
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide +kernel
 
 /- The main *integral*, not merely finite-field, right-inverse identity. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 private theorem integral_right_inverse : A * B = 1 := by
   ext i j
-  have h : ∀ r c : Fin 28,
-      (A * B) r c = (1 : Matrix (Fin 28) (Fin 28) ℤ) r c := by
-    decide +kernel
-  exact h i j
+  fin_cases i <;> fin_cases j <;> decide +kernel
 
 private theorem onto :
     Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec := by
@@ -103,11 +101,11 @@ private theorem tangent_onto :
   funext i
   have h := congrFun hv (rowEquiv i)
   change (∑ j : Fin 28, ((A (rowEquiv i) j : ℤ) : ℂ) * v j) =
-    T (rowEquiv.symm (rowEquiv i)) bitAt h
+    T (rowEquiv.symm (rowEquiv i)) at h
   change (∑ j : Cols, ((tangent i j : ℤ) : ℂ) * v (colEquiv j)) = T i
   have he := colEquiv.sum_comp
     (fun j : Fin 28 => ((tangent i (colEquiv.symm j) : ℤ) : ℂ) * v j)
-  simp only [Equiv.symm_apply_apply] bitAt he
+  simp only [Equiv.symm_apply_apply] at he
   rw [he]
   simpa only [A, Equiv.symm_apply_apply] using h
 
