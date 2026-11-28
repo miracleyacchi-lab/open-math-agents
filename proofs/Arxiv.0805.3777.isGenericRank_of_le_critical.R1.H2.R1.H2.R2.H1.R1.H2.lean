@@ -1456,10 +1456,10 @@ theorem OMA.solution :
   classical
   change ∀ row : Fin 567, (162 ≤ row.val ∧ row.val < 324) →
     ∃ v : Fin 625 → ℤ,
-      ((fun i j =>
+      (((fun i j =>
         OMA.TensorSevenNine.tangent
           (OMA.TensorSevenNine.rowEquiv.symm i)
-          (OMA.TensorSevenNine.colEquiv.symm j) : Matrix (Fin 567) (Fin 625) ℤ).map
+          (OMA.TensorSevenNine.colEquiv.symm j)) : Matrix (Fin 567) (Fin 625) ℤ).map
         (Int.castRingHom (ZMod 2))).mulVec
         (fun j => (v j : ZMod 2)) =
       fun i => if i = row then 1 else 0
