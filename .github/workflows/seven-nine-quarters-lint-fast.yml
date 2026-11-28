@@ -1,0 +1,20 @@
+name: seven-nine-quarters-lint-fast
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-quarter-lint-only-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            data
+            reductions
+      - name: Lint four quarter reduction
+        run: python3 -I tools/lint.py reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.lean data/catalog.json
