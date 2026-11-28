@@ -1,0 +1,173 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-cross-all-fin
+on:
+  push:
+    branches: ["oma/Arxiv0805-cross-all-dimensions-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-cross-all-fin
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/CrossAllFin.lean
+            diagnostics/CrossSmallCert.lean
+            diagnostics/CrossAllStandalone.lean
+            diagnostics/IntegerMatrixModpToComplex.lean
+            diagnostics/SevenGrowthArithmetic.lean
+            diagnostics/SevenCriticalCeilingGeneral.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Kernel-check direct-sum closure and small integral certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/CrossAllFin.lean "$OMA_FC/CrossAllFin.lean"
+          cp diagnostics/CrossSmallCert.lean "$OMA_FC/CrossSmallCert.lean"
+          cd "$OMA_FC"
+          mkdir -p .lake/build/lib/lean
+          "$ELAN_HOME/bin/lake" env lean -o .lake/build/lib/lean/CrossAllFin.olean CrossAllFin.lean > /tmp/cross_base.log 2>&1 || {
+            cat /tmp/cross_base.log
+            exit 1
+          }
+          timeout 1500 "$ELAN_HOME/bin/lake" env lean CrossSmallCert.lean > /tmp/cross.log 2>&1 || {
+            cat /tmp/cross.log
+            exit 1
+          }
+          cat /tmp/cross.log
+          python3 -I -X utf8 - /tmp/cross.log <<'PY_AUDIT'
+          import re
+          import sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "OMA.CrossSmall.crossAll"
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", log, re.S)
+          if m is None:
+              if f"'{name}' does not depend on any axioms" not in log:
+                  sys.exit("Missing axiom audit for " + name)
+          else:
+              axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+                  sys.exit("Unexpected axioms: " + str(axioms))
+          print("CROSS_ALL_FIN_AXIOM_AUDIT_ACCEPTED")
+          PY_AUDIT
+          echo "CROSS_ALL_FIN_AND_SMALL_LEAN_ACCEPTED"
+          echo "=== SEVEN-SLICE CEILING LEMMAS ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/SevenGrowthArithmetic.lean" "$OMA_FC/SevenGrowthArithmetic.lean"
+          "$ELAN_HOME/bin/lake" env lean SevenGrowthArithmetic.lean > /tmp/arithmetic.log 2>&1 || {
+            cat /tmp/arithmetic.log
+            exit 1
+          }
+          cat /tmp/arithmetic.log
+          if grep -q 'sorryAx\|error:' /tmp/arithmetic.log; then
+            echo "Arithmetic proof has an error or sorry axiom" >&2
+            exit 1
+          fi
+          for n in even_ceiling odd_large_ceiling odd_small_ceiling; do
+            grep -q "'OMA.SevenSquareArithmetic.$n' depends on axioms:" /tmp/arithmetic.log || {
+              echo "No axiom report for $n" >&2
+              exit 1
+            }
+          done
+          echo "SEVEN_GROWTH_CEILING_LEAN_ACCEPTED"
+          echo "=== GENERAL EVENTUAL CRITICAL CEILING ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/SevenCriticalCeilingGeneral.lean" "$OMA_FC/SevenCriticalCeilingGeneral.lean"
+          "$ELAN_HOME/bin/lake" env lean SevenCriticalCeilingGeneral.lean > /tmp/arith_general.log 2>&1 || {
+            cat /tmp/arith_general.log
+            exit 1
+          }
+          cat /tmp/arith_general.log
+          if grep -q 'sorryAx\|error:' /tmp/arith_general.log; then
+            echo "General ceiling proof has an error or sorry axiom" >&2
+            exit 1
+          fi
+          echo "GENERAL_CRITICAL_CEILING_LEAN_ACCEPTED"
+          echo "=== SELF-CONTAINED CROSS(a,2,a) ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/CrossAllStandalone.lean" "$OMA_FC/CrossAllStandalone.lean"
+          "$ELAN_HOME/bin/lake" env lean CrossAllStandalone.lean > /tmp/cross_standalone.log 2>&1 || {
+            cat /tmp/cross_standalone.log
+            exit 1
+          }
+          cat /tmp/cross_standalone.log
+          if grep -q 'sorryAx\|error:' /tmp/cross_standalone.log; then
+            echo "Untrusted axiom or error in standalone Cross theorem" >&2
+            exit 1
+          fi
+          grep -Fq "'OMA.CrossSmall.crossAll' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/cross_standalone.log || {
+            echo "Standalone Cross axiom audit mismatch" >&2
+            exit 1
+          }
+          echo "CROSS_ALL_STANDALONE_LEAN_ACCEPTED"
+          echo "=== MOD-PRIME RIGHT INVERSE CERTIFICATE BRIDGE ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/IntegerMatrixModpToComplex.lean" "$OMA_FC/IntegerMatrixModpToComplex.lean"
+          "$ELAN_HOME/bin/lake" env lean IntegerMatrixModpToComplex.lean > /tmp/modprime.log 2>&1 || {
+            cat /tmp/modprime.log
+            exit 1
+          }
+          cat /tmp/modprime.log
+          if grep -q 'sorryAx\|error:' /tmp/modprime.log; then exit 1; fi
+          python3 -I -X utf8 - /tmp/modprime.log <<'PY_MODPRIME_AUDIT'
+          import re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "OMA.ModPrimeCertificate.complex_surjective_of_mod_prime_right_inverse"
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms:\s*\[(.*?)\]", log, re.S)
+          if m is None:
+              sys.exit("Generic mod-prime axiom report missing")
+          axioms = {x.strip() for x in m.group(1).split(",")}
+          if axioms != {"propext", "Classical.choice", "Quot.sound"}:
+              sys.exit(f"Unexpected mod-prime axioms: {axioms}")
+          print("MODPRIME_AXIOM_AUDIT_ACCEPTED")
+          PY_MODPRIME_AUDIT
+          echo "MODPRIME_TO_COMPLEX_LEAN_ACCEPTED"
