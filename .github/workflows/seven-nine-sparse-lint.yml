@@ -1,0 +1,27 @@
+name: seven-nine-sparse-lint
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-sparse-lint-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+            reductions
+            diagnostics/TensorSevenNineSparseInverse.lean
+      - name: Official linter on sparse-mask proof file
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROOF='proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.lean'
+          mkdir -p proofs
+          sed '/^#print axioms OMA.solution$/d' diagnostics/TensorSevenNineSparseInverse.lean > "$PROOF"
+          python3 -I tools/lint.py "$PROOF" data/catalog.json
