@@ -88,7 +88,7 @@ theorem surj_reindex
     (A : Matrix (Fin 280) (Fin 303) ℂ)
     (h : Function.Surjective A.mulVec) :
     ∀ T : R → ℂ, ∃ v : C → ℂ,
-      ((fun i j => A (rowEquiv i) (colEquiv j)) : Matrix R C ℂ).mulVec v = T := by
+      Matrix.mulVec (fun i j => A (rowEquiv i) (colEquiv j)) v = T := by
   intro T
   obtain ⟨v, hv⟩ := h (fun i => T (rowEquiv.symm i))
   refine ⟨fun j => v (colEquiv j), ?_⟩
