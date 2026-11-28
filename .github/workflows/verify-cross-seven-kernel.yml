@@ -42,7 +42,7 @@ jobs:
           path: |
             /mnt/oma/elan
             /mnt/oma/fc/.lake
-          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
       - name: Lean and Mathlib
         shell: bash
         env:
