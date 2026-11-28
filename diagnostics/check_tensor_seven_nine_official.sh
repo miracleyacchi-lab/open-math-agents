@@ -51,10 +51,10 @@ cd "$WT"
 echo '=== OFFICIAL LINT ==='
 python3 -I tools/lint.py "$PROOF" data/catalog.json | tee lint_seven_nine.json
 
-echo '=== GIT BASH / WINDOWS PYTHON PATH COMPATIBILITY ==='
+echo '=== GIT BASH / WINDOWS PYTHON UTF-8 PATH COMPATIBILITY ==='
 # tools/check.sh builds a Python expression containing a POSIX /c/... path.
 # Native Windows Python does NOT translate paths embedded inside -c source.
-# Change only that one catalog-read expression in this uncommitted worktree.
+# Use a relative path AND explicit UTF-8 (native Windows Python defaults to CP932).
 # The pinned checkout comparison and every other official check remain intact.
 python3 -I - <<'PY_COMPAT'
 from pathlib import Path
@@ -62,7 +62,7 @@ import sys
 
 p = Path("tools/check.sh")
 lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
-replacement = '''WANT="$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"\n'''
+replacement = '''WANT="$(python3 -I -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')"\n'''
 matches = [i for i, line in enumerate(lines)
            if line.startswith('WANT="$(python3 -I -c ')
            and 'upstreamCommit' in line]
