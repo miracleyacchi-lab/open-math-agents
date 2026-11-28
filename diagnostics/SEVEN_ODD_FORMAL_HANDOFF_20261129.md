@@ -52,3 +52,11 @@ The missing step is a different construction, e.g. a direct perfect 85 witness o
 5. Solve the perfect 85 case and subsequent optimal growth; 5/6 slices and arbitrary rectangular formats must also be covered before claiming the full conjecture.
 
 No complete proof is claimed.
+
+## Later same-run verification updates
+
+- Exact Sum-axis integration [run 46177504944](https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46177504944) failed only at synthesizing the nested universal Decidable instance for the exact integer-entry enumeration. All previous bridge theorems compiled. Commit 501733c8c1c10134fd588686bace06be5a89a9ca enumerates through the already verified Fin-axis row/column types and transfers the equality by the inverse equivalences. [Run 46177995030](https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46177995030) is running; inspect logs before making any claim.
+- Same-source private-scope audit branch `research/seven-nine-original-border-growth-audit-20261129`, commit 2a96569b104624e34f1ada2d5ea469ddc14b9b68, [run 46178043449](https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46178043449). The workflow validates the exact upstream parent blob 673c04b5d83642f872bcde896424ac50edd7ae1e and R1 blob 34ef7941b6dc9418c877acd25fef135c4b446715, appends the diagnostic in a scratch copy of the original source, and checks both `SixSliceTensor.original_border_seven_nine` (literal private Border) and conditional `original_grow_seven_nine` (the original grow with only the base and cross assumptions). This is a same-module diagnostic, not an official proof PR, and does not alter the upstream reduction or open its private declarations. No success claimed until CI concludes.
+- The new finite 7×13/15/17 and 15→17 border Python checks have completed successfully in CI. The 448-row Lean job 46177755120 remains in progress.
+
+Priority for the next run: check these three pending CI jobs first, fix the exact-entry enumerator if it still fails, then connect the pinned base and cross witnesses using the allowed one-file official protocol. A successful scratch audit alone is not sufficient for an accepted upstream proof.
