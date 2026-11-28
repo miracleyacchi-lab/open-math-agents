@@ -818,6 +818,35 @@ private def repack (T : Matrix Rows Cols ℤ)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
+private theorem generic_basis (T : Matrix Rows Cols ℤ)
+    (er : Rows ≃ Fin 567) (ec : Cols ≃ Fin 625)
+    (mask : ℕ) (row : Fin 567)
+    (h : ∀ r : Rows,
+      (∑ c : Cols, ((T r c : ℤ) : ZMod 2) *
+        fieldBit (mask.testBit (ec c).val)) =
+      if er r = row then 1 else 0) :
+    ∃ v : Fin 625 → ℤ,
+      ((repack T er ec).map
+        (Int.castRingHom (ZMod 2))).mulVec
+        (fun j => (v j : ZMod 2)) =
+      fun i => if i = row then 1 else 0 := by
+  refine ⟨fun j => bit (mask.testBit j.val), ?_⟩
+  funext i
+  change (∑ j : Fin 625,
+    ((T (er.symm i) (ec.symm j) : ℤ) : ZMod 2) *
+      ((bit (mask.testBit j.val) : ℤ) : ZMod 2)) =
+      (if i = row then 1 else 0)
+  simp only [bit_cast]
+  have he := ec.sum_comp (fun j : Fin 625 =>
+    ((T (er.symm i) (ec.symm j) : ℤ) : ZMod 2) *
+      fieldBit (mask.testBit j.val))
+  simp only [Equiv.symm_apply_apply] at he
+  rw [← he]
+  simpa only [Equiv.apply_symm_apply] using h (er.symm i)
+
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
 theorem basis_of_action (mask : ℕ) (row : Fin 567)
     (h : ∀ i : Fin 7, ∀ j k : Fin 9,
       actionZ mask i j k =
