@@ -534,6 +534,36 @@ private lemma grow (a d h base extra t : ℕ) (hb : Spans a d d base)
     A p x t i*(z (t,Sum.inr (Sum.inl (e j)))*Cc p x t (e k)) +
     A p x t i*(B p x t (e j)*z (t,Sum.inr (Sum.inr (e k)))))).symm
 
+/-- Public alias of the existing private tangent-spanning predicate, allowing
+independently verified finite certificate modules to use the growth theorem. -/
+abbrev SpansForGrowth (a b c r : ℕ) : Prop := Spans a b c r
+
+/-- Public border condition for one local width-h block. -/
+abbrev BorderForGrowth (a d h base extra : ℕ) : Prop :=
+  Border a d h base extra
+
+/-- Public cross-sector condition between two width-h blocks. -/
+abbrev CrossForGrowth (a h extra : ℕ) : Prop :=
+  Cross a h extra
+
+/-- Re-export the previously verified private block-growth construction.
+No new mathematical hypothesis or axiom is introduced. -/
+theorem grow_from_certificates (a d h base extra t : ℕ)
+    (hb : SpansForGrowth a d d base)
+    (hr : BorderForGrowth a d h base extra)
+    (hc : CrossForGrowth a h extra) :
+    SpansForGrowth a (d+h*t) (d+h*t) (base+extra*t) := by
+  exact grow a d h base extra t hb hr hc
+
+/-- In particular: the even 7×(28+2t)×(28+2t) family reduces to
+three explicit finite certificate conditions. -/
+theorem seven_even_from_certificates (t : ℕ)
+    (hb : SpansForGrowth 7 28 28 90)
+    (hr : BorderForGrowth 7 28 2 90 7)
+    (hc : CrossForGrowth 7 2 7) :
+    SpansForGrowth 7 (28+2*t) (28+2*t) (90+7*t) := by
+  exact grow_from_certificates 7 28 2 90 7 t hb hr hc
+
 end SixSliceTensor
 
 namespace SixSliceTensor.Grid
