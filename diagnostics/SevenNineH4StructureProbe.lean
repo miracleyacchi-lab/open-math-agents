@@ -172,7 +172,7 @@ end OMA.TensorSevenNine
 Debugging-only elaboration check. The holes below are deliberate and MUST NEVER
 be used to claim a proof. The certified theorem is in PR #7.
 -/
-private example :
+example :
     OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1.H4 := by
   classical
   change ∀ row : Fin 567, 486 ≤ row.val →
