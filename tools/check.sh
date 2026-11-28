@@ -17,7 +17,7 @@ emit() { local L="${3:-}"; [ "${#L}" -le 6000 ] || L="${L: -6000}"
 if [ $LINT_OK -ne 0 ]; then emit rejected "lint: $(python3 -I -c 'import json,sys;print("; ".join(json.loads(sys.argv[1])["errors"]))' "$LINT")"; exit 1; fi
 field() { python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' "$LINT" "$1"; }
 MODULE="$(field imports)"; THM="$(field theorem)"
-WANT="$(python3 -I -c 'import json;print(json.load(open("'"$ROOT"'/data/catalog.json"))["meta"]["upstreamCommit"])')"
+WANT="$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')" || { emit fault "cannot read pinned upstreamCommit from catalog"; exit 2; }
 HAVE="$(git -C "$FC" rev-parse HEAD 2>/dev/null || echo none)"
 [ "$HAVE" = "$WANT" ] || { emit fault "formal-conjectures checkout is at $HAVE, expected $WANT (run tools/oma.sh setup)"; exit 2; }
 cd "$FC"
@@ -26,8 +26,16 @@ if [ -d "$ROOT/reductions" ]; then
   mkdir -p OMAReductions
   for R in "$ROOT"/reductions/*.lean; do
     [ -e "$R" ] || continue
-    ID="$(basename "$R" .lean)"
-    cp "$R" "OMAReductions/R_$(printf '%s' "$ID" | sed 's/[^A-Za-z0-9]/_/g').lean"
+    # Bash builtins replace thousands of basename/sed subprocesses on Windows.
+    ID="${R##*/}"
+    ID="${ID%.lean}"
+    TARGET="OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+    # Preserve .olean caches: avoid overwriting identical reductions and
+    # changing their mtime on every check.
+    if [ -f "$TARGET" ] && cmp -s "$R" "$TARGET"; then
+      continue
+    fi
+    cp "$R" "$TARGET" || { emit fault "could not synchronize $R"; exit 2; }
   done
   grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
 fi
