@@ -42,7 +42,7 @@ if [[ -n "${OMA_SEVEN_NINE_WT:-}" ]]; then
   fi
   echo "REUSING_WORKTREE=$WT"
 else
-  WT="$ROOT/../oma-seven-nine-official-$(date +%Y%m%d%H%M%S)-$"
+  WT="$ROOT/../oma-seven-nine-official-$(date +%Y%m%d%H%M%S)-$$"
   git worktree add --detach "$WT" "origin/$BRANCH"
 fi
 cp "$SOURCE" "$WT/$PROOF"
