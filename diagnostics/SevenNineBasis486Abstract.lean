@@ -88,6 +88,11 @@ private theorem direct486Z :
         if 81*i.val+9*j.val+k.val = 486 then 1 else 0 := by
   decide +kernel
 
+private def repack (T : Matrix Rows Cols ℤ)
+    (er : Rows ≃ Fin 567) (ec : Cols ≃ Fin 625) :
+    Matrix (Fin 567) (Fin 625) ℤ :=
+  fun i j => T (er.symm i) (ec.symm j)
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 private theorem generic_basis (T : Matrix Rows Cols ℤ)
@@ -98,7 +103,7 @@ private theorem generic_basis (T : Matrix Rows Cols ℤ)
         fieldBit (mask.testBit (ec c).val)) =
       if er r = row then 1 else 0) :
     ∃ v : Fin 625 → ℤ,
-      ((fun i j => T (er.symm i) (ec.symm j) : Matrix (Fin 567) (Fin 625) ℤ).map
+      ((repack T er ec).map
         (Int.castRingHom (ZMod 2))).mulVec
         (fun j => (v j : ZMod 2)) =
       fun i => if i = row then 1 else 0 := by
@@ -119,8 +124,9 @@ private theorem generic_basis (T : Matrix Rows Cols ℤ)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem matrixBasis486 :
-    (packedA.map (Int.castRingHom (ZMod 2))).mulVec
-      (fun c => ((bit (mask486.testBit c.val) : ℤ) : ZMod 2)) =
+    ∃ v : Fin 625 → ℤ,
+      (packedA.map (Int.castRingHom (ZMod 2))).mulVec
+        (fun c => (v c : ZMod 2)) =
       fun r => if r.val = 486 then 1 else 0 := by
   have hb : ∀ r : Rows,
       (∑ c : Cols, ((tangent r c : ℤ) : ZMod 2) *
@@ -132,9 +138,8 @@ theorem matrixBasis486 :
     have hv : (rowEquiv (i,j,k)).val =
         81*i.val+9*j.val+k.val := by rfl
     simpa only [Fin.ext_iff, hv] using direct486Z i j k
-  obtain ⟨v,hv⟩ := generic_basis tangent rowEquiv colEquiv
+  exact generic_basis tangent rowEquiv colEquiv
     mask486 (486 : Fin 567) hb
-  exact hv
 
 #print axioms OMA.SevenNineBoolBridge.matrixBasis486
 
