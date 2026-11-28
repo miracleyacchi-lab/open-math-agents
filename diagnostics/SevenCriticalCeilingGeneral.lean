@@ -80,7 +80,26 @@ theorem eventual_step (a m : ℕ) (ha : 3 ≤ a) (ham : a ≤ m)
   rw [hk, Nat.mul_add]
   omega
 
+/-- Once past the threshold, every further width-two step adds exactly a
+to the dimension-count ceiling. The induction has no finite-case
+exceptions or unproved tensor-witness hypotheses. -/
+theorem eventual_iteration (a m t : ℕ) (ha : 3 ≤ a) (ham : a ≤ m)
+    (hlarge : a*(a-2)^2 < 2*m+(a-2)) :
+    a*(m+2*t)*(m+2*t) ⌈/⌉ (a+2*(m+2*t)-2) =
+      (a*m*m ⌈/⌉ (a+2*m-2)) + a*t := by
+  induction t with
+  | zero =>
+      simp
+  | succ t ih =>
+      have hmt : a ≤ m+2*t := by omega
+      have hlarge_t : a*(a-2)^2 < 2*(m+2*t)+(a-2) := by omega
+      have hs := eventual_step a (m+2*t) ha hmt hlarge_t
+      have hshift : m+2*(t+1) = (m+2*t)+2 := by omega
+      rw [hshift, hs, ih]
+      ring
+
 #print axioms OMA.EventualCeiling.eventual_ceil
+#print axioms OMA.EventualCeiling.eventual_iteration
 #print axioms OMA.EventualCeiling.eventual_step
 
 end OMA.EventualCeiling
