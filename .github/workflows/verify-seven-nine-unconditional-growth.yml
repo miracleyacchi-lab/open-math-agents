@@ -1,0 +1,149 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-seven-nine-unconditional-growth
+on:
+  push:
+    branches: ["research/seven-nine-unconditional-growth-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-seven-nine-unconditional-growth
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/SevenNineTypedComplexSurj.lean
+            diagnostics/SevenNineBaseWitnessAudit.lean
+            diagnostics/CrossAllStandalone.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Exact upstream private-scope growth audit (scratch only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          # Do not edit the repository's original reduction or the public
+          # proof interface. This is an extra local diagnostic source file.
+          {
+            printf 'import Mathlib\n'
+            cat "$PARENT"
+            printf '\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/SevenNineTypedComplexSurj.lean
+            printf '\n'
+            cat diagnostics/SevenNineBaseWitnessAudit.lean
+            printf '\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/CrossAllStandalone.lean
+            printf '\n'
+            cat <<'LEAN'
+          namespace SixSliceTensor
+
+          /-- Same-module audit of the literal private upstream proposition. -/
+          private theorem original_border_seven_nine : Border 7 9 2 25 7 :=
+            OMA.SevenNineBorderKernel.exact_border_seven_nine
+
+          /-- The original grow lemma now requires only the base and cross
+          hypotheses, not a Border hypothesis. This is still conditional. -/
+          theorem original_grow_seven_nine (t : ℕ)
+              (hb : Spans 7 9 9 25) (hc : Cross 7 2 7) :
+              Spans 7 (9+2*t) (9+2*t) (25+7*t) :=
+            grow 7 9 2 25 7 t hb original_border_seven_nine hc
+
+          /-- The same private Cross predicate, with no remaining assumptions. -/
+          private theorem original_cross_seven : Cross 7 2 7 :=
+            OMA.CrossSmall.crossAll 7 (by decide)
+
+          private theorem original_base_seven_nine : Spans 7 9 9 25 :=
+            OMA.TensorSevenNine.complex_witness
+
+          theorem unconditional_seven_nine_growth (t : ℕ) :
+              Spans 7 (9+2*t) (9+2*t) (25+7*t) :=
+            original_grow_seven_nine t original_base_seven_nine original_cross_seven
+
+          theorem optimal_nine_eleven_thirteen (t : ℕ) (ht : t ≤ 2) :
+              Spans 7 (9+2*t) (9+2*t)
+                (7*(9+2*t)*(9+2*t) ⌈/⌉ (7+(9+2*t)+(9+2*t)-2)) := by
+            have h : 7*(9+2*t)*(9+2*t) ⌈/⌉ (7+(9+2*t)+(9+2*t)-2) = 25+7*t := by
+              interval_cases t <;> decide
+            rw [h]
+            exact unconditional_seven_nine_growth t
+
+          #print axioms original_cross_seven
+          #print axioms original_base_seven_nine
+          #print axioms unconditional_seven_nine_growth
+          #print axioms optimal_nine_eleven_thirteen
+          #print axioms original_border_seven_nine
+          #print axioms original_grow_seven_nine
+          end SixSliceTensor
+          LEAN
+          } > "$OMA_FC/OriginalSevenNineGrowthAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 8100 "$ELAN_HOME/bin/lake" env lean OriginalSevenNineGrowthAudit.lean > /tmp/original-growth.log 2>&1 || {
+            cat /tmp/original-growth.log
+            exit 1
+          }
+          cat /tmp/original-growth.log
+          if grep -q 'sorryAx\|error:' /tmp/original-growth.log; then exit 1; fi
+          grep -Fq 'original_border_seven_nine' /tmp/original-growth.log
+          grep -Fq 'original_grow_seven_nine' /tmp/original-growth.log
+          grep -Fq "'SixSliceTensor.optimal_nine_eleven_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/original-growth.log
+          echo "ORIGINAL_PARENT_UNCONDITIONAL_GROW_KERNEL_ACCEPTED"
