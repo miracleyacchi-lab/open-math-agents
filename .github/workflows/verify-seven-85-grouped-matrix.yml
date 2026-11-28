@@ -1,0 +1,79 @@
+# Exact structured GF(11) finite quotient certificate.
+name: verify-seven-85-grouped-matrix
+on:
+  push:
+    branches: ["research/seven-85-border-grouped-matrix-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-seven-85-grouped-matrix
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/Border85GroupedMatrix.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Field lift and exact ceiling arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/Border85GroupedMatrix.lean "$OMA_FC/Border85GroupedMatrix.lean"
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" env lean Border85GroupedMatrix.lean > /tmp/grouped.log 2>&1 || { cat /tmp/grouped.log; exit 1; }
+          cat /tmp/grouped.log
+          if grep -q 'sorryAx\|error:' /tmp/grouped.log; then exit 1; fi
+          grep -Fq 'grouped_surjective' /tmp/grouped.log
+          grep -Fq 'original_surj_of_grouped' /tmp/grouped.log
+          echo "BORDER85_GROUPED_MATRIX_KERNEL_ACCEPTED"
