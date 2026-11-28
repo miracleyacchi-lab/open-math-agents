@@ -163,20 +163,25 @@ private theorem new_coeff_matches (g : Group) (j : New) (r : LocalRow) :
     rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11+slope g.val (j.val/11)),
       Nat.cast_add]
     norm_num <;> ring
-  · by_cases h0 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 7 else 9)
+  · simp only [Q0,Q1,rawE,newBase,rowSlope,hq,if_false]
+    by_cases h0 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 7 else 9)
     · have h1 : ¬ (j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)) := by
         intro h1
         by_cases hg : g.val < 17 <;> simp [hg] at h0 h1 <;> omega
-      simp only [Q0,Q1,hq,h0,h1,if_false,if_true,newBase,rowSlope,rawE,
-        ZMod.natCast_mod,Nat.cast_mul]
+      rw [if_pos h0, if_neg h1, if_pos h0]
+      simp only [ZMod.natCast_mod,Nat.cast_mul]
       rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11)]
       norm_num <;> ring
     · by_cases h1 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)
-      · simp [Q0,Q1,hq,h0,h1,newBase,rowSlope,rawE,ZMod.natCast_mod]
-      · simp [Q0,Q1,hq,h0,h1,newBase,rowSlope,rawE,ZMod.natCast_mod]
+      · rw [if_pos h1, if_neg h0, if_neg h0, if_pos h1]
+        simp [ZMod.natCast_mod]
+      · rw [if_neg h1, if_neg h0, if_neg h0, if_neg h1]
+        simp
 
 /-- All 2380 original arm coordinates and the 28 center coordinates are
 simultaneously solvable over GF(11), in grouped coordinates. -/
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 4096 in
 theorem concrete_arms_surjective
     (b0 b1 : Group → LocalRow → F) (c : Center → F) :
     ∃ u : Group → LocalOld → F, ∃ z : New → F, ∃ w : Group → LocalRow → F,
@@ -196,7 +201,7 @@ theorem concrete_arms_surjective
     apply Finset.sum_congr rfl
     intro j _
     have h : j.val + 1 ≠ 0 := by omega
-    simp [h]
+    simp only [h, if_false, Nat.add_sub_cancel]
   have hh := congrFun (hu g) r
   change (A g).mulVec (Fin.cases 0 (u g)) r + (E g).mulVec z r = b g r at hh
   rw [ha] at hh
