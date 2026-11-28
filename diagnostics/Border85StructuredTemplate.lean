@@ -168,14 +168,14 @@ private theorem new_coeff_matches (g : Group) (j : New) (r : LocalRow) :
     · have h1 : ¬ (j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)) := by
         intro h1
         by_cases hg : g.val < 17 <;> simp [hg] at h0 h1 <;> omega
-      rw [if_pos h0, if_neg h1, if_pos h0]
+      simp only [if_pos h0, if_neg h1]
       simp only [ZMod.natCast_mod,Nat.cast_mul]
       rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11)]
       norm_num <;> ring
     · by_cases h1 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)
-      · rw [if_pos h1, if_neg h0, if_neg h0, if_pos h1]
+      · simp only [if_pos h1, if_neg h0]
         simp [ZMod.natCast_mod]
-      · rw [if_neg h1, if_neg h0, if_neg h0, if_neg h1]
+      · simp only [if_neg h1, if_neg h0]
         simp
 
 /-- All 2380 original arm coordinates and the 28 center coordinates are
