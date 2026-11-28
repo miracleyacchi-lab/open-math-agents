@@ -42,17 +42,17 @@ private def tangent : Matrix Rows Cols ℤ
   | (i,j,k),(t,.inr (.inr kk)) => if kk=k then bit (xB t i) * bit (yB t j) else 0
 
 private def actionZ (mask : ℕ) (i : Fin 7) (j k : Fin 9) : ZMod 2 :=
-  ∑ t : Fin 25,
-    fieldBit (yB t j && zB t k && mask.testBit (25*t.val+i.val)) +
-    fieldBit (xB t i && zB t k && mask.testBit (25*t.val+7+j.val)) +
-    fieldBit (xB t i && yB t j && mask.testBit (25*t.val+16+k.val))
+  ∑ t : Fin 25, (
+    fieldBit (yB t j && zB t k && mask.testBit (t.val*25+i.val)) +
+    fieldBit (xB t i && zB t k && mask.testBit (t.val*25+(7+j.val))) +
+    fieldBit (xB t i && yB t j && mask.testBit (t.val*25+(16+k.val))))
 
 private theorem colval1 (t : Fin 25) (i : Fin 7) :
-    (colEquiv (t,.inl i)).val = 25*t.val+i.val := by rfl
+    (colEquiv (t,.inl i)).val = t.val*25+i.val := by rfl
 private theorem colval2 (t : Fin 25) (j : Fin 9) :
-    (colEquiv (t,.inr (.inl j))).val = 25*t.val+7+j.val := by rfl
+    (colEquiv (t,.inr (.inl j))).val = t.val*25+(7+j.val) := by rfl
 private theorem colval3 (t : Fin 25) (k : Fin 9) :
-    (colEquiv (t,.inr (.inr k))).val = 25*t.val+16+k.val := by rfl
+    (colEquiv (t,.inr (.inr k))).val = t.val*25+(16+k.val) := by rfl
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
