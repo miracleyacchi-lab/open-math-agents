@@ -85,9 +85,7 @@ theorem border_of_surj {a d h base extra : ℕ}
   · have he := congrFun hb (i,.inl (j,k))
     change (∑ c : Cols a d h base extra,
       tangent X Y Z x y z (i,.inl (j,k)) c * b c) = T i (.inl j) k at he
-    rw [Fintype.sum_sum_type, Fintype.sum_prod_type,
-      Fintype.sum_prod_type, Fintype.sum_sum_type,
-      Fintype.sum_sum_type, Fintype.sum_sum_type] at he
+    simp only [Fintype.sum_sum_type, Fintype.sum_prod_type] at he
     cases k with
     | inl k =>
         simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
@@ -100,9 +98,7 @@ theorem border_of_surj {a d h base extra : ℕ}
       change (∑ c : Cols a d h base extra,
         tangent X Y Z x y z (i,.inr (j,k)) c * b c) =
           T i (.inr j) (.inl k) at he
-      rw [Fintype.sum_sum_type, Fintype.sum_prod_type,
-        Fintype.sum_prod_type, Fintype.sum_sum_type,
-        Fintype.sum_sum_type, Fintype.sum_sum_type] at he
+      simp only [Fintype.sum_sum_type, Fintype.sum_prod_type] at he
       simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
         mul_comm, mul_left_comm, mul_assoc, add_assoc] using he.symm
     · simp at hboundary
