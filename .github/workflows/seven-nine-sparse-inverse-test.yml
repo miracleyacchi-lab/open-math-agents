@@ -1,7 +1,7 @@
 name: seven-nine-sparse-inverse-test
 on:
   push:
-    branches: ["oma/Arxiv0805-seven-nine-sparse-inverse-test-20261128"]
+    branches: ["oma/Arxiv0805-seven-nine-optimized-inverse-20261128"]
   workflow_dispatch:
 permissions:
   contents: read
