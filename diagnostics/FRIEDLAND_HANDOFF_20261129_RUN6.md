@@ -20,3 +20,6 @@ Fork main inspected at 2c51b93c40315f0d44015065a3363a1ce9b3503f; upstream main a
 
 ## Next
 Inspect all jobs above and exact logs before stating any proof. Finish literal original Border, grow, and bounded witness for seven-slice family; audit any official target file under upstream protocol before PR. Continue eight and higher square widths, other unresolved square and strict rectangle obligations. General original Friedland conjecture remains unproved.
+
+## Final status check
+Run 46198956995 attempt 2 width 28 job 141159671185 failed again due to runner shutdown exit 143, after GF11_PACKED_BORDER_EXACT width=28 rows=812 cols=829 products=659344 and Lean generation. No Lean proof error observed. Width 10 remains running. Consider splitting the certificate into reusable smaller kernel lemmas/jobs to mitigate interruptions. Other new audits still running at final status check.
