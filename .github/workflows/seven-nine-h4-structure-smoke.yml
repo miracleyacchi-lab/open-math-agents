@@ -1,0 +1,79 @@
+name: seven-nine-h4-structure-smoke
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-H4-structure-smoke-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions
+            diagnostics/SevenNineH4StructureProbe.lean
+      - name: Pinned formal-conjectures checkout
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json; print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Copy reduction chain and compile target
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"; ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1
+      - name: Elaborate H4 target only (proof hole is intentionally diagnostic)
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cp diagnostics/SevenNineH4StructureProbe.lean "$OMA_FC/SevenNineH4StructureProbe.lean"
+          cd "$OMA_FC"
+          timeout 180 lake env lean SevenNineH4StructureProbe.lean > probe.log 2>&1 || {
+            cat probe.log
+            exit 1
+          }
+          cat probe.log
+          echo "H4_TARGET_SHAPE_ELABORATES_DIAGNOSTIC_ONLY"
