@@ -56,7 +56,7 @@ print(f"RADIX_INVERSE_EXACT m={m} rows={n} cols={p}",flush=True)
 # A bit vector becomes a word whose base-eight digits are its individual bits.
 def word(bits):return int(format(bits,"b"),8)
 def arr(name,values):
-    return "private def "+name+" : Array ℕ := #[\n"+",\n".join("  "+hex(word(x)) for x in values)+"\n]\n"
+    return "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\nprivate def "+name+" : Array ℕ := #[\n"+",\n".join("  "+hex(word(x)) for x in values)+"\n]\n"
 
 template=Path(__file__).with_name("SevenSquareRadix.lean.in").read_text()
 bits=((3*m+3+7)//8)*8
