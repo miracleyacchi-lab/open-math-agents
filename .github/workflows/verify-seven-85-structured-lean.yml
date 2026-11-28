@@ -1,0 +1,89 @@
+# Exact structured GF(11) finite quotient certificate.
+name: verify-seven-85-structured-lean
+on:
+  push:
+    branches: ["research/seven-85-border-gf11-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-seven-85-structured-lean
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/Border85BlockAssembly.lean
+            diagnostics/Border85StructuredTemplate.lean
+            diagnostics/certify_seven_85_border_structured_gf11.py
+            diagnostics/certify_seven_85_border_gf11.py
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Exact computation and kernel block verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/cert-venv
+          /tmp/cert-venv/bin/pip install numpy==2.3.5
+          /tmp/cert-venv/bin/python diagnostics/certify_seven_85_border_structured_gf11.py --lean /tmp/StructuredData.lean
+          cp diagnostics/Border85BlockAssembly.lean "$OMA_FC/Border85BlockAssembly.lean"
+          cat diagnostics/Border85BlockAssembly.lean /tmp/StructuredData.lean > "$OMA_FC/Border85StructuredAudit.lean"
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" env lean Border85BlockAssembly.lean
+          timeout 3000 "$ELAN_HOME/bin/lake" env lean Border85StructuredAudit.lean > /tmp/structured.log 2>&1 || {
+            cat /tmp/structured.log
+            exit 1
+          }
+          cat /tmp/structured.log
+          if grep -q 'sorryAx\|error:' /tmp/structured.log; then exit 1; fi
+          grep -Fq 'OMA.Border85Blocks.structured_quotient_surjective' /tmp/structured.log
+          echo "STRUCTURED_GF11_QUOTIENT_KERNEL_ACCEPTED"
