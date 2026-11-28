@@ -1,0 +1,17 @@
+name: check-portability-smoke
+on:
+  push:
+    branches: ["fix/check-proof-windows-path-and-reduction-sync-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax
+        run: bash -n tools/check.sh
+      - name: Official proof checker portability tests
+        run: python3 -I tests/test_check_sh_portability.py
