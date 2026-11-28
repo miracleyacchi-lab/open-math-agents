@@ -127,6 +127,52 @@ def H4 : Prop :=
     (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
       fun i => if i = row then 1 else 0
 
+/-- A generic conversion from tangent surjectivity to a complex spanning
+witness. The integer factor matrices are kept opaque, so this proof
+does not simplify enormous concrete bit arrays. -/
+private theorem witness_of_surj
+    (x : Fin 25 → Fin 7 → ℤ)
+    (y z : Fin 25 → Fin 9 → ℤ)
+    (tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ)
+    (hU : ∀ i j k t ii,
+      tangent (i,j,k) (t,.inl ii) =
+        if ii=i then y t j*z t k else 0)
+    (hV : ∀ i j k t jj,
+      tangent (i,j,k) (t,.inr (.inl jj)) =
+        if jj=j then x t i*z t k else 0)
+    (hW : ∀ i j k t kk,
+      tangent (i,j,k) (t,.inr (.inr kk)) =
+        if kk=k then x t i*y t j else 0)
+    (honto : Function.Surjective
+      (tangent.map (Int.castRingHom ℂ)).mulVec) :
+    ∃ X : Fin 25 → Fin 7 → ℂ,
+    ∃ Y Z : Fin 25 → Fin 9 → ℂ,
+      ∀ T : Fin 7 → Fin 9 → Fin 9 → ℂ,
+        ∃ U : Fin 25 → Fin 7 → ℂ,
+        ∃ V W : Fin 25 → Fin 9 → ℂ,
+          ∀ i j k,
+            T i j k = ∑ t, (U t i * (Y t j * Z t k) +
+              X t i * (V t j * Z t k) +
+              X t i * (Y t j * W t k)) := by
+  refine ⟨fun t i => (x t i : ℂ), fun t j => (y t j : ℂ),
+    fun t k => (z t k : ℂ), ?_⟩
+  intro T
+  obtain ⟨b,hb⟩ := honto (fun (i,j,k) => T i j k)
+  refine ⟨fun t i => b (t,.inl i),
+    fun t j => b (t,.inr (.inl j)),
+    fun t k => b (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  refine (congrFun hb (i,j,k)).symm.trans ?_
+  change (∑ t : Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)),
+    ((tangent (i,j,k) t : ℤ) : ℂ)*b t) = _
+  simp only [Fintype.sum_prod_type, Fintype.sum_sum_type]
+  apply Finset.sum_congr rfl
+  intro t _
+  simp [hU, hV, hW, apply_ite, Finset.sum_ite_eq',
+    mul_comm, add_assoc]
+  ring
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.H1 := by
@@ -228,33 +274,15 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_o
     simp only [Equiv.symm_apply_apply] at he
     rw [he]
     simpa only [A, Equiv.symm_apply_apply] using h
-  have hw :
-      ∃ X : Fin 25 → Fin 7 → ℂ,
-      ∃ Y Z : Fin 25 → Fin 9 → ℂ,
-        ∀ T : Fin 7 → Fin 9 → Fin 9 → ℂ,
-          ∃ U : Fin 25 → Fin 7 → ℂ,
-          ∃ V W : Fin 25 → Fin 9 → ℂ,
-            ∀ i j k,
-              T i j k = ∑ t, (U t i * (Y t j * Z t k) +
-                X t i * (V t j * Z t k) +
-                X t i * (Y t j * W t k)) := by
-    refine ⟨fun t i => (bit xx t.val i.val : ℂ),
-      fun t j => (bit yy t.val j.val : ℂ),
-      fun t k => (bit zz t.val k.val : ℂ), ?_⟩
-    intro T
-    obtain ⟨b,hb⟩ := surjTangent (fun (i,j,k) => T i j k)
-    refine ⟨fun t i => b (t,.inl i),
-      fun t j => b (t,.inr (.inl j)),
-      fun t k => b (t,.inr (.inr k)), ?_⟩
-    intro i j k
-    refine (congrFun hb (i,j,k)).symm.trans ?_
-    change (∑ t : Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)),
-      ((tangent (i,j,k) t : ℤ) : ℂ)*b t) = _
-    simp only [Fintype.sum_prod_type, Fintype.sum_sum_type]
-    apply Finset.sum_congr rfl
-    intro t _
-    simp [tangent, apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
-    ring
+  have hw := witness_of_surj
+    (fun t i => bit xx t.val i.val)
+    (fun t j => bit yy t.val j.val)
+    (fun t k => bit zz t.val k.val)
+    tangent
+    (by intros; rfl)
+    (by intros; rfl)
+    (by intros; rfl)
+    surjTangent
   exact CriticalReduction.bounded_of_witness hw
 
 end OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1
