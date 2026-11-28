@@ -12,7 +12,7 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--push" ) ]]; then
   exit 2
 fi
 DO_PUSH=0
-if [[ \${1:-} == --push ]]; then DO_PUSH=1; fi
+if [[ ${1:-} == --push ]]; then DO_PUSH=1; fi
 ROOT=$(git rev-parse --show-toplevel)
 FC="$ROOT/.oma/formal-conjectures"
 SOURCE="$FC/TensorSevenNineStandalone.lean"
