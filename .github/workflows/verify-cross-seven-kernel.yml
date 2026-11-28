@@ -59,6 +59,13 @@ jobs:
           fi
           cd "$OMA_FC"
           "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
       - name: Kernel-check explicit 28x28 GF(3) inverse and Cross(7,2,7)
         shell: bash
         run: |
