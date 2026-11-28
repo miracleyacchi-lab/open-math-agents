@@ -108,9 +108,13 @@ def main() -> None:
         intBit ((colWord j.val).testBit i.val) := by
   intro idx col
   obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
-  fin_cases i"""]
+  have hi_cases :
+      i = (0 : Fin 7) ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨
+      i = 4 ∨ i = 5 ∨ i = 6 := by
+    omega
+  rcases hi_cases with h0 | h1 | h2 | h3 | h4 | h5 | h6"""]
     parts.extend(
-        f"  · simpa only [Equiv.symm_apply_apply] using column_identity_{i} j k col"
+        f"  · subst i\n    simpa only [Equiv.symm_apply_apply] using column_identity_{i} j k col"
         for i in range(7))
     parts += ["", ""]
     parts += [aggregate_inverse(i) + "\n" for i in range(7)]
@@ -119,8 +123,12 @@ def main() -> None:
       2 ^ i.val := by
   intro idx
   obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
-  fin_cases i"""]
-    parts.extend(f"  · exact inverse_certificate_{i} j k" for i in range(7))
+  have hi_cases :
+      i = (0 : Fin 7) ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨
+      i = 4 ∨ i = 5 ∨ i = 6 := by
+    omega
+  rcases hi_cases with h0 | h1 | h2 | h3 | h4 | h5 | h6"""]
+    parts.extend(f"  · subst i\n    exact inverse_certificate_{i} j k" for i in range(7))
     parts += ["", source[last:].strip(), "", "#print axioms OMA.solution", ""]
     driver = "\n".join(parts)
     if (driver.count("theorem OMA.solution") != 1
