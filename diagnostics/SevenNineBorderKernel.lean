@@ -741,6 +741,16 @@ theorem inverse_all (r : Fin 280) :
   have he : r.val - 240 + 240 = r.val := by omega
   simpa only [he] using h
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- Exact first ten tangent columns are represented by the packed bit columns. -/
+theorem first_ten_tangent_columns_match :
+    ∀ c : Fin 10, ∀ r : Fin 280,
+      (cols[c.val]?.getD 0).testBit r.val = entry r.val c.val := by
+  decide +kernel
+
+#print axioms OMA.SevenNineBorderKernel.first_ten_tangent_columns_match
+
 #print axioms OMA.SevenNineBorderKernel.inverse_all
 
 #print axioms OMA.SevenNineBorderKernel.inverse_first_40
