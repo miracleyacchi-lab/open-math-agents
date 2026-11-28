@@ -483,7 +483,7 @@ Both original source data and right-inverse masks remain untouched.
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 
-/-- Kernel-reduced Boolean list enumeration: testing one of 63 matrix-column
+/- Kernel-reduced Boolean list enumeration: testing one of 63 matrix-column
     consistency blocks, without the quadratic nested Fin-forall instance. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
