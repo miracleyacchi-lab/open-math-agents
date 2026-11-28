@@ -1,0 +1,21 @@
+name: verify-seven-85-border-gf11
+on:
+  push:
+    branches: ["research/seven-85-border-gf11-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: diagnostics/certify_seven_85_border_gf11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python diagnostics/certify_seven_85_border_gf11.py
