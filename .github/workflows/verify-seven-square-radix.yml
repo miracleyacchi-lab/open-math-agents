@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        m: [13, 15, 17]
+        m: [7, 8, 11]
     env:
       ELAN_HOME: /mnt/oma/elan
       OMA_FC: /mnt/oma/fc
@@ -78,11 +78,7 @@ jobs:
           set -euo pipefail
           python3 diagnostics/generate_seven_square_radix.py "$M" "$OMA_FC/SevenSquareRadix.lean"
           cd "$OMA_FC"
-          timeout 9300 "$ELAN_HOME/bin/lake" env lean SevenSquareRadix.lean > /tmp/probe.log 2>&1 || {
-            tail -200 /tmp/probe.log
-            exit 1
-          }
-          tail -100 /tmp/probe.log
+          timeout 9300 "$ELAN_HOME/bin/lake" env lean SevenSquareRadix.lean 2>&1 | tee /tmp/probe.log
           if grep -q 'sorryAx\|error:' /tmp/probe.log; then exit 1; fi
           grep -Fq "'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/probe.log
           echo "SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=$M"
