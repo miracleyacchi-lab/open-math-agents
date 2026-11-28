@@ -27,11 +27,11 @@ theorem even_ceiling (t : ℕ) :
   rw [hd]
   have hn : (61+4*t)*(89+7*t) <
       7*(28+2*t)*(28+2*t) := by nlinarith
-  have hu : 7*(28+2*t)*(28+2*t) ≤
-      (61+4*t)*(90+7*t) := by nlinarith
-  convert ceiling_between (n:=7*(28+2*t)*(28+2*t))
-    (d:=61+4*t) (q:=89+7*t) (by omega) hn (by convert hu using 1 <;> omega)
-    using 1 <;> omega
+  have hhi : 7*(28+2*t)*(28+2*t) ≤
+      (61+4*t)*((89+7*t)+1) := by nlinarith
+  have hresult := ceiling_between (n:=7*(28+2*t)*(28+2*t))
+    (d:=61+4*t) (q:=89+7*t) (by omega) hn hhi
+  omega
 
 /-- From m=85 onwards, the odd 7×m×m ceiling is also compatible
 with seven extra points every 2-step. The exceptional jump 83→85
@@ -43,11 +43,11 @@ theorem odd_large_ceiling (t : ℕ) :
   rw [hd]
   have hn : (175+4*t)*(288+7*t) <
       7*(85+2*t)*(85+2*t) := by nlinarith
-  have hu : 7*(85+2*t)*(85+2*t) ≤
-      (175+4*t)*(289+7*t) := by nlinarith
-  convert ceiling_between (n:=7*(85+2*t)*(85+2*t))
-    (d:=175+4*t) (q:=288+7*t) (by omega) hn (by convert hu using 1 <;> omega)
-    using 1 <;> omega
+  have hhi : 7*(85+2*t)*(85+2*t) ≤
+      (175+4*t)*((288+7*t)+1) := by nlinarith
+  have hresult := ceiling_between (n:=7*(85+2*t)*(85+2*t))
+    (d:=175+4*t) (q:=288+7*t) (by omega) hn hhi
+  omega
 
 /-- The odd seed m=29 grows with the predicted 7-point step
 through m=83 inclusive. At the next step (83→85) the ceiling
@@ -59,11 +59,11 @@ theorem odd_small_ceiling (t : ℕ) (ht : t ≤ 27) :
   rw [hd]
   have hn : (63+4*t)*(93+7*t) <
       7*(29+2*t)*(29+2*t) := by nlinarith
-  have hu : 7*(29+2*t)*(29+2*t) ≤
-      (63+4*t)*(94+7*t) := by nlinarith
-  convert ceiling_between (n:=7*(29+2*t)*(29+2*t))
-    (d:=63+4*t) (q:=93+7*t) (by omega) hn (by convert hu using 1 <;> omega)
-    using 1 <;> omega
+  have hhi : 7*(29+2*t)*(29+2*t) ≤
+      (63+4*t)*((93+7*t)+1) := by nlinarith
+  have hresult := ceiling_between (n:=7*(29+2*t)*(29+2*t))
+    (d:=63+4*t) (q:=93+7*t) (by omega) hn hhi
+  omega
 
 #print axioms OMA.SevenSquareArithmetic.even_ceiling
 #print axioms OMA.SevenSquareArithmetic.odd_large_ceiling
