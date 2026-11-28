@@ -25,6 +25,7 @@ jobs:
             diagnostics/CrossAllFin.lean
             diagnostics/CrossSmallCert.lean
             diagnostics/CrossAllStandalone.lean
+            diagnostics/IntegerMatrixModpToComplex.lean
             diagnostics/SevenGrowthArithmetic.lean
             diagnostics/SevenCriticalCeilingGeneral.lean
       - name: Pinned formal-conjectures
@@ -149,3 +150,16 @@ jobs:
             exit 1
           }
           echo "CROSS_ALL_STANDALONE_LEAN_ACCEPTED"
+          echo "=== MOD-PRIME RIGHT INVERSE CERTIFICATE BRIDGE ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/IntegerMatrixModpToComplex.lean" "$OMA_FC/IntegerMatrixModpToComplex.lean"
+          "$ELAN_HOME/bin/lake" env lean IntegerMatrixModpToComplex.lean > /tmp/modprime.log 2>&1 || {
+            cat /tmp/modprime.log
+            exit 1
+          }
+          cat /tmp/modprime.log
+          if grep -q 'sorryAx\|error:' /tmp/modprime.log; then exit 1; fi
+          grep -Fq "'OMA.ModPrimeCertificate.complex_surjective_of_mod_prime_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/modprime.log || {
+            echo "Generic mod-prime axiom audit mismatch" >&2
+            exit 1
+          }
+          echo "MODPRIME_TO_COMPLEX_LEAN_ACCEPTED"
