@@ -101,12 +101,12 @@ jobs:
           count = s.count("  decide +kernel\n")
           if count != 126:
               raise SystemExit(f"Expected 126 kernel certificate blocks, got {count}")
-          for i in range(count, 0, -1):
-              marker = "  decide +kernel\n"
-              before, sep, after = s.rpartition(marker)
-              if not sep:
-                  raise SystemExit("missing kernel decision block")
-              s = before + marker + f'#eval "SPARSE_FACTOR_BLOCK {i}/126"\n' + after
+          marker = "  decide +kernel\n"
+          parts = s.split(marker)
+          s = parts[0] + "".join(
+              marker + f'#eval "SPARSE_FACTOR_BLOCK {i}/126"\n' + parts[i]
+              for i in range(1, count + 1)
+          )
           Path("TensorSevenNineSparseFactorsProfile.lean").write_text(s, encoding="utf-8")
           PY
           set +e
