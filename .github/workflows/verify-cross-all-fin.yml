@@ -158,8 +158,16 @@ jobs:
           }
           cat /tmp/modprime.log
           if grep -q 'sorryAx\|error:' /tmp/modprime.log; then exit 1; fi
-          grep -Fq "'OMA.ModPrimeCertificate.complex_surjective_of_mod_prime_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/modprime.log || {
-            echo "Generic mod-prime axiom audit mismatch" >&2
-            exit 1
-          }
+          python3 -I -X utf8 - /tmp/modprime.log <<'PY_MODPRIME_AUDIT'
+          import re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "OMA.ModPrimeCertificate.complex_surjective_of_mod_prime_right_inverse"
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms:\s*\[(.*?)\]", log, re.S)
+          if m is None:
+              sys.exit("Generic mod-prime axiom report missing")
+          axioms = {x.strip() for x in m.group(1).split(",")}
+          if axioms != {"propext", "Classical.choice", "Quot.sound"}:
+              sys.exit(f"Unexpected mod-prime axioms: {axioms}")
+          print("MODPRIME_AXIOM_AUDIT_ACCEPTED")
+          PY_MODPRIME_AUDIT
           echo "MODPRIME_TO_COMPLEX_LEAN_ACCEPTED"
