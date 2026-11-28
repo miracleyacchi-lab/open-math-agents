@@ -1110,14 +1110,25 @@ private theorem column_identity :
         intBit ((colWord j.val).testBit i.val) := by
   intro idx col
   obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
-  fin_cases i
-  · simpa only [Equiv.symm_apply_apply] using column_identity_0 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_1 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_2 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_3 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_4 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_5 j k col
-  · simpa only [Equiv.symm_apply_apply] using column_identity_6 j k col
+  have hi_cases :
+      i = (0 : Fin 7) ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨
+      i = 4 ∨ i = 5 ∨ i = 6 := by
+    omega
+  rcases hi_cases with h0 | h1 | h2 | h3 | h4 | h5 | h6
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_0 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_1 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_2 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_3 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_4 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_5 j k col
+  · subst i
+    simpa only [Equiv.symm_apply_apply] using column_identity_6 j k col
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
@@ -1803,14 +1814,25 @@ private theorem inverse_certificate :
       2 ^ i.val := by
   intro idx
   obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective idx
-  fin_cases i
-  · exact inverse_certificate_0 j k
-  · exact inverse_certificate_1 j k
-  · exact inverse_certificate_2 j k
-  · exact inverse_certificate_3 j k
-  · exact inverse_certificate_4 j k
-  · exact inverse_certificate_5 j k
-  · exact inverse_certificate_6 j k
+  have hi_cases :
+      i = (0 : Fin 7) ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨
+      i = 4 ∨ i = 5 ∨ i = 6 := by
+    omega
+  rcases hi_cases with h0 | h1 | h2 | h3 | h4 | h5 | h6
+  · subst i
+    exact inverse_certificate_0 j k
+  · subst i
+    exact inverse_certificate_1 j k
+  · subst i
+    exact inverse_certificate_2 j k
+  · subst i
+    exact inverse_certificate_3 j k
+  · subst i
+    exact inverse_certificate_4 j k
+  · subst i
+    exact inverse_certificate_5 j k
+  · subst i
+    exact inverse_certificate_6 j k
 
 private theorem tangent_surj :
     Function.Surjective (tangent.map (Int.castRingHom ℂ)).mulVec := by
