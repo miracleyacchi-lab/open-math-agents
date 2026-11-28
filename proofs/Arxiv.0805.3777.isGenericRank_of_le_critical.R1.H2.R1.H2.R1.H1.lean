@@ -542,7 +542,10 @@ theorem complex_witness :
   refine (congrFun hb (i,j,k)).symm.trans ?_
   change (∑ t : Cols, ((tangent (i,j,k) t : ℤ) : ℂ)*b t) = _
   simp [tangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
-    apply_ite, Finset.sum_ite_eq', mul_comm, mul_assoc, add_assoc]
+    apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
+  apply Finset.sum_congr rfl
+  intro t _
+  ring
 
 end OMA.TensorSevenEight
 
