@@ -1,0 +1,135 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-seven-fifteen-growth
+on:
+  push:
+    branches: ["research/seven-fifteen-growth-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-seven-fifteen-growth
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/SevenFifteenExactBorder.lean
+            diagnostics/SevenFifteenGridAudit.lean
+            diagnostics/CrossAllStandalone.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Exact upstream private-scope growth audit (scratch only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          # Do not edit the repository's original reduction or the public
+          # proof interface. This is an extra local diagnostic source file.
+          {
+            printf 'import Mathlib\n'
+            cat "$PARENT"
+            printf '\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/SevenFifteenExactBorder.lean
+            printf '\n'
+            cat diagnostics/SevenFifteenGridAudit.lean
+            printf '\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/CrossAllStandalone.lean
+            printf '\n'
+            cat <<'LEAN'
+          namespace SixSliceTensor
+
+          private theorem original_border_seven_fifteen : Border 7 15 2 45 7 :=
+            OMA.SevenFifteenBorderKernel.exact_border_seven_fifteen
+
+          private theorem original_cross_seven : Cross 7 2 7 :=
+            OMA.CrossSmall.crossAll 7 (by decide)
+
+          theorem unconditional_seven_fifteen_growth (t : ℕ) :
+              Spans 7 (15+2*t) (15+2*t) (45+7*t) :=
+            grow 7 15 2 45 7 t SixSliceCertificate.Grid15.square15
+              original_border_seven_fifteen original_cross_seven
+
+          theorem optimal_seven_fifteen_to_eighty_three (t : ℕ) (ht : t < 35) :
+              Spans 7 (15+2*t) (15+2*t)
+                (7*(15+2*t)*(15+2*t) ⌈/⌉ (7+(15+2*t)+(15+2*t)-2)) := by
+            have h : 7*(15+2*t)*(15+2*t) ⌈/⌉ (7+(15+2*t)+(15+2*t)-2) = 45+7*t := by
+              interval_cases t <;> decide
+            rw [h]
+            exact unconditional_seven_fifteen_growth t
+
+          #print axioms original_border_seven_fifteen
+          #print axioms unconditional_seven_fifteen_growth
+          #print axioms optimal_seven_fifteen_to_eighty_three
+          end SixSliceTensor
+          LEAN
+          } > "$OMA_FC/OriginalSevenFifteenGrowthAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 8100 "$ELAN_HOME/bin/lake" env lean OriginalSevenFifteenGrowthAudit.lean > /tmp/original-growth.log 2>&1 || {
+            cat /tmp/original-growth.log
+            exit 1
+          }
+          cat /tmp/original-growth.log
+          if grep -q 'sorryAx\|error:' /tmp/original-growth.log; then exit 1; fi
+          grep -Fq 'original_border_seven_fifteen' /tmp/original-growth.log
+          grep -Fq 'unconditional_seven_fifteen_growth' /tmp/original-growth.log
+          grep -Fq "'SixSliceTensor.optimal_seven_fifteen_to_eighty_three' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/original-growth.log
+          echo "ORIGINAL_PARENT_UNCONDITIONAL_GROW_KERNEL_ACCEPTED"
