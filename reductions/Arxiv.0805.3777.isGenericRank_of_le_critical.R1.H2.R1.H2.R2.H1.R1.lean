@@ -130,7 +130,7 @@ def H4 : Prop :=
 /-- A generic conversion from tangent surjectivity to a complex spanning
 witness. The integer factor matrices are kept opaque, so this proof
 does not simplify enormous concrete bit arrays. -/
-private theorem witness_of_surj
+theorem witness_of_surj
     (x : Fin 25 → Fin 7 → ℤ)
     (y z : Fin 25 → Fin 9 → ℤ)
     (tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
