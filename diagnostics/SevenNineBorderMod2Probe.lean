@@ -768,6 +768,18 @@ theorem first_gf2_matrix_column :
       if r = 0 then 1 else 0 := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- Five independent complete GF(2) product columns, computed from the
+actual 280x303 factor-derived matrix and its proposed 303x280 inverse. -/
+theorem first_five_gf2_matrix_columns :
+    ∀ j : Fin 5, ∀ i : Fin 280,
+      (actualA * proposedB) i ⟨j.val, by omega⟩ =
+        if i.val = j.val then 1 else 0 := by
+  decide +kernel
+
+#print axioms OMA.SevenNineBorderKernel.first_five_gf2_matrix_columns
+
 #print axioms OMA.SevenNineBorderKernel.first_gf2_matrix_column
 
 #print axioms OMA.SevenNineBorderKernel.inverse_all
