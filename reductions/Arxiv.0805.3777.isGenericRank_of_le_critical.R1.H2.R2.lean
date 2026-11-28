@@ -534,6 +534,57 @@ private lemma grow (a d h base extra t : ℕ) (hb : Spans a d d base)
     A p x t i*(z (t,Sum.inr (Sum.inl (e j)))*Cc p x t (e k)) +
     A p x t i*(B p x t (e j)*z (t,Sum.inr (Sum.inr (e k)))))).symm
 
+
+/-!
+These conditional seven-slice lemmas isolate the exact remaining
+FINITE witnesses needed to turn the existing growth construction
+into a proof for the entire EVEN seven-slice square family.
+
+No unverified theorem is used: the base, border, and cross witnesses
+are explicitly quantified as assumptions here. The finite certificate
+proofs still need to be supplied and accepted by the Lean kernel.
+-/
+
+/-- Exact dimension-count ceiling for all even seven-slice squares
+with the last dimensions at least 28. -/
+private theorem seven_even_ceiling (t : ℕ) :
+    7*(28+2*t)*(28+2*t) ⌈/⌉
+      (7+(28+2*t)+(28+2*t)-2) = 90+7*t := by
+  have hden : 7+(28+2*t)+(28+2*t)-2 = 61+4*t := by omega
+  rw [hden]
+  have hd : 0 < 61+4*t := by omega
+  apply Nat.le_antisymm
+  · apply (ceilDiv_le_iff_le_mul hd).mpr
+    nlinarith
+  · by_contra! h
+    have hn : 7*(28+2*t)*(28+2*t) ⌈/⌉ (61+4*t) ≤ 89+7*t := by omega
+    have hm := (ceilDiv_le_iff_le_mul hd).mp hn
+    nlinarith
+
+/-- Conditional infinite even-square theorem: once three explicit
+finite surjectivity certificates are checked, every even square
+m≥28 follows without further large matrix calculations. -/
+private theorem seven_even_from_three_certificates
+    (hb : Spans 7 28 28 90)
+    (hr : Border 7 28 2 90 7)
+    (hc : Cross 7 2 7)
+    (t : ℕ) :
+    Spans 7 (28+2*t) (28+2*t)
+      (7*(28+2*t)*(28+2*t) ⌈/⌉
+        (7+(28+2*t)+(28+2*t)-2)) := by
+  rw [seven_even_ceiling]
+  exact grow 7 28 2 90 7 t hb hr hc
+
+/-- The odd base at 29 also grows by seven points per two dimensions,
+but ceases to have the dimension-count MINIMAL point number at 85. -/
+private theorem seven_odd_from_three_certificates
+    (hb : Spans 7 29 29 94)
+    (hr : Border 7 29 2 94 7)
+    (hc : Cross 7 2 7)
+    (t : ℕ) :
+    Spans 7 (29+2*t) (29+2*t) (94+7*t) := by
+  exact grow 7 29 2 94 7 t hb hr hc
+
 end SixSliceTensor
 
 namespace SixSliceTensor.Grid
