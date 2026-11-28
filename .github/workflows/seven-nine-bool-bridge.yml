@@ -1,0 +1,62 @@
+name: seven-nine-bool-bridge
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-bool-bridge-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/SevenNineBoolBridge.lean
+      - name: Checkout pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Install toolchain if missing
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"; "$ELAN_HOME/bin/lake" exe cache get
+      - name: Kernel-check generic GF2 rowwise tensor tangent bridge
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cp diagnostics/SevenNineBoolBridge.lean "$OMA_FC/SevenNineBoolBridge.lean"
+          cd "$OMA_FC"
+          /usr/bin/time -f 'TIME_SEC=%e PEAK_RSS_KB=%M' timeout 240 lake env lean SevenNineBoolBridge.lean > bool-direct.log 2>&1 || {
+            cat bool-direct.log
+            exit 1
+          }
+          cat bool-direct.log
+          if grep -q 'sorryAx\|error:' bool-direct.log; then exit 1; fi
+          echo "ROW_TANGENT_BRIDGE_LEAN_ACCEPTED"
