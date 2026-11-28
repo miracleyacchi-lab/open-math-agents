@@ -98,7 +98,10 @@ theorem surj_reindex
     _ = ∑ j : Fin 303, A (rowEquiv i) j * v j := by
       exact colEquiv.sum_comp (fun j : Fin 303 => A (rowEquiv i) j * v j)
     _ = T i := by
-      simpa only [Equiv.symm_apply_apply] using (congrFun hv (rowEquiv i))
+      have he := congrFun hv (rowEquiv i)
+      change (∑ j : Fin 303, A (rowEquiv i) j * v j) =
+        T (rowEquiv.symm (rowEquiv i)) at he
+      simpa only [Equiv.symm_apply_apply] using he
 
 #print axioms OMA.SevenNineBorderReindex.rowEquiv
 #print axioms OMA.SevenNineBorderReindex.colEquiv
