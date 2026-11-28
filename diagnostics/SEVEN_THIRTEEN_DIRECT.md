@@ -1,0 +1,7 @@
+# Direct finite 7×13×13 full-rank GF(2) tangent witness
+
+The stand-alone Python standard-library script [certify_seven_thirteen_full_rank_gf2.py](./certify_seven_thirteen_full_rank_gf2.py) reconstructs the entire 1183×1287 binary tangent matrix for **39** literal rank-one factor triples. The first 25 are the formally kernel-verified 7×9×9 basis source from upstream [PR #36794](https://github.com/lefttosolve2/open-math-agents/pull/36794), zero-padded by four coordinates; the next seven are the new factors from [7×11 direct rank](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/seven-eleven-direct-gf2-20261129), padded by two coordinates; and the last seven are newly searched words on the full 13-axis. No inverse matrices are imported.
+
+Exact row elimination over GF(2) checks 1183 independent tangent rows. Since the matrix is integral, some 1183×1183 minor has odd determinant and hence is nonzero over ℂ. Therefore the 39-term Segre sum map has surjective differential and is dominant, giving generic rank at most 39. The usual dimension-count lower bound is `ceil(1183/31)=39`, giving equality for this **single finite format** as a mathematical certificate.
+
+The 7×11 and 7×13 results use independent direct tangent reconstruction and rank elimination. They have **not** been formalized and accepted by the pinned Lean kernel. They do not settle the infinitely many other cases of Friedland's conjecture.
