@@ -1,0 +1,44 @@
+name: audit-seven-nine-five-leaf-certificates
+on:
+  push:
+    branches: ["research/seven-nine-five-leaf-audit-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reductions
+            diagnostics/audit_seven_nine_five.py
+      - name: Fetch exact five immutable proof revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCES=(
+            "H1a|9e5ce69731f3bfb71d66e5a1132669865acf0cfa|H1.R1.H1"
+            "H1b|e65126e8e60e82ff54f89765c33f0a3ab65e8cc0|H1.R1.H2"
+            "H2|ac567f67411ee224e165120f5f0db872bbc298d1|H2"
+            "H3|c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0|H3"
+            "H4|a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000|H4"
+          )
+          for item in "${SOURCES[@]}"; do
+            IFS='|' read -r label sha step <<< "$item"
+            git fetch -q --depth 1 origin "$sha"
+            file="proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.$step.lean"
+            git show "$sha:$file" > "/tmp/proof-$label.lean"
+            echo "$label $(sha256sum "/tmp/proof-$label.lean")"
+          done
+      - name: Independently reconstruct all 625 columns and 567 right inverse vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/audit_seven_nine_five.py \
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.lean \
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean \
+            /tmp/proof-H1a.lean /tmp/proof-H1b.lean \
+            /tmp/proof-H2.lean /tmp/proof-H3.lean /tmp/proof-H4.lean
