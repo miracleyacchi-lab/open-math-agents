@@ -1,0 +1,100 @@
+name: seven-nine-five-leaf-abstract-linker
+on:
+  push:
+    branches: ["research/seven-nine-linker-abstract-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions
+            diagnostics/SevenNineFiveLeafLinker.lean
+      - name: Checkout pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "pin=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.pin }}
+      - name: Setup Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build both official-checked reductions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"; ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          if ! grep -q 'name = "OMAReductions"' "$OMA_FC/lakefile.toml"; then
+            cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          fi
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1_H1_R1 > /tmp/reduction-build.log 2>&1 || {
+            tail -70 /tmp/reduction-build.log
+            exit 1
+          }
+      - name: Kernel verify formal implication to original R2.H1
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cp diagnostics/SevenNineFiveLeafLinker.lean "$OMA_FC/SevenNineFiveLeafLinker.lean"
+          cd "$OMA_FC"
+          lake env lean SevenNineFiveLeafLinker.lean > /tmp/linker.log 2>&1 || {
+            cat /tmp/linker.log
+            exit 1
+          }
+          cat /tmp/linker.log
+          if grep -q 'sorryAx\|error:' /tmp/linker.log; then exit 1; fi
+          python3 -I -X utf8 - /tmp/linker.log <<'PY'
+          import re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "OMA.SevenNineLink.finite_case_of_five"
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms:\s*\[(.*?)\]", log, re.S)
+          if m is None:
+              raise SystemExit("Missing exact theorem axiom report")
+          axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+          if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+              raise SystemExit("Unexpected theorem axioms " + str(axioms))
+          print("FIVE_CONDITIONAL_LEAF_LINK_KERNEL_ACCEPTED")
+          PY
