@@ -1199,7 +1199,14 @@ private theorem typedA_reindexed :
     ((if entry (OMA.SevenNineBorderReindex.rowEquiv r).val
       (OMA.SevenNineBorderReindex.colEquiv c).val then (1 : ℤ) else 0 : ℤ) : ℂ)
   rw [OMA.SevenNineBorderTypedEntry.typed_entry_matches_packed r c]
-  simp
+  have he : OMA.SevenNineBorderTypedEntry.entry
+      (OMA.SevenNineBorderTypedEntry.encodeRow r).val
+      (OMA.SevenNineBorderTypedEntry.encodeCol c).val =
+      entry (OMA.SevenNineBorderReindex.rowEquiv r).val
+        (OMA.SevenNineBorderReindex.colEquiv c).val := by
+    rfl
+  rw [he]
+  split_ifs <;> simp
 
 /-- The actual, coordinate-indexed 280×303 7×9→7×11 border Jacobian
 is surjective over ℂ, not merely the packed one. -/
