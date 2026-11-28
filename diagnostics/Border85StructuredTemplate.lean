@@ -146,23 +146,27 @@ private theorem slope_bound : ∀ g : Group, ∀ i : Fin 7, slope g.val i.val < 
 
 private theorem old_coeff_matches (g : Group) (j : LocalOld) (r : LocalRow) :
     P1 g j r - rowSlope g r * P0 g j r = (rawM g.val r.val j.val : F) := by
-  have hs := slope_bound g ⟨r.val/5, by omega⟩
+  have hs : slope g.val (r.val/5) < 11 :=
+    slope_bound g ⟨r.val/5, by omega⟩
   by_cases h : j.val < 17
   · simp only [P0,P1,h,if_true,oldBase,rowSlope,rawM,ZMod.natCast_mod,Nat.cast_mul]
     rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11)]
-    norm_num <;> ring
+    have h11 : (11 : F) = 0 := by decide
+    simp only [h11, zero_add, zero_sub] <;> ring
   · simp only [P0,P1,h,if_false,oldBase,rowSlope,rawM,ZMod.natCast_mod,Nat.cast_mul,
       Nat.cast_one]
     ring
 
 private theorem new_coeff_matches (g : Group) (j : New) (r : LocalRow) :
     Q1 g j r - rowSlope g r * Q0 g j r = (rawE g.val r.val j.val : F) := by
-  have hs := slope_bound g ⟨r.val/5, by omega⟩
+  have hs : slope g.val (r.val/5) < 11 :=
+    slope_bound g ⟨r.val/5, by omega⟩
   by_cases hq : j.val%11 = r.val/5
   · simp only [Q0,Q1,hq,if_true,newBase,rowSlope,rawE,ZMod.natCast_mod,Nat.cast_mul]
     rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11+slope g.val (j.val/11)),
       Nat.cast_add]
-    norm_num <;> ring
+    have h11 : (11 : F) = 0 := by decide
+    simp only [h11, zero_add, zero_sub] <;> ring
   · simp only [Q0,Q1,rawE,newBase,rowSlope,hq,if_false]
     by_cases h0 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 7 else 9)
     · have h1 : ¬ (j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)) := by
@@ -171,7 +175,8 @@ private theorem new_coeff_matches (g : Group) (j : New) (r : LocalRow) :
       simp only [if_pos h0, if_neg h1]
       simp only [ZMod.natCast_mod,Nat.cast_mul]
       rw [Nat.cast_sub (by omega : slope g.val (r.val/5) ≤ 11)]
-      norm_num <;> ring
+      have h11 : (11 : F) = 0 := by decide
+      simp only [h11, zero_add, zero_sub] <;> ring
     · by_cases h1 : j.val/11 = r.val/5 ∧ j.val%11 = (if g.val<17 then 8 else 10)
       · simp only [if_pos h1, if_neg h0]
         simp [ZMod.natCast_mod]
