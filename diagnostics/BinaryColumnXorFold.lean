@@ -14,7 +14,7 @@ private def bitZ (b : Bool) : ZMod 2 :=
   if b then 1 else 0
 
 private theorem bitZ_bne (a b : Bool) :
-    bitZ (Bool.bne a b) = bitZ a + bitZ b := by
+    bitZ (a != b) = bitZ a + bitZ b := by
   cases a <;> cases b <;> decide
 
 private theorem testBit_xor_bitZ (x y i : ℕ) :
