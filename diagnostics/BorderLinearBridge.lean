@@ -80,7 +80,7 @@ theorem border_of_surj {a d h base extra : ℕ}
     fun t k => b (.inl (t,.inr (.inr k))),
     fun t j => b (.inr (t,.inl j)),
     fun t k => b (.inr (t,.inr k)), ?_⟩
-  intro i j k h
+  intro i j k hboundary
   rcases j with j | j
   · have he := congrFun hb (i,.inl (j,k))
     change (∑ c : Cols a d h base extra,
@@ -105,7 +105,7 @@ theorem border_of_surj {a d h base extra : ℕ}
         Fintype.sum_sum_type, Fintype.sum_sum_type] at he
       simpa [tangent, jk, apply_ite, Finset.sum_ite_eq',
         mul_comm, mul_left_comm, mul_assoc, add_assoc] using he.symm
-    · simp at h
+    · simp at hboundary
 
 #print axioms OMA.BorderLinearBridge.border_of_surj
 
