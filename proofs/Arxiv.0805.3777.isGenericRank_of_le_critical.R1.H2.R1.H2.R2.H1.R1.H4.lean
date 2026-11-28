@@ -810,6 +810,12 @@ theorem direct566Z :
   decide +kernel
 
 
+private def repack (T : Matrix Rows Cols ℤ)
+    (er : Rows ≃ Fin 567) (ec : Cols ≃ Fin 625) :
+    Matrix (Fin 567) (Fin 625) ℤ :=
+  fun i j => T (er.symm i) (ec.symm j)
+
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem basis_of_action (mask : ℕ) (row : Fin 567)
@@ -820,21 +826,19 @@ theorem basis_of_action (mask : ℕ) (row : Fin 567)
       (packedA.map (Int.castRingHom (ZMod 2))).mulVec
         (fun c => (v c : ZMod 2)) =
       fun r => if r = row then 1 else 0 := by
-  refine ⟨fun c => bit (mask.testBit c.val), ?_⟩
-  funext r
-  obtain ⟨⟨i,j,k⟩,rfl⟩ := rowEquiv.surjective r
-  change (∑ q : Fin 625,
-    ((tangent (i,j,k) (colEquiv.symm q) : ℤ) : ZMod 2) *
-      ((bit (mask.testBit q.val) : ℤ) : ZMod 2)) =
-      (if rowEquiv (i,j,k) = row then 1 else 0)
-  simp only [bit_cast]
-  have he := colEquiv.sum_comp (fun q : Fin 625 =>
-    ((tangent (i,j,k) (colEquiv.symm q) : ℤ) : ZMod 2) *
-      fieldBit (mask.testBit q.val))
-  simp only [Equiv.symm_apply_apply] at he
-  rw [he, bridge]
-  have hv : (rowEquiv (i,j,k)).val = 81*i.val+9*j.val+k.val := by rfl
-  simpa only [Fin.ext_iff, hv] using h i j k
+  have hb : ∀ r : Rows,
+      (∑ c : Cols, ((tangent r c : ℤ) : ZMod 2) *
+        fieldBit (mask.testBit (colEquiv c).val)) =
+      if rowEquiv r = row then 1 else 0 := by
+    intro r
+    rcases r with ⟨i,j,k⟩
+    rw [bridge]
+    have hv : (rowEquiv (i,j,k)).val =
+        81*i.val+9*j.val+k.val := by
+      simp [rowEquiv, prodFin, finProdFinEquiv]
+      omega
+    simpa only [Fin.ext_iff, hv] using h i j k
+  exact generic_basis tangent rowEquiv colEquiv mask row hb
 
 end OMA.SevenNineBoolBridge
 
