@@ -1,0 +1,258 @@
+import OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2
+import Mathlib
+
+/-! Splits the finite 7x9x9 full-row-rank certificate into four independent
+groups of standard-basis witnesses, with a common explicitly defined matrix.
+The parent implication is purely linear algebra. -/
+
+namespace OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1
+
+def H1 : Prop :=
+  let xx : Array ℕ := #[0x6a, 0x3d, 0x1, 0x69, 0x2e, 0x17, 0x7a, 0x79, 0x4d, 0x10, 0x47, 0xc, 0x52, 0x2d, 0x6d, 0x19, 0x75, 0x2, 0x39, 0x4b, 0x36, 0x1f, 0x29, 0x59, 0x4d]
+  let yy : Array ℕ := #[0x1b3, 0x43, 0x68, 0x15, 0xb4, 0x15, 0x2f, 0x1b9, 0x133, 0x18f, 0x101, 0x3d, 0x6, 0x64, 0x78, 0x113, 0x195, 0x140, 0x191, 0x71, 0x194, 0x1b8, 0xe0, 0xd3, 0x149]
+  let zz : Array ℕ := #[0xab, 0x16b, 0x184, 0xa1, 0x11c, 0xb2, 0x5c, 0xaa, 0x139, 0x15d, 0x3b, 0x4a, 0x1b5, 0xc4, 0xfe, 0x1dd, 0xf3, 0xd3, 0x1ef, 0x12e, 0xc2, 0x56, 0xc5, 0x40, 0x3b]
+  let bit : Array ℕ → ℕ → ℕ → ℤ := fun arr t i =>
+    if (arr[t]?.getD 0).testBit i then 1 else 0
+  let E : (Fin 7 × Fin 9 × Fin 9) ≃ Fin 567 :=
+    ((Equiv.refl (Fin 7)).prodCongr
+      (finProdFinEquiv : (Fin 9 × Fin 9) ≃ Fin 81)).trans
+      (finProdFinEquiv : (Fin 7 × Fin 81) ≃ Fin 567)
+  let e : (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)) ≃ Fin 25 :=
+    (Equiv.sumCongr (Equiv.refl (Fin 7))
+      (finSumFinEquiv : (Fin 9 ⊕ Fin 9) ≃ Fin 18)).trans
+      (finSumFinEquiv : (Fin 7 ⊕ Fin 18) ≃ Fin 25)
+  let F : (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ≃ Fin 625 :=
+    ((Equiv.refl (Fin 25)).prodCongr e).trans
+      (finProdFinEquiv : (Fin 25 × Fin 25) ≃ Fin 625)
+  let tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ :=
+    fun (i,j,k) (t,s) =>
+      match s with
+      | .inl ii => if ii=i then bit yy t.val j.val * bit zz t.val k.val else 0
+      | .inr (.inl jj) => if jj=j then bit xx t.val i.val * bit zz t.val k.val else 0
+      | .inr (.inr kk) => if kk=k then bit xx t.val i.val * bit yy t.val j.val else 0
+  let A : Matrix (Fin 567) (Fin 625) ℤ := fun i j =>
+    tangent (E.symm i) (F.symm j)
+  ∀ row : Fin 567, (row.val < 162) → ∃ v : Fin 625 → ℤ,
+    (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
+      fun i => if i = row then 1 else 0
+
+def H2 : Prop :=
+  let xx : Array ℕ := #[0x6a, 0x3d, 0x1, 0x69, 0x2e, 0x17, 0x7a, 0x79, 0x4d, 0x10, 0x47, 0xc, 0x52, 0x2d, 0x6d, 0x19, 0x75, 0x2, 0x39, 0x4b, 0x36, 0x1f, 0x29, 0x59, 0x4d]
+  let yy : Array ℕ := #[0x1b3, 0x43, 0x68, 0x15, 0xb4, 0x15, 0x2f, 0x1b9, 0x133, 0x18f, 0x101, 0x3d, 0x6, 0x64, 0x78, 0x113, 0x195, 0x140, 0x191, 0x71, 0x194, 0x1b8, 0xe0, 0xd3, 0x149]
+  let zz : Array ℕ := #[0xab, 0x16b, 0x184, 0xa1, 0x11c, 0xb2, 0x5c, 0xaa, 0x139, 0x15d, 0x3b, 0x4a, 0x1b5, 0xc4, 0xfe, 0x1dd, 0xf3, 0xd3, 0x1ef, 0x12e, 0xc2, 0x56, 0xc5, 0x40, 0x3b]
+  let bit : Array ℕ → ℕ → ℕ → ℤ := fun arr t i =>
+    if (arr[t]?.getD 0).testBit i then 1 else 0
+  let E : (Fin 7 × Fin 9 × Fin 9) ≃ Fin 567 :=
+    ((Equiv.refl (Fin 7)).prodCongr
+      (finProdFinEquiv : (Fin 9 × Fin 9) ≃ Fin 81)).trans
+      (finProdFinEquiv : (Fin 7 × Fin 81) ≃ Fin 567)
+  let e : (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)) ≃ Fin 25 :=
+    (Equiv.sumCongr (Equiv.refl (Fin 7))
+      (finSumFinEquiv : (Fin 9 ⊕ Fin 9) ≃ Fin 18)).trans
+      (finSumFinEquiv : (Fin 7 ⊕ Fin 18) ≃ Fin 25)
+  let F : (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ≃ Fin 625 :=
+    ((Equiv.refl (Fin 25)).prodCongr e).trans
+      (finProdFinEquiv : (Fin 25 × Fin 25) ≃ Fin 625)
+  let tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ :=
+    fun (i,j,k) (t,s) =>
+      match s with
+      | .inl ii => if ii=i then bit yy t.val j.val * bit zz t.val k.val else 0
+      | .inr (.inl jj) => if jj=j then bit xx t.val i.val * bit zz t.val k.val else 0
+      | .inr (.inr kk) => if kk=k then bit xx t.val i.val * bit yy t.val j.val else 0
+  let A : Matrix (Fin 567) (Fin 625) ℤ := fun i j =>
+    tangent (E.symm i) (F.symm j)
+  ∀ row : Fin 567, (162 ≤ row.val ∧ row.val < 324) → ∃ v : Fin 625 → ℤ,
+    (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
+      fun i => if i = row then 1 else 0
+
+def H3 : Prop :=
+  let xx : Array ℕ := #[0x6a, 0x3d, 0x1, 0x69, 0x2e, 0x17, 0x7a, 0x79, 0x4d, 0x10, 0x47, 0xc, 0x52, 0x2d, 0x6d, 0x19, 0x75, 0x2, 0x39, 0x4b, 0x36, 0x1f, 0x29, 0x59, 0x4d]
+  let yy : Array ℕ := #[0x1b3, 0x43, 0x68, 0x15, 0xb4, 0x15, 0x2f, 0x1b9, 0x133, 0x18f, 0x101, 0x3d, 0x6, 0x64, 0x78, 0x113, 0x195, 0x140, 0x191, 0x71, 0x194, 0x1b8, 0xe0, 0xd3, 0x149]
+  let zz : Array ℕ := #[0xab, 0x16b, 0x184, 0xa1, 0x11c, 0xb2, 0x5c, 0xaa, 0x139, 0x15d, 0x3b, 0x4a, 0x1b5, 0xc4, 0xfe, 0x1dd, 0xf3, 0xd3, 0x1ef, 0x12e, 0xc2, 0x56, 0xc5, 0x40, 0x3b]
+  let bit : Array ℕ → ℕ → ℕ → ℤ := fun arr t i =>
+    if (arr[t]?.getD 0).testBit i then 1 else 0
+  let E : (Fin 7 × Fin 9 × Fin 9) ≃ Fin 567 :=
+    ((Equiv.refl (Fin 7)).prodCongr
+      (finProdFinEquiv : (Fin 9 × Fin 9) ≃ Fin 81)).trans
+      (finProdFinEquiv : (Fin 7 × Fin 81) ≃ Fin 567)
+  let e : (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)) ≃ Fin 25 :=
+    (Equiv.sumCongr (Equiv.refl (Fin 7))
+      (finSumFinEquiv : (Fin 9 ⊕ Fin 9) ≃ Fin 18)).trans
+      (finSumFinEquiv : (Fin 7 ⊕ Fin 18) ≃ Fin 25)
+  let F : (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ≃ Fin 625 :=
+    ((Equiv.refl (Fin 25)).prodCongr e).trans
+      (finProdFinEquiv : (Fin 25 × Fin 25) ≃ Fin 625)
+  let tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ :=
+    fun (i,j,k) (t,s) =>
+      match s with
+      | .inl ii => if ii=i then bit yy t.val j.val * bit zz t.val k.val else 0
+      | .inr (.inl jj) => if jj=j then bit xx t.val i.val * bit zz t.val k.val else 0
+      | .inr (.inr kk) => if kk=k then bit xx t.val i.val * bit yy t.val j.val else 0
+  let A : Matrix (Fin 567) (Fin 625) ℤ := fun i j =>
+    tangent (E.symm i) (F.symm j)
+  ∀ row : Fin 567, (324 ≤ row.val ∧ row.val < 486) → ∃ v : Fin 625 → ℤ,
+    (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
+      fun i => if i = row then 1 else 0
+
+def H4 : Prop :=
+  let xx : Array ℕ := #[0x6a, 0x3d, 0x1, 0x69, 0x2e, 0x17, 0x7a, 0x79, 0x4d, 0x10, 0x47, 0xc, 0x52, 0x2d, 0x6d, 0x19, 0x75, 0x2, 0x39, 0x4b, 0x36, 0x1f, 0x29, 0x59, 0x4d]
+  let yy : Array ℕ := #[0x1b3, 0x43, 0x68, 0x15, 0xb4, 0x15, 0x2f, 0x1b9, 0x133, 0x18f, 0x101, 0x3d, 0x6, 0x64, 0x78, 0x113, 0x195, 0x140, 0x191, 0x71, 0x194, 0x1b8, 0xe0, 0xd3, 0x149]
+  let zz : Array ℕ := #[0xab, 0x16b, 0x184, 0xa1, 0x11c, 0xb2, 0x5c, 0xaa, 0x139, 0x15d, 0x3b, 0x4a, 0x1b5, 0xc4, 0xfe, 0x1dd, 0xf3, 0xd3, 0x1ef, 0x12e, 0xc2, 0x56, 0xc5, 0x40, 0x3b]
+  let bit : Array ℕ → ℕ → ℕ → ℤ := fun arr t i =>
+    if (arr[t]?.getD 0).testBit i then 1 else 0
+  let E : (Fin 7 × Fin 9 × Fin 9) ≃ Fin 567 :=
+    ((Equiv.refl (Fin 7)).prodCongr
+      (finProdFinEquiv : (Fin 9 × Fin 9) ≃ Fin 81)).trans
+      (finProdFinEquiv : (Fin 7 × Fin 81) ≃ Fin 567)
+  let e : (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)) ≃ Fin 25 :=
+    (Equiv.sumCongr (Equiv.refl (Fin 7))
+      (finSumFinEquiv : (Fin 9 ⊕ Fin 9) ≃ Fin 18)).trans
+      (finSumFinEquiv : (Fin 7 ⊕ Fin 18) ≃ Fin 25)
+  let F : (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ≃ Fin 625 :=
+    ((Equiv.refl (Fin 25)).prodCongr e).trans
+      (finProdFinEquiv : (Fin 25 × Fin 25) ≃ Fin 625)
+  let tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ :=
+    fun (i,j,k) (t,s) =>
+      match s with
+      | .inl ii => if ii=i then bit yy t.val j.val * bit zz t.val k.val else 0
+      | .inr (.inl jj) => if jj=j then bit xx t.val i.val * bit zz t.val k.val else 0
+      | .inr (.inr kk) => if kk=k then bit xx t.val i.val * bit yy t.val j.val else 0
+  let A : Matrix (Fin 567) (Fin 625) ℤ := fun i j =>
+    tangent (E.symm i) (F.symm j)
+  ∀ row : Fin 567, (486 ≤ row.val) → ∃ v : Fin 625 → ℤ,
+    (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
+      fun i => if i = row then 1 else 0
+
+theorem main : H1 → H2 → H3 → H4 → OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.H1 := by
+  classical
+  intro h1 h2 h3 h4
+  let xx : Array ℕ := #[0x6a, 0x3d, 0x1, 0x69, 0x2e, 0x17, 0x7a, 0x79, 0x4d, 0x10, 0x47, 0xc, 0x52, 0x2d, 0x6d, 0x19, 0x75, 0x2, 0x39, 0x4b, 0x36, 0x1f, 0x29, 0x59, 0x4d]
+  let yy : Array ℕ := #[0x1b3, 0x43, 0x68, 0x15, 0xb4, 0x15, 0x2f, 0x1b9, 0x133, 0x18f, 0x101, 0x3d, 0x6, 0x64, 0x78, 0x113, 0x195, 0x140, 0x191, 0x71, 0x194, 0x1b8, 0xe0, 0xd3, 0x149]
+  let zz : Array ℕ := #[0xab, 0x16b, 0x184, 0xa1, 0x11c, 0xb2, 0x5c, 0xaa, 0x139, 0x15d, 0x3b, 0x4a, 0x1b5, 0xc4, 0xfe, 0x1dd, 0xf3, 0xd3, 0x1ef, 0x12e, 0xc2, 0x56, 0xc5, 0x40, 0x3b]
+  let bit : Array ℕ → ℕ → ℕ → ℤ := fun arr t i =>
+    if (arr[t]?.getD 0).testBit i then 1 else 0
+  let E : (Fin 7 × Fin 9 × Fin 9) ≃ Fin 567 :=
+    ((Equiv.refl (Fin 7)).prodCongr
+      (finProdFinEquiv : (Fin 9 × Fin 9) ≃ Fin 81)).trans
+      (finProdFinEquiv : (Fin 7 × Fin 81) ≃ Fin 567)
+  let e : (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)) ≃ Fin 25 :=
+    (Equiv.sumCongr (Equiv.refl (Fin 7))
+      (finSumFinEquiv : (Fin 9 ⊕ Fin 9) ≃ Fin 18)).trans
+      (finSumFinEquiv : (Fin 7 ⊕ Fin 18) ≃ Fin 25)
+  let F : (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ≃ Fin 625 :=
+    ((Equiv.refl (Fin 25)).prodCongr e).trans
+      (finProdFinEquiv : (Fin 25 × Fin 25) ≃ Fin 625)
+  let tangent : Matrix (Fin 7 × Fin 9 × Fin 9)
+      (Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))) ℤ :=
+    fun (i,j,k) (t,s) =>
+      match s with
+      | .inl ii => if ii=i then bit yy t.val j.val * bit zz t.val k.val else 0
+      | .inr (.inl jj) => if jj=j then bit xx t.val i.val * bit zz t.val k.val else 0
+      | .inr (.inr kk) => if kk=k then bit xx t.val i.val * bit yy t.val j.val else 0
+  let A : Matrix (Fin 567) (Fin 625) ℤ := fun i j =>
+    tangent (E.symm i) (F.symm j)
+  let P : Fin 567 → Prop := fun row =>
+    ∃ v : Fin 625 → ℤ,
+      (A.map (Int.castRingHom (ZMod 2))).mulVec (fun j => (v j : ZMod 2)) =
+        fun i => if i = row then 1 else 0
+  have h1' : ∀ row : Fin 567, row.val < 162 → P row := by
+    exact h1
+  have h2' : ∀ row : Fin 567,
+      (162 ≤ row.val ∧ row.val < 324) → P row := by
+    exact h2
+  have h3' : ∀ row : Fin 567,
+      (324 ≤ row.val ∧ row.val < 486) → P row := by
+    exact h3
+  have h4' : ∀ row : Fin 567, 486 ≤ row.val → P row := by
+    exact h4
+  have hrows : ∀ row : Fin 567, P row := by
+    intro row
+    by_cases p1 : row.val < 162
+    · exact h1' row p1
+    by_cases p2 : row.val < 324
+    · exact h2' row ⟨by omega, p2⟩
+    by_cases p3 : row.val < 486
+    · exact h3' row ⟨by omega, p3⟩
+    · exact h4' row (by omega)
+  let B : Matrix (Fin 625) (Fin 567) ℤ :=
+    fun j i => (Classical.choose (hrows i)) j
+  have hAB : A.map (Int.castRingHom (ZMod 2)) *
+      B.map (Int.castRingHom (ZMod 2)) = 1 := by
+    ext i j
+    have h := congrFun (Classical.choose_spec (hrows j)) i
+    change (∑ k : Fin 625, ((A i k : ℤ) : ZMod 2) *
+      ((B k j : ℤ) : ZMod 2)) = (if i = j then 1 else 0) at h
+    simpa only [Matrix.mul_apply, Matrix.one_apply] using h
+  have surjA : Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec := by
+    let C := A * B
+    have hd : ((C.det : ℤ) : ZMod 2) = 1 := by
+      change (Int.castRingHom (ZMod 2)) C.det = 1
+      rw [RingHom.map_det, RingHom.mapMatrix_apply,
+        show C = A * B from rfl, Matrix.map_mul, hAB, Matrix.det_one]
+    have hn : C.det ≠ 0 := by
+      intro hz
+      rw [hz, Int.cast_zero] at hd
+      exact zero_ne_one hd
+    have hu : IsUnit (C.map (Int.castRingHom ℂ)).det := by
+      apply isUnit_iff_ne_zero.mpr
+      rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
+      change (C.det : ℂ) ≠ 0
+      exact_mod_cast hn
+    have onto : Function.Surjective (C.map (Int.castRingHom ℂ)).mulVec :=
+      Matrix.mulVec_surjective_iff_isUnit.mpr
+        ((Matrix.isUnit_iff_isUnit_det _).mpr hu)
+    intro v
+    obtain ⟨w,hw⟩ := onto v
+    refine ⟨(B.map (Int.castRingHom ℂ)).mulVec w, ?_⟩
+    rw [Matrix.mulVec_mulVec, ← Matrix.map_mul]
+    exact hw
+  have surjTangent :
+      Function.Surjective (tangent.map (Int.castRingHom ℂ)).mulVec := by
+    intro T
+    obtain ⟨v,hv⟩ := surjA (fun i => T (E.symm i))
+    refine ⟨fun j => v (F j), ?_⟩
+    funext i
+    have h := congrFun hv (E i)
+    change (∑ j : Fin 625, ((A (E i) j : ℤ) : ℂ) * v j) =
+      T (E.symm (E i)) at h
+    change (∑ j : Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)),
+      ((tangent i j : ℤ) : ℂ) * v (F j)) = T i
+    have he := F.sum_comp
+      (fun j : Fin 625 => ((tangent i (F.symm j) : ℤ) : ℂ) * v j)
+    simp only [Equiv.symm_apply_apply] at he
+    rw [he]
+    simpa only [A, Equiv.symm_apply_apply] using h
+  have hw :
+      ∃ X : Fin 25 → Fin 7 → ℂ,
+      ∃ Y Z : Fin 25 → Fin 9 → ℂ,
+        ∀ T : Fin 7 → Fin 9 → Fin 9 → ℂ,
+          ∃ U : Fin 25 → Fin 7 → ℂ,
+          ∃ V W : Fin 25 → Fin 9 → ℂ,
+            ∀ i j k,
+              T i j k = ∑ t, (U t i * (Y t j * Z t k) +
+                X t i * (V t j * Z t k) +
+                X t i * (Y t j * W t k)) := by
+    refine ⟨fun t i => (bit xx t.val i.val : ℂ),
+      fun t j => (bit yy t.val j.val : ℂ),
+      fun t k => (bit zz t.val k.val : ℂ), ?_⟩
+    intro T
+    obtain ⟨b,hb⟩ := surjTangent (fun (i,j,k) => T i j k)
+    refine ⟨fun t i => b (t,.inl i),
+      fun t j => b (t,.inr (.inl j)),
+      fun t k => b (t,.inr (.inr k)), ?_⟩
+    intro i j k
+    refine (congrFun hb (i,j,k)).symm.trans ?_
+    change (∑ t : Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9)),
+      ((tangent (i,j,k) t : ℤ) : ℂ)*b t) = _
+    simp [tangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
+      apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
+    apply Finset.sum_congr rfl
+    intro t _
+    ring
+  exact CriticalReduction.bounded_of_witness hw
+
+end OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1
