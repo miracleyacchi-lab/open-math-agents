@@ -24,6 +24,7 @@ jobs:
             data
             diagnostics/CrossAllFin.lean
             diagnostics/CrossSmallCert.lean
+            diagnostics/CrossAllStandalone.lean
             diagnostics/SevenGrowthArithmetic.lean
             diagnostics/SevenCriticalCeilingGeneral.lean
       - name: Pinned formal-conjectures
@@ -132,3 +133,19 @@ jobs:
             exit 1
           fi
           echo "GENERAL_CRITICAL_CEILING_LEAN_ACCEPTED"
+          echo "=== SELF-CONTAINED CROSS(a,2,a) ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/CrossAllStandalone.lean" "$OMA_FC/CrossAllStandalone.lean"
+          "$ELAN_HOME/bin/lake" env lean CrossAllStandalone.lean > /tmp/cross_standalone.log 2>&1 || {
+            cat /tmp/cross_standalone.log
+            exit 1
+          }
+          cat /tmp/cross_standalone.log
+          if grep -q 'sorryAx\|error:' /tmp/cross_standalone.log; then
+            echo "Untrusted axiom or error in standalone Cross theorem" >&2
+            exit 1
+          fi
+          grep -Fq "'OMA.CrossSmall.crossAll' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/cross_standalone.log || {
+            echo "Standalone Cross axiom audit mismatch" >&2
+            exit 1
+          }
+          echo "CROSS_ALL_STANDALONE_LEAN_ACCEPTED"
