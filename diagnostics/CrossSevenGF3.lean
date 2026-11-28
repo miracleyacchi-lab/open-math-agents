@@ -39,14 +39,14 @@ private def y (t : Fin 7) (j : Fin 2) : ℤ :=
 private def z (t : Fin 7) (k : Fin 2) : ℤ :=
   if k = 0 then 1 else t.val
 
-/-- The cross-block tangent linear map, ordered by rowEquiv and colEquiv. -/
+/-- The explicit 7×2×2 cross-block tangent matrix. -/
+private def crossTangent : Matrix Rows Cols ℤ
+  | (i,j,k), (t,.inl jj) => if jj=j then x₂ t i * z t k else 0
+  | (i,j,k), (t,.inr kk) => if kk=k then x₁ t i * y t j else 0
+
+/-- The cross-block tangent map, ordered by rowEquiv and colEquiv. -/
 private def tangent : Matrix (Fin 28) (Fin 28) ℤ :=
-  fun row col =>
-    let ijk := rowEquiv.symm row
-    let td := colEquiv.symm col
-    match td.2 with
-    | .inl j => if j = ijk.2.1 then x₂ td.1 ijk.1 * z td.1 ijk.2.2 else 0
-    | .inr k => if k = ijk.2.2 then x₁ td.1 ijk.1 * y td.1 ijk.2.1 else 0
+  fun row col => crossTangent (rowEquiv.symm row) (colEquiv.symm col)
 
 /-- Each inverse row is a 28-digit base-three integer. -/
 private def inverseRows : Array ℕ := #[
@@ -131,6 +131,48 @@ theorem cross_tangent_surjective :
     Function.Surjective (tangent.map (Int.castRingHom ℂ)).mulVec :=
   complex_surj tangent inverse certificate
 
-#print axioms OMA.CrossSevenGF3.cross_tangent_surjective
+/-- Transfer the concrete Fin 28 tangent surjectivity to tensor coordinates. -/
+private theorem tensor_tangent_surj :
+    Function.Surjective (crossTangent.map (Int.castRingHom ℂ)).mulVec := by
+  intro T
+  obtain ⟨v,hv⟩ := cross_tangent_surjective (fun i => T (rowEquiv.symm i))
+  refine ⟨fun j => v (colEquiv j), ?_⟩
+  funext i
+  have h := congrFun hv (rowEquiv i)
+  change (∑ j : Fin 28, ((tangent (rowEquiv i) j : ℤ) : ℂ) * v j) =
+    T (rowEquiv.symm (rowEquiv i)) at h
+  change (∑ j : Cols, ((crossTangent i j : ℤ) : ℂ) * v (colEquiv j)) = T i
+  have he := colEquiv.sum_comp
+    (fun j : Fin 28 => ((crossTangent i (colEquiv.symm j) : ℤ) : ℂ) * v j)
+  simp only [Equiv.symm_apply_apply] at he
+  rw [he]
+  simpa only [tangent, Equiv.symm_apply_apply] using h
+
+/-- Exactly the Cross 7 2 7 existential hypothesis needed by the growth
+construction: each pair of distinct size-two blocks can be covered using
+seven additional rank-one summands and their first-factor-free variations. -/
+theorem cross_seven :
+    ∃ X₁ X₂ : Fin 7 → Fin 7 → ℂ,
+    ∃ Y Z : Fin 7 → Fin 2 → ℂ,
+      ∀ T : Fin 7 → Fin 2 → Fin 2 → ℂ,
+        ∃ V W : Fin 7 → Fin 2 → ℂ,
+          ∀ i j k,
+            T i j k = ∑ t, (X₂ t i * (V t j * Z t k) +
+              X₁ t i * (Y t j * W t k)) := by
+  refine ⟨fun t i => (x₁ t i : ℂ), fun t i => (x₂ t i : ℂ),
+    fun t j => (y t j : ℂ), fun t k => (z t k : ℂ), ?_⟩
+  intro T
+  obtain ⟨v,hv⟩ := tensor_tangent_surj (fun (i,j,k) => T i j k)
+  refine ⟨fun t j => v (t,.inl j), fun t k => v (t,.inr k), ?_⟩
+  intro i j k
+  refine (congrFun hv (i,j,k)).symm.trans ?_
+  change (∑ t : Cols, ((crossTangent (i,j,k) t : ℤ) : ℂ)*v t) = _
+  simp [crossTangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
+    apply_ite, Finset.sum_ite_eq', mul_comm, add_assoc]
+  apply Finset.sum_congr rfl
+  intro t _
+  ring
+
+#print axioms OMA.CrossSevenGF3.cross_seven
 
 end OMA.CrossSevenGF3
