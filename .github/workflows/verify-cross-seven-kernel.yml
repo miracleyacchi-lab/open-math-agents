@@ -82,7 +82,7 @@ jobs:
           import sys
           log = open(sys.argv[1], encoding="utf-8").read()
           name = "TensorSevenCrossUnimodular.witness"
-          m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \\[(.*?)\\]", log, re.S)
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", log, re.S)
           if m is None:
               if f"'{name}' does not depend on any axioms" not in log:
                   sys.exit("Missing axiom audit for " + name)
