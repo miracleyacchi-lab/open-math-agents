@@ -25,6 +25,7 @@ jobs:
             diagnostics/CrossAllFin.lean
             diagnostics/CrossSmallCert.lean
             diagnostics/SevenGrowthArithmetic.lean
+            diagnostics/SevenCriticalCeilingGeneral.lean
       - name: Pinned formal-conjectures
         id: fc
         shell: bash
@@ -119,3 +120,15 @@ jobs:
             }
           done
           echo "SEVEN_GROWTH_CEILING_LEAN_ACCEPTED"
+          echo "=== GENERAL EVENTUAL CRITICAL CEILING ==="
+          cp "$GITHUB_WORKSPACE/diagnostics/SevenCriticalCeilingGeneral.lean" "$OMA_FC/SevenCriticalCeilingGeneral.lean"
+          "$ELAN_HOME/bin/lake" env lean SevenCriticalCeilingGeneral.lean > /tmp/arith_general.log 2>&1 || {
+            cat /tmp/arith_general.log
+            exit 1
+          }
+          cat /tmp/arith_general.log
+          if grep -q 'sorryAx\|error:' /tmp/arith_general.log; then
+            echo "General ceiling proof has an error or sorry axiom" >&2
+            exit 1
+          fi
+          echo "GENERAL_CRITICAL_CEILING_LEAN_ACCEPTED"
