@@ -1,0 +1,213 @@
+name: verify-four-seven-nine-proofs-together
+on:
+  push:
+    branches: ["research/seven-nine-four-proof-integration-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seven-nine-four-proof-integration
+  cancel-in-progress: true
+env:
+  ELAN_HOME: /mnt/oma/elan
+  OMA_FC: /mnt/oma/fc
+jobs:
+  quarter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - q: 1
+            sha: "18ef166768cc78a79a8ca612510b2858474bac8b"
+          - q: 2
+            sha: "ac567f67411ee224e165120f5f0db872bbc298d1"
+          - q: 3
+            sha: "c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0"
+          - q: 4
+            sha: "a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000"
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions
+            diagnostics/assemble_seven_nine_four.py
+      - name: Checkout pinned Lean and formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "pin=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.pin }}
+      - name: Install Lean if not cached
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build exact R1 reduction dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"
+            ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          if ! grep -q 'name = "OMAReductions"' "$OMA_FC/lakefile.toml"; then
+            cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          fi
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1 > /tmp/reduction-build.log 2>&1 || {
+            tail -90 /tmp/reduction-build.log
+            exit 1
+          }
+      - name: Pin one original proof and replace only final theorem name
+        shell: bash
+        env:
+          QUARTER: ${{ matrix.q }}
+          SOURCE_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin "$SOURCE_SHA"
+          INPUT="proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.H$QUARTER.lean"
+          git show "$SOURCE_SHA:$INPUT" > "/tmp/H$QUARTER.source.lean"
+          python3 -I -X utf8 diagnostics/assemble_seven_nine_four.py part "$QUARTER" "/tmp/H$QUARTER.source.lean" "$OMA_FC/OMAQuarter$QUARTER.lean"
+          sha256sum "/tmp/H$QUARTER.source.lean"
+      - name: Kernel check original quarter proof as separate module
+        shell: bash
+        env:
+          QUARTER: ${{ matrix.q }}
+        run: |
+          set -uo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd "$OMA_FC"
+          mkdir -p .lake/build/lib/lean
+          /usr/bin/time -f 'ELAPSED_SEC=%e PEAK_RSS_KB=%M' timeout --signal=TERM --kill-after=10s 1750s lake env lean -o ".lake/build/lib/lean/OMAQuarter$QUARTER.olean" "OMAQuarter$QUARTER.lean" > "/tmp/quarter-$QUARTER.log" 2>&1
+          RC=$?
+          tail -20 "/tmp/quarter-$QUARTER.log"
+          echo "QUARTER_EXIT=$RC"
+          if [ "$RC" -ne 0 ]; then exit "$RC"; fi
+          QUARTER="$QUARTER" python3 -I -X utf8 - "/tmp/quarter-$QUARTER.log" <<'PY'
+          import os, re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          name = "OMA.SevenNineQuarter" + os.environ["QUARTER"]
+          m = re.search(r"'" + re.escape(name) + r"' depends on axioms:\s*\[(.*?)\]", log, re.S)
+          if m is None:
+              raise SystemExit("Missing axiom report for " + name)
+          axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+          if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+              raise SystemExit("Nonstandard axioms: " + str(axioms))
+          print("QUARTER_IMPORTED_AXIOMS_OK", name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-verified-quarter-${{ matrix.q }}
+          path: /mnt/oma/fc/.lake/build/lib/lean/OMAQuarter${{ matrix.q }}.olean
+          if-no-files-found: error
+  integrate:
+    needs: quarter
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions
+            diagnostics/assemble_seven_nine_four.py
+      - name: Checkout pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "pin=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.pin }}
+      - name: Build same R1 reduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"; ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          if ! grep -q 'name = "OMAReductions"' "$OMA_FC/lakefile.toml"; then
+            cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          fi
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2_H1_R1 > /tmp/reduction.log 2>&1 || { tail -80 /tmp/reduction.log; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-verified-quarter-*
+          path: /mnt/oma/fc/.lake/build/lib/lean
+          merge-multiple: true
+      - name: Kernel link all four actual proofs to original finite H1
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          python3 -I -X utf8 diagnostics/assemble_seven_nine_four.py link "$OMA_FC/OMASevenNineAll.lean"
+          cd "$OMA_FC"
+          timeout --signal=TERM --kill-after=10s 1200s lake env lean OMASevenNineAll.lean > /tmp/combined.log 2>&1 || {
+            tail -120 /tmp/combined.log
+            exit 1
+          }
+          cat /tmp/combined.log
+          if grep -q 'sorryAx\|error:' /tmp/combined.log; then exit 1; fi
+          python3 -I -X utf8 - /tmp/combined.log <<'PY'
+          import re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          target = "OMA.SevenNineOriginalFiniteH1"
+          m = re.search(r"'" + re.escape(target) + r"' depends on axioms:\s*\[(.*?)\]", log, re.S)
+          if m is None:
+              raise SystemExit("Missing combined kernel axiom report")
+          axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+          if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+              raise SystemExit("Nonstandard axiom in combined proof: " + str(axioms))
+          print("SEVEN_NINE_ALL_FOUR_PROOFS_LINKED_KERNEL_ACCEPTED")
+          PY
