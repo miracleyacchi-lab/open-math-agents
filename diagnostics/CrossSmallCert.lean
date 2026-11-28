@@ -87,10 +87,7 @@ private theorem crossOfInverse (n : ℕ)
   refine (congrFun hb (i,j,k)).symm.trans ?_
   change (∑ q : Cols n, ((tangent x1 x2 y z (i,j,k) q : ℤ) : ℂ) * b q) = _
   simp [tangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
-    apply_ite, Finset.sum_ite_eq', mul_comm, mul_assoc, add_assoc]
-  apply Finset.sum_congr rfl
-  intro t _
-  ring
+    apply_ite, Finset.sum_ite_eq', mul_comm, mul_assoc]
 
 private def x1Two (t i : Fin 2) : ℤ := bitAt #[0x1, 0x1] t.val i.val
 private def x2Two (t i : Fin 2) : ℤ := bitAt #[0x2, 0x2] t.val i.val
