@@ -48,11 +48,17 @@ private def actionZ (mask : ℕ) (i : Fin 7) (j k : Fin 9) : ZMod 2 :=
     fieldBit (xB t i && yB t j && mask.testBit (t.val*25+(16+k.val))))
 
 private theorem colval1 (t : Fin 25) (i : Fin 7) :
-    (colEquiv (t,.inl i)).val = t.val*25+i.val := by rfl
+    (colEquiv (t,.inl i)).val = t.val*25+i.val := by
+  simp [colEquiv, prodFin, sumFin, finProdFinEquiv, finSumFinEquiv]
+  omega
 private theorem colval2 (t : Fin 25) (j : Fin 9) :
-    (colEquiv (t,.inr (.inl j))).val = t.val*25+(7+j.val) := by rfl
+    (colEquiv (t,.inr (.inl j))).val = t.val*25+(7+j.val) := by
+  simp [colEquiv, prodFin, sumFin, finProdFinEquiv, finSumFinEquiv]
+  omega
 private theorem colval3 (t : Fin 25) (k : Fin 9) :
-    (colEquiv (t,.inr (.inr k))).val = t.val*25+(16+k.val) := by rfl
+    (colEquiv (t,.inr (.inr k))).val = t.val*25+(16+k.val) := by
+  simp [colEquiv, prodFin, sumFin, finProdFinEquiv, finSumFinEquiv]
+  omega
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
