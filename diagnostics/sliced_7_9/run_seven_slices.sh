@@ -58,7 +58,13 @@ compile () {
   echo "ACCEPTED $name"
 }
 
-compile TensorSevenNineCore "OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.olean"
+# The R2 object is normally stored under Lake's compiled library tree.
+# Fall back to the source file if the project's layout differs.
+reduction_object=".lake/build/lib/lean/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.olean"
+if [[ ! -e "$reduction_object" ]]; then
+  reduction_object="OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2.lean"
+fi
+compile TensorSevenNineCore "$reduction_object"
 for i in 0 1 2 3 4 5 6; do
   compile "TensorSevenNineSlice_$i" TensorSevenNineCore.olean
   echo "SLICE $((i + 1))/7 ACCEPTED (81 rows)"
