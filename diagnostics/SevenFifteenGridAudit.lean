@@ -532,7 +532,7 @@ private lemma zOff : ∀ t : Fin 10, ∀ k : Fin 5, z (t.val+15) k.val = 0 := by
 
 set_option maxHeartbeats 30000000 in
 set_option maxRecDepth 100000 in
-theorem square15 : Spans 7 15 15 45 := by
+theorem square15 : SixSliceTensor.Spans 7 15 15 45 := by
   apply SixSliceTensor.Grid.spans_of_cell (g:=3) (d:=5) (s:=5) (a:=7) gridParams
   have hr := checked id (fun s => (squareCode 7 5 s).val)
     (fun _ _ h => (squareCode 7 5).injective (Fin.ext h)) x y z inverse valid
