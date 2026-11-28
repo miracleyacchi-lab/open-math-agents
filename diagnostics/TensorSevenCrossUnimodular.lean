@@ -16,10 +16,10 @@ candidate until a Lean kernel check has been executed.
 namespace TensorSevenCrossUnimodular
 
 private def bit (b : Bool) : ℤ := if b then 1 else 0
-private def at (words : Array ℕ) (i j : ℕ) : ℤ :=
+private def bitAt (words : Array ℕ) (i j : ℕ) : ℤ :=
   bit ((words[i]?.getD 0).testBit j)
 private def signedAt (positive negative : Array ℕ) (i j : ℕ) : ℤ :=
-  at positive i j - at negative i j
+  bitAt positive i j - bitAt negative i j
 
 private def x1Words : Array ℕ := #[
   0x4, 0x2, 0x1, 0x8, 0x8, 0x20, 0x20
@@ -43,10 +43,10 @@ private def columns : Array ℕ := #[
   0x220, 0x880, 0x400, 0x800, 0x101, 0x404, 0x10, 0x20, 0x33, 0xcc, 0x5, 0xa, 0x10000, 0x40000, 0x1000, 0x2000, 0x20000, 0x80000, 0x4000, 0x8000, 0x1000000, 0x4000000, 0x100000, 0x200000, 0x2000000, 0x8000000, 0x400000, 0x800000
 ]
 
-private def x1 (t i : Fin 7) : ℤ := at x1Words t.val i.val
-private def x2 (t i : Fin 7) : ℤ := at x2Words t.val i.val
-private def y (t : Fin 7) (j : Fin 2) : ℤ := at yWords t.val j.val
-private def z (t : Fin 7) (k : Fin 2) : ℤ := at zWords t.val k.val
+private def x1 (t i : Fin 7) : ℤ := bitAt x1Words t.val i.val
+private def x2 (t i : Fin 7) : ℤ := bitAt x2Words t.val i.val
+private def y (t : Fin 7) (j : Fin 2) : ℤ := bitAt yWords t.val j.val
+private def z (t : Fin 7) (k : Fin 2) : ℤ := bitAt zWords t.val k.val
 
 private def prodFin {A B : Type} {a b : ℕ}
     (f : A ≃ Fin a) (g : B ≃ Fin b) : A × B ≃ Fin (a*b) :=
@@ -71,18 +71,22 @@ private def A : Matrix (Fin 28) (Fin 28) ℤ :=
 private def B : Matrix (Fin 28) (Fin 28) ℤ :=
   fun j i => signedAt positiveInverse negativeInverse j.val i.val
 
-/-- A check that all 28 packed tangent columns match the integer factors. -/
+/- A check that all 28 packed tangent columns match the integer factors. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 private theorem column_identity :
-    ∀ i j : Fin 28, A i j = at columns j.val i.val := by
+    ∀ i j : Fin 28, A i j = bitAt columns j.val i.val := by
   decide +kernel
 
-/-- The main *integral*, not merely finite-field, right-inverse identity. -/
+/- The main *integral*, not merely finite-field, right-inverse identity. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 private theorem integral_right_inverse : A * B = 1 := by
-  decide +kernel
+  ext i j
+  have h : ∀ r c : Fin 28,
+      (A * B) r c = (1 : Matrix (Fin 28) (Fin 28) ℤ) r c := by
+    decide +kernel
+  exact h i j
 
 private theorem onto :
     Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec := by
@@ -99,11 +103,11 @@ private theorem tangent_onto :
   funext i
   have h := congrFun hv (rowEquiv i)
   change (∑ j : Fin 28, ((A (rowEquiv i) j : ℤ) : ℂ) * v j) =
-    T (rowEquiv.symm (rowEquiv i)) at h
+    T (rowEquiv.symm (rowEquiv i)) bitAt h
   change (∑ j : Cols, ((tangent i j : ℤ) : ℂ) * v (colEquiv j)) = T i
   have he := colEquiv.sum_comp
     (fun j : Fin 28 => ((tangent i (colEquiv.symm j) : ℤ) : ℂ) * v j)
-  simp only [Equiv.symm_apply_apply] at he
+  simp only [Equiv.symm_apply_apply] bitAt he
   rw [he]
   simpa only [A, Equiv.symm_apply_apply] using h
 
@@ -126,6 +130,9 @@ theorem witness :
   change (∑ q : Cols, ((tangent (i,j,k) q : ℤ) : ℂ) * b q) = _
   simp [tangent, Fintype.sum_prod_type, Fintype.sum_sum_type,
     apply_ite, Finset.sum_ite_eq', mul_comm, mul_assoc, add_assoc]
+  apply Finset.sum_congr rfl
+  intro t _
+  ring
 
 #print axioms TensorSevenCrossUnimodular.witness
 
