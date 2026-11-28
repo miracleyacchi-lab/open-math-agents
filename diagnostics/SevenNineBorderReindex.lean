@@ -87,9 +87,9 @@ The proof is generic: no tensor facts or extra axioms are assumed. -/
 theorem surj_reindex
     (A : Matrix (Fin 280) (Fin 303) ℂ)
     (h : Function.Surjective A.mulVec) :
-    Function.Surjective
-      ((fun i j => A (rowEquiv i) (colEquiv j)) : Matrix R C ℂ).mulVec := by
-  intro (T : R → ℂ)
+    ∀ T : R → ℂ, ∃ v : C → ℂ,
+      ((fun i j => A (rowEquiv i) (colEquiv j)) : Matrix R C ℂ).mulVec v = T := by
+  intro T
   obtain ⟨v, hv⟩ := h (fun i => T (rowEquiv.symm i))
   refine ⟨fun j => v (colEquiv j), ?_⟩
   funext i
