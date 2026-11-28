@@ -1,7 +1,7 @@
 name: seven-nine-quarter-reduction-check
 on:
   push:
-    branches: ["oma/Arxiv0805-seven-nine-quarter-reduction-check-20261128"]
+    branches: ["oma/Arxiv0805-seven-nine-quarters-reduction-20261128"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            tools
             data
             reductions
             reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.R1.lean
