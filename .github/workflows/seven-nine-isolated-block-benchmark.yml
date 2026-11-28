@@ -1,0 +1,117 @@
+name: seven-nine-isolated-kernel-block-benchmark
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-block-benchmark-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [column, inverse]
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions
+            diagnostics/TensorSevenNineMinimalSupport.lean
+      - name: Pinned formal-conjectures and Lean cache
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build exact upstream reduction module
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          mkdir -p "$OMA_FC/OMAReductions"
+          for R in reductions/*.lean; do
+            ID="${R##*/}"; ID="${ID%.lean}"
+            cp "$R" "$OMA_FC/OMAReductions/R_${ID//[^A-Za-z0-9]/_}.lean"
+          done
+          if ! grep -q 'name = "OMAReductions"' "$OMA_FC/lakefile.toml"; then
+            cat >> "$OMA_FC/lakefile.toml" <<'EOF'
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          EOF
+          fi
+          cd "$OMA_FC"
+          lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1_H2_R2 > /tmp/import-build.log 2>&1 || { tail -100 /tmp/import-build.log; exit 1; }
+      - name: Construct one isolated decision with unchanged declarations
+        shell: bash
+        env:
+          BLOCK_KIND: ${{ matrix.block }}
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 - <<'PY'
+          from pathlib import Path
+          import os, re
+          s = Path("diagnostics/TensorSevenNineMinimalSupport.lean").read_text(encoding="utf-8")
+          pattern = r"set_option maxRecDepth 100000 in\s*set_option maxHeartbeats 10000000 in\s*private theorem (column_identity|inverse_certificate)_\d+_\d+\s*:"
+          all_blocks = list(re.finditer(pattern, s))
+          assert len(all_blocks) == 126, len(all_blocks)
+          first = all_blocks[0].start()
+          wanted = "column_identity" if os.environ["BLOCK_KIND"] == "column" else "inverse_certificate"
+          idx = next(i for i, m in enumerate(all_blocks) if m.group(1) == wanted)
+          start = all_blocks[idx].start()
+          end = all_blocks[idx+1].start()
+          fragment = s[start:end]
+          # Other declarations are not needed to kernel-check the one closed goal.
+          source = s[:first] + "\n" + fragment + "\nend OMA.TensorSevenNine\n"
+          dest = Path(os.environ["OMA_FC"]) / ("Only" + wanted + ".lean")
+          dest.write_text(source, encoding="utf-8")
+          print(f"ISOLATED {wanted}: {len(source.encode('utf-8'))} bytes; 1 kernel decision")
+          PY
+      - name: Measure one 9-row kernel decision
+        shell: bash
+        env:
+          BLOCK_KIND: ${{ matrix.block }}
+        run: |
+          set -uo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd "$OMA_FC"
+          FILE="Only${BLOCK_KIND/column/column_identity}.lean"
+          if [ "$BLOCK_KIND" = inverse ]; then FILE=Onlyinverse_certificate.lean; fi
+          echo "BEGIN $BLOCK_KIND $(date -u +%FT%TZ)"
+          /usr/bin/time -f 'ELAPSED_SEC=%e MAX_RSS_KB=%M' timeout --signal=TERM --kill-after=5s 540s lake env lean "$FILE" 2>&1 | tee "/tmp/block-$BLOCK_KIND.log"
+          RC=${PIPESTATUS[0]}
+          echo "DECISION_EXIT=$RC"
+          test "$RC" -eq 0
+          echo "KERNEL_SINGLE_BLOCK_VERIFIED_$BLOCK_KIND"
