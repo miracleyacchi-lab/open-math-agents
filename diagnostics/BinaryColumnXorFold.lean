@@ -20,6 +20,7 @@ private theorem bitZ_bne (a b : Bool) :
 private theorem testBit_xor_bitZ (x y i : ℕ) :
     bitZ ((Nat.xor x y).testBit i) =
       bitZ (x.testBit i) + bitZ (y.testBit i) := by
+  change bitZ ((x ^^^ y).testBit i) = _
   rw [Nat.testBit_xor]
   exact bitZ_bne _ _
 
