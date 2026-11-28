@@ -154,6 +154,9 @@ theorem tangent_cast {a d h base extra : ℕ}
       · simp [tangent, tangentInt, jk]
       · rcases v with jj | kk <;> simp [tangent, tangentInt, jk]
     · rcases v with jj | kk <;> simp [tangent, tangentInt, jk]
+  all_goals
+    repeat' (first | split | split_ifs)
+    simp_all
 
 #print axioms OMA.BorderLinearBridge.tangent_cast
 end OMA.BorderLinearBridge
