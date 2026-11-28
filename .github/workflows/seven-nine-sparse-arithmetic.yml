@@ -1,0 +1,18 @@
+name: seven-nine-sparse-independent-arithmetic
+on:
+  push:
+    branches: ["oma/Arxiv0805-seven-nine-optimized-inverse-20261128"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            diagnostics/TensorSevenNineSparseInverse.lean
+            diagnostics/verify_sparse_tensor_seven_nine.py
+      - run: python3 -I diagnostics/verify_sparse_tensor_seven_nine.py
