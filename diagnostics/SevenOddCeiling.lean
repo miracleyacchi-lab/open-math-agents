@@ -33,7 +33,9 @@ theorem early (t : ℕ) (ht : t ≤ 34) :
   rw [eqd]
   have hh := ceiling_from_bounds
     (n:=7*(15+2*t)*(15+2*t)) (d:=35+4*t) (q:=44+7*t)
-    hd hlo (by convert hhi using 1 <;> omega)
+    hd hlo (by
+      have hs : 44+7*t+1 = 45+7*t := by omega
+      simpa only [hs] using hhi)
   omega
 
 /-- At width 85 and beyond the dimension-count ceiling is exactly one
@@ -51,7 +53,9 @@ theorem late (t : ℕ) (ht : 35 ≤ t) :
   rw [eqd]
   have hh := ceiling_from_bounds
     (n:=7*(15+2*t)*(15+2*t)) (d:=35+4*t) (q:=43+7*t)
-    hd hlo (by convert hhi using 1 <;> omega)
+    hd hlo (by
+      have hs : 43+7*t+1 = 44+7*t := by omega
+      simpa only [hs] using hhi)
   omega
 
 /-- Exact closed form, valid for all odd square side-lengths >= 15. -/
