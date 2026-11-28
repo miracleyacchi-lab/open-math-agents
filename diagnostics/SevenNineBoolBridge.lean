@@ -1,0 +1,70 @@
+import Mathlib
+
+/-! A generic rowwise GF(2) tangent/action identity, avoiding the
+large 567-by-625 packed integer matrix and its auxiliary column words. -/
+
+namespace OMA.SevenNineBoolBridge
+
+private def bit (b : Bool) : ℤ := if b then 1 else 0
+private def fieldBit (b : Bool) : ZMod 2 := if b then 1 else 0
+
+private theorem bit_cast (b : Bool) : ((bit b : ℤ) : ZMod 2) = fieldBit b := by
+  cases b <;> rfl
+private theorem bit_and (a b : Bool) : fieldBit (a && b) = fieldBit a * fieldBit b := by
+  cases a <;> cases b <;> decide
+
+private def xWords : Array ℕ := #[0x28, 0x5, 0x48, 0x19, 0x43, 0x21, 0x4, 0x2a, 0x11, 0x8, 0x10, 0x12, 0x15, 0x2, 0x30, 0x50, 0x40, 0x44, 0x60, 0x20, 0x1c, 0x14, 0x22, 0x42, 0x1]
+private def yWords : Array ℕ := #[0xc4, 0x3, 0x80, 0x24, 0x54, 0x10, 0xa0, 0x15, 0x1a4, 0x41, 0x2, 0x100, 0x4e, 0x12, 0x20, 0x4, 0xc0, 0x113, 0x19, 0x1, 0x8, 0x34, 0x140, 0x188, 0xa8]
+private def zWords : Array ℕ := #[0x14, 0x2, 0x81, 0x100, 0x1, 0x108, 0x124, 0x8, 0x40, 0x22, 0x101, 0x30, 0x160, 0x10, 0x90, 0x80, 0x8, 0x1c, 0x2, 0x88, 0x40, 0x20, 0xc0, 0x4, 0x3]
+
+private def xB (t : Fin 25) (i : Fin 7) : Bool :=
+  ((xWords[t.val]?.getD 0).testBit i.val)
+private def yB (t : Fin 25) (j : Fin 9) : Bool :=
+  ((yWords[t.val]?.getD 0).testBit j.val)
+private def zB (t : Fin 25) (k : Fin 9) : Bool :=
+  ((zWords[t.val]?.getD 0).testBit k.val)
+
+private abbrev Rows := Fin 7 × Fin 9 × Fin 9
+private abbrev Cols := Fin 25 × (Fin 7 ⊕ (Fin 9 ⊕ Fin 9))
+private def prodFin {A B : Type} {a b : ℕ}
+    (f : A ≃ Fin a) (g : B ≃ Fin b) : A × B ≃ Fin (a*b) :=
+  (f.prodCongr g).trans finProdFinEquiv
+private def sumFin {A B : Type} {a b : ℕ}
+    (f : A ≃ Fin a) (g : B ≃ Fin b) : A ⊕ B ≃ Fin (a+b) :=
+  (Equiv.sumCongr f g).trans finSumFinEquiv
+private def colEquiv : Cols ≃ Fin 625 :=
+  prodFin (Equiv.refl _) (sumFin (Equiv.refl _)
+    (sumFin (Equiv.refl _) (Equiv.refl _)))
+
+private def tangent : Matrix Rows Cols ℤ
+  | (i,j,k),(t,.inl ii) => if ii=i then bit (yB t j) * bit (zB t k) else 0
+  | (i,j,k),(t,.inr (.inl jj)) => if jj=j then bit (xB t i) * bit (zB t k) else 0
+  | (i,j,k),(t,.inr (.inr kk)) => if kk=k then bit (xB t i) * bit (yB t j) else 0
+
+private def actionZ (mask : ℕ) (i : Fin 7) (j k : Fin 9) : ZMod 2 :=
+  ∑ t : Fin 25,
+    fieldBit (yB t j && zB t k && mask.testBit (25*t.val+i.val)) +
+    fieldBit (xB t i && zB t k && mask.testBit (25*t.val+7+j.val)) +
+    fieldBit (xB t i && yB t j && mask.testBit (25*t.val+16+k.val))
+
+private theorem colval1 (t : Fin 25) (i : Fin 7) :
+    (colEquiv (t,.inl i)).val = 25*t.val+i.val := by rfl
+private theorem colval2 (t : Fin 25) (j : Fin 9) :
+    (colEquiv (t,.inr (.inl j))).val = 25*t.val+7+j.val := by rfl
+private theorem colval3 (t : Fin 25) (k : Fin 9) :
+    (colEquiv (t,.inr (.inr k))).val = 25*t.val+16+k.val := by rfl
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem bridge (mask : ℕ) (i : Fin 7) (j k : Fin 9) :
+    (∑ c : Cols,
+      (((tangent (i,j,k) c : ℤ) : ZMod 2) *
+        fieldBit (mask.testBit (colEquiv c).val))) =
+      actionZ mask i j k := by
+  simp [tangent, actionZ, Fintype.sum_prod_type, Fintype.sum_sum_type,
+    apply_ite, Finset.sum_ite_eq', bit_cast, bit_and,
+    colval1, colval2, colval3, mul_comm, mul_left_comm, mul_assoc, add_assoc]
+
+#print axioms OMA.SevenNineBoolBridge.bridge
+
+end OMA.SevenNineBoolBridge
