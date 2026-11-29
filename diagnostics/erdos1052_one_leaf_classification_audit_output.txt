@@ -1,0 +1,50 @@
+{
+  "coprime_factorization_controls": [
+    {
+      "s": 1,
+      "a": 2,
+      "A": 1,
+      "B": 5
+    },
+    {
+      "s": 3,
+      "a": 6,
+      "A": 5,
+      "B": 13
+    },
+    {
+      "s": 5,
+      "a": 10,
+      "A": 25,
+      "B": 41
+    },
+    {
+      "s": 7,
+      "a": 14,
+      "A": 113,
+      "B": 145
+    }
+  ],
+  "one_leaf_solutions": [
+    {
+      "a": 2,
+      "e": 1,
+      "P": [
+        3
+      ],
+      "n": 60
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "P": [
+        3,
+        7,
+        13
+      ],
+      "n": 87360
+    }
+  ]
+}
+ONE_LEAF_CLASSIFICATION_ARITHMETIC_ACCEPTED
+FINITE_AUDIT_SUPPORTS_PROOF_NOT_GENERAL_H2
