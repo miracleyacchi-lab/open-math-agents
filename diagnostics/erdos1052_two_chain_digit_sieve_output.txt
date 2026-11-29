@@ -1,0 +1,46 @@
+ERDOS1052: two-tail binary and finite primality certificates
+Allowed mod5 transitions (state,u mod4)->next: {(1, 1): 1, (1, 3): 2, (2, 1): 3, (3, 3): 3}
+
+Finite prefix counts and exponential cover bounds:
+u mod4=1 bits=4 prefixes=5
+u mod4=1 bits=8 prefixes=19
+u mod4=1 bits=12 prefixes=69
+u mod4=1 bits=16 prefixes=250
+u mod4=3 bits=4 prefixes=2
+u mod4=3 bits=8 prefixes=4
+u mod4=3 bits=12 prefixes=9
+u mod4=3 bits=16 prefixes=21
+Two-factor cover decay rates: 49/50, 7/8, 25/32.
+The zero-measure conclusion does not exclude a specified rational.
+
+Disjoint integer-chain controls:
+For seeds31,151 the normalized ratio stays strictly between4 and8;
+no two terms can coincide, for arbitrary positive exponent words.
+Constantu=5 gives rational product 4492800/961
+Both integer chains are disjoint and1 mod15, but31711=19*1669.
+This does not satisfy all-primality or assert a prime counterexample.
+Aperiodic control: u_n=5 at powers of2, otherwise1.
+Its gap word cannot be eventually periodic: unbounded1-runs,
+infinitely many5s. This proves the associated delta is irrational.
+It also has composite terms; no rational-product claim is made for it.
+
+A complete finite two-prime-tail target exclusion:
+Seeds31,151; fixed finite component3; both tails u=1 mod4.
+R*=2^167/(3*5^66); U_D=12,V_D=1,k=67,m=155.
+The resulting target C2=5^67/2^155 lies strictly between1 and2.
+bits=4 digit-only pairs=1 prime/disjoint pairs=1 prefix counts=(5, 5, 2, 1)
+bits=8 digit-only pairs=4 prime/disjoint pairs=1 prefix counts=(19, 19, 4, 3)
+bits=12 digit-only pairs=4 prime/disjoint pairs=0 prefix counts=(69, 69, 5, 4)
+bits=16 digit-only pairs=3 prime/disjoint pairs=0 prefix counts=(250, 250, 8, 4)
+100001000010 000011111100 force62431=149*419 and19321=139^2.
+100001000010 000011111110 force62431=149*419 and19321=139^2.
+100001000010 000011111111 force62431=149*419 and19321=139^2.
+100001000011 000011111000 force62431=149*419 and19321=139^2.
+All admissible12-bit cylinders were exhausted with exact fractions.
+Therefore those seeds and target admit no such pair of prime tails.
+No actuale or S5 realizing these fixed k,m is asserted.
+Additional control R*=2^40/5^12:2 digit pairs at4bits,0 prime pairs.
+
+PASS: exact symbolic counts, disjointness, and finite target certificates.
+General rational-product impossibility for two infinite prime tails
+has not been proved here.

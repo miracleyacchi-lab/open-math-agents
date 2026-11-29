@@ -1,0 +1,20 @@
+LIMIT COMPONENTS: exact congruence and rational-gap audit
+mod5 transitions: {1: [(1, 1), (2, 3)], 2: [(3, 1)], 3: [(3, 3)]}
+Every infinite admissible path eventually stays at1 or3.
+Tail types: q=1mod30,u=1mod4; or q=13mod30,u=3mod4.
+mod17 type 1 recurrent SCC sizes: [1, 13]
+Mixed-exponent residue cycle: [(2, 1, 3), (3, 5, 10), (10, 1, 2)]
+mod17 type 3 recurrent SCC sizes: [1, 13]
+Mixed-exponent residue cycle: [(1, 3, 7), (7, 3, 4), (4, 7, 1)]
+These finite residue cycles do not assert infinite prime chains.
+Certified finite prime prefix: [31, 61, 1951] exponents: [1, 5]
+Certified finite prime prefix: [13, 103, 823] exponents: [3, 3]
+Certified finite prime prefix: [7, 13, 103] exponents: [1, 3]
+Locked-type periodic integer controls: 64 exact prefix-pair identities.
+Their target is 2809600/7161 ; not a source-compatible pure-power numerator target.
+At least one initial tested term is composite, so these are algebra controls.
+Structured target2^11/25: 64 exact gap identities.
+Odd exponents hold, but shared13 and composite205 exclude prime-chain use.
+Structured mod30 phase checks: 14688
+PASS: all component-tail congruence and exact-gap controls verified.
+No multiple-prime-chain irrationality theorem or complete H2 proof asserted.

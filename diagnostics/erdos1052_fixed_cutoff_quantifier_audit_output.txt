@@ -1,0 +1,54 @@
+ADAPTIVE CUTOFF AND COMPONENT GROWTH AUDIT
+All decimals are display only; acceptance uses integers/Fraction.
+
+Actual conservative cutoffs: M | log2 X_M | leaf-count certificate
+1 | 15 | N_X=17
+2 | 26 | N_X=34
+3 | 66 | N_X>=25
+4 | 232 | N_X>=25
+5 | 1103 | N_X>=25
+These finite rows do not assert 3*N_X>=M for every M.
+The quantifier statement alone gives max size>=ceil((M+1)/N_X).
+
+Analytic singleton countermodel (NOT a prime forest)
+j=0; components=1; every component size=1; exact telescoping identity accepted
+j=1; components=2; every component size=1; exact telescoping identity accepted
+j=2; components=3; every component size=1; exact telescoping identity accepted
+j=3; components=4; every component size=1; exact telescoping identity accepted
+j=4; components=5; every component size=1; exact telescoping identity accepted
+j=5; components=6; every component size=1; exact telescoping identity accepted
+j=6; components=7; every component size=1; exact telescoping identity accepted
+j=7; components=8; every component size=1; exact telescoping identity accepted
+j=8; components=9; every component size=1; exact telescoping identity accepted
+X=3; marked vertices=1; fixed-X count finite; rational tail bound accepted
+X=10; marked vertices=2; fixed-X count finite; rational tail bound accepted
+X=100; marked vertices=3; fixed-X count finite; rational tail bound accepted
+X=10000; marked vertices=4; fixed-X count finite; rational tail bound accepted
+X=1000000; marked vertices=4; fixed-X count finite; rational tail bound accepted
+Model adaptive M=1; log2X=13; singleton count=4>M
+Model adaptive M=2; log2X=22; singleton count=4>M
+Model adaptive M=3; log2X=53; singleton count=6>M
+Model adaptive M=4; log2X=183; singleton count=7>M
+Model adaptive M=5; log2X=862; singleton count=10>M
+The model has a dyadic rational limit and a stronger uniform tail,
+yet no component grows. Prime closure is deliberately not asserted.
+
+Uniform three-vertex bound: singleton-leaf limit upper bounds
+finite leaf product: 1.7066465706823721
+all-leaf upper: 1.7073577875194117 <427/250: exact
+without3 upper: 1.2805183406395586 <1281/1000: exact
+pure-leaf upper: 1.5862196427274722 <1587/1000: exact
+These exclude rho above the respective thresholds only.
+
+Finite source-root checks for the size<=2 leaf lower bound
+Accepted exact source-compatible size<=2 trees: 24
+
+Three-vertex finite controls with two large ancestors
+u=7; fixed leaf31; two ancestors=(3967, 7933)
+u=13; fixed leaf31; two ancestors=(253951, 507901)
+No infinite prime subsequence or source exponent q-primality claimed.
+
+PASS: all exact quantifier, cutoff, and bounded-component checks.
+The N-2 local-component theorem is proved in
+ERDOS1052_LIMIT_COMPONENTS_AND_MULTICHAIN_OBSTRUCTIONS_20261129.md, Section 8.
+No general fixed-e finiteness or H2 proof is asserted.
