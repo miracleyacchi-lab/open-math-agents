@@ -77,23 +77,24 @@ theorem stableStart_conditions (a : ℕ) (ha : 3 ≤ a) :
   · dsimp [stableStart]
     omega
 
-/-- Conditional uniform tail for every a: the only input at each a is
+/-- Conditional uniform tail for every a >= 4 (avoids 3-odd defectivity): the only input at each a is
 two explicit finite base/border pairs. This theorem does NOT prove
 those seed pairs exist for any unverified a. -/
 theorem all_large_squares_of_uniform_seeds
-    (hseeds : ∀ a : ℕ, 3 ≤ a →
+    (hseeds : ∀ a : ℕ, 4 ≤ a →
       let m := stableStart a
       Spans a m m (criticalSquareR a m) ∧
       Border a m 2 (criticalSquareR a m) a ∧
       Spans a (m+1) (m+1) (criticalSquareR a (m+1)) ∧
       Border a (m+1) 2 (criticalSquareR a (m+1)) a) :
-    ∀ a n : ℕ, 3 ≤ a → stableStart a ≤ n →
+    ∀ a n : ℕ, 4 ≤ a → stableStart a ≤ n →
       Spans a n n (criticalSquareR a n) := by
   intro a n ha hn
   obtain ⟨s0,b0,s1,b1⟩ := hseeds a ha
-  have hst := stableStart_conditions a ha
+  have ha3 : 3 ≤ a := by omega
+  have hst := stableStart_conditions a ha3
   exact generic_square_tail_of_adjacent_seeds a (stableStart a)
-    ha hst.1 hst.2 s0 b0 s1 b1 n hn
+    ha3 hst.1 hst.2 s0 b0 s1 b1 n hn
 
 #print axioms SixSliceTensor.generic_square_tail_of_seed
 #print axioms SixSliceTensor.generic_square_tail_of_adjacent_seeds
