@@ -24,6 +24,7 @@ jobs:
             data
             diagnostics/UniformTangentCertificate.lean
             diagnostics/IntegerMatrixModpToComplex.lean
+            diagnostics/ModpReindexSurj.lean
             reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
       - name: Pinned formal-conjectures
         id: fc
@@ -81,6 +82,8 @@ jobs:
             printf 'import OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1\n'
             sed '1{/^import Mathlib$/d;}' diagnostics/IntegerMatrixModpToComplex.lean
             printf '\n'
+            cat diagnostics/ModpReindexSurj.lean
+            printf '\n'
             cat diagnostics/UniformTangentCertificate.lean
           } > "$OMA_FC/UniformTangentCertificateAudit.lean"
           cd "$OMA_FC"
@@ -98,7 +101,8 @@ jobs:
           names=['OMA.UniformTangentCertificate.bounded_of_modular_right_inverse',
                  'OMA.UniformTangentCertificate.generic_rank_of_modular_right_inverse',
                  'OMA.UniformTangentCertificate.bounded_of_modular_surjectivity',
-                 'OMA.UniformTangentCertificate.generic_rank_of_modular_surjectivity']
+                 'OMA.UniformTangentCertificate.generic_rank_of_modular_surjectivity',
+                 'OMA.ModPrimeCertificate.complex_surjective_of_reindexed_modular_right_inverse']
           for name in names:
               match=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
               if not match:
