@@ -1,0 +1,102 @@
+name: verify-friedland-near-critical-band
+on:
+  push:
+    branches: ["research/friedland-near-critical-band-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/TangentTruncationPlateau.lean
+            diagnostics/BoundedToPrivateSpans.lean
+            diagnostics/NearCriticalBand.lean
+            diagnostics/friedland_rank_plateaus.py
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Check arithmetic partitions
+        run: |
+          python3 -I -B diagnostics/friedland_rank_plateaus.py --a 7 --b 9
+          python3 -I -B diagnostics/friedland_rank_plateaus.py --a 9 --b 12
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Check exact private Spans and original rank
+        run: |
+          set -euo pipefail
+          R1=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          P=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          test "$(git hash-object "$R1")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          test "$(git hash-object "$P")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$R1" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          {
+            printf 'import Mathlib\n'
+            cat "$P"
+            printf '\n'
+            cat diagnostics/BoundedToPrivateSpans.lean
+            printf '\n'
+            cat diagnostics/TangentTruncationPlateau.lean
+            printf '\n'
+            cat diagnostics/NearCriticalBand.lean
+          } > "$OMA_FC/TangentTruncationPlateauAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 8000 "$ELAN_HOME/bin/lake" env lean TangentTruncationPlateauAudit.lean > /tmp/plateau.log 2>&1 || {
+            tail -200 /tmp/plateau.log
+            exit 1
+          }
+          cat /tmp/plateau.log
+          if grep -q 'sorryAx\|error:' /tmp/plateau.log; then exit 1; fi
+          grep -Fq "'SixSliceTensor.generic_rank_of_third_axis_plateau' depends on axioms:" /tmp/plateau.log
+          grep -Fq "'SixSliceTensor.generic_rank_near_critical' depends on axioms:" /tmp/plateau.log
+          python3 -I -X utf8 - /tmp/plateau.log <<'PY_AUDIT'
+          import re,sys
+          log=open(sys.argv[1],encoding='utf-8').read()
+          name='SixSliceTensor.generic_rank_near_critical'
+          match=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
+          assert match,name
+          ax={x.strip() for x in match.group(1).split(',') if x.strip()}
+          assert ax<= {'propext','Classical.choice','Quot.sound'},ax
+          PY_AUDIT
+          echo NEAR_CRITICAL_INFINITE_STRIP_KERNEL_ACCEPTED
