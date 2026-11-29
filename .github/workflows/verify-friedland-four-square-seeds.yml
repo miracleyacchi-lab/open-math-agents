@@ -1,0 +1,15 @@
+name: verify-friedland-four-square-seeds
+on:
+  push:
+    branches: ["research/friedland-four-square-all-m-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-prime-field-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify six exact modular inverse identities
+        run: python3 -I -B -X utf8 diagnostics/certify_four_square_all_seeds.py
