@@ -216,3 +216,61 @@ Erdős problem:
 https://www.erdosproblems.com/1052
 Wall (1988):
 https://www.fq.math.ca/Scanned/26-4/wall.pdf
+
+## In-principle EFFECTIVE extraction of A(K) by finite rational intervals
+
+The compactness proof above can be turned into an **algorithm that
+terminates for each fixed K**, although its complexity may be
+astronomical and it has NOT been run for general K.
+
+For increasing finite cutoffs M≥3 and E≥1:
+
+1. Enumerate the finite set of odd primes q≤M, q≠5.
+   For EVERY subset `T` of those primes with |T|≤K,
+   compute the exact rational
+   `R(T)=prod_(q∈T)(1+1/q)`.
+
+2. Suppose a true set S has `S∩[1,M]=T`. At most
+   K−|T| omitted primes exceed M. Consequently
+
+   ```text
+   1 ≤ prod_(p∈S,p>M)(1+1/p)
+     ≤ (1+1/(M+1))^(K−|T|) =: U(T,M).
+   ```
+
+3. For **each** integer e=1,...,E, the possible normalized
+   H-values lie in the exact rational closed interval
+
+   ```text
+   I(T,e)=[(1+5^-e)R(T), (1+5^-e)R(T)U(T,M)].
+   ```
+
+   For **all remaining e>E**, they lie in
+
+   ```text
+   I(T,∞)=[R(T), (1+5^(-(E+1)))R(T)U(T,M)].
+   ```
+
+4. For each M,E, check with exact rational arithmetic
+   whether **every** such interval avoids the number 2.
+   If yes, its minimum rational distance from 2 is a
+   computable `δ_K>0`, yielding
+   `2^a≤2/δ_K−1` for any genuine (E) solution with |P|≤K.
+
+The earlier subsequence contradiction proves that this
+finite interval-enumeration search eventually HALTS:
+otherwise choose M,E→∞ with at least one interval
+containing 2 for each pair. Select a representative
+T and e-category for each such interval. The
+upper/lower interval widths tend uniformly to zero
+because |T|≤K, M→∞ and E→∞. Thus the corresponding
+finite products approach 2; extracting finite-coordinate
+subsequences creates one of the two impossible exact
+limit equalities proved above.
+
+No prime-factor-support congruence constraints are
+needed for this generic algorithm, which is why the
+required universe of subsets can be astronomically
+large. An effective in-principle A(K) does NOT yield
+an absolute A unless the still-unproved bound K for
+all original H2 solutions is independently established.
