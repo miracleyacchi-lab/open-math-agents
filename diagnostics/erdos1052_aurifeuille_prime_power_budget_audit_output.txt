@@ -1,0 +1,16 @@
+PRIME_POWER_AURIFEUILLEAN_AUDIT_PASS
+odd_p_m_quotient_range_cases= 992
+prime_power_cases_d_le_10000= 39
+cyclotomic_sign_range_cases= 500
+ordinary_prime_order_cases= 47
+nonprimitive_cases_all_force_source_square= [(39, 13, 3)]
+exponent_tuple_count_cases= 55986
+exception_d9_high=109: K>=1 since 109+1=2*5*11
+ordinary_overlap: gcd(Phi_12(2),Phi_156(2))=13
+five_overlap: gcd(Phi_4(2),Phi_20(2))=5
+trivial_half_d3=(1,13); pure_subforest={13,7}, F=16/13
+base_E_example: a=6,e=1,P={3,7,13}; not an H2 counterexample
+uniform_high_ratio_upper= 1321/1024 < 4/3
+selected_count=E_even+Omega-omega <= k+1; hence Omega<=k+1
+finite_enumeration_max_divisors_by_B= {2: 4, 3: 4, 4: 8, 5: 8, 6: 8, 7: 12, 8: 16, 9: 16, 10: 16, 11: 18, 12: 18}
+All range comparisons used exact integer or Fraction arithmetic.

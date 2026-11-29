@@ -1,0 +1,30 @@
+CASE II FINITE CORE AND MOVING BUDGET AUDIT
+Actual prime controls; no full E or infinite prime family asserted.
+u=7, V=0, vertices=(31, 3967, 7933), source exponent a=3966
+  exact F=8192/7933; leaf=31; root u_g=1; all-prime trial division PASS
+u=13, V=0, vertices=(31, 253951, 507901), source exponent a=253950
+  exact F=524288/507901; leaf=31; root u_g=1; all-prime trial division PASS
+u=8, V=1, vertices=(31, 39679, 79357), source exponent a=39678
+  exact F=81920/79357; leaf=31; root u_g=1; all-prime trial division PASS
+u=14, V=1, vertices=(31, 2539519, 5079037), source exponent a=2539518
+  exact F=5242880/5079037; leaf=31; root u_g=1; all-prime trial division PASS
+
+Integer-label model (NOT a prime forest for all u)
+47 variable-u identities checked; cardinality=3; V=1 at each stage.
+Fixed integer labels beyond31 eventually disappear; ancestors diverge.
+Some controls are composite, so no infinite prime-family claim is made.
+
+Moving large leaf, same finite 5-budget
+u=4, vertices=(79, 157), V=1, exact F=160/157
+u=8, vertices=(1279, 2557), V=1, exact F=2560/2557
+Finite V bounds carrier count, not carrier labels or eventual absence.
+
+Finite-stage removal of positive-budget components
+u=8, w=5, removed=(31, 39679, 79357), pure remainder=(8191, 262111, 524221)
+  common source exponent a=1733333430; product division exact
+u=14, w=7, removed=(31, 2539519, 5079037), pure remainder=(8191, 1048447, 2096893)
+  common source exponent a=443757914838; product division exact
+These finite forests share a source exponent; full E is not asserted.
+
+PASS: finite prime controls and integer-label identities verified.
+See ERDOS1052_LOCAL_DICHOTOMY_AND_CYCLOTOMIC_BUDGET_20261129.md for the exact dichotomy and finite-core exhaustion theorem.
