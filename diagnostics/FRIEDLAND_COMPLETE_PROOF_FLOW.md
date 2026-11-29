@@ -58,6 +58,45 @@ flowchart TD
    computer-assisted certificates are *formalization work*,
    not discoveries of previously unknown mathematical cases.
 
+## Rank-deficit induction: a precise, presently incomplete route
+
+Define `B=(a−1)(b−1)`, `s=a+b−2`,
+`d=B−c`, `D=c+s`, and the integer deficit
+
+```math
+k(a,b,c)=floor(((d+1)*s)/D).
+```
+
+The universal arithmetic identity (proved in
+[CRITICAL_RANK_STAIRCASE.md](./CRITICAL_RANK_STAIRCASE.md)) is
+
+```math
+r0(a,b,c)=B+1-k(a,b,c).
+```
+
+This gives an actual induction scheme on a single natural number:
+
+- **P(0): mathematically proved**. The band k=0 has exactly
+  the same critical rank as the known boundary c=B. The
+  published boundary tangent witness plus coordinate projection
+  supplies generic rank equality for *every admissible* a,b,c
+  in that band, without a numerical search. An exact Lean proof
+  candidate using the original private `boundary_witness` is in
+  [NearCriticalBand.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-near-critical-band-20261129/diagnostics/NearCriticalBand.lean).
+  The new code has not been kernel accepted yet.
+- **P(k−1)→P(k) for k≥1: OPEN**. Requires a rank-sharp
+  generic geometric specialization or certified tangent
+  construction applicable simultaneously to every a,b,c at
+  the kth deficit level. Extending the *number* of tested
+  cases cannot prove this implication. A scheme that assumes
+  new seed certificates at every a,b would still be conditional.
+
+If this open step were proved, induction on the finite
+integer k would cover the entire critical range, apart from
+the explicit (3,odd,odd) defective exclusions. This is a
+mathematically valid *proof architecture*, **not** a proof
+that the crucial induction step exists.
+
 ## Critical gap to resolve the original conjecture
 
 The project still needs a **uniform nondefectivity mechanism for the
