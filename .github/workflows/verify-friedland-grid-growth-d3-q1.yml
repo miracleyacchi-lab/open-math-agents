@@ -1,0 +1,15 @@
+name: verify-friedland-grid-growth-d3-q1
+on:
+  push:
+    branches: ["research/friedland-parametric-grid-lift-d3-q1-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact GF3 lower-base and 27x27 unchanged gadget regression
+        run: python3 -I -B -X utf8 diagnostics/certify_parametric_grid_growth_d3_q1.py
