@@ -176,3 +176,67 @@ particularly an actual unbounded-tail bound satisfying
 bounds a without also assuming e or root sizes bounded.
 
 This note contains *no claim of a solved upper bound*.
+
+## Much weaker gap target suffices for H2's upper bound
+
+The previous `1.99999` target is **stronger than necessary**:
+it would make the H2 residual branch empty after the
+small-a certificates. The official assigned H2 needs only
+a uniform upper bound on a, even if some admissible n exist.
+
+Let `E_0=5^41`. For all e≥41 and positive a, the exact
+balance forces
+
+```text
+F(P) ≥ 2*[2^a/(2^a+1)]*[E_0/(E_0+1)].
+```
+
+If one could prove a uniform support-product estimate
+`F(P) ≤ 2−δ` with
+
+```text
+δ > 2/(E_0+1)
+  = 2/45474735088646411895751953126
+  ≈ 4.3980465 × 10^-29,
+```
+
+then define `t=(1−δ/2)*(1+1/E_0)`.
+The strict inequality ensures `0<t<1`, and the
+balance yields
+
+```text
+2^a/(2^a+1) ≤ t,
+2^a ≤ t/(1−t).
+```
+
+This is an **explicit finite uniform upper bound on a**
+conditional on the **UNPROVED** global gap estimate.
+For example, the extremely weak numerical gap
+
+```text
+F(P) ≤ 2 − 10^-27
+```
+
+would already force **a≤90**. This follows from the
+exact integer-rational checks
+
+```text
+F(90,41) < 2−10^-27 < F(91,41),
+```
+
+and monotonicity in a,e. No assertion is made that
+the premise holds for actual H2 supports. This is a
+precise research target substantially weaker than the
+earlier 1.99999 bound.
+
+Important qualification: a generic bound `F(P)<2`
+or even `F(P)≤2−10^-30` is **insufficient by itself**
+to bound a, because at fixed e=41 the exact ratio
+approaches `2−2/(5^41+1)` as a→∞, which lies below
+`2−10^-30`.
+
+The missing work is not finite arithmetic but a
+**uniform, global analytic/combinatorial estimate on
+all source-compatible supports**. The exact verifier
+`diagnostics/erdos1052_quantitative_gap_reduction.py`
+checks both 1.99999 and 2−10^-27 thresholds.
