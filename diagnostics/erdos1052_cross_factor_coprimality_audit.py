@@ -9,6 +9,9 @@ from math import isqrt
 
 LIMIT = 40_000
 PAIRS = ((13, 6, 2), (313, 78, 4), (2953, 246, 164))
+# Explicit simultaneous exponent pairs surviving the displayed H2
+# exponent-only filters. They do NOT claim existence of unitary-perfect n.
+DISPLAYED_RESIDUE_SURVIVOR_PAIRS = ((6, 46, 13), (78, 44, 313), (246, 164, 2953))
 FORBIDDEN_E_DIVISORS = frozenset(
     (5, 6, 7, 8, 10, 12, 13, 14, 16, 19,
      20, 22, 26, 28, 29, 31, 32, 34, 37, 38)
@@ -58,6 +61,15 @@ def test_named_witnesses():
         assert pow(5, e_seed, q) == q-1
         print(f"EXACT_CROSS_FACTOR_WITNESS q={q} a_seed={a_seed} e_seed={e_seed}")
 
+def test_displayed_residue_survivors():
+    for a, e, q in DISPLAYED_RESIDUE_SURVIVOR_PAIRS:
+        assert 0 < a and e >= 41 and a % 4 == 2
+        assert a % 6 not in (3, 5) and a % 10 != 5 and a % 14 != 7
+        assert e % 8 != 0 and all(e % (2*d) != d for d in FORBIDDEN_E_DIVISORS)
+        assert all(e % d != 0 for d in (11071, 11497, 18013))
+        assert pow(2, a, q) == q-1 and pow(5, e, q) == q-1
+        print(f"DISPLAYED_RESIDUE_PAIR_IMPOSSIBLE a={a} e={e} common_prime={q}")
+
 def scan():
     least = least_prime_factors(LIMIT)
     out = []
@@ -82,6 +94,7 @@ def scan():
 
 if __name__ == "__main__":
     test_named_witnesses()
+    test_displayed_residue_survivors()
     results = scan()
     print(f"BOUNDED_CROSS_FACTOR_ROWS={len(results)} PRIME_LIMIT={LIMIT}")
     for q, a, e in results:
