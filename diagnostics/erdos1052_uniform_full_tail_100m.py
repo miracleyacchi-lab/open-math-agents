@@ -1,58 +1,59 @@
 #!/usr/bin/env python3
-"""Exact rational verification of the uniform TOTAL reciprocal-prime tail.
+"""Exact rational uniform FULL prime reciprocal tail bound for Erdős1052.
 
-Conditional only on the original H2-type squarefree odd-support
-balance and the upstream no-pair-bad theorem (at most one p=2 mod3).
-Uses the 100-million exact C++ exhaustive sieve counts:
-  eligible_good_or_3=110860; eligible_bad=19645;
-  real P below B can contain at most good_or_3+1=110861.
+The published balance entails a strictly decreasing odd-prime
+successor forest with unique predecessors and at most one p=2 mod3.
+Two independent exhaustive C++ sieves certify at most 110861
+supported odd primes <=B=10^8.
 
-Every successor q is smaller than p and has at most one predecessor,
-so upward paths have p_next-1 >= 2*(p-1). The graph covers P_big by:
- (i) upward paths through a cutoff boundary q<=B, and
- (ii) upward paths from a leaf l>B with l+1=2^k*5^t.
+Every large node has a downward path entering <=B, or ends in
+a large leaf l=2^k*5^t-1. Ancestor reciprocal sums are bounded
+by geometric doubling. The smooth-leaf DOUBLE series is summed
+exactly by bit-length thresholds, not truncated numerical floats.
 
-Boundary paths total <= 2*110861/B.
-Large leaves: l+1>B=10^8 implies k>=14 or t>=6;
-2/(2^k*5^t-2)<=4/(2^k*5^t). The double geometric
-sum is <= 5/8192 + 4/12500.
-
-This exact analysis controls EVERY prime p>B in P, not just
-the parents crossing the cutoff. It is NOT a proof of a
-uniform upper bound on a=v2(n); the small prime product
-for p<=B remains uncontrolled by the current theorems.
-
-Finite counts are computer-assisted and not Lean kernel certified.
+This is a computer-assisted exact mathematical necessary bound,
+not a Lean-kernel proof, not the original H2 upper bound on a.
 """
 from fractions import Fraction
 B=100_000_000
-ELIGIBLE_GOOD=110_860
-AT_MOST_ONE_BAD=1
-CAP=ELIGIBLE_GOOD+AT_MOST_ONE_BAD
-assert CAP==110_861
+CAP=110_861
+assert CAP==110860+1
 
-boundary_ancestor_bound=Fraction(2*CAP,B)
-# 2^13=8192 <=sqrt(B)=10000 <2^14, and
-# 5^5=3125 <=10000 <5^6=15625.
-assert 2**13<=10000<2**14
-assert 5**5<=10000<5**6
+# Path hits a small q<=B: by unique parent, at most CAP such paths.
+# Each first large parent r>=B+1 has ancestor r_j-1>=2^j*B.
+boundary=Fraction(2*CAP,B)
+assert boundary==Fraction(221722,100000000)
 
-# For M=2^k*5^t>B and k>=1,t>=0, either
-# k>=14 or t>=6. 2/(M-2)<=4/M for M>=4.
-leaf_bound=Fraction(5,8192)+Fraction(4,12500)
-total=boundary_ancestor_bound+leaf_bound
+# Leaf l>B: M=l+1=2^k*5^t>B, k>=1,t>=0;
+# upper reciprocal per ancestor chain <=2/(M-2)<=4/M.
+# For a fixed t with 5^t<=B, k must satisfy 2^k>B//5^t.
+# The exact sum over all such k is 2^(1-k_min).
+fifth=1
+terms=[]
+while fifth<=B:
+    k_min=max(1,(B//fifth).bit_length())
+    terms.append(Fraction(8,(2**k_min)*fifth))
+    fifth*=5
+# For all remaining t>=t0, 5^t>B and all k>=1 are allowed.
+# 4*sum_{k>=1}2^-k*sum_{t>=t0}5^-t = 5/5^t0.
+smooth_leaf_bound=sum(terms,Fraction(0))+Fraction(5,fifth)
+assert len(terms)==12 and fifth==5**12
+assert smooth_leaf_bound==Fraction(574022113,819200000000000)
 
-assert boundary_ancestor_bound==Fraction(221722,100000000)
-assert leaf_bound==Fraction(5,8192)+Fraction(1,3125)
-assert total==Fraction(10072229,3200000000)
-assert total<Fraction(1,250)
-# For 0<=s<1, exp(s)<=1/(1-s).
-product_upper=1/(1-total)
-assert product_upper==Fraction(3200000000,3189927771)
-assert product_upper<Fraction(250,249)
-print("ERDOS1052_BOUNDARY_ANCESTOR_RECIPROCAL_UPPER",boundary_ancestor_bound)
-print("ERDOS1052_LARGE_LEAF_PATH_RECIPROCAL_UPPER",leaf_bound)
-print("ERDOS1052_UNIFORM_FULL_TAIL_RECIPROCAL_UPPER",total)
-print("ERDOS1052_UNIFORM_FULL_TAIL_PRODUCT_UPPER",product_upper)
+sharp=boundary+smooth_leaf_bound
+old_rough=boundary+Fraction(5,8192)+Fraction(4,12500)
+assert old_rough==Fraction(10072229,3200000000)
+assert sharp==Fraction(1816920646113,819200000000000)
+assert sharp<old_rough and sharp<Fraction(1,450)
+# For 0<=s<1, exp(s) <= 1/(1-s).
+tail_product_upper=1/(1-sharp)
+assert tail_product_upper==Fraction(819200000000000,817383079353887)
+assert tail_product_upper<Fraction(450,449)
+
+print("BOUNDARY_ANCESTOR_RECIPROCAL_UPPER",boundary)
+print("EXACT_SMOOTH_LEAF_DOUBLE_SERIES_UPPER",smooth_leaf_bound)
+print("ERDOS1052_SHARP_UNIFORM_FULL_TAIL_RECIPROCAL_UPPER",sharp)
+print("UNIFORM_TOTAL_PRIME_RECIPROCAL_TAIL_LESS_THAN_ONE_OVER_450")
+print("ERDOS1052_SHARP_FULL_TAIL_PRODUCT_UPPER",tail_product_upper)
 print("ERDOS1052_FULL_TAIL_EXACT_RATIONAL_CERTIFICATE_ACCEPTED")
 print("H2_GLOBAL_A_UPPER_BOUND_NOT_PROVED")
