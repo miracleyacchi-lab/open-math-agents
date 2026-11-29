@@ -1,0 +1,178 @@
+# Erdős 1052 H2 — what is missing for a genuine uniform upper bound
+
+**Research status (2026-11-29): no unconditional upper bound on
+a=v₂(n) has been proved.** This note gives two *exact, testable*
+quantitative sufficient conditions and an explicit counterexample
+to a weaker proposed root-order-only argument. It is not
+an official solution submission.
+
+## The original balance and H2 scope
+
+For a hypothetical unitary-perfect integer
+`n=2^a 5^e∏_{p∈P}p` with only 5 a repeated odd prime,
+
+```text
+(2^a+1)(5^e+1)∏(p+1) = 2^(a+1)5^e∏p.     (E)
+```
+
+The official residual H2 requires e≥41, 8∤e and several
+other congruences; its missing conclusion is
+`∃A ∀admissible n, a≤A`.
+
+A rearrangement of (E) gives the exact support product
+
+```text
+F(P) = ∏_{p∈P}(1+1/p)
+     = [2^(a+1)/(2^a+1)] [5^e/(5^e+1)].
+```
+
+It increases in both a and e.
+
+## A concrete sufficient product-gap theorem
+
+By exact rational arithmetic,
+
+```text
+F(a=17,e=41) < 199999/100000 = 1.99999
+                            < F(a=18,e=41).
+```
+
+Therefore, **if one could prove the UNIFORM estimate**
+`F(P) ≤ 199999/100000` for **every actual H2 support**,
+the exact balance would force `a≤17`.
+
+But the existing finite arithmetic certificates
+(`diagnostics/erdos1052_exact_finite_a_2_to_78.py`,
+`diagnostics/erdos1052_a22_product_bound.py`)
+exclude ALL even a=2,4,...,16 when e≥41, 8∤e.
+
+For odd a≤17, the H2 congruences leave only a=1,7,13:
+- a=1: the source `2+1=3` forces 3∈P, whose successor 4
+  already consumes two powers of 2, exceeding a=1.
+- a=7: `2^7+1=3·43`, `11|43+1`, `3|11+1`;
+  prime 3 is duplicated between a source and a successor.
+- a=13: `2^13+1=3·2731`, `683|2731+1`,
+  `9|683+1`, contradicting squarefree 3 support.
+
+Thus, **a global upper bound of 1.99999 on the support
+product, if proved, would actually rule out the entire
+residual H2 class.** No such global upper bound is known.
+
+## Two more explicit sufficient lemmas
+
+Fix the finite cutoff B=100000 and split the support:
+
+```text
+P_small = {p∈P | p≤B}, P_tail={p∈P | p>B}.
+```
+
+The following **UNPROVED** pair would be sufficient:
+
+(A) `∏_{p∈P_small}(1+1/p) ≤ 1991/1000`
+for every actual H2 support.
+
+(B) `∑_{p∈P_tail}1/p ≤ 1/250`
+for every actual H2 support.
+
+Indeed `log(1+x)≤x`, so the tail factor satisfies
+
+```text
+∏_{p∈P_tail}(1+1/p)
+   ≤ exp(∑1/p) ≤ exp(1/250)
+   ≤ 1/(1−1/250)=250/249.
+```
+
+Hence `F(P) ≤ (1991/1000)(250/249)
+=1991/996 < 199999/100000`. Combined with
+the previous paragraph, this would solve the H2 case.
+
+**Neither (A) nor (B) has been proven.** In particular,
+a finite mixed-integer solver reporting a value near
+1.990115 among q≤100000 is neither an exact proof of (A)
+nor a control on the unbounded tail (B).
+The global tail bound (B) is arguably the central analytic
+barrier; any use of a divergent series over all primes
+would be invalid.
+
+Reproducible exact rational threshold checks:
+`diagnostics/erdos1052_quantitative_gap_reduction.py`.
+
+## A stronger *exact* local countermodel: 40 primes
+
+An earlier 34-prime forest already disproved the idea
+that local successor closure and no-collision alone imply
+a product <2. The stronger **40-prime** forest in
+`diagnostics/erdos1052_40prime_root_order_countermodel.py`
+also satisfies for **each root q separately** either
+
+```text
+v₂(ord_q(2))=2
+  OR
+v₂(ord_q(5))=1 with 3∤(ord_q(5)/2).
+```
+
+That is, every root has an individually plausible
+odd-e H2 source profile and every possible 5-source
+also passes the basic 3∤e test.
+
+All 40 integers are exactly prime; all successor
+factors are independently fully factored with no
+q≠2,5 square or repeated successor; every p≠3
+is 1 mod3. Nevertheless,
+
+```text
+F(P) =
+2361183241434822606848000000000000000000000000000
+/1180099510157067414095288865830460908382172055793
+> 2.
+```
+
+**This is not a unitary-perfect solution or an actual H2
+support.** Two roots individually force globally
+forbidden source-exponent classes:
+
+- Root 313 has multiplicative orders
+  `ord_313(2)=156`, `ord_313(5)=8`.
+  For odd e it cannot be a 5-source, so it would
+  require `a=78*(odd)`, which the previously owner-
+  kernel-accepted `no_odd_two_multiple_78` excludes.
+- Root 12703 has `ord_12703(2)=2117` (odd),
+  `ord_12703(5)=4234=2*2117`. It cannot be a
+  2-source and would force `2117=29*73|e`.
+  Since e is odd, the **original H2 29-mod-58
+  condition** prohibits 29|e.
+
+This exact countermodel distinguishes the crucial
+difference between *individual order profiles*
+and *simultaneous compatibility with all H2 exponent
+exclusions*. No numerical optimization result is
+needed to verify its >2 product.
+
+## A warning on the finite-root strategy
+
+A previously derived conditional reduction says:
+if every H2 source root belonged to one FIXED finite
+prime set R, then the full support lies in the
+finite descending successor closure C(R), giving
+`a≤Σ_{p∈C(R)}v₂(p+1)`.
+
+That remains mathematically correct but the
+unproved root hypothesis is strong: it would also
+bound e, since `5^e+1` has just one factor 2 and
+every odd prime divisor would belong to C(R) and
+occur with exponent one. Thus
+
+```text
+5^e+1 ≤ 2·∏_{p∈C(R)}p.
+```
+
+Proving a fixed finite root set therefore goes
+beyond H2's requirement to bound just a, and may
+be unnecessarily difficult.
+
+**Current priority:** a uniform support-product gap,
+particularly an actual unbounded-tail bound satisfying
+(B), or another structural argument that directly
+bounds a without also assuming e or root sizes bounded.
+
+This note contains *no claim of a solved upper bound*.
