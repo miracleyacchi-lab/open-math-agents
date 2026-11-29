@@ -71,7 +71,7 @@ theorem odd_prime_successor_lt
   have hkPositive : 0 < k := by
     by_contra h
     have hkZero : k=0 := by omega
-    simp [hkZero] at hk
+    rw [hkZero] at hk
     omega
   have hk2 : 2 ≤ k := by omega
   have hmul : q*2 ≤ q*k := Nat.mul_le_mul_left q hk2
