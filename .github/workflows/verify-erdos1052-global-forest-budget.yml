@@ -1,0 +1,30 @@
+name: Erdos1052 H2 global forest budget exact audit (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-h2-global-forest-budget-audit-20261129
+  pull_request:
+    paths:
+      - diagnostics/erdos1052_global_budget_audit.py
+      - diagnostics/ERDOS1052_GLOBAL_BUDGET_AND_LEAN_EXCLUSIONS_20261129.md
+      - .github/workflows/verify-erdos1052-global-forest-budget.yml
+  workflow_dispatch:
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Lean exponent witnesses and Lucas Pratt prime countermodel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_global_budget_audit.py | tee result.txt
+          grep -Fq ORIGINAL_H2_FIVE_SUCCESSOR_VALUATION_GE42_ACCEPTED result.txt
+          grep -Fq BUDGET_ALONE_DOES_NOT_FORCE_ABUNDANCY_TO_TWO_ACCEPTED result.txt
+          grep -Fq EXACT_BOTH_VALUATION_BUDGETS_WITH_MISSING_SOURCE_13_ACCEPTED result.txt
+          grep -Fq H2_GLOBAL_BUDGET_AUDIT_ALL_ACCEPTED result.txt
+      - name: Limit scientific claim
+        run: |
+          echo "A numerical audit is not a Lean-kernel proof of the original H2."
+          echo "Original H2 uniform dyadic bound remains open."
