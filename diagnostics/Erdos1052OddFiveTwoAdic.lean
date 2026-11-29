@@ -23,7 +23,7 @@ namespace OddFiveTwoAdic
 
 private theorem three_dvd_five_plus_one_of_odd {e : ℕ} (he : Odd e) :
     3 ∣ 1 + 5^e := by
-  have h := he.nat_add_dvd_pow_add_pow (1:ℕ) 5
+  have h := Odd.nat_add_dvd_pow_add_pow 1 5 he
   have h3 : 3 ∣ 1+5 := by decide
   exact h3.trans (by simpa only [one_pow] using h)
 
@@ -35,7 +35,7 @@ private theorem no_odd_two_exponent_of_odd_five_exponent
     (he : Odd e) : ¬ Odd a := by
   intro ha
   have h3a : 3 ∣ 1+2^a := by
-    have h := ha.nat_add_dvd_pow_add_pow (1:ℕ) 2
+    have h := Odd.nat_add_dvd_pow_add_pow 1 2 ha
     have h3 : 3 ∣ 1+2 := by decide
     exact h3.trans (by simpa only [one_pow] using h)
   have h3a' : 3 ∣ 2^a+1 := by simpa only [Nat.add_comm] using h3a
@@ -116,7 +116,7 @@ theorem exclude_two_exponent_odd_multiple
   intro heq
   have hlift : 2^d+1 ∣ 2^(d*t)+1 := by
     simpa only [one_pow, pow_mul] using
-      ht.nat_add_dvd_pow_add_pow (2^d) 1
+      Odd.nat_add_dvd_pow_add_pow (2^d) 1 ht
   have hdiv : q ∣ 2^a+1 := by
     rw [heq]
     exact hqd.trans hlift
