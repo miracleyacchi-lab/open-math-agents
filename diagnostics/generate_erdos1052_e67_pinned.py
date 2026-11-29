@@ -117,6 +117,13 @@ lines.extend([
   ""
 ])
 old=old_path.read_text(encoding="utf-8")
+# The auditor uses the *public fully qualified* declaration name.
+# A Lean 'private theorem' receives a compiler-generated internal name
+# and would pass kernel compilation yet fail this exact name audit.
+prime_7717_decl="theorem prime_7717 : Nat.Prime 7717 := by"
+if prime_7717_decl not in old:
+    raise SystemExit(
+        "prime_7717 must remain a public theorem for pinned #print axioms audit")
 old_import="import Mathlib.Tactic.Primality"
 assert old_import in old
 old=old.replace(old_import,"import Mathlib.NumberTheory.LucasPrimality")
