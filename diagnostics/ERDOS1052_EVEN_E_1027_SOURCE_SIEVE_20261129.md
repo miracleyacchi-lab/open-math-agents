@@ -150,3 +150,32 @@ Main research draft:
 https://github.com/miracleyacchi-lab/open-math-agents/pull/31
 Original problem:
 https://www.erdosproblems.com/1052
+
+## Verified owner-machine pinned kernel acceptance — 2026-11-29
+
+The owner supplied the actual Git Bash result from the exact branch-pinned
+arithmetic-and-Lean bundle:
+
+```text
+EXIT_CODE=0
+EVEN_E_H2_SOURCE_CLASS_AND_NEW_COLLISION_FAMILIES_ACCEPTED
+TWO_EVEN_E_SOURCE_AWARE_LOCAL_LP_COUNTERMODELS_ACCEPTED
+EXACT_SOURCE_PRIME_1027_RESIDUE_ARITHMETIC_ACCEPTED
+ERDOS1052_EVEN_E_1027_SOURCE_SIEVE_SIXTEEN_LEMMAS_LEAN_KERNEL_ACCEPTED
+ERDOS1052_EVEN_E_1027_SOURCE_CERTIFICATES_AND_SIXTEEN_LEMMAS_ACCEPTED
+```
+
+The checker compiles the exact pinned upstream parent and audits all 16
+named auxiliary declarations against standard Lean axioms, with no
+`sorryAx`. The first 12 were previously owner-accepted; the 4 added
+in this branch are **now owner-machine kernel accepted**, increasing
+the documented five-only-repeated-prime H2 supplementary groups to
+**57** (14+5+9+3+3+7+9+3+4, excluding separately tracked e67/e94).
+
+This is a formal proof of further *necessary congruence/prime-source
+restrictions*, NOT the original unbounded H2 theorem. The 63 finite
+witnesses do not show that the complement of excluded exponents is
+finite. A global bound on `a=v₂(n)` remains OPEN. Future priority
+should be structural abundance/source-exhaustion/budget theorems
+that hold for every sufficiently large a, not counting excluded
+congruence classes.
