@@ -1,0 +1,15 @@
+name: verify-friedland-grid-growth-d4
+on:
+  push:
+    branches: ["research/friedland-parametric-grid-lift-d4-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check 128x128 GF3 growth gadget and t=0..3 full right inverses
+        run: python3 -I -B -X utf8 diagnostics/certify_parametric_grid_growth_d4.py
