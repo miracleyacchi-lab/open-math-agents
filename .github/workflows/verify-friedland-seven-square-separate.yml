@@ -28,6 +28,7 @@ jobs:
             diagnostics/SevenSquareCrossStandalone.lean
             diagnostics/SevenSquareFamilyClosure.lean
             diagnostics/SevenSquareSeedLink.lean
+            diagnostics/BoundedToPrivateSpans.lean
       - name: Pin the original upstream parent
         shell: bash
         run: |
@@ -96,6 +97,8 @@ jobs:
             printf 'import Mathlib\n'
             sed '/^import /d' /tmp/real-parent/R1.H2.R2.lean
             printf '\n'
+            cat diagnostics/BoundedToPrivateSpans.lean
+            printf '\n'
             sed '/^import /d' /tmp/real-parent/R1.H2.R2.H1.R1.lean
             printf '\n'
             sed '/^import /d' diagnostics/SevenSquareCrossStandalone.lean
@@ -117,5 +120,6 @@ jobs:
           if grep -q 'sorryAx\|error:' /tmp/reduction.log; then exit 1; fi
           grep -Fq "'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.main' depends on axioms:" /tmp/reduction.log
           grep -Fq "'OMA.SevenSquareSeedLink.remaining_square_target_of_seeds' depends on axioms:" /tmp/reduction.log
+          grep -Fq "'SixSliceTensor.spans_of_bounded_witness' depends on axioms:" /tmp/reduction.log
           if grep -q "sorryAx" /tmp/reduction.log; then exit 1; fi
           echo "EXACT_SEVEN_SQUARE_SPLIT_AND_SEED_LINK_KERNEL_ACCEPTED"
