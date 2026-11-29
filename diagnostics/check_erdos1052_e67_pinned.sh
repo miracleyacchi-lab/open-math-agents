@@ -32,7 +32,7 @@ python3 -I -X utf8 "$ROOT/.oma/erdos1052-e67-generator.py" \
  "$ROOT/.oma/erdos1052-e67-original.lean" "$SCRATCH"
 
 echo COMPILING_OLD_PIN_LUCAS_CERTIFICATE
-if ! (cd "$FC" && lake env lean "$SCRATCH") > "$LOG" 2>&1; then
+if ! (cd "$FC" && timeout 1200 lake env lean "$SCRATCH") > "$LOG" 2>&1; then
   echo E67_OLD_PIN_LEAN_ERRORS >&2
   grep -n -B 2 -A 5 "error:" "$LOG" | head -n 120 >&2 || true
   tail -n 45 "$LOG" >&2
