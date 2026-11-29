@@ -1,4 +1,4 @@
-# Isolated audit for cross-factor coprimality in the original H2 branch.
+# Isolated audit for source-successor collision lemmas in the original H2 branch.
 # Does not claim to solve the assigned uniform dyadic-exponent bound.
 name: verify-erdos1052-source-successor
 on:
