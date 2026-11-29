@@ -118,3 +118,28 @@ problem, including possible prime parents beyond
 a finite cutoff, is still required to derive a
 uniform H2 upper bound. No official solved-claim
 PR is warranted.
+
+## Owner-machine independent verification accepted (2026-11-29)
+
+The user executed the exact branch-pinned bundle on their Windows Git
+Bash checkout, with this reported output:
+
+```text
+EXIT_CODE=0
+ERDOS1052_THREE_MUST_DIVIDE_SOLE_REPEATED_FIVE_UNITARY_PERFECT_CERTIFICATE_ACCEPTED
+EVEN_EVEN_THREE_PREDECESSOR_ARITHMETIC_CONTROLS_ACCEPTED
+ERDOS1052_THREE_SUPPORT_RIGIDITY_SEVEN_LEMMAS_LEAN_KERNEL_ACCEPTED
+ALL_THREE_FORCED_AUXILIARY_VALIDATION_STEPS_ACCEPTED
+```
+
+Thus the cutoff128 integer certificate and both-even arithmetic
+controls were independently executed, AND the **seven named
+auxiliary Lean theorems were accepted by the pinned Lean kernel**
+with the checker verifying their named `#print axioms` reports.
+
+**Scope distinction remains:** this does not yet amount to a Lean
+formalization of the ENTIRE general cutoff-128 theorem that
+3 must divide n. It does not imply H2, which requires an
+absolute upper bound on a=v₂(n). Earlier statements describing
+the seven auxiliary theorems as awaiting kernel validation
+are superseded by this user-supplied run.
