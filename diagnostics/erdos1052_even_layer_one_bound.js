@@ -12,18 +12,18 @@ function audit(){
   leaves.sort((a,b)=>a-b);
   const inc=add(Q(5,2n**BigInt(U-1)),Q(1,5n**BigInt(V-1))),tail=Q(inc[1],inc[1]-inc[0]);
   let nodes=0;
-  function bound(root){
+  function bound(roots){
     const memo=new Map();
     function path(q,d){
       const key=q+":"+d;if(memo.has(key))return memo.get(key);
       let z;
-      if((q+1)%root===0)z=Q(1); // q cannot occur at all
-      else if(q===root)z=f(q); // root already supplied by a source, no predecessor
+      if(roots.some(r=>(q+1)%r===0))z=Q(1); // q cannot occur at all
+      else if(roots.includes(q))z=f(q); // root already supplied by a source, no predecessor
       else if(d===0||q>C)z=B(q);
       else{
         let best=B(K*q-1);
         for(let k=2;k<K;k+=6){const p=k*q-1;
-          if((p+1)%root===0||k%q===0)continue;
+          if(roots.some(r=>(p+1)%r===0)||k%q===0)continue;
           if(ordinary(k).some(([r,j])=>r<=q||r%3!==1||j!==1))continue;
           if(prime(p))best=max(best,path(p,d-1));
         }z=mul(f(q),best);
@@ -34,7 +34,7 @@ function audit(){
     for(const q of leaves)z=mul(z,path(q,D));
     nodes+=memo.size;return z;
   }
-  const z=bound(13),z313=bound(313);
+  const z=bound([13]),z313=bound([313]);
   const z221=mul(z,B(221));
   if(!lt(z,Q(2))||!lt(z221,Q(2)))throw Error("global threshold failed");
   const bad=[];
@@ -46,6 +46,8 @@ function audit(){
     bad.push({p,odd_m:m,successor_factors:ordinary(p+1)});
   }
   if(bad.map(x=>x.p).join(",")!=="11,23,29,41,47,59,83,113,149,167,191")throw Error("bad list");
-  return {parameters:{U,V,K,D,C},leaves,tail_increment:inc.map(String),root13_upper_truncated:dec(z),root13_upper_exact:z.map(String),root13_bad_ge_221_upper_truncated:dec(z221),root13_bad_ge_221_upper_exact:z221.map(String),root313_upper_truncated:dec(z313),root313_below_two:lt(z313,Q(2)),bad,prime_tests:pc.size,path_nodes:nodes,all_assertions_passed:true};
+  const refined=bad.map(({p,successor_factors})=>{const roots=[13,...successor_factors.filter(([r])=>r!==3).map(([r])=>r)];const k=p===149?10:4;if(p===149&&prime(4*p-1))throw Error('unexpected prime');const v=mul(mul(bound(roots),f(p)),B(k*p-1));return {p,roots,min_multiplier:k,upper_truncated:dec(v),upper_exact:v.map(String),excluded:lt(v,Q(2))};});
+  const remaining=refined.filter(x=>!x.excluded).map(x=>x.p);if(remaining.join(',')!=='11,23,29,47,59')throw Error('refined list');
+  return {refined,remaining,parameters:{U,V,K,D,C},leaves,tail_increment:inc.map(String),root13_upper_truncated:dec(z),root13_upper_exact:z.map(String),root13_bad_ge_221_upper_truncated:dec(z221),root13_bad_ge_221_upper_exact:z221.map(String),root313_upper_truncated:dec(z313),root313_below_two:lt(z313,Q(2)),bad,prime_tests:pc.size,path_nodes:nodes,all_assertions_passed:true};
 }
 console.log(JSON.stringify(audit(),null,2));
