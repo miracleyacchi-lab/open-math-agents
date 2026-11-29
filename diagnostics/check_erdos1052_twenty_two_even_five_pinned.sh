@@ -107,6 +107,7 @@ ns='OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.TwentyTwoEvenFive.'
 names=[
     'no_shared_successor',
     'no_twenty_two_with_five_exponent_twice_odd',
+    'unitary_perfect_no_twenty_two_with_five_twice_odd',
 ]
 for name in names:
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
@@ -115,5 +116,5 @@ for name in names:
     axioms={x.strip() for x in match.group(1).split(',') if x.strip()}
     if axioms-{'propext','Classical.choice','Quot.sound'}:
         raise SystemExit("Unexpected axiom in "+name+": "+repr(axioms))
-print('ERDOS1052_TWENTYTWO_E2_TWO_LEMMAS_LEAN_KERNEL_ACCEPTED')
+print('ERDOS1052_TWENTYTWO_E2_THREE_LEMMAS_LEAN_KERNEL_ACCEPTED')
 PY_AUDIT
