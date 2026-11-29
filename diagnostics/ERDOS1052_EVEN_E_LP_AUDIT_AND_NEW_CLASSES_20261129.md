@@ -176,3 +176,73 @@ allowing external predecessors above cutoff.
 
 We have NOT changed the original H2
 statement or submitted any "solved" claim.
+
+## Exact integral feasible countermodels to the CORRECTED local LP
+
+We do not need to trust an LP solver to demonstrate that the
+suggested local relaxation cannot produce the required
+universal support-product bound. A second independently
+trial-divided Python certificate stores TWO **binary feasible**
+finite prime sets, each p≤1,000,000, with all p+1
+odd-prime descendants present, no repeated q≠2,5,
+and the appropriate forced source prime included.
+
+### Even e≡4 mod8, odd a (66 primes)
+
+- 3 and 313 both belong to the forest, as the
+  2-source and 5-source prime factors respectively.
+- Neither 3 nor 313 has any selected prime parent,
+  so no successor reuses those already consumed sources.
+- Every other p is 1 mod3, exactly as the accepted
+  odd-a 3-source theorem requires.
+- ALL odd successor prime factors occur to exponent
+  exactly one and have a unique parent.
+- Yet the exact support product is
+
+```text
+7662477704329444291791735135751545918093695610918010880000000000000000000000000000000000000000000000000000000000000000
+/3826302658929744754638461529999513427159716604299903463887056142660527880448550967423162190105323914851414107992734173
+≈ 2.002580137367575  > 2.
+```
+
+### Even e≡2 mod4, even a (70 primes)
+
+- The **mandatory 13** is selected and has NO parent;
+  its full descendant 13→7 is included.
+- 3 is included and has exactly one supported predecessor
+  b=11, which is the **only** p≡2 mod3. This respects the
+  published `no_pair_bad` restriction and the new
+  forced-three theorem for the even-even branch.
+- ALL other odd successors have unique parents and
+  every prime's entire descendant closure is selected.
+- Still the EXACT product is
+
+```text
+12554203470773361527671578846415332832204710888928069025792000000000000000000000000000000000000000000000000000000000000000
+/5667525739245270363987006421365470416787444735381991847353328139973268494813101101853872341487786304239097296721478478693
+≈ 2.215111858044278 > 2.
+```
+
+These **are not unitary-perfect numbers**. In fact
+the true unitary-perfect normalized support abundance
+under positive exponents must be below 2; these local
+mock forests exceed it. Their source roots have NOT been
+shown globally compatible with one common exponent pair,
+and full source exhaustion and the two valuation budgets
+have NOT been imposed.
+
+The exact verifier
+`diagnostics/erdos1052_corrected_even_e_lp_countermodels.py`
+uses only deterministic trial division and exact
+`fractions.Fraction` products, and checks the FULL
+binary graph constraints directly without any LP package.
+It proves that **even correctly enforcing the 13/313
+source occupancy and the right parity-dependent
+mod-3 support restriction cannot by itself prove
+a finite support-product upper bound below 2**.
+
+This defeats the proposed idea that adding one
+missing "13 budget=0" constraint to the pasted
+LP immediately yields a complete H2 proof. New global
+source-root exponent compatibility, all source factors,
+and exact dyadic/five valuation budgets are still essential.
