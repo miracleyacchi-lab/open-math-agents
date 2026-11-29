@@ -1,0 +1,25 @@
+EXACT MULTICHAIN AND BRANCHING AUDIT
+finite core: vertices=[19, 31, 79, 151, 631, 8191]
+roots=[31, 151, 631, 8191], leaves=[19, 31, 79, 8191], U=30, V=2
+F(core)=26843545600/24193846801 = 1.1095195328297474
+automatic disjointness: 6 tail pairs, 7 tail/core noncollision intervals
+four-tail certificate:
+  Rstar = 2^125/5^39 = 42535295865117307932921825928971026432/1818989403545856475830078125
+  target = 5^41/2^95 = 45474735088646411895751953125/39614081257132168796771975168 = 1.1479437019748902
+  raw upper = 67108864/58046625 = 1.1561199983633845
+  delta31 <= 17/32
+  corrected upper = 4294967296/3773030625 = 1.1383335368501017
+  exact positive target gap = 1436384692755770147349122828305347397/149465141764398172542890063450603520000
+general-c exact product-gap checks: 124
+mod-30 odd residue checks: 2800
+exact initial E=1473055096913509821644843535140301693, small-prime lower bounds={30: 3, 210: 33, 2310: 1293}
+leaf-exponent sum identities checked for L=1..100
+sharp branching example:
+  vertices=[7, 31, 127, 55117], L=3, I=1, U=16, V=0
+  F=65536/55117 = 1.1890342362610447
+  ord_55117(2)=6124=4*1531; 2^(2*1531)=-1 mod 55117
+  branching excess=2
+pure no-3 forest caps: 16/11, refined 1024/705
+Case-II finite-core valuation bound mu+U_h>=h+1: 1015 exact controls
+small-leaf thresholds: rho'>12/11 forces 7; rho'>48/47 forces 7 or 31
+ALL EXACT FINITE CHECKS PASSED
