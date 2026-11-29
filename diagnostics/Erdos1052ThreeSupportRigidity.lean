@@ -130,6 +130,72 @@ theorem bad_mod_three_support_unique
     (fun x hx => (hP x hx).1)
     E hp hr (Ne.symm hne) hp3 hr3
 
+
+/-- Two DISTINCT prime divisors of 2^a+1 congruent to 2 mod 3
+are incompatible with the exact squarefree odd-support balance,
+regardless of the parity of the five-exponent e. -/
+theorem no_two_bad_prime_roots_in_two_source
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (p q : ℕ)
+    (hp : p.Prime) (hq : q.Prime)
+    (hp2 : p ≠ 2) (hp5 : p ≠ 5)
+    (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hne : p ≠ q) (hp3 : p%3=2) (hq3 : q%3=2)
+    (hpd : p ∣ 2^a+1) (hqd : q ∣ 2^a+1) : False := by
+  have hE :
+      (2^a+1)*((1+5^e)*(∏ x ∈ P, (x+1))) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc] using E
+  have hpP : p ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1) (G:=(1+5^e)*(∏ x ∈ P, (x+1))) (P:=P)
+      (fun x hx => (hP x hx).1)
+      hp hp2 hp5 hE hpd).1
+  have hqP : q ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1) (G:=(1+5^e)*(∏ x ∈ P, (x+1))) (P:=P)
+      (fun x hx => (hP x hx).1)
+      hq hq2 hq5 hE hqd).1
+  exact FiveSupport.no_pair_bad
+    (fun x hx => (hP x hx).1)
+    E hpP hqP (Ne.symm hne) hp3 hq3
+
+/-- 2^14+1=5*29*113, with BOTH 29 and 113 prime and
+2 mod 3. Therefore the dyadic exponent a cannot be 14
+times an odd number, even when the five-exponent e is EVEN.
+This extends earlier odd-e-only exclusions. -/
+theorem no_odd_multiple_of_fourteen_for_any_five_parity
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (t : ℕ) (ht : Odd t) : a ≠ 14*t := by
+  intro ha
+  have hlift : 2^14+1 ∣ 2^(14*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^14) 1
+  have h29 : 29 ∣ 2^a+1 := by
+    rw [ha]
+    have hd : 29 ∣ 2^14+1 := by decide
+    exact hd.trans hlift
+  have h113 : 113 ∣ 2^a+1 := by
+    rw [ha]
+    have hd : 113 ∣ 2^14+1 := by decide
+    exact hd.trans hlift
+  exact no_two_bad_prime_roots_in_two_source hP E
+    29 113
+    (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    h29 h113
+
+#print axioms no_two_bad_prime_roots_in_two_source
+#print axioms no_odd_multiple_of_fourteen_for_any_five_parity
+
 #print axioms bad_mod_three_forces_three
 #print axioms no_three_support_implies_all_one_mod_three
 #print axioms no_three_support_excludes_a_four
