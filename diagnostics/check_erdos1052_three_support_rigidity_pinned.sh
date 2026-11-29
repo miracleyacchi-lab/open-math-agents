@@ -110,6 +110,8 @@ names=[
     'no_three_support_excludes_a_four',
     'three_has_bad_predecessor_if_not_source',
     'bad_mod_three_support_unique',
+    'no_two_bad_prime_roots_in_two_source',
+    'no_odd_multiple_of_fourteen_for_any_five_parity',
 ]
 for name in names:
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
@@ -118,5 +120,5 @@ for name in names:
     axioms={x.strip() for x in match.group(1).split(',') if x.strip()}
     if axioms-{'propext','Classical.choice','Quot.sound'}:
         raise SystemExit("Unexpected axiom in "+name+": "+repr(axioms))
-print('ERDOS1052_THREE_SUPPORT_RIGIDITY_FIVE_LEMMAS_LEAN_KERNEL_ACCEPTED')
+print('ERDOS1052_THREE_SUPPORT_RIGIDITY_SEVEN_LEMMAS_LEAN_KERNEL_ACCEPTED')
 PY_AUDIT
