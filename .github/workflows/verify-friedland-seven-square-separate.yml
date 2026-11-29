@@ -1,0 +1,110 @@
+# Exact seven-slice vs other square-family reduction, checked against the
+# currently published upstream reduction source, not a hand-retyped target.
+name: verify-friedland-seven-square-separate
+on:
+  push:
+    branches: ["research/friedland-seven-square-separate-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-friedland-seven-square-separate
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      UPSTREAM_SHA: 471db302d7301ebc7c2b966c592e0cc33ed83a41
+      STEM: Arxiv.0805.3777.isGenericRank_of_le_critical
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean
+      - name: Pin the original upstream parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q /tmp/upstream-oma
+          git -C /tmp/upstream-oma remote add origin https://github.com/lefttosolve2/open-math-agents
+          git -C /tmp/upstream-oma fetch -q --depth=1 origin "$UPSTREAM_SHA"
+          mkdir -p /tmp/real-parent
+          for SUFFIX in R1 R1.H2.R2 R1.H2.R2.H1.R1; do
+            P="reductions/$STEM.$SUFFIX.lean"
+            git -C /tmp/upstream-oma show "$UPSTREAM_SHA:$P" > "/tmp/real-parent/$SUFFIX.lean"
+          done
+          test "$(git hash-object /tmp/real-parent/R1.lean)" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          test "$(git hash-object /tmp/real-parent/R1.H2.R2.lean)" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object /tmp/real-parent/R1.H2.R2.H1.R1.lean)" = bc73a94c5ea4f7cc354ad490763be63b21276e26
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Verify same published target using Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp /tmp/real-parent/R1.lean "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          {
+            printf 'import Mathlib\n'
+            sed '/^import /d' /tmp/real-parent/R1.H2.R2.lean
+            printf '\n'
+            sed '/^import /d' /tmp/real-parent/R1.H2.R2.H1.R1.lean
+            printf '\n'
+            sed '/^import /d' "reductions/$STEM.R1.H2.R2.H1.R1.H2.R1.lean"
+          } > "$OMA_FC/SevenSquareSplitOfficialAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 5000 "$ELAN_HOME/bin/lake" env lean SevenSquareSplitOfficialAudit.lean > /tmp/reduction.log 2>&1 || {
+            tail -180 /tmp/reduction.log
+            exit 1
+          }
+          tail -100 /tmp/reduction.log
+          if grep -q 'sorryAx\|error:' /tmp/reduction.log; then exit 1; fi
+          grep -Fq "'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.main' depends on axioms:" /tmp/reduction.log
+          echo "EXACT_SEVEN_SQUARE_SPLIT_KERNEL_ACCEPTED"
