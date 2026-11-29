@@ -1,0 +1,70 @@
+name: Verify Erdos1052 five-source valuation bound
+on:
+  push:
+    branches:
+      - proof/erdos1052-five-source-valuation-bound-20261129
+    paths:
+      - diagnostics/Erdos1052FiveSourceBound.lean
+      - diagnostics/Erdos1052FiveSourceBoundAudit.lean
+      - diagnostics/check_erdos1052_five_source_bound.py
+      - .github/workflows/verify-erdos1052-five-source-bound.yml
+  pull_request:
+    paths:
+      - diagnostics/Erdos1052FiveSourceBound.lean
+      - diagnostics/Erdos1052FiveSourceBoundAudit.lean
+      - diagnostics/check_erdos1052_five_source_bound.py
+      - .github/workflows/verify-erdos1052-five-source-bound.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-five-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kernel-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELAN_HOME: ${{ runner.temp }}/erdos1052-five-source-elan
+      SOURCE_BOUND_FC: ${{ runner.temp }}/erdos1052-five-source-fc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the exact Formal Conjectures revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$SOURCE_BOUND_FC"
+          git -C "$SOURCE_BOUND_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$SOURCE_BOUND_FC" fetch -q --depth 1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C "$SOURCE_BOUND_FC" checkout -q FETCH_HEAD
+      - name: Restore the pinned Lean and Mathlib cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.ELAN_HOME }}
+            ${{ env.SOURCE_BOUND_FC }}/.lake
+          key: erdos1052-five-source-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Install the Lean toolchain manager
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/erdos1052-elan-init.sh"
+            sh "$RUNNER_TEMP/erdos1052-elan-init.sh" -y --default-toolchain none
+          fi
+      - name: Build with strict options and audit the actual axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/check_erdos1052_five_source_bound.py \
+            --fc "$SOURCE_BOUND_FC" \
+            --lake "$ELAN_HOME/bin/lake" \
+            --fetch-cache
+      - name: Preserve the verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos1052-five-source-lean-verification
+          path: |
+            diagnostics/erdos1052_five_source_bound_build_output.txt
+            diagnostics/erdos1052_five_source_bound_verification.json
