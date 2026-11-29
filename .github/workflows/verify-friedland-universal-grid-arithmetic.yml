@@ -1,0 +1,84 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-friedland-universal-grid-arithmetic
+on:
+  push:
+    branches: ["research/friedland-universal-grid-parameters-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-friedland-universal-grid-arithmetic
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/UniversalGridFirstAxisArithmetic.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean check universal all-a exact grid parameter balance
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/UniversalGridFirstAxisArithmetic.lean "$OMA_FC/UniversalGridFirstAxisArithmetic.lean"
+          cd "$OMA_FC"
+          timeout 5400 "$ELAN_HOME/bin/lake" env lean UniversalGridFirstAxisArithmetic.lean > /tmp/gridparams.log 2>&1 || {
+            tail -180 /tmp/gridparams.log
+            exit 1
+          }
+          cat /tmp/gridparams.log
+          if grep -q 'sorryAx\|error:' /tmp/gridparams.log; then exit 1; fi
+          for theorem in odd_balance even_balance balanced_grid_ceiling candidate_for_every_first_axis; do
+            grep -Fq "'OMA.GridParameters.$theorem' depends on axioms:" /tmp/gridparams.log || exit 1
+          done
+          echo UNIVERSAL_GRID_DIMENSION_BALANCE_KERNEL_ACCEPTED
