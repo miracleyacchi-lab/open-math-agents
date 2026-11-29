@@ -1,0 +1,23 @@
+name: verify-erdos1052-finite-even-a
+on:
+  push:
+    branches: ["research/erdos1052-finite-dyadic-2-78-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-integer-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact finite-a certificate, no probabilistic primality
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_exact_finite_a_2_to_78.py
+      - name: Independent a=22 forced-support pressure audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_a22_fiveadic_pressure.py
