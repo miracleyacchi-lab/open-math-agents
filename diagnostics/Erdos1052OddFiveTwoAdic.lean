@@ -627,6 +627,96 @@ theorem no_odd_multiple_of_379
 #print axioms no_odd_multiple_of_86
 #print axioms no_odd_multiple_of_379
 
+
+/-- An odd multiple of a dyadic seed is impossible whenever
+2^d+1 has a forbidden successor triangle in its forced support.
+This excludes whole infinite a=v₂(n) families and works for both
+parities of the five-exponent e. -/
+theorem exclude_odd_multiple_two_by_triangle
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (d t p r q : ℕ) (ht : Odd t)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5)
+    (hpd : p ∣ 2^d+1)
+    (hr : r.Prime) (hr2 : r ≠ 2) (hr5 : r ≠ 5)
+    (hrdiv : r ∣ p+1) (hpr : p ≠ r)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqp : q ∣ p+1) (hqr : q ∣ r+1) :
+    a ≠ d*t := by
+  intro heq
+  have hlift : 2^d+1 ∣ 2^(d*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^d) 1
+  have hpofa : p ∣ 2^a+1 := by
+    rw [heq]
+    exact hpd.trans hlift
+  have hEqTwo :
+      (2^a+1)*((1+5^e)*(∏ p ∈ P, (p+1))) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc] using E
+  have hpP : p ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1) (G:=(1+5^e)*(∏ p ∈ P, (p+1))) (P:=P)
+      (fun p hp => (hP p hp).1)
+      hp hp2 hp5 hEqTwo hpofa).1
+  exact no_prime_successor_triangle hP E hpP
+    hr hr2 hr5 hrdiv hpr hq hq2 hq5 hqp hqr
+
+/-- Dyadic exponent a=34*t with odd t is impossible independent
+of the parity of the five exponent. 137 | 2^34+1. -/
+theorem no_odd_multiple_two_of_34
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : a ≠ 34*t := by
+  exact exclude_odd_multiple_two_by_triangle hP E
+    34 t 137 23 3 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+/-- Dyadic exponent a=86*t with odd t is impossible regardless
+of the parity of e. 173 | 2^86+1. -/
+theorem no_odd_multiple_two_of_86
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : a ≠ 86*t := by
+  exact exclude_odd_multiple_two_by_triangle hP E
+    86 t 173 29 3 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+/-- Dyadic exponent a=758*t with odd t is impossible for either
+parity of e. 4549 | 2^758+1, and 7|4550, 13|4550, 7|14. -/
+theorem no_odd_multiple_two_of_758
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : a ≠ 758*t := by
+  exact exclude_odd_multiple_two_by_triangle hP E
+    758 t 4549 13 7 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+#print axioms exclude_odd_multiple_two_by_triangle
+#print axioms no_odd_multiple_two_of_34
+#print axioms no_odd_multiple_two_of_86
+#print axioms no_odd_multiple_two_of_758
+
 end OddFiveTwoAdic
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
