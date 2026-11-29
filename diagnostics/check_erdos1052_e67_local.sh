@@ -56,3 +56,38 @@ for name in ["Q_prime", "prime_7717",
         raise SystemExit(f"Nonstandard axiom for {name}: {bad!r}")
 print("ERDOS1052_SIXTYSEVEN_LEAN_KERNEL_ACCEPTED")
 PY_AUDIT
+
+# A separate exact even-exponent exclusion, relevant to the H2 e=94
+# survivor of the old displayed exponent sieve.
+SCRATCH_E94="$FC/Erdos1052EvenFiveNinetyFour.lean"
+LOG_E94="$ROOT/.oma/erdos1052-e94-lean.log"
+git -C "$ROOT" show "FETCH_HEAD:diagnostics/Erdos1052EvenFiveNinetyFour.lean" > "$SCRATCH_E94"
+echo "CHECKING_EVEN_EXPONENT_94"
+if ! (cd "$FC" && lake env lean "$SCRATCH_E94") > "$LOG_E94" 2>&1; then
+  echo "NEW_E94_LEAN_ERRORS (full log: $LOG_E94):" >&2
+  grep -n -B 3 -A 6 'error:' "$LOG_E94" | head -n 120 >&2 || true
+  tail -n 60 "$LOG_E94" >&2
+  exit 1
+fi
+if grep -Eq 'error:|sorryAx' "$LOG_E94"; then
+  echo "E94_LEAN_ERROR_OR_SORRYAX" >&2
+  tail -n 80 "$LOG_E94" >&2
+  exit 1
+fi
+python3 -I -X utf8 - "$LOG_E94" <<'PY_E94_AUDIT'
+import re,sys
+log=open(sys.argv[1],encoding="utf-8").read()
+ns="OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.EvenFiveNinetyFour."
+for name in ["exclude_odd_multiple_by_nine_successor",
+             "no_odd_multiple_of_94",
+             "unitary_perfect_no_odd_multiple_of_94"]:
+    match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
+    if match is None:
+        raise SystemExit("Missing Lean axiom report for "+name)
+    extra={s.strip() for s in match.group(1).split(",")}
+    bad=extra-{"propext","Classical.choice","Quot.sound"}
+    if bad:
+        raise SystemExit(f"Nonstandard axiom for {name}: {bad!r}")
+print("ERDOS1052_NINETYFOUR_LEAN_KERNEL_ACCEPTED")
+PY_E94_AUDIT
+echo "ERDOS1052_BOTH_NEW_EXPONENT_CLASSES_VERIFIED"
