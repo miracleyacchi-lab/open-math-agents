@@ -185,5 +185,51 @@ theorem no_odd_five_multiple_254
 #print axioms no_odd_two_multiple_78
 #print axioms no_odd_five_multiple_254
 
+
+/-- If e=2*t for odd t, then 13 divides 5^e+1.
+Therefore no simple support prime p can have 13 | p+1, regardless
+of the dyadic exponent a. This is an infinite support restriction. -/
+theorem no_thirteen_successor_when_five_two_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (t : ℕ) (ht : Odd t) (he : e = 2*t)
+    {p : ℕ} (hp : p ∈ P) :
+    ¬ 13 ∣ p+1 := by
+  intro hqp
+  have hlift : 5^2+1 ∣ 5^(2*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (5^2) 1
+  have hqf : 13 ∣ 1+5^e := by
+    rw [he]
+    have h13 : 13 ∣ 5^2+1 := by decide
+    simpa only [Nat.add_comm] using h13.trans hlift
+  have E' :
+      (1+5^e)*(2^a+1)*(∏ x ∈ P, (x+1)) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  exact no_source_successor_collision hP
+    (1+5^e) (2^a+1) E' hp
+    (by decide) (by decide) (by decide) hqf hqp
+
+/-- A stronger residue-class presentation of the preceding theorem:
+for e=2*(odd), every prime p in the simple support avoids 12 mod 13. -/
+theorem support_avoids_twelve_mod_thirteen_when_five_two_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (t : ℕ) (ht : Odd t) (he : e = 2*t)
+    {p : ℕ} (hp : p ∈ P) :
+    p % 13 ≠ 12 := by
+  intro hpmod
+  have h13 : 13 ∣ p+1 := Nat.dvd_of_mod_eq_zero (by omega)
+  exact (no_thirteen_successor_when_five_two_odd
+    hP E t ht he hp) h13
+
+#print axioms no_thirteen_successor_when_five_two_odd
+#print axioms support_avoids_twelve_mod_thirteen_when_five_two_odd
+
 end SourceSuccessorCollision
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
