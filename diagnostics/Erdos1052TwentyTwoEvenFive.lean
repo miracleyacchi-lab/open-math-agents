@@ -90,6 +90,37 @@ theorem no_twenty_two_with_five_exponent_twice_odd
     (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide)
 
+
+/-- An application with the ORIGINAL FormalConjectures predicate:
+no unitary-perfect n with 5 the only repeated odd prime can have
+v2(n)=22 and v5(n)=2*t for odd t. -/
+theorem unitary_perfect_no_twenty_two_with_five_twice_odd
+    {n t : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (hunique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p=5)
+    (ht : Odd t)
+    (ha : n.factorization 2 = 22)
+    (he : n.factorization 5 = 2*t) : False := by
+  have hn0 : n ≠ 0 := hn.2.ne'
+  have hs : ∀ r ∈ n.primeFactors, r ≠ 2 → r ≠ 5 →
+      n.factorization r = 1 := by
+    intro r hr hr2 hr5
+    have hp := Nat.prime_of_mem_primeFactors hr
+    have hpos := hp.factorization_pos_of_dvd hn0 (Nat.dvd_of_mem_primeFactors hr)
+    have hlt : ¬ 2 ≤ n.factorization r := by
+      intro h
+      exact hr5 ((hunique r).mp
+        ⟨hp,hr2,(hp.pow_dvd_iff_le_factorization hn0).mpr h⟩)
+    omega
+  have h5sq := ((hunique 5).mpr rfl).2.2
+  have h5 : 5 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
+    ⟨by decide, (dvd_pow_self 5 (by decide : 2 ≠ 0)).trans h5sq, hn0⟩
+  obtain ⟨hP,E⟩ :=
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.kernel_balance_one
+      hn h5 (by decide) hs
+  exact no_twenty_two_with_five_exponent_twice_odd hP E t ht ha he
+
+#print axioms unitary_perfect_no_twenty_two_with_five_twice_odd
+
 #print axioms no_shared_successor
 #print axioms no_twenty_two_with_five_exponent_twice_odd
 
