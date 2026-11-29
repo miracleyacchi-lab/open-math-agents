@@ -87,13 +87,19 @@ big=[n for n in sorted(CERT) if n>1024]
 lines=[helper]
 for n in big:
     row=CERT[n]
-    factors=sorted((int(p),int(e)) for p,e in row["factors"].items())
+    # The authoritative portable certificate stores (root, factors).
+    # Also support the earlier dict-based diagnostic if encountered.
+    if isinstance(row, tuple):
+        root, original_factors = row
+    else:
+        root, original_factors = row["root"], row["factors"]
+    factors=sorted((int(p),int(e)) for p,e in original_factors.items())
     assert n-1==__import__("math").prod(p**e for p,e in factors)
     fs="["+", ".join(f"({p}, {e})" for p,e in factors)+"]"
     lines.extend([
       f"/-- Complete Lucas/Pratt certificate for {n}. -/",
       f"theorem prime_{n} : Nat.Prime {n} := by",
-      f"  apply prime_of_lucasCheck (p := {n}) (a := {row['root']})",
+      f"  apply prime_of_lucasCheck (p := {n}) (a := {root})",
       f"    (fac := {fs})",
       "  · intro f hf",
       "    simp only [List.mem_cons, List.not_mem_nil, or_false] at hf",
