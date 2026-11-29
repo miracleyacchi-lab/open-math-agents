@@ -131,3 +131,37 @@ in the SAME argument. No such uniform tail bound is
 currently available, so the official H2 upper bound
 remains open. A positive solution must explicitly close
 this gap.
+
+## Precise sufficient theorem for a true uniform upper bound
+
+The source-generation lemma and the exact 2-adic valuation identity
+give an explicit *conditional* route to the desired H2 theorem.
+
+Let R be a **fixed finite set of odd primes ≠5**, and let C(R)
+be its (finite) downward successor closure: adjoin every odd
+prime q≠5 dividing p+1 for p already in the set.
+Because every successor is smaller than its predecessor, C(R)
+is finite.
+
+Suppose a future theorem establishes that **every actual H2
+unitary-perfect number** has all its source roots
+(the primes of P with no prime predecessor in P) inside R.
+Then source-generation implies P⊆C(R). Consequently
+
+```text
+a = Σ_{p∈P} v₂(p+1)
+  ≤ Σ_{p∈C(R)} v₂(p+1) =: A_R.
+```
+
+Thus `A_R` is an explicit valid **uniform upper bound on a**,
+conditional on the **still-unproved global finite-root theorem**.
+
+This is a sound mathematical reduction, NOT an unconditional
+upper bound: root-order congruences by themselves leave infinitely
+many potentially compatible primes. A finite candidate root
+list from a bounded search is not the needed global set R.
+
+An alternative, potentially weaker target would be to bound
+`Σ_{p∈P}v₂(p+1)` uniformly using analytic estimates without
+first bounding the roots in a finite fixed set. Either way,
+the argument must hold over all unbounded source exponents.
