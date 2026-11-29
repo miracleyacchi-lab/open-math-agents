@@ -67,11 +67,11 @@ def coeff_border(a,d,h,p,extra):
     let t := (col-{new_columns})/{2*h}
     let s := (col-{new_columns})%{2*h}
     if s < {h} then
-      if j < {h} && {h} ≤ k && s=j then
+      if j < {h} ∧ {h} ≤ k ∧ s=j then
         digit baseX t i * digit baseZ t (k-{h})
       else 0
     else
-      if {h} ≤ j && k < {h} && s-{h}=k then
+      if {h} ≤ j ∧ k < {h} ∧ s-{h}=k then
         digit baseX t i * digit baseY t (j-{h})
       else 0
 """
