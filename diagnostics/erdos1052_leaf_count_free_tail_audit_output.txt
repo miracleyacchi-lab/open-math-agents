@@ -1,0 +1,1123 @@
+{
+  "finite_forest_controls": [
+    {
+      "control": "empty_forest",
+      "P": [],
+      "leaves": [],
+      "selections": {
+        "minimum_child": {
+          "paths": [],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "5/3",
+              "tail_product": "1"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "15/14",
+              "tail_product": "1"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "5/3",
+              "tail_product": "1"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "15/14",
+              "tail_product": "1"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "prime_three_singleton",
+      "P": [
+        3
+      ],
+      "leaves": [
+        3
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              3
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "5/3",
+              "tail_product": "1"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "15/14",
+              "tail_product": "1"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              3
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "5/3",
+              "tail_product": "1"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "15/14",
+              "tail_product": "1"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "complete_S2_a6_e1",
+      "P": [
+        7,
+        13
+      ],
+      "leaves": [
+        7
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              7,
+              13
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "20/91",
+              "epsilon": "5/3",
+              "tail_product": "16/13"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "1/13",
+              "epsilon": "15/14",
+              "tail_product": "14/13"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              7,
+              13
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "20/91",
+              "epsilon": "5/3",
+              "tail_product": "16/13"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "1/13",
+              "epsilon": "15/14",
+              "tail_product": "14/13"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "95/248",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "381/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "complete_S2_a18_e4",
+      "P": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ],
+      "leaves": [
+        3,
+        7,
+        19
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              3,
+              11,
+              109
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              19,
+              37
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 2,
+              "reciprocal_sum": "30644804/76703627",
+              "epsilon": "3",
+              "tail_product": "76800/52429"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 2,
+              "reciprocal_sum": "2812449/10957661",
+              "epsilon": "23/14",
+              "tail_product": "67200/52429"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 2,
+              "reciprocal_sum": "146/4033",
+              "epsilon": "127/248",
+              "tail_product": "4180/4033"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "89/3200",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "19509/409600000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              3,
+              11,
+              109
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              19,
+              37
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 2,
+              "reciprocal_sum": "30644804/76703627",
+              "epsilon": "3",
+              "tail_product": "76800/52429"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 2,
+              "reciprocal_sum": "2812449/10957661",
+              "epsilon": "23/14",
+              "tail_product": "67200/52429"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 2,
+              "reciprocal_sum": "146/4033",
+              "epsilon": "127/248",
+              "tail_product": "4180/4033"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "89/3200",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "19509/409600000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "complete_S5_a18_e4",
+      "P": [
+        79,
+        157,
+        313
+      ],
+      "leaves": [
+        79
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              79,
+              157,
+              313
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "7/3",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "19/14",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "111/248",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 1,
+              "reciprocal_sum": "0",
+              "epsilon": "413/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 1,
+              "reciprocal_sum": "0",
+              "epsilon": "93449/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              79,
+              157,
+              313
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "7/3",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "19/14",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 1,
+              "reciprocal_sum": "86271/3882139",
+              "epsilon": "111/248",
+              "tail_product": "320/313"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 1,
+              "reciprocal_sum": "0",
+              "epsilon": "413/16000",
+              "tail_product": "1"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 1,
+              "reciprocal_sum": "0",
+              "epsilon": "93449/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "local_three_leaf_star",
+      "P": [
+        7,
+        31,
+        127,
+        55117
+      ],
+      "leaves": [
+        7,
+        31,
+        127
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              7,
+              55117
+            ],
+            [
+              31
+            ],
+            [
+              127
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "277982590/1518969403",
+              "epsilon": "5/3",
+              "tail_product": "65536/55117"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "8712423/216995629",
+              "epsilon": "15/14",
+              "tail_product": "57344/55117"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "55244/6999859",
+              "epsilon": "95/248",
+              "tail_product": "55552/55117"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "1/55117",
+              "epsilon": "381/16000",
+              "tail_product": "55118/55117"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              7
+            ],
+            [
+              31
+            ],
+            [
+              127,
+              55117
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "277982590/1518969403",
+              "epsilon": "5/3",
+              "tail_product": "65536/55117"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "8712423/216995629",
+              "epsilon": "15/14",
+              "tail_product": "57344/55117"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "55244/6999859",
+              "epsilon": "95/248",
+              "tail_product": "55552/55117"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "1/55117",
+              "epsilon": "381/16000",
+              "tail_product": "55118/55117"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "0",
+              "epsilon": "89353/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "local_four_leaf_star_not_dyadic_source",
+      "P": [
+        7,
+        31,
+        127,
+        8191,
+        7223544607
+      ],
+      "leaves": [
+        7,
+        31,
+        127,
+        8191
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              7,
+              7223544607
+            ],
+            [
+              31
+            ],
+            [
+              127
+            ],
+            [
+              8191
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "298583569587910373/1630612396766947783",
+              "epsilon": "5/3",
+              "tail_product": "8589934592/7223544607"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "9376991639763772/232944628109563969",
+              "epsilon": "15/14",
+              "tail_product": "7516192768/7223544607"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "60085445081283/7514342842243999",
+              "epsilon": "95/248",
+              "tail_product": "7281311744/7223544607"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "7223552798/59168053875937",
+              "epsilon": "381/16000",
+              "tail_product": "7224426496/7223544607"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "1/7223544607",
+              "epsilon": "89353/2048000000",
+              "tail_product": "7223544608/7223544607"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              7
+            ],
+            [
+              31
+            ],
+            [
+              127
+            ],
+            [
+              8191,
+              7223544607
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 0,
+              "reciprocal_sum": "298583569587910373/1630612396766947783",
+              "epsilon": "5/3",
+              "tail_product": "8589934592/7223544607"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 0,
+              "reciprocal_sum": "9376991639763772/232944628109563969",
+              "epsilon": "15/14",
+              "tail_product": "7516192768/7223544607"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 0,
+              "reciprocal_sum": "60085445081283/7514342842243999",
+              "epsilon": "95/248",
+              "tail_product": "7281311744/7223544607"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 0,
+              "reciprocal_sum": "7223552798/59168053875937",
+              "epsilon": "381/16000",
+              "tail_product": "7224426496/7223544607"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 0,
+              "reciprocal_sum": "1/7223544607",
+              "epsilon": "89353/2048000000",
+              "tail_product": "7223544608/7223544607"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "local_one_leaf_chain",
+      "P": [
+        7,
+        13,
+        103,
+        823,
+        41149
+      ],
+      "leaves": [
+        7
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              7,
+              13,
+              103,
+              823,
+              41149
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 2,
+              "reciprocal_sum": "73238367233/317422521871",
+              "epsilon": "3",
+              "tail_product": "51200/41149"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 2,
+              "reciprocal_sum": "3984613240/45346074553",
+              "epsilon": "23/14",
+              "tail_product": "44800/41149"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 2,
+              "reciprocal_sum": "38188743/3488159581",
+              "epsilon": "127/248",
+              "tail_product": "41600/41149"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 2,
+              "reciprocal_sum": "1/41149",
+              "epsilon": "89/3200",
+              "tail_product": "41150/41149"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "19509/409600000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              7,
+              13,
+              103,
+              823,
+              41149
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 2,
+              "reciprocal_sum": "73238367233/317422521871",
+              "epsilon": "3",
+              "tail_product": "51200/41149"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 2,
+              "reciprocal_sum": "3984613240/45346074553",
+              "epsilon": "23/14",
+              "tail_product": "44800/41149"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 2,
+              "reciprocal_sum": "38188743/3488159581",
+              "epsilon": "127/248",
+              "tail_product": "41600/41149"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 2,
+              "reciprocal_sum": "1/41149",
+              "epsilon": "89/3200",
+              "tail_product": "41150/41149"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 2,
+              "reciprocal_sum": "0",
+              "epsilon": "19509/409600000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "control": "partial_S2_a22_not_global_solution",
+      "P": [
+        7,
+        19,
+        151,
+        199,
+        397,
+        2113
+      ],
+      "leaves": [
+        7,
+        19,
+        199
+      ],
+      "selections": {
+        "minimum_child": {
+          "paths": [
+            [
+              7,
+              2113
+            ],
+            [
+              19,
+              151
+            ],
+            [
+              199,
+              397
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 3,
+              "reciprocal_sum": "704460526134/3352522247137",
+              "epsilon": "11/3",
+              "tail_product": "1024000/838861"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 3,
+              "reciprocal_sum": "32218396649/478931749591",
+              "epsilon": "27/14",
+              "tail_product": "896000/838861"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 3,
+              "reciprocal_sum": "369024340/25206934189",
+              "epsilon": "143/248",
+              "tail_product": "851200/838861"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 3,
+              "reciprocal_sum": "1/2113",
+              "epsilon": "477/16000",
+              "tail_product": "2114/2113"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 3,
+              "reciprocal_sum": "0",
+              "epsilon": "101641/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        },
+        "maximum_child": {
+          "paths": [
+            [
+              7
+            ],
+            [
+              19,
+              151,
+              2113
+            ],
+            [
+              199,
+              397
+            ]
+          ],
+          "tails": [
+            {
+              "X": 3,
+              "R": 2,
+              "V": 3,
+              "reciprocal_sum": "704460526134/3352522247137",
+              "epsilon": "11/3",
+              "tail_product": "1024000/838861"
+            },
+            {
+              "X": 7,
+              "R": 3,
+              "V": 3,
+              "reciprocal_sum": "32218396649/478931749591",
+              "epsilon": "27/14",
+              "tail_product": "896000/838861"
+            },
+            {
+              "X": 31,
+              "R": 5,
+              "V": 3,
+              "reciprocal_sum": "369024340/25206934189",
+              "epsilon": "143/248",
+              "tail_product": "851200/838861"
+            },
+            {
+              "X": 1000,
+              "R": 9,
+              "V": 3,
+              "reciprocal_sum": "1/2113",
+              "epsilon": "477/16000",
+              "tail_product": "2114/2113"
+            },
+            {
+              "X": 1000000,
+              "R": 19,
+              "V": 3,
+              "reciprocal_sum": "0",
+              "epsilon": "101641/2048000000",
+              "tail_product": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+RETAINED_PATHS_PARTITION_ALL_VERTICES_BY_ORIGINAL_LEAVES
+LEAF_COUNT_FREE_RECIPROCAL_TAIL_BOUND_ACCEPTED
+{
+  "uniform_exact_tail_certificates": [
+    {
+      "X": 1000,
+      "V": 42,
+      "R": 9,
+      "epsilon": "69/640",
+      "rational_product_upper": "640/571"
+    },
+    {
+      "X": 1000000,
+      "V": 42,
+      "R": 19,
+      "epsilon": "52277/409600000",
+      "rational_product_upper": "409600000/409547723"
+    },
+    {
+      "X": 100000000,
+      "V": 42,
+      "R": 26,
+      "epsilon": "9172449/6553600000000",
+      "rational_product_upper": "6553600000000/6553590827551"
+    }
+  ]
+}
+FOR_X_1000000_V_42_TAIL_PRODUCT_IS_LESS_THAN_1_00013
+NO_MERSENNE_FINITENESS_ASSUMPTION_USED
+LOCAL_PRODUCT_COMPACTNESS_DOES_NOT_PROVE_FINITE_SUPPORT_OR_H2
