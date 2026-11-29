@@ -247,14 +247,17 @@ def gap_bound(k, core_u=0, core_v=0, core_root=1, exact=True):
     A = 1
     for j in range(1,H+1):
         A = 1+j*A
-    E_coarse = K*(A-1)+certified_floor_log5_pow2_root(H+A,core_root)
-    ans = dict(k=k, m=m, residual_U=H, K=K, target=str(C), A_H=A,
+    E_coarse = K*(A-1)+certified_floor_log5_pow2_root(H+2*A-1,core_root)
+    ans = dict(k=k, m=m, residual_U=H, K=K, target=str(C), A_H=A, gap_numerator=1,
                E_coarse=E_coarse)
     if exact:
         eta = C-1
         for j in range(1,H+1):
             M = ceil_fraction(2*C/eta)
-            eta = min(eta/2, F(2**j, 5**K*M**j))
+            # Conservative variant requested in review: numerator one.
+            # The stronger 2**j variant remains valid with the original
+            # smaller-set induction, but is not used for these bounds.
+            eta = min(eta/2, F(1, 5**K*M**j))
         # (1+5**(-e))*F(S)=C and gap>=eta imply 5**e+1<=C/eta.
         E_exact = floor_log5_fraction(C/eta-1)
         assert E_exact <= E_coarse
@@ -265,16 +268,16 @@ def gap_bound(k, core_u=0, core_v=0, core_root=1, exact=True):
 def audit_gap_bounds():
     rows = [gap_bound(5,4,0,13), gap_bound(6,6,1,313),
             gap_bound(7,2,0,3,exact=False)]
-    assert rows[0]['E_exact'] == 52417 and rows[0]['E_coarse'] == 74399
-    assert rows[1]['E_exact'] == 72346 and rows[1]['E_coarse'] == 101799
-    assert rows[2]['E_coarse'] == 1760885801961
+    assert rows[0]['E_exact'] == 58317 and rows[0]['E_coarse'] == 80299
+    assert rows[1]['E_exact'] == 78246 and rows[1]['E_coarse'] == 107699
+    assert rows[2]['E_coarse'] == 1862945450288
     # Check the compact D recurrence in small exactly constructed cases.
     for K in (1,4,7):
         D, A = 5**K,1
         for j in range(1,6):
-            D = 5**K*2**j*D**j
+            D = 5**K*4**j*D**j
             A = 1+j*A
-            assert 2*D == (2*5**K)**A
+            assert 4*D == (4*5**K)**A
     # Independent integer controls of the rational logarithm certificates.
     for t,root in [(19,313),(331,13),(13707,3)]:
         cert = certified_floor_log5_pow2_root(t,root)

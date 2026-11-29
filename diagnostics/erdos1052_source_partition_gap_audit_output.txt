@@ -96,9 +96,10 @@ SOURCE_CROSS_BUDGET_LOWER_BOUNDS_ACCEPTED
       "K": 5,
       "target": "3328/3125",
       "A_H": 13700,
-      "E_coarse": 74399,
-      "E_exact": 52417,
-      "eta_denominator_bits": 121710
+      "gap_numerator": 1,
+      "E_coarse": 80299,
+      "E_exact": 58317,
+      "eta_denominator_bits": 135409
     },
     {
       "k": 6,
@@ -107,9 +108,10 @@ SOURCE_CROSS_BUDGET_LOWER_BOUNDS_ACCEPTED
       "K": 7,
       "target": "80128/78125",
       "A_H": 13700,
-      "E_coarse": 101799,
-      "E_exact": 72346,
-      "eta_denominator_bits": 167985
+      "gap_numerator": 1,
+      "E_coarse": 107699,
+      "E_exact": 78246,
+      "eta_denominator_bits": 181684
     },
     {
       "k": 7,
@@ -118,7 +120,8 @@ SOURCE_CROSS_BUDGET_LOWER_BOUNDS_ACCEPTED
       "K": 7,
       "target": "98304/78125",
       "A_H": 236975164805,
-      "E_coarse": 1760885801961
+      "gap_numerator": 1,
+      "E_coarse": 1862945450288
     }
   ]
 }
