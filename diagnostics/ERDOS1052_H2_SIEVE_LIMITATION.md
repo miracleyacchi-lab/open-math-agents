@@ -40,7 +40,11 @@ of the official H2 **as exponent conditions**:
   (\(a\bmod2^{r+1}\ne2^r\)) hold automatically because
   \(v_2(a)=1\).
 
-The supplementary 14 verified lemmas exclude, for odd e, the
+The 14 kernel-verified supplementary lemmas **directly**
+exclude, for odd e, odd multiples of \(d=10,14,18,38\).
+The same verified *general* obstruction, together with separately
+checked finite prime-divisibility certificates (not all yet
+formalized as individual Lean instances), excludes the further
 families \(a=d\cdot t\) with \(t\) odd and
 
 \[
@@ -50,8 +54,10 @@ D_a=\{10,14,26,34,46,86,18,38,42,62,102,118\}.
 Each \(d\) is of the form \(2u\) with \(2\le u\le59\).
 If \(a=2p\) were such an odd multiple then \(u\mid p\);
 since \(p>59\) is prime, this is impossible.
-The excluded odd divisors of \(e\) are
-\(11,43,61,97,107,127\), none of which divides 67.
+The 14 kernel-verified supplementary lemmas directly exclude
+\(11,43,61\mid e\) for odd e; further independently checked
+finite certificates give additional odd-divisor exclusions
+\(97,107,127\mid e\). None divides 67.
 
 By Euclid's theorem there are infinitely many primes p>59.
 Thus the exponent-only restrictions leave unboundedly many
