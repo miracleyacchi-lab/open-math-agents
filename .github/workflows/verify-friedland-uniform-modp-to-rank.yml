@@ -96,7 +96,9 @@ jobs:
           import re,sys
           log=open(sys.argv[1],encoding='utf-8').read()
           names=['OMA.UniformTangentCertificate.bounded_of_modular_right_inverse',
-                 'OMA.UniformTangentCertificate.generic_rank_of_modular_right_inverse']
+                 'OMA.UniformTangentCertificate.generic_rank_of_modular_right_inverse',
+                 'OMA.UniformTangentCertificate.bounded_of_modular_surjectivity',
+                 'OMA.UniformTangentCertificate.generic_rank_of_modular_surjectivity']
           for name in names:
               match=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
               if not match:
