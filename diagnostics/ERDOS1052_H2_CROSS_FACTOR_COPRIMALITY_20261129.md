@@ -54,6 +54,17 @@ Three exact numerical witnesses (all q prime):
 | 313 | 78 | 4 | `2^78 ≡ 5^4 ≡ -1 mod 313` |
 | 2953 | 246 | 164 | `2^246 ≡ 5^164 ≡ -1 mod 2953` |
 
+For concreteness, the three **individual simultaneous pairs**
+`(a,e)=(6,46), (78,44), (246,164)` satisfy the *displayed*
+finite exponent filters in the original H2 research ledger:
+`a≡2 mod4`, `a mod6 ∉{3,5}`, `a mod10≠5`,
+`a mod14≠7`, `e≥41`, `8∤e`, and
+`e mod(2h)≠h` for every h in the displayed forbidden set.
+They nonetheless violate the proven-in-mathematics cross-factor
+coprimality. **This is not a claim that they satisfy all other H2
+support conditions or that such numbers exist.** The integer
+audit checks these examples explicitly.
+
 The q=13 and q=313 pairs affect **even-five-exponent** cases
 otherwise not addressed by the published odd-e restriction.
 All three a seeds satisfy a≡2 mod4, and all three f seeds
