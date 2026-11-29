@@ -75,8 +75,9 @@ theorem prime_of_lucasCheck {p a : ℕ} {fac : List (ℕ × ℕ)}
     obtain rfl := (Nat.prime_dvd_prime_iff_eq hq (hprime f hf)).mp
       (hq.dvd_of_dvd_pow hqf)
     rcases hpow f hf with h2 | hne
-    · exact absurd (ZMod.neg_one_eq_one_iff.mp
-        (by rwa [h2, hneg] at h1)) (by omega)
+    · haveI : Fact (2 < p) := ⟨hp⟩
+      exact (ZMod.neg_one_ne_one (n := p))
+        (by rwa [h2, hneg] at h1)
     · apply hne
       rw [powMod16_def, ← ZMod.val_natCast,
         Nat.cast_pow, h1, ZMod.val_one'' (by omega)]
