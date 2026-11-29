@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FC="${OMA_FC:-$ROOT/.oma/formal-conjectures}"
 PIN=15c071194752bed19a2d0daaf555ea7fa0ee2b6d
-BRANCH=research/erdos1052-h2-odd-exponent-dyadic-20261129
+BRANCH=research/erdos1052-local-support-residue-20261129
 SRC=diagnostics/Erdos1052OddFiveTwoAdic.lean
 TARGET="$FC/Erdos1052OddFiveTwoAdic.lean"
 UPSTREAM="$ROOT/.oma/erdos1052-upstream-pinned"
