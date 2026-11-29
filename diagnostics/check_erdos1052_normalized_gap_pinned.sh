@@ -110,6 +110,8 @@ names=[
     'no_bad_simple_prime_when_two_exponent_odd',
     'no_two_exponent_nineteen',
     'no_two_exponent_twentyfive',
+    'no_odd_multiple_two_exponent_nineteen',
+    'no_odd_multiple_two_exponent_twentyfive',
 ]
 for name in names:
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
@@ -118,5 +120,5 @@ for name in names:
     axioms={x.strip() for x in match.group(1).split(',') if x.strip()}
     if axioms-{'propext','Classical.choice','Quot.sound'}:
         raise SystemExit("Unexpected axiom in "+name+": "+repr(axioms))
-print('ERDOS1052_NORMALIZED_GAP_AND_ODD_SMALL_FIVE_LEMMAS_LEAN_KERNEL_ACCEPTED')
+print('ERDOS1052_NORMALIZED_GAP_AND_ODD_SMALL_SEVEN_LEMMAS_LEAN_KERNEL_ACCEPTED')
 PY_AUDIT
