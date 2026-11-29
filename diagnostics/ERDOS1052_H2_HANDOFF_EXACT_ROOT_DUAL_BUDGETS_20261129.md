@@ -175,3 +175,22 @@ https://github.com/miracleyacchi-lab/open-math-agents/pull/29
 
 Original pinned reduction:
 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean
+
+## Owner-machine exact arithmetic validation — 2026-11-29 JST
+
+The repository owner ran the branch-pinned `check_erdos1052_exact_dual_and_budgets.sh`
+from Git Bash and reported the following actual output:
+
+```text
+EXIT_CODE=0
+EXACT_DUAL_ALL_92_ROOT_CONSTRAINTS_ACCEPTED
+EXACT_COMMON_A_E_SOURCE_COMPATIBLE_47_PRIME_FOREST_ACCEPTED
+EXACT_TWO_VALUATION_BUDGET_EQUIVALENCE_160_PAIRS_ACCEPTED
+ALL_THREE_EXACT_RESEARCH_CERTIFICATES_ACCEPTED
+```
+
+All THREE exact arithmetic certificates have now been independently reproduced
+on the owner's machine. These are standard-library exact integer/Fraction
+checks; none of them is a new Lean proof of H2, and the 47-prime control
+is deliberately NOT a unitary-perfect number. Prior status statements
+that these certificates had only run in the research sandbox are superseded.
