@@ -35,6 +35,8 @@ assert (ratio(18,41)-GAP)>0
 # is already impossible under that hypothetical envelope.
 WEAK_GAP=Fraction(2)-Fraction(1,10**27)
 assert ratio(90,41)<WEAK_GAP<ratio(91,41)
+VERY_WEAK_GAP=Fraction(2)-Fraction(1,10**28)
+assert ratio(94,41)<VERY_WEAK_GAP<ratio(95,41)
 # Threshold analysis: any delta>2/(5^41+1) implies
 # an explicit upper bound, whereas smaller delta by itself
 # cannot exclude the limiting ratio for fixed e=41.
