@@ -50,10 +50,19 @@ of \(e\), as does the closure \(q\mid p+1\Rightarrow q\in P\).
 For example, if \(17\in P\) then \(3^2=9\mid17+1=18\),
 which is impossible. Thus **17 can never belong to \(P\)**.
 
+The restriction also implies a **global no-collision condition**:
+for distinct p,r in P, no odd prime q≠5 can divide both p+1
+and r+1. Otherwise q² divides the product over all successors
+in (E), contradicting `simple_prime`. Equivalently, in the directed
+prime-successor graph, each odd q≠5 has at most one predecessor
+within P. This is independent of the parity of e and is more general
+than the merged `no_pair_bad` theorem, which used q=3 only.
+
 The candidate Lean declarations are
-\`odd_prime_square_not_divisor_successor\` and
-\`seventeen_not_in_simple_support\` in
-[EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
+`odd_prime_square_not_divisor_successor`,
+`no_shared_odd_prime_successor`, and
+`seventeen_not_in_simple_support` in
+[Erdos1052EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
 
 ## A complete 47-digit prime certificate eliminates the e=67 family
 
