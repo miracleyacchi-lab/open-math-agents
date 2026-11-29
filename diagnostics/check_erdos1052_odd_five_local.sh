@@ -73,13 +73,31 @@ print('UPSTREAM_PARENTS_COPIED',len(seen))
 PY_DEPENDENCIES
 
 grep -q 'name = "OMAReductions"' "$FC/lakefile.toml" || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> "$FC/lakefile.toml"
-(
-  cd "$FC"
-  lake build OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
-  lake env lean "$TARGET" 2>&1 | tee "$LOG"
-)
+# Capture verbose parent copyright/unused-variable warnings in a
+# dedicated log; they do not count as proof failures.
+BUILD_LOG="$ROOT/.oma/erdos1052-parent-build.log"
+echo "BUILDING_EXACT_UPSTREAM_PARENT"
+if ! (cd "$FC" &&
+    lake build OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
+  ) > "$BUILD_LOG" 2>&1; then
+  echo "PARENT_BUILD_FAILED; diagnostic tail:" >&2
+  tail -n 100 "$BUILD_LOG" >&2
+  exit 1
+fi
+echo "PARENT_BUILD_ACCEPTED"
+
+# The scratch file is not a submission to the official H2 theorem; it
+# tests the supplementary lemmas only.
+echo "CHECKING_NEW_LEAN_LEMMAS"
+if ! (cd "$FC" && lake env lean "$TARGET") > "$LOG" 2>&1; then
+  echo "NEW_LEAN_LEMMA_ERRORS (the full log is $LOG):" >&2
+  grep -n -A 7 -B 3 'error:' "$LOG" | head -n 160 >&2 || true
+  tail -n 100 "$LOG" >&2
+  exit 1
+fi
 if grep -Eq '(error:|sorryAx)' "$LOG"; then
-  echo "Erdos1052 odd-five new lemma has Lean errors or sorryAx; not accepted" >&2
+  echo "NEW_LEAN_LEMMA_HAS_ERROR_OR_SORRYAX; diagnostic tail:" >&2
+  tail -n 100 "$LOG" >&2
   exit 1
 fi
 python3 -I -X utf8 - "$LOG" <<'PY_AUDIT'
