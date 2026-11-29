@@ -1,0 +1,65 @@
+Erdos 1052 source-partition / prime-chain verification: observed 2026-11-29
+Original H2 NOT PROVED. Complete restricted uniform-bound theorem has a written mathematical proof; only the listed auxiliary declarations are Lean-checked.
+Lean: leanprover/lean4:v4.33.1
+formal-conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Python: 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Command: OMA_FC=<pinned formal-conjectures> bash diagnostics/check_erdos1052_source_partition_and_chain.sh --lean
+Observed exit code: 0
+
+SHA256 of reviewed sources and complete D=8 output:
+bb0950a88fb6cd50e7589932e50dbe59acdd04ba0df0f6fdd892f5f675acd47d  diagnostics/Erdos1052SourcePartitionAlgebra.lean
+ffbd193d150156b0d39948054154b8d6ee88e1eba67ee143e640e9957a30b5f0  diagnostics/Erdos1052PrimeChainAffineObstruction.lean
+cc99a6fe7e24bb1dc76f1328419a23b29072d001fab4d9a30a2b12fed3a3a856  diagnostics/Erdos1052FinitePrefixObstruction.lean
+98896fafaa9606c07647c61a3635a0367c57bbeaf3b4a577aaec2a38e6a532dd  diagnostics/erdos1052_cross_source_transfer.py
+66a6cc7306c57415fcfc6e5a12970e32431bcf5506373f6b4546424048ac6e9a  diagnostics/erdos1052_prime_chain_identities.py
+83350c0f492a6279044b5c74e4075885baf725f736ce78164fe3a47021d9e8ce  diagnostics/erdos1052_single_chain_transfer_search.py
+a0534db7abec43ad25720f8bae243a31c922ab3aa487c1caf565d75b8655f115  diagnostics/erdos1052_single_chain_transfer_D8.jsonl
+be2c851c747d88e808db1e17bc74c0b99458ac958e2234c9d35edf19f86f042d  diagnostics/check_erdos1052_source_partition_and_chain.sh
+2f20eaf789d9c8787ebe2d515accd2d379859b03da7fcd8959960810d3c80889  diagnostics/ERDOS1052_CROSS_SOURCE_TRANSFER_AND_HEIGHT_20261129.md
+c017d58bc018ff6ae2ac53f6652f17d9235caac7615c79b0bc3815bbeecedb02  diagnostics/ERDOS1052_SINGLE_CHAIN_UNIFORM_BOUND_20261129.md
+d3dfc2b3448f129be2bb76bdc6378d7f4df0904fc86fd633a804f29c41738bed  diagnostics/ERDOS1052_COMPACTNESS_AND_IRRATIONAL_CHAIN_20261129.md
+2dffa337f80a40011131efd02e091b1ec2b7eed0fa3315c6285a864ba14bacb1  diagnostics/ERDOS1052_MULTIPLE_CHAIN_CANCELLATION_BARRIER_20261129.md
+51b84946a2d10fa499c80e7bd7a7f4c4b180a90c076c0cafb5c20962cde46d2e  diagnostics/ERDOS1052_SINGLE_CHAIN_INDEPENDENT_REVIEW_20261129.md
+98f7df822e12b236bc8d266a88407188259fabc65cfac9f63704a4a3e65d5f2e  diagnostics/ERDOS1052_H2_HANDOFF_SOURCE_PARTITION_SINGLE_CHAIN_20261129.md
+
+Observed transfer.log:
+FULL_SOURCE_FOREST_PAIRS_CHECKED 160 UNIQUE 9
+KNOWN_CONTROLS_TRANSFER_DATA [{'a': 2, 'e': 1, 'b': 2, 'd': 1, 's_A': 0, 't_A': 0, 't_B': 0, 'P_A': (), 'P_B': (3,)}, {'a': 6, 'e': 1, 'b': 2, 'd': 1, 's_A': 4, 't_A': 0, 't_B': 0, 'P_A': (7, 13), 'P_B': (3,)}, {'a': 18, 'e': 4, 'b': 6, 'd': 3, 's_A': 12, 't_A': 2, 't_B': 1, 'P_A': (3, 7, 11, 13, 19, 37, 109), 'P_B': (79, 157, 313)}]
+RATIONAL_HEIGHT_EXACT_REGRESSION_CASES 891
+COMMON_EXPONENT_MOCK_TRANSFER_BAND_REJECTED {'b': 23, 'd': 35}
+SMALL_TRANSFER_FORCED_SOURCE_TREES [(1, 2, 1), (2, 4, 2), (3, 6, 4)]
+CROSS_SOURCE_TRANSFER_AND_HEIGHT_REGRESSIONS_ACCEPTED
+GENERAL_THEOREMS_ARE_PROVED_IN_THE_ACCOMPANYING_NOTE
+ORIGINAL_H2_UNIFORM_A_UPPER_BOUND_UNPROVED
+
+Observed prime-chain.log:
+EXACT_AFFINE_PERIOD_OBSTRUCTIONS_ACCEPTED 2100
+EXACT_FINITE_TELESCOPING_PREFIXES_ACCEPTED 13500
+ACTUAL_PRIME_CHAIN_PREFIX_CONTROLS 45
+ACTUAL_PRIME_CHAIN_TELESCOPING_CHECKS 153
+LARGEST_FIRST_RETURN_IN_CONTROL_BOX 100
+FINITE_ARITHMETIC_AUDIT_ONLY
+INFINITE_IRRATIONALITY_HAS_SEPARATE_MATHEMATICAL_PROOF
+ORIGINAL_H2_UNIFORM_BOUND_NOT_PROVED
+
+Observed Erdos1052SourcePartitionAlgebra.log:
+'Erdos1052SourcePartition.augmented_product_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourcePartition.transfer_power_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourcePartition.transfer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourcePartition.five_source_budget_at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourcePartition.transfer_upper_of_forced_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Observed Erdos1052PrimeChainAffineObstruction.log:
+'Erdos1052PrimeChain.no_increasing_prime_affine_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Observed Erdos1052FinitePrefixObstruction.log:
+'Erdos1052FinitePrefix.successor_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FinitePrefix.finite_product_ne_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Observed D=8 summary:
+{"all_trees_complete": true, "max_d": 8, "safe_a_bound_for_d_at_most_max_d_single_chain": 29, "scope": "Exact balance, d bounded as stated, P_A empty or one unbranched chain only. Full H2 open.", "stronger_sourceA_endpoint_a_bound": 6, "total_nodes": 16}
+
+LEAN_4_33_1_AUXILIARY_DECLARATIONS_ACCEPTED_ALLOWED_AXIOMS_ONLY
+FULL_SINGLE_CHAIN_UNIFORM_BOUND_HAS_WRITTEN_PROOF_NOT_FULL_LEAN_FORMALIZATION
+ORIGINAL_ERDOS1052_H2_UNIFORM_A_UPPER_BOUND_STILL_OPEN
