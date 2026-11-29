@@ -22,6 +22,45 @@ namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
 
 namespace EvenFiveNinetyFour
 
+/-- The squarefree odd support forces each p+1 to have *no*
+square of an odd prime q≠5. This is independent of the parity
+of e and strengthens the original exclusion of 9. -/
+theorem odd_prime_square_not_divisor_successor
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p q : ℕ} (hp : p ∈ P)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5) :
+    ¬ q^2 ∣ p+1 := by
+  intro hsq
+  have hq2Prod : q^2 ∣ ∏ p ∈ P, (p+1) :=
+    hsq.trans (Finset.dvd_prod_of_mem (fun p : ℕ => p+1) hp)
+  have hqProd : q ∣ ∏ p ∈ P, (p+1) :=
+    (dvd_pow_self q (by decide : 2 ≠ 0)).trans hq2Prod
+  have hEqProd :
+      (∏ p ∈ P, (p+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  exact (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=∏ p ∈ P, (p+1))
+      (G:=(2^a+1)*(1+5^e)) (P:=P)
+      (fun p hp => (hP p hp).1)
+      hq hq2 hq5 hEqProd hqProd).2 hq2Prod
+
+/-- In particular 17 can never occur among the simple odd primes:
+17+1=18 is divisible by 3^2. -/
+theorem seventeen_not_in_simple_support
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    17 ∉ P := by
+  intro hp
+  have h9 : (3:ℕ)^2 ∣ 17+1 := by decide
+  exact (odd_prime_square_not_divisor_successor hP E hp
+      Nat.prime_three (by decide) (by decide)) h9
+
 /-- If a prime q divides the five-power component, and a prime r
 divides q+1 with 9 | r+1, the support would force 9 into the
 unitary divisor product, contradicting squarefreeness of the
@@ -112,6 +151,8 @@ theorem unitary_perfect_no_odd_multiple_of_94
       hn h5 (by decide) hs
   exact no_odd_multiple_of_94 hP E t ht
 
+#print axioms odd_prime_square_not_divisor_successor
+#print axioms seventeen_not_in_simple_support
 #print axioms exclude_odd_multiple_by_nine_successor
 #print axioms no_odd_multiple_of_94
 #print axioms unitary_perfect_no_odd_multiple_of_94
