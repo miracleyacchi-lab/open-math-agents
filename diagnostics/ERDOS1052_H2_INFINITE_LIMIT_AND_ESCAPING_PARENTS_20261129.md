@@ -111,3 +111,25 @@ Otherwise there are only finitely many terminal leaves. Each terminal leaf has a
 This does NOT prove Mersenne primes are infinite, because case (B) may occur. Nor does either option prove a genuine H2 solution sequence exists. It identifies a concrete additional global dichotomy for the fixed-e version of the original problem.
 
 The companion arithmetic script now also reconstructs the terminal leaves of known genuine balanced controls: 60→{3}, 87360→{3,7}, and 146361946186458562560000→{3,7,19,79}; these checks do not replace the infinite combinatorial argument.
+
+
+## Quantitative finite-support version: 5-budget, Mersenne leaves, and chain depth
+
+For any *individual* exact balanced support P, let m(P) count its terminal Mersenne primes ℓ=2^h−1, and let d(P) be the maximum number of prime vertices along an ascending parent chain starting at one terminal leaf.
+
+Every terminal leaf has ℓ+1=2^h5^t. The number with t≥1 is ≤e because each consumes at least one unit of the exact five-adic budget e=v₅(2^a+1)+Σ_(p∈P)v₅(p+1). Each p∈P has a finite descending path to some leaf, and that leaf has at most one ascending parent chain. P is covered by the union of all these chains. Therefore, for **every genuine balance**, without a numerical cutoff,
+
+    |P| ≤ (m(P)+e) d(P).                                  (C)
+
+The previously mathematically proved PR #34 fixed-component estimate a≤5·2^k k! with k=|P|≥1 then gives the conditional, completely explicit bound
+
+    a ≤ 5·2^((m(P)+e)d(P)) · ((m(P)+e)d(P))!.             (Q)
+
+This does NOT solve the assigned H2: e, m(P), and d(P) are not known to be uniformly bounded over its genuine residual family. But (C) directly makes the fixed-e infinite-limit dichotomy quantitative: for a sequence with e=e0 constant and a→∞, **either the count of terminal Mersenne primes or the maximal ascending parent-chain depth must be unbounded**.
+
+The companion script checks the exact finite graph parameters of known positive controls:
+* 60: (|P|,m,d,e)=(1,1,1,1);
+* 87360: (3,2,2,1);
+* 146361946186458562560000: (10,2,3,4).
+
+No originality relative to established fixed-component finiteness is claimed; the aim is to identify where an absolute H2 a-bound would have to enter.
