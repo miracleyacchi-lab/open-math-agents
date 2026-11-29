@@ -136,8 +136,126 @@ theorem transpose {I J W U V : Type} [Fintype U] [Fintype V]
   rw [h₁,h₂]
   ring
 
+
+/-- The two-dimensional distinguished-centre base. All factors are binary.
+A direct coordinate solution avoids any additional change-of-basis theorem. -/
+def baseShort (n : ℕ) [NeZero n] (t j : Fin n) : ℂ :=
+  if t = 0 then 1 else basis t j
+def baseULong (n : ℕ) [NeZero n] (t : Fin n) (k : Fin 2) : ℂ :=
+  if t = 0 then basis (0 : Fin 2) k else basis (1 : Fin 2) k
+def baseVLong (n : ℕ) [NeZero n] (t : Fin n) (k : Fin 2) : ℂ :=
+  if t = 0 then basis (0 : Fin 2) k else 1
+
+private lemma sum_nonzero_diagonal {n : ℕ} [NeZero n] (f : Fin n → ℂ) (i : Fin n) :
+    (∑ t, if t = 0 then 0 else basis t i * f t) =
+      if i = 0 then 0 else f i := by
+  classical
+  by_cases hi : i = 0
+  · subst i
+    simp only [if_pos rfl]
+    apply Finset.sum_eq_zero
+    intro t _
+    by_cases ht : t = 0 <;> simp [ht,basis]
+  · rw [if_neg hi, Finset.sum_eq_single i]
+    · simp [hi,basis]
+    · intro t _ ht
+      by_cases hz : t = 0 <;> simp [hz,basis,ht]
+    · simp
+
+private lemma sum_centre_diagonal {n : ℕ} [NeZero n] (f : Fin n → ℂ) (i : Fin n) :
+    (∑ t, if t = 0 then f t else basis t i * f t) =
+      f 0 + (if i = 0 then 0 else f i) := by
+  classical
+  calc
+    _ = ∑ t, ((if t = 0 then f t else 0) +
+        (if t = 0 then 0 else basis t i * f t)) := by
+      apply Finset.sum_congr rfl
+      intro t _
+      by_cases ht : t = 0 <;> simp [ht]
+    _ = _ := by
+      rw [Finset.sum_add_distrib,sum_nonzero_diagonal]
+      simp [Finset.sum_ite_eq']
+
+theorem base (d e : ℕ) [NeZero d] [NeZero e] :
+    ArmSpan (fun _ : Fin d => 1) (fun _ : Fin e => 1)
+      (baseShort e) (baseULong e) (baseShort d) (baseVLong d) := by
+  classical
+  intro T
+  let u₀ (i : Fin d) := T i 0 0 - (T i 0 1 - T 0 0 1) - T 0 0 0
+  let v₀ (j : Fin e) := T 0 j 0 - T 0 0 0
+  let delta (i : Fin d) (j : Fin e) :=
+    if i = 0 then 0 else T i j 0 - u₀ i - v₀ j - T 0 0 0
+  let u (t : Fin e) (i : Fin d) :=
+    if t = 0 then u₀ i else T i t 1 - delta i t - T 0 0 1
+  let v (t : Fin d) (j : Fin e) := if t = 0 then v₀ j else delta t j
+  refine ⟨u,v,fun k => T 0 0 k,?_⟩
+  intro i j k
+  have hU₀ : (∑ t : Fin e, u t i * (baseShort e t j * baseULong e t 0)) =
+      u 0 i := by
+    calc
+      _ = ∑ t : Fin e, if t = 0 then u t i else 0 := by
+        apply Finset.sum_congr rfl
+        intro t _
+        by_cases ht : t = 0 <;> simp [baseShort,baseULong,basis,ht]
+      _ = _ := by simp [Finset.sum_ite_eq']
+  have hV₀ : (∑ t : Fin d, baseShort d t i * (v t j * baseVLong d t 0)) =
+      v 0 j + (if i = 0 then 0 else v i j) := by
+    calc
+      _ = ∑ t : Fin d, if t = 0 then v t j else basis t i * v t j := by
+        apply Finset.sum_congr rfl
+        intro t _
+        by_cases ht : t = 0 <;> simp [baseShort,baseVLong,basis,ht]
+      _ = _ := sum_centre_diagonal (fun t => v t j) i
+  have hU₁ : (∑ t : Fin e, u t i * (baseShort e t j * baseULong e t 1)) =
+      if j = 0 then 0 else u j i := by
+    calc
+      _ = ∑ t : Fin e, if t = 0 then 0 else basis t j * u t i := by
+        apply Finset.sum_congr rfl
+        intro t _
+        by_cases ht : t = 0 <;> simp [baseShort,baseULong,basis,ht,mul_comm]
+      _ = _ := sum_nonzero_diagonal (fun t => u t i) j
+  have hV₁ : (∑ t : Fin d, baseShort d t i * (v t j * baseVLong d t 1)) =
+      if i = 0 then 0 else v i j := by
+    calc
+      _ = ∑ t : Fin d, if t = 0 then 0 else basis t i * v t j := by
+        apply Finset.sum_congr rfl
+        intro t _
+        by_cases ht : t = 0 <;> simp [baseShort,baseVLong,basis,ht]
+      _ = _ := sum_nonzero_diagonal (fun t => v t j) i
+  have hk : k = 0 ∨ k = 1 := by omega
+  rcases hk with hk | hk
+  · subst k
+    change T i j 0 = _ + _ + 1 * (1 * T 0 0 0)
+    rw [hU₀,hV₀]
+    by_cases hi : i = 0
+    · subst i
+      simp [u,v,u₀,v₀,delta] <;> ring
+    · simp [u,v,u₀,v₀,delta,hi] <;> ring
+  · subst k
+    change T i j 1 = _ + _ + 1 * (1 * T 0 0 1)
+    rw [hU₁,hV₁]
+    by_cases hj : j = 0
+    · subst j
+      by_cases hi : i = 0
+      · subst i
+        simp [u,v,u₀,v₀,delta]
+      · simp [u,v,u₀,v₀,delta,hi] <;> ring
+    · by_cases hi : i = 0
+      · subst i
+        simp [u,v,u₀,v₀,delta,hj] <;> ring
+      · simp [u,v,u₀,v₀,delta,hi,hj] <;> ring
+
+/-- The centre of the two lists really is the same long vector. -/
+theorem base_centre (d e : ℕ) [NeZero d] [NeZero e] :
+    baseULong e 0 = baseVLong d 0 := by
+  funext k
+  simp [baseULong,baseVLong]
+
 end OMA.RectangularGridArms
 
 #print axioms OMA.RectangularGridArms.armSpan_sum
 #print axioms OMA.RectangularGridArms.extreme
 #print axioms OMA.RectangularGridArms.transpose
+
+#print axioms OMA.RectangularGridArms.base
+#print axioms OMA.RectangularGridArms.base_centre
