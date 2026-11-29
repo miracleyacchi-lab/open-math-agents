@@ -246,7 +246,7 @@ theorem odd_five_exponent_not_divisible_by_43
     have hemod : e%2=1 := Nat.odd_iff.mp he
     omega
   exact (exclude_odd_five_multiple_of_seed he hP E 43 t 9547 11
-    htodd (by decide) (by decide) (by decide)
+    htodd (by norm_num) (by decide) (by decide)
     (by decide +kernel)
     (by decide) (by decide) (by decide) (by decide) (by decide)) ht
 
@@ -283,7 +283,7 @@ theorem odd_five_exponent_not_divisible_by_61
     have hemod : e%2=1 := Nat.odd_iff.mp he
     omega
   exact (exclude_odd_five_multiple_of_seed he hP E 61 t 367 23
-    htodd (by decide) (by decide) (by decide)
+    htodd (by norm_num) (by decide) (by decide)
     (by decide +kernel)
     (by decide) (by decide) (by decide) (by decide) (by decide)) ht
 
@@ -344,7 +344,7 @@ theorem odd_five_exponent_excludes_thirtyeight_times_odd
     (t : ℕ) (ht : Odd t) :
     a ≠ 38*t := by
   exact exclude_odd_two_multiple_of_seed he hP E 38 t 229 23
-    ht (by decide) (by decide) (by decide)
+    ht (by norm_num) (by decide) (by decide)
     (by decide +kernel)
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
