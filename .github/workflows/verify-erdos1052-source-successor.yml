@@ -1,0 +1,79 @@
+# Isolated audit for source-successor collision lemmas in the original H2 branch.
+# Does not claim to solve the assigned uniform dyadic-exponent bound.
+name: verify-erdos1052-source-successor
+on:
+  push:
+    branches: ["research/erdos1052-source-successor-collisions-20261129"]
+  pull_request:
+    branches: ["research/erdos1052-cross-factor-coprimality-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-erdos1052-source-successor-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Formal Conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - name: Cache Lean toolchain and pinned Mathlib
+        uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-erdos1052-odd-five-v1-${{ steps.fc.outputs.commit }}
+      - name: Install Lean and dependencies
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ] && [ -x "$ELAN_HOME/bin/lake" ]; then
+            echo RESTORED_LEAN_CACHE
+            exit 0
+          fi
+          curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Save pinned Lean dependencies cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-erdos1052-odd-five-v1-${{ steps.fc.outputs.commit }}
+      - name: Exact finite number theory audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_source_successor_audit.py
+          echo ERDOS1052_NUMERICAL_CERTIFICATES_ACCEPTED
+      - name: Build immutable parent and audit nine isolated Lean theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          bash diagnostics/check_erdos1052_source_successor_pinned.sh
+          echo ERDOS1052_SOURCE_SUCCESSOR_NINE_LEMMAS_ACCEPTED
