@@ -255,3 +255,33 @@ multiples.
 **Source references:** parent [merged PR #42923](https://github.com/lefttosolve2/open-math-agents/pull/42923),
 original [Erdős problem 1052](https://www.erdosproblems.com/1052),
 and Mathlib's documented Lucas/Pratt \`primality\` tactic.
+
+
+## Later owner-machine update: 67 certificate is now kernel accepted
+
+The preceding paragraphs are retained as **historical diagnostics**;
+their statements that the pinned e=67 candidate has never passed Lean
+were accurate at the earlier timestamps but are superseded by the
+owner's later reported result, on 2026-11-29:
+
+```text
+EXIT_CODE=0
+FOURTEEN_SUPPLEMENTARY_LEMMAS_KERNEL_ACCEPTED
+LUCAS_PRATT_COMPLETE_CERTIFICATE_ACCEPTED
+ERDOS1052_SIXTYSEVEN_PINNED_LUCAS_KERNEL_ACCEPTED
+```
+
+The verified implementation is the **generated pinned** Lean source
+`Erdos1052SixtySevenPinned.lean`, produced and checked by
+`diagnostics/check_erdos1052_e67_pinned.sh`, not the older
+`Erdos1052SixtySevenExclusion.lean` requiring the absent
+`Mathlib.Tactic.Primality` module. These outputs support acceptance
+of the named e=67 auxiliary results **on the owner's machine**,
+not a proof of assigned H2.
+
+On the derivative branch `research/erdos1052-local-support-residue-20261129`,
+subsequent research adds a residue obstruction, a successor-triangle
+obstruction, and arithmetic seeds for odd- and even-exponent families.
+Those **new** Lean declarations have no reported successful pinned
+kernel audit at the time of this update. Their exact integer certificates
+and experimental checker are in `diagnostics/ERDOS1052_*20261129.md`.
