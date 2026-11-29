@@ -157,6 +157,55 @@ The separate, not-yet-compiled Lean source with a direct
 \`IsUnitaryPerfect\` application is
 [Erdos1052EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
 
+## Pinned Mathlib compatibility: 2026-11-29 owner-machine check
+
+The owner ran \`check_erdos1052_e67_local.sh\` and reported:
+
+\`\`\`text
+FOURTEEN_PARENT_SUPPLEMENTARY_LEMMAS_ACCEPTED
+LUCAS_PRATT_COMPLETE_CERTIFICATE_ACCEPTED
+error: object file '.../Mathlib/Tactic/Primality.olean' ... does not exist
+EXIT_CODE=1
+\`\`\`
+
+This is **not** a mathematical invalidation of the full
+Lucas/Pratt certificate: the standard-library integer checker passed.
+The Lean failure occurred **before elaborating the proof**, because
+the pinned Formal Conjectures repository imports Mathlib
+\`v4.33.1\` (commit \`0df444a360eaa60ab8c11dca51a86af692955474\`)
+where \`Mathlib.Tactic.Primality\` does not exist. Lean core
+\`Nat.powMod\` is newer than this pin as well, so merely removing the
+unavailable tactic import is insufficient.
+
+The research branch now provides **independent** validation paths:
+
+1. \`check_erdos1052_e94_isolated.sh\` checks the original fourteen
+   accepted lemmas and the **six new even-e / no-collision Lean
+   declarations**. No large-prime tactic is needed for the e=94
+   obstruction.
+2. \`generate_erdos1052_e67_pinned.py\` converts the existing
+   31-prime Lucas/Pratt witness table into an experimental
+   \`Erdos1052SixtySevenPinned.lean\` using only the pinned
+   \`Mathlib.NumberTheory.LucasPrimality\` theorem and a radix-16
+   kernel-computable modular powering checker. It deliberately
+   avoids both the missing primality tactic and the newer
+   \`Nat.powMod\`. \`check_erdos1052_e67_pinned.sh\` executes the
+   actual pinned Lean check and audits standard axioms.
+3. \`check_erdos1052_both_isolated.sh\` executes each independently,
+   retaining the verdict for the even-e proof even when the
+   experimental 47-digit prime Lean certificate does not compile.
+
+As of this update **none of the newly generated pinned Lean proof
+candidates has been confirmed to pass**. In particular, the
+original fourteen supplementary lemmas **are** verified, while the
+new even-e94 and odd-e67 Lean proofs are *not yet* verified.
+The earlier numerical Lucas/Pratt certificate was independently
+rechecked and remains valid mathematically.
+
+Do not upgrade the pinned Mathlib dependency to solve the missing
+module: the official original-problem Lean check requires the
+unchanged pinned environment.
+
 ## Reproduction and remaining research
 
 [check_erdos1052_e67_local.sh](./check_erdos1052_e67_local.sh)
