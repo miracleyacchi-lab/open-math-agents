@@ -123,3 +123,22 @@ not unbounded a uniformly: there remain arbitrarily large
 combinations without one of the displayed collisions. To solve H2
 one must prove the existence of a universal A such that a≤A for
 every actual unitary-perfect number in the assigned branch.
+
+## Owner's pinned Lean verification — successful (2026-11-29)
+
+The repository owner ran the exact isolated script
+`check_erdos1052_cross_factor_pinned.sh` using the pinned
+Formal Conjectures environment on Windows Git Bash. The reported output:
+
+```text
+EXIT_CODE=0
+PARENT_BUILD_ACCEPTED
+ERDOS1052_CROSS_FACTOR_FIVE_LEMMAS_LEAN_KERNEL_ACCEPTED
+```
+
+The script requires all FIVE named theorem axiom reports with no nonstandard
+axioms. This confirms **auxiliary** kernel acceptance of the standalone
+cross-factor file on the owner's machine. It does **not** imply
+that H2 or Erdős 1052 as a whole has been solved. GitHub Actions
+had no completed run for this research branch at the last lookup;
+the acceptance source here is the supplied owner-machine output.
