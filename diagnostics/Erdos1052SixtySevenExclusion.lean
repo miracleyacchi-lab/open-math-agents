@@ -133,10 +133,38 @@ theorem odd_five_exponent_not_divisible_by_67
       (by decide) (by decide) (by decide) (by decide) (by decide)
   exact h67 hte
 
+/-- Connect the odd-exponent 67 obstruction directly to the original
+FormalConjectures predicate IsUnitaryPerfect and the *exact* H2
+one-repeated-odd-prime condition, without altering either definition. -/
+theorem unitary_perfect_odd_five_not_divisible_by_67
+    {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (hunique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p=5)
+    (he : Odd (n.factorization 5)) :
+    ¬ 67 ∣ n.factorization 5 := by
+  have hn0 : n ≠ 0 := hn.2.ne'
+  have hs : ∀ r ∈ n.primeFactors, r ≠ 2 → r ≠ 5 →
+      n.factorization r = 1 := by
+    intro r hr hr2 hr5
+    have hp := Nat.prime_of_mem_primeFactors hr
+    have hpos := hp.factorization_pos_of_dvd hn0 (Nat.dvd_of_mem_primeFactors hr)
+    have hlt : ¬ 2 ≤ n.factorization r := by
+      intro h
+      exact hr5 ((hunique r).mp
+        ⟨hp,hr2,(hp.pow_dvd_iff_le_factorization hn0).mpr h⟩)
+    omega
+  have h5sq := ((hunique 5).mpr rfl).2.2
+  have h5 : 5 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
+    ⟨by decide, (dvd_pow_self 5 (by decide : 2 ≠ 0)).trans h5sq, hn0⟩
+  obtain ⟨hP,E⟩ :=
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.kernel_balance_one
+      hn h5 (by decide) hs
+  exact odd_five_exponent_not_divisible_by_67 he hP E
+
 #print axioms Q_prime
 #print axioms prime_7717
 #print axioms exclude_odd_multiple_by_two_successors
 #print axioms odd_five_exponent_not_divisible_by_67
+#print axioms unitary_perfect_odd_five_not_divisible_by_67
 
 end SixtySevenCertificate
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
