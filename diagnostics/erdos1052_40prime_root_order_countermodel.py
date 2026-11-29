@@ -91,6 +91,11 @@ def main():
         assert possible_two or possible_five, (q,o2,o5)
     product=prod(Fraction(p+1,p) for p in P)
     assert product==EXACT_RATIO and product>2
+    assert pred[1999]==[15991]
+    assert 1999 < 10_000 < 15991
+    assert 15991+1 == 8*1999
+    assert pow(2,333,1999)==1 and pow(5,999,1999)==1
+    print("CUTOFF_BOUNDARY_EXTERNAL_PARENT_ACCEPTED q=1999 cutoff=10000 p=15991")
     print("EXACT_40_PRIME_LOCAL_ORDER_COMPATIBLE_FOREST_ACCEPTED")
     print("EXACT_PRODUCT_GREATER_THAN_TWO",product.numerator,product.denominator)
     # p=313 has no predecessor, ord313(2)=156 and ord313(5)=8.
