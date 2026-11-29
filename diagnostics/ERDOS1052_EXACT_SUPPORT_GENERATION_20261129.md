@@ -153,3 +153,21 @@ Exact support generation for each fixed (a,e) does not
 supply such a bound. The new uniqueness result may be useful
 for subsequent structural and finite computations, but
 must not be submitted as a proof of H2.
+
+## User-confirmed pinned Lean kernel acceptance — 2026-11-29
+
+The owner supplied the Git Bash output for the exact pinned checker:
+
+```text
+SUPPORT_EXIT=0
+PARENT_BUILD_ACCEPTED
+ERDOS1052_SUPPORT_GENERATION_THREE_LEMMAS_LEAN_KERNEL_ACCEPTED
+```
+
+The checker requires the original upstream parent build, compiles the new
+Lean source, rejects `error:` and `sorryAx`, and audits the three
+named `#print axioms` reports against the standard permitted axioms.
+This **confirms owner-machine Lean acceptance of the three auxiliary
+lemmas**, not the official H2 upper-bound conjecture. Earlier statements
+in this file saying these lemmas were unverified are historical and
+superseded by this checkpoint.
