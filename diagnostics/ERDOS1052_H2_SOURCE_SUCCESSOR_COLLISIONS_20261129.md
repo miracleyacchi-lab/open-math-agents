@@ -125,3 +125,41 @@ collision witnesses for prime p≤250000 and minimal seed d≤2500.
 This bounded scan is a regression check and exploration aid.
 No finite scan establishes the assigned H2, whose key missing
 step is a uniform bound on the dyadic exponent a.
+
+## Additional structural consequence: forced 13→7 chain
+
+For e=2*t with t odd, the earlier proof forces 13|5^e+1, hence
+`13 ∈ P`. Since 7 is prime and `7 | 13+1`, the original
+successor-closure argument forces `7 ∈ P` as well. These are
+**distinct** members of P.
+
+Their individual factors in the successor product are
+`13+1=14` and `7+1=8`. Consequently
+`16 | product_{p in P}(p+1)`. The factor `5^e+1` contributes
+an additional factor 2, while `2^a+1` is odd for a>0.
+Taking 2-adic valuations of the exact balance proves
+
+```text
+e = 2*(odd), a>0  ==>  a >= 4.
+```
+
+This is an exact **lower** bound, not the upper bound requested by H2.
+
+Moreover, **13 is the unique simple support prime p with
+`7 | p+1`**. If some other p∈P, p≠13, also had 7|p+1,
+then 7² would divide the successor product, impossible
+since 7 occurs only once on the RHS. Hence
+
+```text
+e = 2*(odd), p∈P, p≠13  ==>  p % 7 != 6.
+```
+
+Both statements follow mathematically from the unchanged ancestor
+and the previously derived closure/no-collision principles.
+**They have not yet been added as separately kernel-checked Lean
+theorems**, and are not to be counted as acceptance.
+
+These constraints illustrate how a source prime generates a
+strictly decreasing successor chain with a unique odd-prime
+predecessor, but they do not currently force a uniform upper
+bound on a.
