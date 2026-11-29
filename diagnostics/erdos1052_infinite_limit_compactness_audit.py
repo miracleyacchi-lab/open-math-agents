@@ -97,12 +97,24 @@ def check_finite_graph(P):
             q=ordinary_children(q)[0]
             assert q<p
         assert q in leaves
+    lengths=[]
+    for ell in leaves:
+        q=ell
+        depth=1
+        while q in parents:
+            q=parents[q]
+            depth+=1
+            assert depth<=len(P)
+        lengths.append(depth)
+    max_chain=max(lengths,default=0)
+    mersenne_count=sum(1 for ell in leaves if ((ell+1)&ell)==0)
+    plus_five_count=sum(1 for ell in leaves if (ell+1)%5==0)
     for ell in leaves:
         v=ell+1
         while v%2==0: v//=2
         while v%5==0: v//=5
         assert v==1
-    return tuple(sorted(leaves))
+    return tuple(sorted(leaves)),max_chain,mersenne_count,plus_five_count
 
 def check():
     B_values=(100,1000,10000,100000,1000000)
@@ -130,7 +142,10 @@ def check():
         for B in B_values:
             actual=sum((Fraction(1,p) for p in P if p>B),Fraction(0))
             assert actual<=beta(B)
-        print("KNOWN_CONTROL_ACCEPTED",a,e,len(P),"terminal_leaves",check_finite_graph(P))
+        leaves,depth,m,plus=check_finite_graph(P)
+        assert plus<=e and len(P)<=(m+e)*depth
+        print("KNOWN_CONTROL_ACCEPTED",a,e,len(P),
+              "terminal_leaves",leaves,"max_chain",depth,"mersenne_leaves",m)
     for e in range(1,7):
         for P in ((),(3,),(3,7,13),(3,7,11,13,19,37)):
             H=Fraction(5**e+1,5**e)*prod(Fraction(p+1,p) for p in P)
