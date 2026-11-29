@@ -1,0 +1,108 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-friedland-uniform-modp-to-rank
+on:
+  push:
+    branches: ["research/friedland-uniform-modp-to-rank-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-friedland-uniform-modp-to-rank
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/UniformTangentCertificate.lean
+            diagnostics/IntegerMatrixModpToComplex.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Kernel-check all-format generic finite-field certificate bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          {
+            printf 'import Mathlib\n'
+            printf 'import OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/IntegerMatrixModpToComplex.lean
+            printf '\n'
+            cat diagnostics/UniformTangentCertificate.lean
+          } > "$OMA_FC/UniformTangentCertificateAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 7800 "$ELAN_HOME/bin/lake" env lean UniformTangentCertificateAudit.lean > /tmp/uniform_modp.log 2>&1 || {
+            tail -170 /tmp/uniform_modp.log
+            exit 1
+          }
+          tail -60 /tmp/uniform_modp.log
+          if grep -q 'sorryAx\|error:' /tmp/uniform_modp.log; then exit 1; fi
+          python3 -I -X utf8 - /tmp/uniform_modp.log <<'PY_AUDIT'
+          import re,sys
+          log=open(sys.argv[1],encoding='utf-8').read()
+          names=['OMA.UniformTangentCertificate.bounded_of_modular_right_inverse',
+                 'OMA.UniformTangentCertificate.generic_rank_of_modular_right_inverse']
+          for name in names:
+              match=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
+              if not match:
+                  sys.exit('Missing axiom report: '+name)
+              ax={x.strip() for x in match.group(1).split(',') if x.strip()}
+              if ax - {'propext','Classical.choice','Quot.sound'}:
+                  sys.exit('Unexpected axiom for '+name+': '+repr(ax))
+          print('UNIFORM_MODP_TO_ORIGINAL_GENERIC_RANK_KERNEL_ACCEPTED')
+          PY_AUDIT
