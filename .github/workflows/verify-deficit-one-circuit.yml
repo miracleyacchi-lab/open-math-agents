@@ -1,0 +1,84 @@
+name: verify-deficit-one-circuit
+on:
+  push:
+    branches: ["research/friedland-deficit-one-circuit-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - run: python diagnostics/verify_deficit_one_circuit.py
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/DeficitOneCircuit.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Check standalone circuit lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/DeficitOneCircuit.lean "$OMA_FC/DeficitOneCircuit.lean"
+          cd "$OMA_FC"
+          timeout 1200 "$ELAN_HOME/bin/lake" env lean DeficitOneCircuit.lean 2>&1 | tee /tmp/circuit.log
+          if grep -E 'sorryAx|error:' /tmp/circuit.log; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("/tmp/circuit.log").read_text()
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for n in ("circuit_primal","circuit_dual_zero","cross_entry","cross_coordinate"):
+              name="OMA.DeficitOneCircuit."+n
+              m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(",") if a.strip()}<=allowed
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+          print("DEFICIT_ONE_COMPONENTS_KERNEL_ACCEPTED")
+          PY
