@@ -259,6 +259,60 @@ theorem exclude_a778_when_e_four_odd
   exact no_79_overlap_from_five_four_odd hP E
     u hu he hpP (by decide) (by decide)
 
+
+/-- The EXACT residual-H2 parity hypothesis (even e but 8 does
+not divide e) is exhausted by e=2*odd and e=4*odd.
+The previously proved source-collision lemmas therefore rule out
+EVERY odd multiple of dyadic seed 750 in this entire even-e branch. -/
+theorem exclude_a750_in_H2_even_five_branch
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 750*t := by
+  intro ha
+  have he2 : e%2=0 := Nat.even_iff.mp he
+  have h8mod : e%8 ≠ 0 := by
+    intro hz
+    exact h8 (Nat.dvd_of_mod_eq_zero hz)
+  by_cases h4 : e%4=2
+  · have hu : Odd (e/2) := Nat.odd_iff.mpr (by omega)
+    have heq : e=2*(e/2) := by omega
+    exact (exclude_a750_when_e_two_odd hP E t (e/2) ht hu) ⟨ha,heq⟩
+  · have hm : e%8=4 := by omega
+    have hu : Odd (e/4) := Nat.odd_iff.mpr (by omega)
+    have heq : e=4*(e/4) := by omega
+    exact (exclude_a750_when_e_four_odd hP E t (e/4) ht hu) ⟨ha,heq⟩
+
+/-- The same unconditional-in-e-subclass exclusion of a=778*odd
+throughout the original H2 even-e, 8-not-dividing-e branch. -/
+theorem exclude_a778_in_H2_even_five_branch
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 778*t := by
+  intro ha
+  have he2 : e%2=0 := Nat.even_iff.mp he
+  have h8mod : e%8 ≠ 0 := by
+    intro hz
+    exact h8 (Nat.dvd_of_mod_eq_zero hz)
+  by_cases h4 : e%4=2
+  · have hu : Odd (e/2) := Nat.odd_iff.mpr (by omega)
+    have heq : e=2*(e/2) := by omega
+    exact (exclude_a778_when_e_two_odd hP E t (e/2) ht hu) ⟨ha,heq⟩
+  · have hm : e%8=4 := by omega
+    have hu : Odd (e/4) := Nat.odd_iff.mpr (by omega)
+    have heq : e=4*(e/4) := by omega
+    exact (exclude_a778_when_e_four_odd hP E t (e/4) ht hu) ⟨ha,heq⟩
+
+#print axioms exclude_a750_in_H2_even_five_branch
+#print axioms exclude_a778_in_H2_even_five_branch
+
 #print axioms no_common_source_odd_prime
 #print axioms no_five_source_successor_overlap
 #print axioms no_distinct_shared_successor
