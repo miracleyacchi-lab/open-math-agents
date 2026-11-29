@@ -45,7 +45,8 @@ log=open(sys.argv[1],encoding="utf-8").read()
 ns="OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.SixtySevenCertificate."
 for name in ["Q_prime", "prime_7717",
              "exclude_odd_multiple_by_two_successors",
-             "odd_five_exponent_not_divisible_by_67"]:
+             "odd_five_exponent_not_divisible_by_67",
+             "unitary_perfect_odd_five_not_divisible_by_67"]:
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
     if match is None:
         raise SystemExit("Missing axiom report for "+name)
