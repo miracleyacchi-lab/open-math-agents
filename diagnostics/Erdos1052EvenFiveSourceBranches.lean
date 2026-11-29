@@ -313,6 +313,98 @@ theorem exclude_a778_in_H2_even_five_branch
 #print axioms exclude_a750_in_H2_even_five_branch
 #print axioms exclude_a778_in_H2_even_five_branch
 
+
+/-- A general obstruction UNIFORM over every possible H2 five-exponent
+class 8∤e. One prime p in the 2-source, whose successor has the THREE
+odd factors 3, 13, 79, necessarily collides with the 5-source or
+the five-source's forced descendant:
+  e odd:   3|5^e+1;
+  e=2*odd: 13|5^e+1;
+  e=4*odd: 313|5^e+1, 313→157→79.
+This is a proof about infinite forbidden dyadic exponent FAMILIES,
+not a global upper bound on a. -/
+theorem exclude_odd_two_seed_with_three_thirteen_seventynine
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (h8 : ¬ 8 ∣ e)
+    (d p t : ℕ) (ht : Odd t)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5)
+    (hp157 : p ≠ 157) (hpd : p ∣ 2^d+1)
+    (h3 : 3 ∣ p+1) (h13 : 13 ∣ p+1)
+    (h79 : 79 ∣ p+1) :
+    a ≠ d*t := by
+  intro ha
+  have hpSource : p ∣ 2^a+1 := by
+    rw [ha]
+    exact hpd.trans (lift_odd_power 2 d t ht)
+  have hpP : p ∈ P := source_two_member hP E hp hp2 hp5 hpSource
+  by_cases heOdd : Odd e
+  · have h3Source : 3 ∣ 1+5^e := by
+      have hd : 3 ∣ 5^1+1 := by decide
+      have hl := hd.trans (lift_odd_power 5 1 e heOdd)
+      simpa only [one_mul,pow_one,Nat.add_comm] using hl
+    exact no_five_source_successor_overlap hP E hpP
+      (by decide) (by decide) (by decide) h3Source h3
+  · have he2 : e%2=0 := by
+      have hnot : e%2 ≠ 1 := by
+        intro hz
+        exact heOdd (Nat.odd_iff.mpr hz)
+      omega
+    have h8mod : e%8 ≠ 0 := by
+      intro hz
+      exact h8 (Nat.dvd_of_mod_eq_zero hz)
+    by_cases h4 : e%4=2
+    · have hu : Odd (e/2) := Nat.odd_iff.mpr (by omega)
+      have heq : e=2*(e/2) := by omega
+      have h13Source : 13 ∣ 1+5^e := by
+        rw [heq]
+        have hd : 13 ∣ 5^2+1 := by decide
+        simpa only [Nat.add_comm] using
+          hd.trans (lift_odd_power 5 2 (e/2) hu)
+      exact no_five_source_successor_overlap hP E hpP
+        (by decide) (by decide) (by decide) h13Source h13
+    · have hmod : e%8=4 := by omega
+      have hu : Odd (e/4) := Nat.odd_iff.mpr (by omega)
+      have heq : e=4*(e/4) := by omega
+      exact no_79_overlap_from_five_four_odd hP E
+        (e/4) hu heq hpP hp157 h79
+
+/-- One small explicit source p=30809 yields a=7702*(odd)
+exclusion in ALL H2 e-classes 8∤e, without requiring even e. -/
+theorem exclude_a7702_in_all_H2_five_classes
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (h8 : ¬ 8 ∣ e)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 7702*t := by
+  exact exclude_odd_two_seed_with_three_thirteen_seventynine
+    hP E h8 7702 30809 t ht
+    (by norm_num) (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide) (by decide) (by decide)
+
+/-- A SECOND and arithmetically distinct source p=43133 yields
+a=21566*(odd) exclusion in ALL H2 e classes 8∤e. -/
+theorem exclude_a21566_in_all_H2_five_classes
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (h8 : ¬ 8 ∣ e)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 21566*t := by
+  exact exclude_odd_two_seed_with_three_thirteen_seventynine
+    hP E h8 21566 43133 t ht
+    (by norm_num) (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide) (by decide) (by decide)
+
+#print axioms exclude_odd_two_seed_with_three_thirteen_seventynine
+#print axioms exclude_a7702_in_all_H2_five_classes
+#print axioms exclude_a21566_in_all_H2_five_classes
+
 #print axioms no_common_source_odd_prime
 #print axioms no_five_source_successor_overlap
 #print axioms no_distinct_shared_successor
