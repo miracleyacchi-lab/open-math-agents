@@ -1,7 +1,7 @@
 # Smaller base for the d=3 parametric grid construction
 
 The previously created
-[27×27 GF(3) gadget](../FriedlandGridExtensionGadget27.lean)
+[27×27 GF(3) gadget](./FriedlandGridExtensionGadget27.lean)
 used the Lean-kernel-accepted local 8×3×3 base from 8×33×33
 to derive the infinite square family
 \[
@@ -12,7 +12,7 @@ to derive the infinite square family
 5×3×3 Jacobian of shape **45×47** has full row rank.
 The 13 original rank-one factor triples, as base-three integer
 words, are in
-[\`certify_parametric_grid_growth_d3_q1.py\`](./certify_parametric_grid_growth_d3_q1.py).
+[`certify_parametric_grid_growth_d3_q1.py`](./certify_parametric_grid_growth_d3_q1.py).
 Their common distinguished first two local factors are
 \(a_{00}=(0,2,2), b_{00}=(2,2,2)\), exactly the same
 vectors as in the already-constructed 27×27 gadget.
