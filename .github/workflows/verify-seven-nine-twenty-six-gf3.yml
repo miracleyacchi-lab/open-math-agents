@@ -1,0 +1,15 @@
+name: verify-seven-nine-twenty-six-gf3
+on:
+  push:
+    branches: ["research/friedland-seven-nine-twenty-six-gf3-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-tangent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 1638x1722 full tensor tangent over GF(3)
+        run: python3 -I -B -X utf8 diagnostics/certify_seven_nine_twenty_six_gf3.py
