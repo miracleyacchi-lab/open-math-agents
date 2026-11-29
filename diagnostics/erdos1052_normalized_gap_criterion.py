@@ -95,6 +95,15 @@ def main():
         assert required_normalized(A+1)>2-eps/(1-BETA)
         print(f"CONDITIONAL_PREFIX_GAP_EPS={eps}_FORCES_DYADIC_A_AT_MOST_{A}")
     low_odd_a_certificates()
+    # The two new proofs also apply to all ODD multiples of 19 or 25.
+    # This finite regression verifies small multiples; the universal
+    # lifting statement x^d+1 | x^(d*t)+1 for odd t is mathematical.
+    for t in (1,3,5,7,11):
+        assert t%2==1
+        assert pow(2,19*t,174763)==174762
+        assert (174763+1)%43691==0 and 43691%3==2
+        assert pow(2,25*t,11)==10 and 11%3==2
+    print("ODD_MULTIPLE_19_AND_25_EXACT_MODULAR_REGRESSION_ACCEPTED")
     print("UNPROVED_PREFIX_GAP_1E_MINUS_8_WOULD_MAKE_ORIGINAL_H2_EMPTY")
     print("NO_UNCONDITIONAL_UPPER_BOUND_FOR_A_HAS_BEEN_PROVED")
 
