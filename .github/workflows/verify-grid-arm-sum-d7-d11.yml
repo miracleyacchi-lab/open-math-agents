@@ -28,6 +28,7 @@ jobs:
             data
             diagnostics/OriginalGridArmSum.lean.in
             diagnostics/UniversalGridFirstAxisArithmetic.lean
+            diagnostics/PrimeGridCoverage.lean
             diagnostics/certify_grid_d7_d11.mjs
             diagnostics/GridD7Family.lean.in
             diagnostics/GridD11Family.lean.in
@@ -95,6 +96,8 @@ jobs:
             printf '\n'
             sed '/^import Mathlib$/d' diagnostics/UniversalGridFirstAxisArithmetic.lean
             printf '\n'
+            sed '/^import Mathlib$/d' diagnostics/PrimeGridCoverage.lean
+            printf '\n'
             cat diagnostics/OriginalGridArmSum.lean.in
             case "$CASE" in
               d7) cat /tmp/grid-arm-cert/GridD7Base.lean.in /tmp/grid-arm-cert/GridD7Increment.lean.in diagnostics/GridD7Family.lean.in ;;
@@ -115,7 +118,7 @@ jobs:
           python3 - "$CASE" <<'PY'
           import re,sys
           s=open('/tmp/grid-arm.log',encoding='utf-8').read()
-          expected=['armSpan_sum','armSpan_repeat','armSpan_reindex','localSpan_of_arms','spans_of_arms','spans_of_base_and_increment','arms_of_covers']
+          expected=['first_axis_cases','odd_progression_balance','all_first_axes_from_prime_families','armSpan_sum','armSpan_repeat','armSpan_reindex','localSpan_of_arms','spans_of_arms','spans_of_base_and_increment','arms_of_covers']
           if sys.argv[1]!='general':
               d=sys.argv[1][1:]
               expected+=['D'+d+'Base.full_tangent','D'+d+'Increment.full_tangent','D'+d+'Base.arms','D'+d+'Increment.arms','D'+d+'Family.family_bounded']
