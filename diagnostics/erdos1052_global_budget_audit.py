@@ -127,6 +127,20 @@ def check_low_abundance():
     assert all(p==3 or p%3==1 for p in P)
     abund=prod((Fraction(p+1,p) for p in P),start=Fraction(1))
     assert abund < Fraction(27,20)
+    # Stronger: (a,e)=(6,43) passes the H2 exponent-only restrictions
+    # AND satisfies BOTH the 2- and 5-adic budgets; the forest still
+    # fails SOURCE EXHAUSTION because 13 | 2^6+1, but 13 is omitted.
+    a_mock,e_mock=6,43
+    assert e_mock>=41 and e_mock%6==1 and e_mock%8 and all(e_mock%l for l in L)
+    assert all(e_mock%(2*d)!=d for d in D)
+    assert a_mock%6 not in (3,5) and a_mock%10!=5 and a_mock%14!=7
+    assert all(a_mock%2**(r+1)!=2**r for r in R)
+    assert sum(v(p+1,2) for p in P)==a_mock
+    assert v(2**a_mock+1,5)+sum(v(p+1,5) for p in P)==e_mock
+    assert (2**a_mock+1)%13==0 and 13 not in P
+    required=Fraction(2**(a_mock+1),2**a_mock+1)*Fraction(5**e_mock,5**e_mock+1)
+    assert abund != required
+    print("EXACT_BOTH_VALUATION_BUDGETS_WITH_MISSING_SOURCE_13_ACCEPTED",a_mock,e_mock)
     with localcontext() as ctx:
         ctx.prec=60
         print("PRATT_CERTIFIED_LARGE_PRIME",Q)
