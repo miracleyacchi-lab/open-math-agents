@@ -100,3 +100,19 @@ For all cases, the full sources must also satisfy gcd(2^a+1,5^e+1)=1 under exact
 The accompanying exact arithmetic audit includes even e=2,4,6,8,10,12,14, a known genuine even-even positive control, and a prime source q=45289|5^34+1 with v₅(q+1)=1 and successor 647≡2(mod3). This last e=34 example is NOT a genuine H2 solution; it only illustrates that the odd-5-valuation/source-parent criterion is nonvacuous.
 
 **Status:** (F1)–(F3) are mathematical consequences of the unchanged identity and are not a proof of the original H2, any global a-bound, or a Lean-accepted theorem. Never use the false assertion b|5^e+1 in a formalization.
+
+
+### Application to the actual odd-a/even-e branch and an exact forbidden family
+
+If a is odd and e even, then 3 divides the dyadic source 2^a+1 and occurs once, so NO prime p∈P can be 2(mod3). By (F2), every odd q|5^e+1 has even v₅(q+1). This is a genuinely global all-e necessary condition, not a prime scan.
+
+As an independently checked consequence, let e=74s with s positive odd. The prime 9769 divides 5^74+1 because 5^74≡−1(mod9769). Odd-power divisibility forces 9769|5^e+1. The following four primes are checked by complete trial division:
+
+    9769+1 = 2·5·977,
+     977+1 = 2·3·163,
+     163+1 = 4·41,
+      41+1 = 2·3·7.
+
+Source/successor closure forces 9769,977,163,41 all into P. Both 977 and 41 are 2(mod3), and both successor factors are divisible by 3, contradicting that the RHS of (E) has at most one factor 3. Therefore **e≠74s for every positive odd s**, with NO assumption on a parity. The seed e=74 passes the original H2's displayed e-only arithmetic filters; this is a genuine further source-closure obstruction, not a proof of the full H2.
+
+This particular excluded exponent family is auxiliary. It does NOT replace the missing argument for a global upper bound on a. The key reusable theorem is (F1)–(F3), which applies to every even e and all source primes.
