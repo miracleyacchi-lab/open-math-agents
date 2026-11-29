@@ -1,0 +1,172 @@
+# Erdős1052 H2: Lucas/Pratt prime chain for 67, even exponent 94, and squarefree successor constraint
+
+**2026-11-29. Status:** exact mathematical derivations and deterministic integer
+certificates verified independently; **new Lean files not yet kernel accepted**.
+The previous fourteen supplementary Lean lemmas remain accepted. The
+original assigned H2 (a uniform bound on \(v_2(n)\)) remains open.
+
+## Definitions and exact balance
+
+Under the original H2 support assumptions, a hypothetical unitary-perfect
+number has the form
+
+\[
+n=2^a5^e\prod_{p\in P}p,
+\]
+
+where \(P\) is a finite set of distinct odd primes other than 5.
+The *already merged* parent reduction proves
+
+\[
+(2^a+1)(5^e+1)\prod_{p\in P}(p+1)
+=2^{a+1}5^e\prod_{p\in P}p. \tag{E}
+\]
+
+Two parent theorems are particularly useful:
+
+1. \`FiveSupport.simple_prime\`: an odd prime \(q\ne 5\)
+   dividing any displayed factor on the left of (E) must belong
+   to \(P\), and \(q^2\) cannot divide that factor.
+2. \`FiveSupport.no_nine\`: 9 cannot divide the left side of (E),
+   since the right side has 3 with exponent at most one.
+
+The previously kernel-accepted \`no_bad_simple_odd\` additionally
+shows that when \(e\) is odd, no \(p\in P\) has \(p\equiv2\pmod3\).
+
+## New unconditional squarefree-successor restriction
+
+Apply \`simple_prime\` with
+\(F=\prod_{p\in P}(p+1)\). For every \(p\in P\) and prime
+\(q\notin\{2,5\}\),
+
+\[
+\boxed{q^2\nmid p+1}.
+\]
+
+Indeed otherwise \(q\mid F\) and \(q^2\mid F\), contradicting the
+second conclusion of \`simple_prime\`. This holds for **both parities**
+of \(e\), as does the closure \(q\mid p+1\Rightarrow q\in P\).
+
+For example, if \(17\in P\) then \(3^2=9\mid17+1=18\),
+which is impossible. Thus **17 can never belong to \(P\)**.
+
+The candidate Lean declarations are
+\`odd_prime_square_not_divisor_successor\` and
+\`seventeen_not_in_simple_support\` in
+[EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
+
+## A complete 47-digit prime certificate eliminates the e=67 family
+
+Let
+
+\[
+Q = (5^{67}+1)/6 =
+11293772630057337854244300009061892827351888021.
+\]
+
+A **complete Lucas/Pratt certificate** proves that \(Q\) is prime:
+for each of 31 recursively encountered primes \(N\), the certificate
+specifies the *full* prime factorization of \(N-1\), a candidate
+primitive root \(g\), and verifies
+
+\[
+g^{N-1}\equiv1\pmod N,\qquad
+\gcd(g^{(N-1)/r}-1,N)=1
+\]
+
+for every distinct prime \(r\mid N-1\).
+Induction using the Lucas primality criterion then proves all
+31 entries prime, including Q and 7717; no probabilistic primality
+assumption is used by the certificate verifier.
+
+The checked exact divisibilities are
+
+\[
+6Q=5^{67}+1,\qquad 7717\mid Q+1,\qquad 17\mid7717+1.
+\]
+
+For any odd multiple \(e=67t\), \(5^{67}+1\mid5^e+1\).
+The parent \`simple_prime\` and squarefree-support closure
+therefore force the chain
+
+\[
+Q\in P\Longrightarrow7717\in P\Longrightarrow17\in P.
+\]
+
+This contradicts the above unconditional no-17 restriction.
+Alternatively, for odd \(e\) the known \`no_bad_simple_odd\`
+directly excludes \(17\equiv2\pmod3\).
+
+Therefore the *mathematical consequence* under the exact balance is
+
+\[
+\boxed{e\text{ odd}\ \Longrightarrow\ 67\nmid e}.
+\]
+
+The complete dependency-free certificate and independent recheck
+are in [erdos1052_e67_pratt_certificate.py](./erdos1052_e67_pratt_certificate.py).
+It outputs \`LUCAS_PRATT_COMPLETE_CERTIFICATE_ACCEPTED\` after verifying
+all 31 Lucas witnesses and the prime-successor chain.
+
+The **new and not-yet-kernel-verified** formal proof candidate, with
+explicit \`primality (cert := .witnesses [...])\` Lean certificates
+and the direct \`Erdos1052.IsUnitaryPerfect\` conclusion, is
+[Erdos1052SixtySevenExclusion.lean](./Erdos1052SixtySevenExclusion.lean).
+
+## An even-exponent family not excluded by the displayed H2 residue sieve
+
+An independent *small-integer* certificate shows
+
+\[
+12409\mid5^{94}+1,\quad17\mid12409+1,\quad9\mid17+1,
+\]
+
+with both 12409 and 17 prime. Also \(8\nmid94\), and
+\(94\bmod2d\ne d\) for every \(d\) in the **exact displayed
+forbidden set** of the original H2. Thus the old exponent sieve
+does not eliminate \(e=94\).
+
+For any \(e=94t\) with odd t, we have
+\(5^{94}+1\mid5^e+1\). The parent balance forces
+
+\[
+12409\in P\Longrightarrow17\in P,
+\]
+
+contradicting \(9\mid17+1\) and \`no_nine\`. This argument
+does **not** assume \(e\) odd; here e is even.
+
+Hence
+
+\[
+\boxed{e\ne94t\quad\text{for all odd }t}.
+\]
+
+The entirely deterministic primality and divisibility audit is
+[erdos1052_e94_exact_seed.py](./erdos1052_e94_exact_seed.py).
+The separate, not-yet-compiled Lean source with a direct
+\`IsUnitaryPerfect\` application is
+[Erdos1052EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
+
+## Reproduction and remaining research
+
+[check_erdos1052_e67_local.sh](./check_erdos1052_e67_local.sh)
+revalidates the already accepted fourteen-lemma pinned baseline,
+runs both Python certificate verifiers, attempts the two new
+Lean files, and audits all their printed axioms. Its successful
+run has **not yet been reported**; do not call any new Lean
+declaration accepted before its independent Lean result is seen.
+
+This work does **not** prove or even provide a finite candidate
+bound for \(a=v_2(n)\): the set of possible exponents remains
+infinite. In particular, the previously recorded exponent-only
+survivor \((e,a)=(67,2p)\) is now ruled out by the **global balance**,
+but that does not invalidate the earlier conclusion that
+*finite exponent congruences alone cannot imply a uniform bound*.
+To finish H2 one needs a global structural theorem (or another
+uniform argument), not an ever-growing finite list of forbidden
+multiples.
+
+**Source references:** parent [merged PR #42923](https://github.com/lefttosolve2/open-math-agents/pull/42923),
+original [Erdős problem 1052](https://www.erdosproblems.com/1052),
+and Mathlib's documented Lucas/Pratt \`primality\` tactic.
