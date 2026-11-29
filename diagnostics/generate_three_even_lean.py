@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate kernel-checkable Lean finite certificates for 4xm square seeds.
+"""Generate kernel-checkable Lean GF(3) certificates for 3x even square seeds.
 
-Usage: python3 diagnostics/generate_three_even_lean.py even-base /tmp/even.lean
-Cases: even-base, even-border, odd-base, odd-border.
+Usage: python3 diagnostics/generate_three_even_lean.py odd-base /tmp/base.lean
+Cases: odd-base (3x4), odd-border (3x4→3x6).
 A complete exact modular right inverse is constructed from literal factors,
 independently checked with A*B=I, then encoded as compact bit masks.
 Lean recomputes the LITERAL Jacobian and product, one basis row at a time,
@@ -199,7 +199,7 @@ def main():
         raise SystemExit(f"Invalid case: {case}")
     code=generated(case)
     Path(sys.argv[2]).write_text(code,encoding="utf-8")
-    print(f"FOUR_SQUARE_LEAN_CERT_GENERATED {case} {len(code)} bytes",flush=True)
+    print(f"THREE_EVEN_LEAN_CERT_GENERATED {case} {len(code)} bytes",flush=True)
 
 if __name__=="__main__":
     main()
