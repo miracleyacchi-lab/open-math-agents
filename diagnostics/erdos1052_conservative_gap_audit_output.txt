@@ -1,0 +1,53 @@
+{
+  "smaller_set_audit": {
+    "S": [
+      13
+    ],
+    "j": 2,
+    "h": 1,
+    "product_numerator": 14,
+    "actual_difference_numerator": -66,
+    "original_smaller_set_induction_valid": true,
+    "new_conservative_recurrence_adopted": true
+  }
+}
+ORIGINAL_SMALLER_SET_INDUCTION_VALID
+{
+  "conservative_gap_bounds": [
+    {
+      "k": 5,
+      "m": 11,
+      "H": 7,
+      "K": 5,
+      "target": "3328/3125",
+      "A_H": 13700,
+      "numerator_one_coarse_upper_e": 80299,
+      "numerator_one_exact_upper_e": 58317,
+      "valid_stronger_recurrence_upper_e": 52417,
+      "eta_denominator_bits": 135409
+    },
+    {
+      "k": 6,
+      "m": 13,
+      "H": 7,
+      "K": 7,
+      "target": "80128/78125",
+      "A_H": 13700,
+      "numerator_one_coarse_upper_e": 107699,
+      "numerator_one_exact_upper_e": 78246,
+      "valid_stronger_recurrence_upper_e": 72346,
+      "eta_denominator_bits": 181684
+    },
+    {
+      "k": 7,
+      "m": 16,
+      "H": 14,
+      "K": 7,
+      "target": "98304/78125",
+      "A_H": 236975164805,
+      "numerator_one_coarse_upper_e": 1862945450288
+    }
+  ]
+}
+CONSERVATIVE_NUMERATOR_ONE_GAP_ACCEPTED
+FIXED_K_STILL_BOUNDS_E_NO_UNIFORM_A_PROOF

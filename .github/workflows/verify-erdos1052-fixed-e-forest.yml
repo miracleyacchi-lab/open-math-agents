@@ -1,0 +1,39 @@
+name: Erdos1052 fixed-e forest arithmetic (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-fixed-e-leaves-chain-limits-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_FIXED_E_LEAVES_ROOTS_AND_CHAIN_LIMIT_20261129.md
+      - diagnostics/erdos1052_conservative_gap_audit.py
+      - diagnostics/erdos1052_zsigmondy_root_audit.py
+      - diagnostics/erdos1052_fixed_e_forest_audit.py
+      - diagnostics/erdos1052_fixed_e_chain_audit.py
+      - diagnostics/erdos1052_one_leaf_classification_audit.py
+      - diagnostics/erdos1052_leaf_count_free_tail_audit.py
+      - diagnostics/erdos1052_s_unit_leaf_tail_audit.py
+      - .github/workflows/verify-erdos1052-fixed-e-forest.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit the conservative rational-product gap
+        run: python3 -I -X utf8 diagnostics/erdos1052_conservative_gap_audit.py
+      - name: Audit Zsigmondy bookkeeping and source controls
+        run: python3 -I -X utf8 diagnostics/erdos1052_zsigmondy_root_audit.py
+      - name: Verify exact forest identities and universal leaf bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_fixed_e_forest_audit.py
+      - name: Verify prime-chain periodicity and uniform tails
+        run: python3 -I -X utf8 diagnostics/erdos1052_fixed_e_chain_audit.py
+      - name: Verify the at-most-one-leaf classification arithmetic
+        run: python3 -I -X utf8 diagnostics/erdos1052_one_leaf_classification_audit.py
+      - name: Verify all-vertex tails without a leaf-count bound
+        run: python3 -I -X utf8 diagnostics/erdos1052_leaf_count_free_tail_audit.py
+      - name: Verify all-vertex tails without valuation-budget bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_s_unit_leaf_tail_audit.py

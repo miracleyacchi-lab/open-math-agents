@@ -1,0 +1,112 @@
+{
+  "periodic_exponent_obstructions": [
+    {
+      "starting_prime": 3,
+      "period": [
+        1
+      ],
+      "A": 2,
+      "B": 1,
+      "blocks_until_same_prime_divides": 2,
+      "later_value": "9",
+      "cofactor": "3",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 3,
+      "period": [
+        2
+      ],
+      "A": 4,
+      "B": 1,
+      "blocks_until_same_prime_divides": 3,
+      "later_value": "171",
+      "cofactor": "57",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 3,
+      "period": [
+        1,
+        2
+      ],
+      "A": 8,
+      "B": 5,
+      "blocks_until_same_prime_divides": 2,
+      "later_value": "147",
+      "cofactor": "49",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 5,
+      "period": [
+        2,
+        1
+      ],
+      "A": 8,
+      "B": 3,
+      "blocks_until_same_prime_divides": 4,
+      "later_value": "18725",
+      "cofactor": "3745",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 7,
+      "period": [
+        1
+      ],
+      "A": 2,
+      "B": 1,
+      "blocks_until_same_prime_divides": 3,
+      "later_value": "49",
+      "cofactor": "7",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 11,
+      "period": [
+        3,
+        1,
+        2
+      ],
+      "A": 64,
+      "B": 13,
+      "blocks_until_same_prime_divides": 5,
+      "later_value": "11589594291",
+      "cofactor": "1053599481",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 13,
+      "period": [
+        2,
+        3
+      ],
+      "A": 32,
+      "B": 9,
+      "blocks_until_same_prime_divides": 12,
+      "later_value": "14653260413390248663",
+      "cofactor": "1127173877953096051",
+      "forced_composite": true
+    },
+    {
+      "starting_prime": 31,
+      "period": [
+        1,
+        2,
+        1
+      ],
+      "A": 16,
+      "B": 11,
+      "blocks_until_same_prime_divides": 5,
+      "later_value": "31736901",
+      "cofactor": "1023771",
+      "forced_composite": true
+    }
+  ]
+}
+INTEGER_SEQUENCE_RATIONAL_LIMIT_CONTROL 9/8
+PERIODIC_PRIME_CHAIN_OBSTRUCTIONS_ACCEPTED
+UNIFORM_CHAIN_TAIL_BOUNDS_ACCEPTED
+FIXED_E_ONE_LEAF_KNOWN_SOLUTION_CONTROL_ACCEPTED
+FINITE_AUDIT_SUPPORTS_PROOFS_NOT_GENERAL_H2
