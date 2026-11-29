@@ -12,10 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 diagnostics/seven28_half_gf3.py
+      - run: python3 diagnostics/seven28_half_inverse.py
       - uses: actions/upload-artifact@v4
         with:
           name: seven28-half-gf3
-          path: seven28_half_gf3_certificate.json
+          path: |
+            seven28_half_gf3_certificate.json
+            seven28_half_inverse.json
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 150
