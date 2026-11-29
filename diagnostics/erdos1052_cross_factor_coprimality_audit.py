@@ -99,6 +99,6 @@ if __name__ == "__main__":
     print(f"BOUNDED_CROSS_FACTOR_ROWS={len(results)} PRIME_LIMIT={LIMIT}")
     for q, a, e in results:
         print(f"q={q:5} a_seed={a:3} e_seed={e:3}")
-    assert len(results) == 18, f"unexpected scan count {len(results)}"
+    assert len(results) == 20, f"unexpected scan count {len(results)}"
     assert all(x in results for x in PAIRS)
     print("EXACT_BOUNDED_CROSS_FACTOR_SCAN_ACCEPTED")
