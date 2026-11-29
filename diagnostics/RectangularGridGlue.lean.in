@@ -161,6 +161,46 @@ private lemma spans_of_cell {g h d e a : ℕ} [NeZero g] [NeZero h]
   simp only [Equiv.symm_apply_apply,A,B,C]
   ring
 
+
+/-- A distinguished pair of arm lists is realized by the actual grid parameters.
+The ONLY compatibility requirement is equality of the two centre long factors. -/
+private lemma spans_of_arms {g h d e a : ℕ} [NeZero g] [NeZero h]
+    (ub : Fin g → Fin e → ℂ) (uc : Fin g → Fin a → ℂ)
+    (va : Fin h → Fin d → ℂ) (vc : Fin h → Fin a → ℂ)
+    (centre : uc 0 = vc 0)
+    (hs : ∀ T : Fin d → Fin e → Fin a → ℂ,
+      ∃ u : Fin g → Fin d → ℂ, ∃ v : Fin h → Fin e → ℂ,
+      ∃ w : Fin a → ℂ, ∀ i j k, T i j k =
+        (∑ l, u l i * (ub l j * uc l k)) +
+        (∑ l, va l i * (v l j * vc l k)) +
+        va 0 i * (ub 0 j * w k)) :
+    SixSliceTensor.Spans a (g*d) (h*e) (g*h) := by
+  let G := Fin g
+  let H := Fin h
+  let W := Fin a
+  let cx (z : G × H) : W → ℂ :=
+    if z.2 = 0 then uc z.1 else vc z.2
+  let x₀ : Parameters G H W d e → ℂ := fun z =>
+    z.2.elim (va z.1.2) (Sum.elim (ub z.1.1) (cx z.1))
+  apply spans_of_cell x₀
+  intro T
+  obtain ⟨u,v,w,ht⟩ := hs T
+  refine ⟨u,v,w,?_⟩
+  intro i j k
+  change T i j k =
+    (∑ l, u l i * (ub l j * cx (l,0) k)) +
+    (∑ l, va l i * (v l j * cx (0,l) k)) +
+    va 0 i * (ub 0 j * w k)
+  have hu (l : G) (k : W) : cx (l,0) k = uc l k := by
+    simp [cx]
+  have hv (l : H) (k : W) : cx (0,l) k = vc l k := by
+    by_cases hl : l = 0
+    · subst l
+      simp [cx,centre]
+    · simp [cx,hl]
+  simpa only [hu,hv] using ht i j k
+
 end SixSliceTensor.RectangularGrid
 
 #print axioms SixSliceTensor.RectangularGrid.spans_of_cell
+#print axioms SixSliceTensor.RectangularGrid.spans_of_arms
