@@ -29,6 +29,20 @@ assert SMALL*TAIL_FACTOR<GAP
 assert ratio(17,41)<GAP<ratio(18,41)
 assert (ratio(18,41)-GAP)>0
 
+# Even a tiny uniform gap suffices for a finite upper bound:
+# for e>=41, ratio(a,e) increases in a and e.
+# A bound 2 - 10^(-27) would imply a<=90, since a=91
+# is already impossible under that hypothetical envelope.
+WEAK_GAP=Fraction(2)-Fraction(1,10**27)
+assert ratio(90,41)<WEAK_GAP<ratio(91,41)
+# Threshold analysis: any delta>2/(5^41+1) implies
+# an explicit upper bound, whereas smaller delta by itself
+# cannot exclude the limiting ratio for fixed e=41.
+CRITICAL_DELTA=Fraction(2,5**41+1)
+assert Fraction(1,10**28)>CRITICAL_DELTA>Fraction(1,10**29)
+assert Fraction(1,10**27)>CRITICAL_DELTA
+
+
 # All odd a<=17 allowed by H2 modulo-6 are 1,7,13.
 odd=[a for a in range(1,18,2) if a%6 not in (3,5)]
 assert odd==[1,7,13]
@@ -52,6 +66,8 @@ assert list(range(2,18,2))==[2,4,6,8,10,12,14,16]
 
 print("RATIO_A18_E41_STRICTLY_ABOVE_199999_OVER_100000",ratio(18,41))
 print("RATIO_A17_E41_BELOW_199999_OVER_100000",ratio(17,41))
+print("WEAKER_GAP_2_MINUS_1E_MINUS_27_IMPLIES_A_AT_MOST_90",WEAK_GAP)
+print("CRITICAL_POSITIVE_GAP_DELTA_EXCEEDS",CRITICAL_DELTA)
 print("CANDIDATE_UPPER_ENVELOPE",SMALL*TAIL_FACTOR,"<",GAP)
 print("H2_ODD_DYADIC_EXPONENTS_UP_TO_17_EXCLUDED_BY_EXACT_SOURCE_CHAINS")
 print("CONDITIONAL_H2_EMPTY_IF_BOTH_SMALL_AND_TAIL_LEMMAS_PROVED")
