@@ -111,7 +111,7 @@ theorem support_in_every_source_successor_closed_set
     · exact hmNotS (hClosed p hpP hpS m hmP hmp)
     · have hpDiff : p ∈ P \ S :=
         Finset.mem_sdiff.mpr ⟨hpP, hpS⟩
-      have hmax : p ≤ (P \ S).max' hDiff :=
+      have hmax : p ≤ m :=
         Finset.le_max' _ p hpDiff
       omega
 
