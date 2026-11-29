@@ -10,6 +10,7 @@ on:
       - "diagnostics/check_erdos1052_odd_five_local.sh"
       - "diagnostics/erdos1052_h2_odd_dyadic_audit.py"
       - "diagnostics/erdos1052_residue_and_two_seeds.py"
+      - "diagnostics/erdos1052_triangle_seeds.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -74,6 +75,7 @@ jobs:
           set -euo pipefail
           python3 -I -X utf8 diagnostics/erdos1052_h2_odd_dyadic_audit.py
           python3 -I -X utf8 diagnostics/erdos1052_residue_and_two_seeds.py
+          python3 -I -X utf8 diagnostics/erdos1052_triangle_seeds.py
           echo ERDOS1052_NUMERICAL_CERTIFICATES_ACCEPTED
       - name: Build immutable parent and audit fourteen Lean theorems
         shell: bash
@@ -81,4 +83,4 @@ jobs:
           set -euo pipefail
           export PATH="$ELAN_HOME/bin:$PATH"
           bash diagnostics/check_erdos1052_odd_five_local.sh
-          echo ERDOS1052_EIGHTEEN_SUPPLEMENTARY_LEMMAS_ACCEPTED
+          echo ERDOS1052_TWENTYFOUR_SUPPLEMENTARY_LEMMAS_ACCEPTED
