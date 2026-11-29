@@ -1,0 +1,4 @@
+d=44: all e=d*odd are excluded; forced subset=[3, 7, 11, 17, 19, 31, 47, 53, 61]; F=7644119040/3779173321>2
+d=46: all e=d*odd are excluded; forced subset=[3, 7, 13, 17, 19, 23, 37, 59, 71]; F=1592524800/787829419>2
+d=58: all e=d*odd are excluded; forced subset=[3, 7, 11, 13, 17, 31, 41]; F=6193152/3089801>2
+SOURCE_ABUNDANCE_AND_KNOWN_SOLUTION_CERTIFICATES_ACCEPTED

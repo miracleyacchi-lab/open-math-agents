@@ -1,0 +1,129 @@
+{
+  "known_solution_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "S2": [],
+      "S5": [
+        3
+      ],
+      "U5": 2,
+      "V5": 0,
+      "k": 1
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "S2": [
+        7,
+        13
+      ],
+      "S5": [
+        3
+      ],
+      "U5": 2,
+      "V5": 0,
+      "k": 1
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "S2": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ],
+      "S5": [
+        79,
+        157,
+        313
+      ],
+      "U5": 6,
+      "V5": 1,
+      "k": 3
+    }
+  ]
+}
+SOURCE_PARTITION_IDENTITIES_ACCEPTED
+{
+  "branch_minima": {
+    "e_odd": 7,
+    "e_mod4_eq2": 5,
+    "e_mod8_eq4": 6,
+    "weighted_max_certificate": {
+      "maximum": "608/481",
+      "attainers": [
+        7,
+        13,
+        37
+      ],
+      "classes": {
+        "1": [
+          13,
+          37,
+          61,
+          73,
+          97
+        ],
+        "2": [
+          19,
+          43
+        ],
+        "3": [
+          7
+        ],
+        "4": [
+          79
+        ],
+        "5": [
+          31
+        ]
+      }
+    }
+  }
+}
+SOURCE_CROSS_BUDGET_LOWER_BOUNDS_ACCEPTED
+{
+  "source_gap_bounds": [
+    {
+      "k": 5,
+      "m": 11,
+      "residual_U": 7,
+      "K": 5,
+      "target": "3328/3125",
+      "A_H": 13700,
+      "gap_numerator": 1,
+      "E_coarse": 80299,
+      "E_exact": 58317,
+      "eta_denominator_bits": 135409
+    },
+    {
+      "k": 6,
+      "m": 13,
+      "residual_U": 7,
+      "K": 7,
+      "target": "80128/78125",
+      "A_H": 13700,
+      "gap_numerator": 1,
+      "E_coarse": 107699,
+      "E_exact": 78246,
+      "eta_denominator_bits": 181684
+    },
+    {
+      "k": 7,
+      "m": 16,
+      "residual_U": 14,
+      "K": 7,
+      "target": "98304/78125",
+      "A_H": 236975164805,
+      "gap_numerator": 1,
+      "E_coarse": 1862945450288
+    }
+  ]
+}
+SOURCE_GAP_BOUNDS_EXACT_ACCEPTED
+RESEARCH_NUMERICAL_AUDIT_COMPLETED_NOT_A_LEAN_PROOF
