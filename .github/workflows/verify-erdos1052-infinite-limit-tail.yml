@@ -1,0 +1,26 @@
+name: Erdos 1052 H2 infinite-limit prime tail (not solved)
+on:
+  push:
+    branches:
+      - research/erdos1052-profinite-limit-escape-obstruction-20261129
+  pull_request:
+    paths:
+      - diagnostics/erdos1052_infinite_limit_compactness_audit.py
+      - .github/workflows/verify-erdos1052-infinite-limit-tail.yml
+  workflow_dispatch:
+jobs:
+  exact-uniform-tail-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify two orders of infinite geometric tail summation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_infinite_limit_compactness_audit.py | tee tail-result.txt
+          grep -Fq INFINITE_LIMIT_UNIFORM_TAIL_EXACT_AUDIT_ACCEPTED tail-result.txt
+      - name: State scientific scope
+        run: |
+          echo "Exact arithmetic only; infinite compactness is proved separately in the research note."
+          echo "No original H2 a upper bound or Lean kernel acceptance is claimed."
