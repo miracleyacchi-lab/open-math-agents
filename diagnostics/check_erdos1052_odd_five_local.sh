@@ -115,7 +115,11 @@ names=['exclude_two_exponent_odd_multiple','not_ten_times_odd',
        'odd_five_exponent_not_divisible_by_61',
        'exclude_odd_two_multiple_of_seed',
        'odd_five_exponent_excludes_eighteen_times_odd',
-       'odd_five_exponent_excludes_thirtyeight_times_odd']
+       'odd_five_exponent_excludes_thirtyeight_times_odd',
+       'no_support_prime_mod_eight_three_without_five',
+       'support_prime_mod_eight_three_forces_five',
+       'odd_five_exponent_not_divisible_by_271',
+       'odd_five_exponent_not_divisible_by_283']
 for name in names:
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
     if match is None:
@@ -123,5 +127,5 @@ for name in names:
     axioms={x.strip() for x in match.group(1).split(',') if x.strip()}
     if axioms-{'propext','Classical.choice','Quot.sound'}:
         raise SystemExit("Unexpected axiom in "+name+": "+repr(axioms))
-print('ERDOS1052_ODD_FIVE_TWO_ADIC_LEAN_KERNEL_ACCEPTED')
+print('ERDOS1052_EIGHTEEN_SUPPLEMENTARY_LEMMAS_LEAN_KERNEL_ACCEPTED')
 PY_AUDIT
