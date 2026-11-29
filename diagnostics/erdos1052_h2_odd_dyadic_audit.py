@@ -38,11 +38,12 @@ for d,q in [(10,41),(14,29),(26,53),(34,137),(46,1013),(86,173)]:
     assert check_seed(d,q)
     print(f"EXCLUDED_ODD_MULTIPLES_OF_{d}: prime={q}, q_mod3={q%3}")
 
-# These values are not excluded by the initial direct prime-seed test.
+# These examples are not excluded by the initial direct prime-seed test.
+# In contrast, 26, 30 and 34 ARE excluded by d=26, 10, 34 respectively.
 # They remain candidates only at this *limited* local sieve level;
 # the successor-closure check below may eliminate additional examples.
 # This is not a construction of unitary perfect numbers.
-for a in [2,6,22,26,30,34]:
+for a in [2,6,22]:
     assert a%4==2
     witnesses=[(d,q) for d,q in [(10,41),(14,29),(26,53),(34,137),(46,1013),(86,173)]
                if a%d==0 and (a//d)%2==1]
@@ -75,6 +76,11 @@ for name,base,seeds in (("E",5,FIVE_E_SEEDS),("A",2,TWO_A_SEEDS)):
         print(f"SECOND_GENERATION_EXCLUSION {name} odd multiple of {d}",
               f"q={q}, successor prime r={r}")
 assert any(d==43 and q==9547 and r==11 for d,q,r in FIVE_E_SEEDS)
+
+# Regression check: the earlier examples 26,30,34 are actually excluded
+# by the existing first-generation exponent obstruction.
+for a,d in [(26,26),(30,10),(34,34)]:
+    assert a%d==0 and (a//d)%2==1
 
 assert pow(5,43,3)==2
 for k in range(2,80):
