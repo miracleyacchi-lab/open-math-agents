@@ -89,3 +89,11 @@ For any positive X not divisible by 3, if every prime factor of X other than 2,5
     X ≡ (-1)^(v₂(X)+v₅(X)+v_b(X))   (mod3).
 
 Thus the formula that omits v_b(X) does **not** apply in the even-even branch when b|X. This is exactly why a proposed parity-orthogonality argument can fail there.
+
+## Corollary: a forced escaping 3-parent in an unbounded dyadic-layer limit
+
+Suppose hypothetical ACTUAL H2 solutions exist with 4|a_j and t_j=v₂(a_j)→∞. Their unique 3-parents b_j necessarily satisfy b_j≥2^(t_j+1)+1→∞ by (O). In any diagonal limit prime support S (as in PR #39), 3 belongs to S but **no fixed supported prime** is a predecessor of 3. Both exponents are even, so neither source term is divisible by 3. Thus the escaped-parent defect in the PR #39 profinite limit relation has the explicit value
+
+    γ(3)=1.
+
+This is a genuine NECESSARY feature of such a hypothetical unbounded sequence, not an exclusion of it. In particular, a proposed finite-prefix proof that incorrectly insists on γ(3)=0 cannot rule out the difficult v₂(a)→∞ branch. A global bound on all realizable escaped-parent configurations or on t itself would still be required to prove H2.
