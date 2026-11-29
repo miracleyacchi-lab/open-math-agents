@@ -245,3 +245,82 @@ Even the weaker gap `F(P) ≤ 2−10^-28` would imply the
 explicit uniform bound **a≤94**, by the exact inequalities
 `F(94,41)<2−10^-28<F(95,41)`. This threshold is closer
 to the critical gap but remains **unproved**.
+
+## Critical finite-cutoff correction: external predecessors
+
+**An important logical caveat on earlier small-prime MILP searches:**
+A prime q≤B that is incompatible with BOTH source orders
+cannot be discarded simply because no selected p≤B satisfies
+q|p+1. It might have its unique predecessor **p>B**.
+
+This invalidates the naive reading of an optimization over primes
+≤100000 in which every root-incompatible small q is required
+to have a predecessor also ≤100000. Such a calculation is a
+finite-model relaxation with an *artificial boundary condition*,
+NOT an unconditional upper bound on the real
+`P∩[1,100000]` of a possible unitary-perfect number.
+
+**Explicit exact witness from the 40-prime set:** with B=10000,
+the prime q=1999 lies below B but
+
+```text
+2^333 ≡ 1 (mod 1999),  5^999 ≡ 1 (mod 1999)
+```
+
+(both exponents odd), so it is incompatible with either
+source for every a,e. Its UNIQUE supported predecessor is
+p=15991, **outside the cutoff**:
+
+```text
+15991+1=8×1999, 15991>10000.
+```
+
+Thus a truncated root filter would wrongly discard q=1999.
+The full 40-prime forest itself is NOT a unitary-perfect number;
+this example tests the **boundary logic**, not existence.
+
+### Newly formalized unconditional boundary implication
+
+The accepted `support_prime_has_origin` theorem gives an
+elementary statement valid for ANY cutoff B:
+
+If q∈P, q divides neither 2^a+1 nor 5^e+1, and no
+p∈P with p≤B has q|p+1, then
+
+```text
+∃p∈P, p>B and q|p+1.
+```
+
+A Lean candidate
+`non_source_prime_requires_external_parent` was appended
+to `diagnostics/Erdos1052ExactSupportGeneration.lean`
+on this derivative research branch. It invokes the
+already owner-kernel-accepted origin lemma, and the
+isolated checker
+`diagnostics/check_erdos1052_support_boundary_pinned.sh`
+audits all four named theorem axiom reports.
+The new fourth theorem is **not yet kernel accepted**.
+
+### Boundary-aware combinatorial strengthening
+
+For each *actual* large predecessor p>B, let Q_p denote
+the distinct small primes q≤B with q≠2,5 and q|p+1.
+Then, because the q are distinct primes,
+
+```text
+product(q∈Q_p) q | p+1,
+thus  p ≥ product(q∈Q_p)q − 1.
+```
+
+A single huge parent may create several small descendants.
+A rigorous finite-plus-tail proof must account for
+this possibility; it cannot assume a separate large parent
+for each boundary q. The product divisibility is elementary
+but has **not yet** been kernel formalized here.
+
+Therefore the previously reported finite MILP optimum
+approximately 1.990115 cannot be used as a rigorous
+bound for *arbitrary actual H2 supports*, even before
+considering the infinite prime tail. Any future
+proof of sufficient condition (A) must incorporate
+boundary predecessors and simultaneous exponent constraints.
