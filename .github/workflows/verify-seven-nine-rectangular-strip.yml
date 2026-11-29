@@ -1,0 +1,15 @@
+name: verify-seven-nine-rectangular-strip
+on:
+  push:
+    branches: ["research/friedland-seven-nine-rectangular-strip-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-gf2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild all 17 exact tensor tangents and right inverses
+        run: python3 -I -B -X utf8 diagnostics/certify_seven_nine_rectangular_strip.py
