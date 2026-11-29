@@ -173,6 +173,35 @@ examples although they are excluded by known odd-multiple seeds. The
 survivor examples are now `2,6,22`, and the excluded values are checked
 as a regression test. This **does not** alter the mathematical results.
 
+## Latest owner-machine recheck: primality proof recursion depth
+
+A subsequent owner-machine Lean run **pinned the correct parent blob**
+`bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8`, built the parent
+successfully, but returned exit code 1 for three new proof obligations:
+
+- Lean source line 249: `Nat.Prime 9547`,
+- line 286: `Nat.Prime 367`,
+- line 347: `Nat.Prime 229`.
+
+All three errors were specifically `maximum recursion depth has been
+reached` inside `by decide`; no counterexample or error in the
+general successor closure was reported. All three integers really
+are prime. The corresponding finite congruence witnesses were also
+rechecked independently.
+
+The research branch was patched at commit
+`2c6d9ff220dd6bcae6e443523812fa1cacdeeb49` to use
+`by norm_num` for exactly these three primality subgoals, a
+certificate-producing tactic specialized to arithmetic prime
+statements. The new patch **has not yet been compiled** by the user.
+The mathematical claim remains conditional on the subsequent kernel
+audit returning success; the five previously accepted lemmas
+remain accepted from the earlier log.
+
+The Python audit's complete 13 second-generation q/r seed triples
+were revalidated with an independent primality and modular-power
+check; all 13 are correct.
+
 ## Limits and validation status
 
 This result does **not** prove the assigned H2: `a=4k+2` remains unbounded, and even `e` is not handled by this particular implication. The modular arithmetic filters alone are not expected to bound the entire 2-adic valuation. For example `a=2,6,18,22,38,54` avoid the listed new odd-multiple seed exclusions (these are only hypothetical exponent patterns, NOT examples of unitary-perfect numbers).
