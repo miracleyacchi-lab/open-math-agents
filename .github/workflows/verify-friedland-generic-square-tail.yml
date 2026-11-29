@@ -95,7 +95,7 @@ jobs:
           timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
           timeout 8100 "$ELAN_HOME/bin/lake" env lean GenericSquareTailAudit.lean 2>&1 | tee /tmp/closure.log
           if grep -q 'sorryAx\|error:' /tmp/closure.log; then exit 1; fi
-          for theorem in generic_square_tail_of_seed generic_square_tail_of_adjacent_seeds stableStart_conditions all_large_squares_of_uniform_seeds; do
+          for theorem in generic_square_tail_of_seed generic_square_tail_of_adjacent_seeds stableStart_conditions all_large_squares_of_uniform_seeds bounded_square_tail_of_adjacent_seeds generic_rank_square_tail_of_adjacent_seeds; do
             grep -Fq "'SixSliceTensor.$theorem' depends on axioms:" /tmp/closure.log || {
               echo "Missing axiom report for $theorem" >&2
               exit 1
@@ -104,7 +104,7 @@ jobs:
           python3 -I -X utf8 - /tmp/closure.log <<'PY_AUDIT'
           import re,sys
           s=open(sys.argv[1],encoding='utf-8').read()
-          for theorem in ['generic_square_tail_of_seed','generic_square_tail_of_adjacent_seeds','stableStart_conditions','all_large_squares_of_uniform_seeds']:
+          for theorem in ['generic_square_tail_of_seed','generic_square_tail_of_adjacent_seeds','stableStart_conditions','all_large_squares_of_uniform_seeds','bounded_square_tail_of_adjacent_seeds','generic_rank_square_tail_of_adjacent_seeds']:
               m=re.search(r"'SixSliceTensor\."+theorem+r"' depends on axioms: \[(.*?)\]",s,re.S)
               assert m is not None, theorem
               axioms={a.strip() for a in m.group(1).split(',')}
