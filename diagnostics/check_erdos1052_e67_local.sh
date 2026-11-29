@@ -50,7 +50,7 @@ for name in ["Q_prime", "prime_7717",
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
     if match is None:
         raise SystemExit("Missing axiom report for "+name)
-    axioms=set(re.split(r"\s*,\s*",match.group(1).strip()))
+    axioms={x.strip() for x in match.group(1).split(",") if x.strip()}
     bad=axioms-{"propext","Classical.choice","Quot.sound"}
     if bad:
         raise SystemExit(f"Nonstandard axiom for {name}: {bad!r}")
@@ -89,7 +89,7 @@ for name in ["odd_prime_square_not_divisor_successor",
     match=re.search(r"'"+re.escape(ns+name)+r"' depends on axioms: \[(.*?)\]",log,re.S)
     if match is None:
         raise SystemExit("Missing Lean axiom report for "+name)
-    extra={s.strip() for s in match.group(1).split(",")}
+    extra={s.strip() for s in match.group(1).split(",") if s.strip()}
     bad=extra-{"propext","Classical.choice","Quot.sound"}
     if bad:
         raise SystemExit(f"Nonstandard axiom for {name}: {bad!r}")
