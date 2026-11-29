@@ -82,7 +82,7 @@ f=ord_q(5)/2 are ≤400, d≡2 mod4, 8∤f, and f avoids
 the *displayed* older e residue exclusions.
 
 Under exactly these artificial finite filters, there are
-18 seed triples including the 3 named witnesses. These are
+20 seed triples including the 3 named witnesses. These are
 not necessarily new independent families, and the scan
 does not check every other condition of official H2.
 
