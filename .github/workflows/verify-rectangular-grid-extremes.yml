@@ -93,8 +93,21 @@ jobs:
           timeout 3600 "$ELAN_HOME/bin/lake" env lean RectangularGridArms.lean 2>&1 | tee /tmp/arms.log
           timeout 4500 "$ELAN_HOME/bin/lake" env lean RectangularGridGlueAudit.lean 2>&1 | tee /tmp/glue.log
           if grep -E 'sorryAx|error:' /tmp/arms.log /tmp/glue.log; then exit 1; fi
-          for thm in armSpan_sum extreme transpose; do
-            grep -Fq "'OMA.RectangularGridArms.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/arms.log
-          done
-          grep -Fq "'SixSliceTensor.RectangularGrid.spans_of_cell' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/glue.log
-          echo RECTANGULAR_GRID_COMPONENTS_KERNEL_ACCEPTED
+          python3 - <<'PY'
+          import pathlib,re
+          allowed={"propext","Classical.choice","Quot.sound"}
+          groups={
+              "/tmp/arms.log":["OMA.RectangularGridArms."+n for n in ("armSpan_sum","extreme","transpose","base","base_centre")],
+              "/tmp/glue.log":["SixSliceTensor.RectangularGrid."+n for n in ("spans_of_cell","spans_of_arms")]
+          }
+          for path,names in groups.items():
+              log=pathlib.Path(path).read_text()
+              for name in names:
+                  m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
+                  if m:
+                      axioms={a.strip() for a in m.group(1).split(",") if a.strip()}
+                      assert axioms<=allowed,(name,axioms-allowed)
+                  else:
+                      assert "'"+name+"' does not depend on any axioms" in log,name
+          print("RECTANGULAR_GRID_COMPONENTS_KERNEL_ACCEPTED")
+          PY
