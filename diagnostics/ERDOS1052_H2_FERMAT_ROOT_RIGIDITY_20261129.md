@@ -56,3 +56,47 @@ The universal theorems above rest on (E), ordinary-prime uniqueness, elementary 
 Official pinned H2 source: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean
 Previous independent research: https://github.com/miracleyacchi-lab/open-math-agents/pull/40
 Open problem: https://www.erdosproblems.com/1052
+
+
+## Audited correction: even e does NOT force b into the five-source (2026-11-29)
+
+A proposed shortcut asserted that 5^e+1≡2(mod3) for even e forces the exceptional odd prime b≡2(mod3) to divide 5^e+1, hence b² divides the product of the two source factors when b|2^a+1. **That inference is false**: 2 itself is congruent to 2(mod3).
+
+For every even e≥2, the exact arithmetic is
+
+    5^e+1 ≡ 2 (mod12),   v₂(5^e+1)=1,
+    R_e=(5^e+1)/2 is odd and R_e≡1(mod3).
+
+For instance 5²+1=2·13 and 5⁴+1=2·313, where both odd primes are 1(mod3). A genuine positive control is the fifth unitary-perfect number with a=18,e=4: b=11 is supplied by 109+1=2·5·11, while 11 divides NEITHER source.
+
+**Correct theorem for EVERY even-e exact balance:** all odd primes q dividing 5^e+1 satisfy
+
+    q≡1(mod12).                                              (F1)
+
+Proof: ordinary odd source valuations are each exactly one; any such source q belongs to P. An odd prime q|5^e+1 satisfies q≡1(mod4), since (5^(e/2))²≡−1(modq) gives an element of order four. The product R_e≡1(mod3) has an EVEN number of odd prime factors ≡2(mod3), counted with multiplicity. Exact ordinary-prime uniqueness allows at most ONE such factor globally among P. It follows that R_e has NONE, so every q≡1(mod3) too, proving q≡1(mod12).
+
+Therefore the unique bad-mod-three supported prime b in the even-even case NEVER divides 5^e+1. In particular there is **no proposed b² cross-source contradiction**, no proof eliminating 4|a, and the τ∈{0,1,2} classification above remains necessary.
+
+### Stronger 5-source-to-successor parity criterion
+
+Let Q_e denote the odd prime divisors of 5^e+1. For every q∈Q_e, equation (F1) gives v₂(q+1)=1 and 3∤q+1. All odd prime successors of q other than the optional exceptional b are 1(mod3); b, if present, is 2(mod3), and can appear at most once. Reducing q+1≡2(mod3) gives
+
+    1+v₅(q+1)+1_(b|q+1) ≡ 1 (mod2).
+
+Consequently the EXACT equivalence (if a,e are both even) is
+
+    b | (q+1)  ⇔  v₅(q+1) is ODD.                             (F2)
+
+This means that b can occur as a SUCCESSOR of a 5-source prime q, but cannot be a direct 5-source prime. Moreover at most one q∈Q_e may have odd v₅(q+1). If τ=v₅(2^a+1) is even, b is a dyadic source with no predecessor, so
+
+    τ∈{0,2}  ⇒  v₅(q+1) is EVEN for ALL q∈Q_e.                 (F3)
+
+If τ=1, b is not a source, and at most one source root q can have odd v₅(q+1); when one exists it is the UNIQUE predecessor of b. There need not be such a 5-source predecessor: b may be parented by a dyadic-root descendant.
+
+In the odd-a/even-e case 3 is already present in 2^a+1 and NO supported b≡2(mod3) is permitted. Therefore the same all-source even-valuation condition (F3) holds for EVERY q∈Q_e.
+
+For all cases, the full sources must also satisfy gcd(2^a+1,5^e+1)=1 under exact ordinary-prime ownership. In the 4|a case, this implies gcd(F_t,5^e+1)=1, but does NOT force b to appear in both sources.
+
+The accompanying exact arithmetic audit includes even e=2,4,6,8,10,12,14, a known genuine even-even positive control, and a prime source q=45289|5^34+1 with v₅(q+1)=1 and successor 647≡2(mod3). This last e=34 example is NOT a genuine H2 solution; it only illustrates that the odd-5-valuation/source-parent criterion is nonvacuous.
+
+**Status:** (F1)–(F3) are mathematical consequences of the unchanged identity and are not a proof of the original H2, any global a-bound, or a Lean-accepted theorem. Never use the false assertion b|5^e+1 in a formalization.
