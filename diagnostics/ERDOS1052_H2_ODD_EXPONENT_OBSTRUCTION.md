@@ -134,10 +134,44 @@ by \`erdos1052_h2_odd_dyadic_audit.py\`.
 Many odd e and arbitrarily large a≡2 (mod4) remain after every finite
 list of modular obstructions. The original assigned H2 remains open.
 
-**Validation:** The new Lean declarations were committed but have
-not yet been accepted by the pinned kernel. Until a complete Lean
+**Validation:** The newer successor-closure Lean declarations were committed but have
+not yet been accepted by the pinned kernel; the five original precursor
+lemmas were kernel accepted, as reported above. Until a complete Lean
 build succeeds, this is a mathematical proof with candidate Lean
 formalization, not a formally checked theorem.
+
+## Pinned Lean kernel validation: exact confirmed scope
+
+On 2026-11-29, the owner supplied a local Lean log ending with:
+
+```text
+Build completed successfully (8992 jobs).
+ERDOS1052_ODD_FIVE_TWO_ADIC_LEAN_KERNEL_ACCEPTED
+```
+
+It printed the standard allowed axiom set `[propext, Classical.choice, Quot.sound]`
+for each of the following **five** original theorems:
+
+- `exclude_two_exponent_odd_multiple`
+- `not_ten_times_odd`
+- `not_fourteen_times_odd`
+- `odd_five_exponent_forces_vtwo_mod_four`
+- `unitary_perfect_odd_five_forces_vtwo_mod_four`
+
+These five are **kernel accepted** in the owner's pinned environment.
+The newly added **nine** second-generation successor theorems, including
+`support_closed_under_prime_successors` and
+`odd_five_exponent_not_divisible_by_43`, were absent from the reported
+axiom listing. They are therefore **NOT yet Lean accepted**. The latest
+`check_erdos1052_odd_five_local.sh` explicitly audits all 14 declarations.
+It now captures the long upstream warning output into
+`.oma/erdos1052-parent-build.log` instead of flooding the terminal.
+
+The accompanying Python audit has had a regression fixed: `a=26`,
+`a=30`, and `a=34` were incorrectly listed as surviving exponent
+examples although they are excluded by known odd-multiple seeds. The
+survivor examples are now `2,6,22`, and the excluded values are checked
+as a regression test. This **does not** alter the mathematical results.
 
 ## Limits and validation status
 
