@@ -103,3 +103,9 @@ The private parent definitions have not been edited. The new glue is a research
 suffix for checking in the literal parent's scope, not a new public axiom or an
 official multi-file proof. Need exact bounded witness, all square widths, all
 rectangles, and all remaining dependencies before declaring completion.
+
+### Further corollary: remove all finite searches for the even-a square seeds
+
+Set d=e>=2 and u=v=t. Then a=2+2dt, G=H=d+t(d*d-1), b=c=dG. In particular t=1 and d=(a-2)/2 prove the exact square seed for every even a>=6, with G=d*d+d-1 and rank G^2. For d=2 and t>=1 this also replaces the older GF(3) increment by a uniform binary construction: a=2+4t, m=4+6t, rank=(2+3t)^2. Taking t=1 gives the original 6 x 10 x 10 seed. No odd-width pair-pair determinant or finite search is required for these even-a seeds. This is a mathematical corollary only; full Lean integration remains necessary.
+
+The new workflow was committed at 4836a98364c5d23e4ee2407931383c13abf80fbf. A direct GitHub Actions REST query filtered by this branch returned total_count=0; no new kernel acceptance has occurred. The existing accepted runs have not been replaced by the new candidates.
