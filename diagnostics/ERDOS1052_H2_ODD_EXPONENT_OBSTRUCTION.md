@@ -139,7 +139,7 @@ an additional pinned user-run Lean check (see 14-lemma status above). Until a co
 build succeeds, this is a mathematical proof with candidate Lean
 formalization, not a formally checked theorem.
 
-## Pinned Lean kernel validation: exact confirmed scope
+## Earlier checkpoint: five Lean lemmas verified (superseded by the 14-lemma run)
 
 On 2026-11-29, the owner supplied a local Lean log ending with:
 
@@ -172,7 +172,7 @@ examples although they are excluded by known odd-multiple seeds. The
 survivor examples are now `2,6,22`, and the excluded values are checked
 as a regression test. This **does not** alter the mathematical results.
 
-## Latest owner-machine recheck: primality proof recursion depth
+## Earlier failed recheck: primality recursion depth (subsequently fixed)
 
 A subsequent owner-machine Lean run **pinned the correct parent blob**
 `bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8`, built the parent
@@ -234,10 +234,29 @@ upper bound on a is proved.
 The next work item is an analytic uniform bound on a; finite lists
 of modular exclusions do not establish such a bound.
 
-## Limits and validation status
+## Limits and validation status — current final checkpoint
 
-This result does **not** prove the assigned H2: `a=4k+2` remains unbounded, and even `e` is not handled by this particular implication. The modular arithmetic filters alone are not expected to bound the entire 2-adic valuation. For example `a=2,6,18,22,38,54` avoid the listed new odd-multiple seed exclusions (these are only hypothetical exponent patterns, NOT examples of unitary-perfect numbers).
+The user's pinned Lean validation completed successfully for all
+**14 supplementary lemmas**, including the new prime-successor
+closure and the \(43\nmid e\) prohibition for odd \(e\).
+The official H2 theorem has **not** been proved, and no PR claiming
+to solve it has been submitted. The required uniform upper bound
+on \(a=v_2(n)\) is still missing. The even-\(e\) branch is also
+unresolved by the odd-exponent restrictions.
 
-[Lean proof candidate](./Erdos1052OddFiveTwoAdic.lean) uses exactly the published parent `FiveSupport`, `FiveExponent`, and `kernel_balance_one` declarations and no new axioms or `sorry`. It has **NOT** yet been compiled by the pinned Lean kernel and must not be described as formally accepted. A reproducible owner-machine validator is [check_erdos1052_odd_five_local.sh](./check_erdos1052_odd_five_local.sh); it pins the upstream parent SHA and checks the Lean axiom reports. No full-H2 PR has been submitted.
+The finite arithmetic diagnostics leave values such as
+\(a=2,6,22\) under certain *limited* local filters. These
+are **not** examples of unitary-perfect numbers and must not be
+confused with genuine candidate constructions. Finite congruence
+exclusions do not bound \(a\) uniformly.
 
-Official collaboration note prepared: [ERDOS1052_H2_TEAM_NOTE.txt](./ERDOS1052_H2_TEAM_NOTE.txt). It is tagged `TAKING` rather than `DONE` until the Lean proof passes and the global bound is addressed.
+The checked Lean source is
+[Erdos1052OddFiveTwoAdic.lean](./Erdos1052OddFiveTwoAdic.lean).
+The owner-machine validation procedure is
+[check_erdos1052_odd_five_local.sh](./check_erdos1052_odd_five_local.sh).
+The validated **supplementary** work can now be shared with other
+official team members using the prepared
+[DONE collaboration note](./ERDOS1052_H2_VERIFIED_DONE_NOTE.txt).
+The note has not been sent to the official desk by this GitHub
+repository update; it requires the owner to call
+`tools/oma.sh note ID <file>` under their lease.
