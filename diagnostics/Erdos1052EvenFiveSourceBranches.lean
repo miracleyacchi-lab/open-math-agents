@@ -405,6 +405,113 @@ theorem exclude_a21566_in_all_H2_five_classes
 #print axioms exclude_a7702_in_all_H2_five_classes
 #print axioms exclude_a21566_in_all_H2_five_classes
 
+
+/-- A universal forbidden source-prime congruence for the entire
+EVEN five-exponent H2 residual branch e even, 8∤e.
+
+If an ordinary prime p | 2^a+1 satisfies 1027=13*79 | p+1,
+then e=2*(odd) creates source/successor collision at 13,
+while e=4*(odd) creates a shared successor 79 with the
+forced chain 313→157→79. Thus p cannot be a two-source. -/
+theorem no_1027_divisor_in_two_source_successor_when_five_even
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (hp5 : p ≠ 5) (hpSource : p ∣ 2^a+1) :
+    ¬ 1027 ∣ p+1 := by
+  intro h1027
+  have h13 : 13 ∣ p+1 :=
+    (show 13 ∣ 1027 by decide).trans h1027
+  have h79 : 79 ∣ p+1 :=
+    (show 79 ∣ 1027 by decide).trans h1027
+  have hp157 : p ≠ 157 := by
+    intro hpEq
+    rw [hpEq] at h1027
+    norm_num at h1027
+  have hpP : p ∈ P := source_two_member hP E hp hp2 hp5 hpSource
+  have he2 : e%2=0 := Nat.even_iff.mp he
+  have h8mod : e%8 ≠ 0 := by
+    intro hz
+    exact h8 (Nat.dvd_of_mod_eq_zero hz)
+  by_cases h4 : e%4=2
+  · have hu : Odd (e/2) := Nat.odd_iff.mpr (by omega)
+    have heq : e=2*(e/2) := by omega
+    have h13Source : 13 ∣ 1+5^e := by
+      rw [heq]
+      have hb : 13 ∣ 5^2+1 := by decide
+      simpa only [Nat.add_comm] using
+        hb.trans (lift_odd_power 5 2 (e/2) hu)
+    exact no_five_source_successor_overlap hP E hpP
+      (by decide) (by decide) (by decide) h13Source h13
+  · have hm : e%8=4 := by omega
+    have hu : Odd (e/4) := Nat.odd_iff.mpr (by omega)
+    have heq : e=4*(e/4) := by omega
+    exact no_79_overlap_from_five_four_odd
+      hP E (e/4) hu heq hpP hp157 h79
+
+/-- The ordinary two-source prime p cannot be -1 mod 1027
+for ANY actual H2 number with even e and 8∤e. This
+unbounded congruence restriction on all source roots
+strengthens a finite list of excluded dyadic exponents. -/
+theorem two_source_prime_avoids_neg_one_mod_1027_when_five_even
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (hp5 : p ≠ 5) (hpSource : p ∣ 2^a+1) :
+    p % 1027 ≠ 1026 := by
+  intro hmod
+  have hdiv : 1027 ∣ p+1 :=
+    Nat.dvd_of_mod_eq_zero (by omega)
+  exact (no_1027_divisor_in_two_source_successor_when_five_even
+    hP E he h8 hp hp2 hp5 hpSource) hdiv
+
+/-- A generic infinite forbidden dyadic exponent family:
+any prime p | 2^d+1 with 1027 | p+1
+eliminates a=d*(odd), in BOTH even-e H2 classes. -/
+theorem exclude_odd_two_seed_with_1027_successor_when_five_even
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    (d p t : ℕ) (ht : Odd t)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5)
+    (hpd : p ∣ 2^d+1) (h1027 : 1027 ∣ p+1) :
+    a ≠ d*t := by
+  intro ha
+  have hsource : p ∣ 2^a+1 := by
+    rw [ha]
+    exact hpd.trans (lift_odd_power 2 d t ht)
+  exact (no_1027_divisor_in_two_source_successor_when_five_even
+    hP E he h8 hp hp2 hp5 hsource) h1027
+
+/-- The smallest source prime 2053=2*1027-1 with a
+compatible 2-adic order gives the NEW forbidden infinite
+even-e dyadic family a=1026*(odd), subject to 8∤e. -/
+theorem exclude_a1026_odd_multiple_when_five_even
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (he : Even e) (h8 : ¬ 8 ∣ e)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 1026*t := by
+  exact exclude_odd_two_seed_with_1027_successor_when_five_even
+    hP E he h8 1026 2053 t ht
+    (by norm_num) (by decide) (by decide)
+    (by decide +kernel) (by decide)
+
+#print axioms no_1027_divisor_in_two_source_successor_when_five_even
+#print axioms two_source_prime_avoids_neg_one_mod_1027_when_five_even
+#print axioms exclude_odd_two_seed_with_1027_successor_when_five_even
+#print axioms exclude_a1026_odd_multiple_when_five_even
+
 #print axioms no_common_source_odd_prime
 #print axioms no_five_source_successor_overlap
 #print axioms no_distinct_shared_successor
