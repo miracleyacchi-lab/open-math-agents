@@ -51,7 +51,7 @@ private theorem sevensevenone_seven_divides_Q_add_one : 7717 ∣ Q+1 := by
   unfold Q
   norm_num
 
-private theorem prime_7717 : Nat.Prime 7717 := by
+theorem prime_7717 : Nat.Prime 7717 := by
   norm_num
 
 /-- The prime-support closure can be iterated twice: a prime q of
