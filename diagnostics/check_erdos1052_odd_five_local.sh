@@ -89,6 +89,7 @@ ns='OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.OddFiveTwoAdic.'
 names=['exclude_two_exponent_odd_multiple','not_ten_times_odd',
        'not_fourteen_times_odd','odd_five_exponent_forces_vtwo_mod_four',
        'unitary_perfect_odd_five_forces_vtwo_mod_four',
+       'support_closed_under_prime_successors',
        'no_bad_successor_prime_of_odd_five',
        'exclude_odd_five_multiple_of_seed',
        'odd_five_exponent_not_divisible_by_43',
