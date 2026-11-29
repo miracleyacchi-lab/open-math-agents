@@ -1,0 +1,134 @@
+{
+  "U": 16,
+  "V": 8,
+  "K": 80,
+  "D": 5,
+  "C": 1000000,
+  "leaves": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499,
+    1249,
+    1279,
+    1999,
+    4999,
+    5119,
+    8191,
+    12799,
+    20479,
+    31249,
+    49999,
+    51199,
+    79999,
+    81919,
+    199999,
+    799999,
+    1249999,
+    4999999,
+    19999999,
+    20479999
+  ],
+  "tail_increment_sum": [
+    "423393",
+    "2560000000"
+  ],
+  "global_support_bound_truncated": "2.003965405845",
+  "preForced": [
+    3,
+    7,
+    19,
+    31,
+    79
+  ],
+  "w0": 16,
+  "a0": 18,
+  "tests": [
+    {
+      "p": 13,
+      "upper_truncated": "1.860796990993",
+      "exact_below_two": true
+    },
+    {
+      "p": 103,
+      "upper_truncated": "1.986054577463",
+      "exact_below_two": true
+    },
+    {
+      "p": 37,
+      "upper_truncated": "1.936735324505",
+      "exact_below_two": true
+    },
+    {
+      "p": 73,
+      "upper_truncated": "1.977653825313",
+      "exact_below_two": true
+    },
+    {
+      "p": 61,
+      "upper_truncated": "1.972824784741",
+      "exact_below_two": true
+    },
+    {
+      "p": 157,
+      "upper_truncated": "1.987413873603",
+      "exact_below_two": true
+    },
+    {
+      "p": 313,
+      "upper_truncated": "1.997086442213",
+      "exact_below_two": true
+    },
+    {
+      "p": 127,
+      "upper_truncated": "1.987133022926",
+      "exact_below_two": true
+    },
+    {
+      "p": 199,
+      "upper_truncated": "1.988782778084",
+      "exact_below_two": true
+    },
+    {
+      "p": 397,
+      "upper_truncated": "1.999100086778",
+      "exact_below_two": true
+    },
+    {
+      "p": 499,
+      "upper_truncated": "1.996934095027",
+      "exact_below_two": true
+    }
+  ],
+  "mandatory": [
+    3,
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    499
+  ],
+  "mandatory_v2_sum": 38,
+  "mandatory_v5_sum": 7,
+  "conditional_forbidden_divisors_a": [
+    3,
+    11,
+    13
+  ],
+  "prime_tests": 1151,
+  "memo_nodes": 2509,
+  "all_assertions_passed": true
+}
