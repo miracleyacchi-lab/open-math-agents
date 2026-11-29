@@ -413,3 +413,98 @@ the 1615 bound: in that parity branch the no-bad-mod3
 support restriction does not necessarily hold. One
 must handle it separately rather than silently
 claiming the estimate for all H2 cases.
+
+## Stronger bound for **all** parity branches, cutoff 10 million
+
+The preceding 1615-count used the condition that 3 is
+a source (at least one of a,e odd). The published ancestor
+also proves `FiveSupport.no_pair_bad`: in **every**
+actual five-only-repeated-odd-prime unitary balance,
+there is at most ONE supported p≡2 (mod 3), even if
+a and e are both even.
+
+This permits an all-parity extension of the exact
+recursive-successor sieve. Independently of residues,
+the algorithm checks each prime p≤10 million for
+squarefree successors, existence of all odd q≠5
+descendants and absence of repeated descendant
+primes. Results of deterministic C++17 sieve:
+
+```text
+B=1,000,000:
+  eligible total 7,399
+  eligible p=3 or p≡1 (mod 3): 6,005
+  eligible p≡2 (mod 3): 1,394
+
+B=10,000,000:
+  eligible total 31,420
+  eligible p=3 or p≡1 (mod 3): 26,080
+  eligible p≡2 (mod 3): 5,340
+```
+
+**Every actual supported prime p≤B must be individually
+eligible**, since the successor factors strictly decrease
+and the ancestor's squarefree support forbids all
+repeated odd successors. And the ancestor's
+`no_pair_bad` says P has at most one p≡2 (mod3).
+Consequently for **every** parity combination,
+
+```text
+|P∩[1,10^7]| ≤ 26080 + 1 = 26081.
+```
+
+Define `X_{10^7}` as the set of supported parent
+primes p>10^7 having at least one supported odd prime
+q≤10^7 (q≠5) dividing p+1.
+Again, a shared q cannot occur for two parents, so
+the injection into the small support is valid.
+Therefore the **genuine uniform partial tail estimates**
+
+```text
+sum_{p∈X_{10^7}} 1/p
+   ≤ 26081/10000001
+   ≈ 0.00260809973919 < 1/250,
+
+prod_{p∈X_{10^7}}(1+1/p)
+   ≤ 10000001/9973920
+   ≈ 1.002614919711 < 1.003
+```
+
+hold for **all original H2 parity branches**, and in
+fact for every simple-five unitary balance without
+the special e≥41 condition.
+
+The finite counts were computed by a full
+least-prime-factor sieve (not a probabilistic
+primality test), with recursive descendant collision
+checking. The 1,000,000 counts agree with an
+independent standard-library Python implementation;
+the 10,000,000 counts have a deterministic
+standalone C++17 source with explicit assertions.
+The final rational inequalities are independently
+verified by `fractions.Fraction`.
+
+Reproduce:
+
+```bash
+g++ -std=c++17 -O3 -Wall -Wextra -Werror \
+  diagnostics/erdos1052_full_parity_boundary_envelope.cpp \
+  -o /tmp/erdos1052-boundary
+/tmp/erdos1052-boundary 1000000
+/tmp/erdos1052-boundary 10000000
+python3 -I -X utf8 diagnostics/erdos1052_full_parity_boundary_bound.py
+```
+
+**What remains UNBOUNDED:** the set of supported
+primes p>10^7 that have NO odd successor q≤10^7.
+This includes large-only prime chains and possible
+source roots. The last displayed estimates are NOT
+upper bounds for the complete tail
+`P∩(10^7,∞)`, and therefore NOT a proof of the
+uniform upper bound on a. They rigorously isolate
+one controllable part of the infinite tail.
+
+These are mathematical consequences of the original
+prime-support facts plus **finite exact computational
+enumeration**, but are not yet separate Lean
+kernel-accepted theorems.
