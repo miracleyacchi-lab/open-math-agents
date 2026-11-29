@@ -80,3 +80,12 @@ No Lean-kernel acceptance of this new lemma, H2 solved-claim, or global dyadic e
 Original upstream H2: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean
 
 Prior work: https://github.com/miracleyacchi-lab/open-math-agents/pull/39 and https://github.com/miracleyacchi-lab/open-math-agents/pull/27
+
+
+## Corrected mod-3 identity (the exact missing sign)
+
+For any positive X not divisible by 3, if every prime factor of X other than 2,5,b is 1(mod3) and b≡2(mod3), then
+
+    X ≡ (-1)^(v₂(X)+v₅(X)+v_b(X))   (mod3).
+
+Thus the formula that omits v_b(X) does **not** apply in the even-even branch when b|X. This is exactly why a proposed parity-orthogonality argument can fail there.
