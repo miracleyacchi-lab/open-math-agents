@@ -1,0 +1,15 @@
+name: verify-friedland-five-five-rectangles
+on:
+  push:
+    branches: ["research/friedland-five-five-all-rectangles-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all six exact GF3 right inverse identities
+        run: python3 -I -B -X utf8 diagnostics/certify_five_five_rectangles.py
