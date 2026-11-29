@@ -1,6 +1,6 @@
 # Erdős 1052 H2: exact finite range certificate for even dyadic exponents 2…78
 
-**2026-11-29 JST. Status:** rigorous mathematical reduction plus an
+**2026-11-29 JST. Updated status:** rigorous mathematical reduction plus an
 independently executed finite integer certificate, **not** a Lean kernel
 acceptance of this new range statement, **not** the official H2 theorem,
 and **not** a claim that a=22 is realized by a unitary-perfect number.
@@ -180,3 +180,113 @@ trial division and validates the numerical bounds. The universal
 implication uses only the original identity (E) and the already
 established prime-support closure and budget lemmas.
 It is **not yet a Lean kernel theorem**.
+
+## Final elimination of the two initially open rows at a=22
+
+**New conditional mathematical result:** In the exact balance (E),
+if a is positive even, 2≤a≤78, e≥5 and 8∤e, then **no such
+unitary-perfect number exists**. Thus if e≥41 and 8∤e
+(as in the original residual H2 branch), every even dyadic
+exponent must satisfy a≥80. This is a **lower** bound, not H2's
+missing uniform upper bound, and odd a is not addressed here.
+
+The first-stage 115/117 table above is historical: its two
+unexcluded rows with a=22 are now ruled out by a new exact
+rational product inequality. The e≡2 (mod 4) a=22 case
+was already excluded by a repeated 7 successor.
+
+### Exact multiplicative identity
+
+Dividing (E) by positive 2^(a+1)*5^e*∏p gives
+
+```text
+∏_{p in P} (1+1/p)
+  = [2^(a+1)/(2^a+1)] * [5^e/(5^e+1)].
+```
+
+For a=22 and e≥5, the right side is **at least**
+
+```text
+L = (2^23/(2^22+1))*(5^5/(5^5+1))
+  = 2621440000 / 1311139743
+  ≈ 1.9993597280499795.
+```
+
+The ratio 5^e/(5^e+1) increases monotonically with e.
+Every p in P has p≥3, so each contributes
+v₂(p+1)≥1; the exact budget identity is Σv₂(p+1)=22.
+
+### Case 1: e odd
+
+Forced support:
+S={3,7,19,151,199,397,2113}, with
+Σ_{p∈S}v₂(p+1)=15. Thus at most SEVEN extra distinct
+support primes exist. Since e is odd, the pinned
+`no_bad_simple_odd` theorem prohibits p≡2 (mod 3)
+for every p∈P. The seven smallest permitted extra
+primes not already in S or equal to 5 are precisely
+
+```text
+13, 31, 37, 43, 61, 67, 73.
+```
+
+Since p↦1+1/p strictly decreases with p, the maximal
+possible full support product is bounded by
+
+```text
+U_odd = ∏(1+1/p) over S and these seven extra primes
+      = 834532278272000 / 419711205539847
+      ≈ 1.9883488152254498 < L.
+```
+
+Contradiction. Note that the bound is deliberately
+generous: it ignores additional successor closure, and
+some of the seven optimistic primes would themselves
+cause further collisions.
+
+### Case 2: e ≡ 4 (mod 8)
+
+The forced support is
+S={7,19,79,151,157,199,313,397,2113}, with
+Σv₂(p+1)=19. Thus at most THREE extra primes can exist.
+There is no odd-e mod-three restriction, so we maximize
+generously over the three smallest odd primes outside
+S and distinct from 5: precisely 3, 11, 13.
+
+```text
+U_e4 = ∏(1+1/p) over S and these three extra primes
+     = 73400320000 / 37546579499
+     ≈ 1.9549136294014455 < L.
+```
+
+Contradiction even under this overly permissive upper
+bound.
+
+### Case 3: e ≡ 2 (mod 4)
+
+Already excluded for a=22 by the common successor prime:
+2113|2^22+1, 13|5^e+1, 7|2114 and 7|14.
+The two distinct forced primes 2113 and 13 would produce
+7² in the LHS successor product.
+
+Since 8∤e, the three cases are exhaustive.
+
+### Reproducible independent exact validation
+
+```bash
+python3 -I -X utf8 diagnostics/erdos1052_exact_finite_a_2_to_78.py
+python3 -I -X utf8 diagnostics/erdos1052_a22_product_bound.py
+```
+
+The new second script uses only standard-library `fractions.Fraction`
+and full trial-division primality checks for the small forced
+support and optimistic extra prime sets. It verifies **exact
+rational inequalities**, not a rounded floating-point comparison.
+
+Combined result: **117/117 finite cases excluded** for a even
+in [2,78], under e≥5 and 8∤e. A separate Lean kernel
+formalization of the complete finite theorem is NOT yet available;
+the numerical certificates and the mathematical implications
+should not be confused with a checked Lean proof.
+
+H2's unbounded upper-limit problem remains open.
