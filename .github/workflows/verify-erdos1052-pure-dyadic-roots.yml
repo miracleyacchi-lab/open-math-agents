@@ -1,0 +1,29 @@
+name: Erdos1052 pure dyadic roots arithmetic (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-pure-dyadic-root-obstructions-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md
+      - diagnostics/erdos1052_cunningham_root_audit.py
+      - diagnostics/erdos1052_pure_tree_root_audit.py
+      - diagnostics/erdos1052_odd_order_root_audit.py
+      - .github/workflows/verify-erdos1052-pure-dyadic-roots.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source orders and Cunningham component bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_cunningham_root_audit.py
+      - name: Verify exact primality certificates and high dyadic branching
+        run: python3 -I -X utf8 diagnostics/erdos1052_pure_tree_root_audit.py
+      - name: Verify odd orders and the fixed-core rational gap
+        run: python3 -I -X utf8 diagnostics/erdos1052_odd_order_root_audit.py
+      - name: Verify the inherited all-vertex uniform tail
+        run: python3 -I -X utf8 diagnostics/erdos1052_s_unit_leaf_tail_audit.py
