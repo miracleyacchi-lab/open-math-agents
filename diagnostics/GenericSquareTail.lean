@@ -96,6 +96,68 @@ theorem all_large_squares_of_uniform_seeds
   exact generic_square_tail_of_adjacent_seeds a (stableStart a)
     ha3 hst.1 hst.2 s0 b0 s1 b1 n hn
 
+/-- Convert the uniform complex tangent witnesses to the *same bounded
+integer-grid witness* required by the original Friedland reduction.
+No auxiliary field, tensor dimension, or rank is weakened. -/
+theorem bounded_square_tail_of_adjacent_seeds
+    (a m : ℕ) (ha : 3 ≤ a) (ham : a ≤ m)
+    (hlarge : a*(a-2)^2 < 2*m+(a-2))
+    (base0 : Spans a m m (criticalSquareR a m))
+    (border0 : Border a m 2 (criticalSquareR a m) a)
+    (base1 : Spans a (m+1) (m+1) (criticalSquareR a (m+1)))
+    (border1 : Border a (m+1) 2 (criticalSquareR a (m+1)) a)
+    (n : ℕ) (hmn : m ≤ n) :
+    let r := criticalSquareR a n
+    let D := 2*(a*n*n)+1
+    ∃ x : Fin r → Fin a → Fin D,
+      ∃ y z : Fin r → Fin n → Fin D,
+      ∀ T : Fin a → Fin n → Fin n → ℂ,
+        ∃ u : Fin r → Fin a → ℂ,
+        ∃ v w : Fin r → Fin n → ℂ,
+          ∀ i j k,
+            T i j k = ∑ t,
+              (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+               ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+               ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k)) := by
+  have hs := generic_square_tail_of_adjacent_seeds a m ha ham hlarge
+    base0 border0 base1 border1 n hmn
+  exact CriticalReduction.bounded_of_witness hs
+
+/-- Conditional generic-rank equality in the exact FormalConjectures
+predicate, for *every* square width past a valid pair of finite seeds. -/
+theorem generic_rank_square_tail_of_adjacent_seeds
+    (a m : ℕ) (ha : 3 ≤ a) (ham : a ≤ m)
+    (hlarge : a*(a-2)^2 < 2*m+(a-2))
+    (base0 : Spans a m m (criticalSquareR a m))
+    (border0 : Border a m 2 (criticalSquareR a m) a)
+    (base1 : Spans a (m+1) (m+1) (criticalSquareR a (m+1)))
+    (border1 : Border a (m+1) 2 (criticalSquareR a (m+1)) a)
+    (n : ℕ) (hmn : m ≤ n) :
+    Arxiv.«0805.3777».IsGenericRank [a,n,n] (criticalSquareR a n) := by
+  have hw := bounded_square_tail_of_adjacent_seeds a m ha ham hlarge
+    base0 border0 base1 border1 n hmn
+  have hd : a+n+n-2 = a+2*n-2 := by omega
+  have hbound :
+      let r := a*n*n ⌈/⌉ (a+n+n-2)
+      let D := 2*(a*n*n)+1
+      ∃ x : Fin r → Fin a → Fin D,
+        ∃ y z : Fin r → Fin n → Fin D,
+        ∀ T : Fin a → Fin n → Fin n → ℂ,
+          ∃ u : Fin r → Fin a → ℂ,
+          ∃ v w : Fin r → Fin n → ℂ,
+            ∀ i j k,
+              T i j k = ∑ t,
+                (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+                 ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+                 ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k)) := by
+    simpa only [hd, criticalSquareR] using hw
+  have hg := OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.generic_of_bounded
+    a n n ha (by omega) (by omega) hbound
+  simpa only [hd, criticalSquareR] using hg
+
+#print axioms SixSliceTensor.bounded_square_tail_of_adjacent_seeds
+#print axioms SixSliceTensor.generic_rank_square_tail_of_adjacent_seeds
+
 #print axioms SixSliceTensor.generic_square_tail_of_seed
 #print axioms SixSliceTensor.generic_square_tail_of_adjacent_seeds
 #print axioms SixSliceTensor.stableStart_conditions
