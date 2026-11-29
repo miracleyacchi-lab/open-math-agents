@@ -1,0 +1,119 @@
+# Research-only independent structured border and generic Lean checks.
+name: verify-structured-borders-seven-eight
+on:
+  push:
+    branches: ["research/structured-borders-seven-eight-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-structured-borders-seven-eight
+  cancel-in-progress: true
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: diagnostics/structured_borders_seven_eight.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: OPENBLAS_NUM_THREADS=1 python diagnostics/structured_borders_seven_eight.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: structured-border-exact-certificates
+          path: structured_border_certificates.json
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/EightSquareTail.lean
+            diagnostics/UnequalBorderBlocks.lean
+            diagnostics/CrossAllStandalone.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Audit unequal-block theorem and eight-square conditional tail
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          {
+            printf 'import Mathlib\n'
+            cat "$PARENT"
+            printf '\n'
+            sed '1{/^import Mathlib$/d;}' diagnostics/CrossAllStandalone.lean
+            printf '\n'
+            cat diagnostics/EightSquareTail.lean
+          } > "$OMA_FC/EightSquareTailAudit.lean"
+          cp diagnostics/UnequalBorderBlocks.lean "$OMA_FC/UnequalBorderBlocks.lean"
+          cd "$OMA_FC"
+          timeout 900 "$ELAN_HOME/bin/lake" env lean UnequalBorderBlocks.lean 2>&1 | tee /tmp/blocks.log
+          if grep -q 'sorryAx\|error:' /tmp/blocks.log; then exit 1; fi
+          grep -Fq "'OMA.UnequalBorderBlocks.solve_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/blocks.log
+          grep -Fq "'OMA.UnequalBorderBlocks.residual_solves' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/blocks.log
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 8100 "$ELAN_HOME/bin/lake" env lean EightSquareTailAudit.lean 2>&1 | tee /tmp/eight.log
+          if grep -q 'sorryAx\|error:' /tmp/eight.log; then exit 1; fi
+          grep -Fq "'SixSliceTensor.eight_square_tail_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/eight.log
+          grep -Fq "'SixSliceTensor.eight_even_tail_rank' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/eight.log
+          echo CONDITIONAL_EIGHT_SQUARE_TAIL_KERNEL_ACCEPTED
