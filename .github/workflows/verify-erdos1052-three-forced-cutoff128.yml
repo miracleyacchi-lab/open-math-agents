@@ -1,0 +1,20 @@
+# Computer-assisted exact cutoff-128 certificate. No solved-claim or Lean status.
+name: verify-erdos1052-three-forced-cutoff128
+on:
+  push:
+    branches: ["research/erdos1052-three-forced-cutoff128-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-integer-proof-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently enumerate no-three successor forest and exact infinite bound
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_three_forced_cutoff128.py
+          python3 -I -X utf8 diagnostics/erdos1052_even_even_three_predecessor_audit.py
+          echo ERDOS1052_THREE_FORCED_MATHEMATICAL_CERTIFICATE_VERIFIED
