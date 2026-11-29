@@ -1,0 +1,207 @@
+{
+  "parameters": {
+    "U": 18,
+    "V": 9,
+    "K": 160,
+    "D": 7,
+    "C": 1000000
+  },
+  "leaves": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499,
+    1249,
+    1279,
+    1999,
+    4999,
+    5119,
+    8191,
+    12799,
+    20479,
+    31249,
+    49999,
+    51199,
+    79999,
+    81919,
+    131071,
+    199999,
+    799999,
+    1249999,
+    3124999,
+    3276799,
+    4999999,
+    12499999,
+    19999999,
+    20479999,
+    799999999
+  ],
+  "tail_increment": [
+    "2084197",
+    "51200000000"
+  ],
+  "global_support_upper_truncated": "2.003631878398",
+  "pairs": [
+    {
+      "absent": [
+        487,
+        1951
+      ],
+      "upper_truncated": "1.999978154915",
+      "exact_below_two": true
+    },
+    {
+      "absent": [
+        487,
+        997
+      ],
+      "upper_truncated": "1.997354138427",
+      "exact_below_two": true
+    },
+    {
+      "absent": [
+        487,
+        1279
+      ],
+      "upper_truncated": "1.997538255576",
+      "exact_below_two": true
+    },
+    {
+      "absent": [
+        997,
+        1279
+      ],
+      "upper_truncated": "1.997872636663",
+      "exact_below_two": true
+    }
+  ],
+  "conditional_if_1951": [
+    {
+      "absent": 823,
+      "upper_truncated": "1.998083175246",
+      "exact_below_two": true
+    },
+    {
+      "absent": 997,
+      "upper_truncated": "1.997354138427",
+      "exact_below_two": true
+    },
+    {
+      "absent": 1249,
+      "upper_truncated": "1.998601251119",
+      "exact_below_two": true
+    },
+    {
+      "absent": 1279,
+      "upper_truncated": "1.997538255576",
+      "exact_below_two": true
+    },
+    {
+      "absent": 1459,
+      "upper_truncated": "1.998775176784",
+      "exact_below_two": true
+    },
+    {
+      "absent": 1993,
+      "upper_truncated": "1.999332485409",
+      "exact_below_two": true
+    },
+    {
+      "absent": 1999,
+      "upper_truncated": "1.999127525977",
+      "exact_below_two": true
+    },
+    {
+      "absent": 2503,
+      "upper_truncated": "1.999543612747",
+      "exact_below_two": true
+    },
+    {
+      "absent": 2539,
+      "upper_truncated": "1.999336158895",
+      "exact_below_two": true
+    },
+    {
+      "absent": 2557,
+      "upper_truncated": "1.999218262720",
+      "exact_below_two": true
+    },
+    {
+      "absent": 2917,
+      "upper_truncated": "1.999698435060",
+      "exact_below_two": true
+    },
+    {
+      "absent": 4999,
+      "upper_truncated": "1.999918063835",
+      "exact_below_two": true
+    },
+    {
+      "absent": 5077,
+      "upper_truncated": "1.999940236479",
+      "exact_below_two": true
+    },
+    {
+      "absent": 5113,
+      "upper_truncated": "1.999897705203",
+      "exact_below_two": true
+    },
+    {
+      "absent": 5119,
+      "upper_truncated": "1.999927557556",
+      "exact_below_two": true
+    },
+    {
+      "absent": 8191,
+      "upper_truncated": "1.999949228537",
+      "exact_below_two": true
+    }
+  ],
+  "conditional_support": [
+    3,
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    499,
+    823,
+    997,
+    1249,
+    1279,
+    1459,
+    1951,
+    1993,
+    1999,
+    2503,
+    2539,
+    2557,
+    2917,
+    4999,
+    5077,
+    5113,
+    5119,
+    8191
+  ],
+  "conditional_v2_weight": 98,
+  "conditional_v5_weight": 22,
+  "conditional_support_lower_truncated": "1.998678064385",
+  "conditional_full_upper_truncated": "2.000323129269",
+  "conditional_branch_still_open": true,
+  "bound_calls": 22,
+  "path_nodes": 4807,
+  "exact_prime_tests": 991,
+  "all_assertions_passed": true
+}
