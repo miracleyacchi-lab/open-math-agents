@@ -59,6 +59,51 @@ def exact_balance(a,e,P):
             == 2**(a+1)*5**e*prod(P))
 
 
+
+def ordinary_children(p):
+    """Full small-number factorization; discard distinguished primes 2 and 5."""
+    x=p+1
+    out=[]
+    d=2
+    while d*d<=x:
+        if x%d:
+            d+=1
+            continue
+        if d not in (2,5):
+            out.append(d)
+        while x%d==0:
+            x//=d
+        d+=1
+    if x>1 and x not in (2,5):
+        out.append(x)
+    return tuple(out)
+
+
+def check_finite_graph(P):
+    supported=set(P)
+    parents={}
+    leaves=[]
+    for p in P:
+        children=ordinary_children(p)
+        if not children:
+            leaves.append(p)
+        for q in children:
+            assert q in supported and q<p
+            assert q not in parents
+            parents[q]=p
+    for p in P:
+        q=p
+        while ordinary_children(q):
+            q=ordinary_children(q)[0]
+            assert q<p
+        assert q in leaves
+    for ell in leaves:
+        v=ell+1
+        while v%2==0: v//=2
+        while v%5==0: v//=5
+        assert v==1
+    return tuple(sorted(leaves))
+
 def check():
     B_values=(100,1000,10000,100000,1000000)
     upper=[]
@@ -85,7 +130,7 @@ def check():
         for B in B_values:
             actual=sum((Fraction(1,p) for p in P if p>B),Fraction(0))
             assert actual<=beta(B)
-        print("KNOWN_CONTROL_ACCEPTED",a,e,len(P))
+        print("KNOWN_CONTROL_ACCEPTED",a,e,len(P),"terminal_leaves",check_finite_graph(P))
     for e in range(1,7):
         for P in ((),(3,),(3,7,13),(3,7,11,13,19,37)):
             H=Fraction(5**e+1,5**e)*prod(Fraction(p+1,p) for p in P)
