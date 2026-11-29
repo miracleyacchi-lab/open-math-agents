@@ -1,0 +1,23 @@
+# Reproducible integer arithmetic only; this is NOT a proof of H2.
+name: verify-erdos1052-quantitative-gap-barrier
+on:
+  push:
+    branches: ["research/erdos1052-full-root-compatibility-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-integer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact 40-prime forest and multiplicative orders
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_40prime_root_order_countermodel.py
+      - name: Exact ratio-gap sufficient-condition arithmetic
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_quantitative_gap_reduction.py
+          echo ERDOS1052_CONDITIONAL_GAP_ARITHMETIC_CERTIFICATES_ACCEPTED
