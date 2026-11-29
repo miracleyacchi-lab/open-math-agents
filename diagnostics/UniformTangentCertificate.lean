@@ -95,6 +95,63 @@ theorem generic_rank_of_modular_right_inverse
   exact OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.generic_of_bounded
     a b c ha hab hbc (bounded_of_modular_right_inverse p x y z B h)
 
+/-- The full inverse matrix need not be materialized: finite-field
+surjectivity alone suffices. This is essential for structured quotient
+and block-elimination certificates in large tensor formats. -/
+theorem bounded_of_modular_surjectivity
+    (p : ℕ) [Fact (Nat.Prime p)]
+    {a b c r : ℕ}
+    (x : Fin r → Fin a → ℤ)
+    (y : Fin r → Fin b → ℤ)
+    (z : Fin r → Fin c → ℤ)
+    (hs : Function.Surjective
+      ((tangent x y z).map (Int.castRingHom (ZMod p))).mulVec) :
+    ∃ X : Fin r → Fin a → Fin (2*(a*b*c)+1),
+    ∃ Y : Fin r → Fin b → Fin (2*(a*b*c)+1),
+    ∃ Z : Fin r → Fin c → Fin (2*(a*b*c)+1),
+      ∀ T : Fin a → Fin b → Fin c → ℂ,
+        ∃ U : Fin r → Fin a → ℂ,
+        ∃ V : Fin r → Fin b → ℂ,
+        ∃ W : Fin r → Fin c → ℂ,
+          ∀ i j k,
+            T i j k = ∑ t,
+              (U t i * (((Y t j).val : ℂ) * ((Z t k).val : ℂ)) +
+               ((X t i).val : ℂ) * (V t j * ((Z t k).val : ℂ)) +
+               ((X t i).val : ℂ) * (((Y t j).val : ℂ) * W t k)) := by
+  classical
+  letI : NeZero p := ⟨(Fact.out : Nat.Prime p).ne_zero⟩
+  obtain ⟨B, hB⟩ :=
+    Matrix.mulVec_surjective_iff_exists_right_inverse.mp hs
+  let BI : Matrix (Cols a b c r) (Rows a b c) ℤ :=
+    fun j i => ((B j i).val : ℤ)
+  have hcast : BI.map (Int.castRingHom (ZMod p)) = B := by
+    ext j i
+    change (((B j i).val : ℤ) : ZMod p) = B j i
+    rw [Int.cast_natCast, ZMod.natCast_zmod_val]
+  exact bounded_of_modular_right_inverse p x y z BI
+    (by rw [hcast]; exact hB)
+
+/-- A surjective modular tangent action is a complete generic-rank
+certificate at the expected dimension-count rank, even when its proof
+uses block elimination instead of a literal dense right inverse. -/
+theorem generic_rank_of_modular_surjectivity
+    (p : ℕ) [Fact (Nat.Prime p)]
+    (a b c r : ℕ)
+    (ha : 3 ≤ a) (hab : a ≤ b) (hbc : b ≤ c)
+    (hr : r = a*b*c ⌈/⌉ (a+b+c-2))
+    (x : Fin r → Fin a → ℤ)
+    (y : Fin r → Fin b → ℤ)
+    (z : Fin r → Fin c → ℤ)
+    (hs : Function.Surjective
+      ((tangent x y z).map (Int.castRingHom (ZMod p))).mulVec) :
+    Arxiv.«0805.3777».IsGenericRank [a,b,c] r := by
+  subst r
+  exact OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.generic_of_bounded
+    a b c ha hab hbc (bounded_of_modular_surjectivity p x y z hs)
+
+#print axioms OMA.UniformTangentCertificate.bounded_of_modular_surjectivity
+#print axioms OMA.UniformTangentCertificate.generic_rank_of_modular_surjectivity
+
 #print axioms OMA.UniformTangentCertificate.bounded_of_modular_right_inverse
 #print axioms OMA.UniformTangentCertificate.generic_rank_of_modular_right_inverse
 
