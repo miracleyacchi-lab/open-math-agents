@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [pair-three, graded-glue]
+        case: [pair-three, cross-coordinate, graded-glue]
     env:
       ELAN_HOME: /mnt/oma/elan
       OMA_FC: /mnt/oma/fc
@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             data
             diagnostics/UniformOddPairThree.lean
+            diagnostics/UniformOddCrossCoordinate.lean
             diagnostics/UniformOddGridGradedGlue.lean.in
             diagnostics/verify_uniform_odd_grid_arms.mjs
             reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
@@ -90,6 +91,9 @@ jobs:
             pair-three)
               cp diagnostics/UniformOddPairThree.lean "$OMA_FC/UniformOddAudit.lean"
               ;;
+            cross-coordinate)
+              cp diagnostics/UniformOddCrossCoordinate.lean "$OMA_FC/UniformOddAudit.lean"
+              ;;
             graded-glue)
               mkdir -p "$OMA_FC/OMAReductions"
               cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
@@ -108,7 +112,7 @@ jobs:
           python3 - "$CASE" <<'PY'
           import re,sys
           s=open('/tmp/uniform-odd.log',encoding='utf-8').read()
-          expected=['pairThree_right_inverse','pairThree_complex_surj'] if sys.argv[1]=='pair-three' else ['simultaneous_graded_surjective']
+          expected=['pairThree_right_inverse','pairThree_complex_surj'] if sys.argv[1]=='pair-three' else ['cross_coordinate_action'] if sys.argv[1]=='cross-coordinate' else ['simultaneous_graded_surjective']
           allowed={'propext','Classical.choice','Quot.sound'}
           for suffix in expected:
               matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
