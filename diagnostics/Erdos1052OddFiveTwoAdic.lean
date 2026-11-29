@@ -489,6 +489,144 @@ theorem odd_five_exponent_not_divisible_by_283
 #print axioms odd_five_exponent_not_divisible_by_271
 #print axioms odd_five_exponent_not_divisible_by_283
 
+
+/-- General no-collision principle for different prime successors in P.
+This uses only the original squarefree odd support, not parity of e. -/
+theorem no_shared_successor_odd_prime
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p r q : ℕ} (hp : p ∈ P) (hr : r ∈ P)
+    (hpr : p ≠ r)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqp : q ∣ p+1) (hqr : q ∣ r+1) : False := by
+  have hrErase : r ∈ P.erase p :=
+    Finset.mem_erase.mpr ⟨Ne.symm hpr, hr⟩
+  have hqErase : q ∣ ∏ x ∈ P.erase p, (x+1) :=
+    hqr.trans (Finset.dvd_prod_of_mem (fun x : ℕ => x+1) hrErase)
+  have hqSq : q^2 ∣ ∏ x ∈ P, (x+1) := by
+    rw [← Finset.mul_prod_erase P (fun x : ℕ => x+1) hp, pow_two]
+    exact mul_dvd_mul hqp hqErase
+  have hqProd : q ∣ ∏ x ∈ P, (x+1) :=
+    (dvd_pow_self q (by decide : 2 ≠ 0)).trans hqSq
+  have hEqProd :
+      (∏ x ∈ P, (x+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  exact (FiveSupport.simple_prime (a:=a) (e:=e)
+    (F:=∏ x ∈ P, (x+1))
+    (G:=(2^a+1)*(1+5^e)) (P:=P)
+    (fun x hx => (hP x hx).1)
+    hq hq2 hq5 hEqProd hqProd).2 hqSq
+
+/-- A forbidden triangle: both q and r divide p+1 but q also
+divides r+1. Closure forces r into P, creating a repeated q. -/
+theorem no_prime_successor_triangle
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p r q : ℕ} (hp : p ∈ P)
+    (hr : r.Prime) (hr2 : r ≠ 2) (hr5 : r ≠ 5)
+    (hrdiv : r ∣ p+1) (hpr : p ≠ r)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqp : q ∣ p+1) (hqr : q ∣ r+1) : False := by
+  have hrP : r ∈ P :=
+    support_closed_under_prime_successors hP E hp hr hr2 hr5 hrdiv
+  exact no_shared_successor_odd_prime hP E hp hrP
+    hpr hq hq2 hq5 hqp hqr
+
+/-- A triangle obstruction can be propagated through any odd
+multiple of the initial five-power exponent, with no parity
+assumption on the actual exponent e. -/
+theorem exclude_odd_multiple_five_by_triangle
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (d t p r q : ℕ) (ht : Odd t)
+    (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5)
+    (hpd : p ∣ 5^d+1)
+    (hr : r.Prime) (hr2 : r ≠ 2) (hr5 : r ≠ 5)
+    (hrdiv : r ∣ p+1) (hpr : p ≠ r)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqp : q ∣ p+1) (hqr : q ∣ r+1) :
+    e ≠ d*t := by
+  intro heq
+  have hlift : 5^d+1 ∣ 5^(d*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (5^d) 1
+  have hpofe : p ∣ 1+5^e := by
+    rw [heq]
+    simpa only [Nat.add_comm] using hpd.trans hlift
+  have hEqFive :
+      (1+5^e)*((2^a+1)*(∏ p ∈ P, (p+1))) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  have hpP : p ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=1+5^e) (G:=(2^a+1)*(∏ p ∈ P, (p+1))) (P:=P)
+      (fun p hp => (hP p hp).1)
+      hp hp2 hp5 hEqFive hpofe).1
+  exact no_prime_successor_triangle hP E hpP
+    hr hr2 hr5 hrdiv hpr hq hq2 hq5 hqp hqr
+
+/-- Even exponent 68, and every odd multiple of it, is impossible.
+137 | 5^68+1; 23,3 | 138; 3 | 24. -/
+theorem no_odd_multiple_of_68
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : e ≠ 68*t := by
+  exact exclude_odd_multiple_five_by_triangle hP E
+    68 t 137 23 3 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+/-- Even exponent 86 is also excluded in every odd multiple.
+173 | 5^86+1; 29,3 | 174; 3 | 30. -/
+theorem no_odd_multiple_of_86
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : e ≠ 86*t := by
+  exact exclude_odd_multiple_five_by_triangle hP E
+    86 t 173 29 3 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+/-- Odd exponent 379 is excluded in every odd multiple.
+4549 | 5^379+1; 13,7 | 4550; 7 | 14. -/
+theorem no_odd_multiple_of_379
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) : e ≠ 379*t := by
+  exact exclude_odd_multiple_five_by_triangle hP E
+    379 t 4549 13 7 ht
+    (by norm_num) (by decide) (by decide) (by decide +kernel)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+#print axioms no_shared_successor_odd_prime
+#print axioms no_prime_successor_triangle
+#print axioms exclude_odd_multiple_five_by_triangle
+#print axioms no_odd_multiple_of_68
+#print axioms no_odd_multiple_of_86
+#print axioms no_odd_multiple_of_379
+
 end OddFiveTwoAdic
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
