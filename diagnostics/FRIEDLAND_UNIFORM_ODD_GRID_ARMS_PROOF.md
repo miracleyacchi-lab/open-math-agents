@@ -85,7 +85,8 @@ The checker verify_uniform_odd_grid_arms.mjs reconstructs actual coefficient for
 
 - UniformOddPairThree.lean: integer right inverse and complex surjectivity candidate, not yet kernel verified.
 - UniformOddGridGradedGlue.lean.in: exact upstream private simultaneous/graded gluing candidate, not yet kernel verified.
-- Need the general pair-pair block-sum, cross coordinate permutation/central complement, actual ArmSpan polynomial factor matrix/sector indexing, and center-base direct sum formalized. Must not claim the whole theorem is Lean accepted before checking them.
+- UniformOddCrossCoordinate.lean: explicit constructive cross-sector coordinate solution for arbitrary index type H. The shared central variation fills the missing X, Y and Z rows, and the residuals specify every other arm variable. This is a Lean candidate, not yet kernel accepted.
+- Need the general pair-pair block-sum, cross coordinate reindexing into the actual ArmSpan polynomial factor matrix/sector indexing, and center-base direct sum formalized. Must not claim the whole theorem is Lean accepted before checking them.
 - Need to integrate d=2 and odd d into actual original bounded witnesses and validate CI with only propext, Classical.choice, Quot.sound.
 - Still no general growth for every m and no general strict rectangles. In particular seven-slice outstanding finite seeds and exact border, and all other width ranges, are not closed by one seed per first axis.
 - No official submission or solved flag. Keep the full conjecture as the completion criterion.
