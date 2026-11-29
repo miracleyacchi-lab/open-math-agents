@@ -16,8 +16,7 @@ theorem path_step {q p : ℚ} (hq : 1 < q) (hp : 2*q-1 ≤ p) :
     ((q+1)/q)*((p+1)/(p-1)) ≤ ((q+1)/q)*(q/(q-1)) :=
       mul_le_mul_of_nonneg_left h (by positivity)
     _ = (q+1)/(q-1) := by
-      field_simp
-      <;> ring
+      field_simp [ne_of_gt hq0, ne_of_gt hq1] <;> ring
 
 def AscendingPath : ℚ → List ℚ → Prop
   | q, [] => 1 < q
