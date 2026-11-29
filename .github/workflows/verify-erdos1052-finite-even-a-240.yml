@@ -1,0 +1,26 @@
+# Exact finite integer certificates only; no claim of H2 proof.
+name: verify-erdos1052-finite-even-a-240
+on:
+  push:
+    branches: ["research/erdos1052-finite-even-a-240-pratt-20261129"]
+  pull_request:
+    branches: ["research/erdos1052-finite-dyadic-2-78-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-integer-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 117 lower-a cases including exact product bounds
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_exact_finite_a_2_to_78.py
+          python3 -I -X utf8 diagnostics/erdos1052_a22_product_bound.py
+      - name: Exact 14-node Lucas-Pratt and 243 higher-a certificates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_even_a_80_to_240_exact.py
+          echo ERDOS1052_ALL_360_FINITE_EVEN_A_CERTIFICATES_ACCEPTED
