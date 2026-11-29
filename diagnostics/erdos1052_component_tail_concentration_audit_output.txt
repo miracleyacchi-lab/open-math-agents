@@ -1,0 +1,39 @@
+ERDOS1052: exact component concentration audit
+Finite controls are complete forests, not claimed solutions of (E).
+Complete-forest partition and reciprocal-tail controls: 36
+
+Possible prime leaves and sharper component counts
+X=100, prime leaves=5, pure=3, mixed=2, smooth candidates=11
+X=10000, prime leaves=14, pure=5, mixed=9, smooth candidates=41
+X=1000000, prime leaves=25, pure=7, mixed=18, smooth candidates=90
+All possible prime leaves <=10^6, written (leaf,u,v):
+[(3, 2, 0), (7, 3, 0), (19, 2, 1), (31, 5, 0), (79, 4, 1), (127, 7, 0), (199, 3, 2), (499, 2, 3), (1249, 1, 4), (1279, 8, 1), (1999, 4, 3), (4999, 3, 4), (5119, 10, 1), (8191, 13, 0), (12799, 9, 2), (20479, 12, 1), (31249, 1, 6), (49999, 4, 5), (51199, 11, 2), (79999, 7, 4), (81919, 14, 1), (131071, 17, 0), (199999, 6, 5), (524287, 19, 0), (799999, 8, 5)]
+V<=0: marked components<=7
+V<=1: marked components<=8
+V<=2: marked components<=9
+V<=5: marked components<=12
+V<=10: marked components<=15
+V<=39: marked components<=22
+V<=42: marked components<=23
+V<=52: marked components<=25
+For V<=42, 16 positive-v leaves can fit the relaxed budget,
+but 17 cost at least45; at most7+16=23 marked components.
+
+Exact rational certificate for a useful threshold
+Delta(10^6)=5207004307/12500012500000
+1/(1-Delta)^2 <5/4: verified; hence exp(Delta)<sqrt(5/4).
+If the PR45 lower bound holds, a>=q and q>=19,
+then F(marked)> 112453249461237/100000100000000 >sqrt(5/4).
+At most25 components implies one has F(component)>1.001.
+
+Fixed-X precision boundary
+Constant forest {3,524287}, X=10000:
+F(total)=2097152/1572861; F(marked)=4/3; F(unmarked)=524288/524287
+exp(Delta)<sqrt(F(total)), yet the fixed-X marked product
+is strictly below the total limit. This is a forest-only control.
+It does not refute the original equation or a source-dependent theorem.
+
+PASS: all exact finite controls verified.
+Proved precision: for each epsilon>0 choose X with Delta(X)<epsilon;
+0<=log F(total)-log F(marked)<epsilon uniformly.
+A single fixed X does not force the unmarked product to tend to1.

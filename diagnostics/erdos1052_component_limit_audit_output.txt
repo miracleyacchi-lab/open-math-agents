@@ -1,0 +1,25 @@
+ERDOS1052: component-limit and bounded-cardinality exact audit
+R=5/4: N | M_N | eta_N | conditional q<2R/eta_N
+0 | None | 1/4 | 10
+1 | 10 | 1/40 | 100
+2 | 100 | 1/40000 | 100000
+3 | 100000 | 1/4000000000000000 | 10000000000000000
+Exact below-target finite-set gap checks: 2036
+The recurrence uses numerator1, including sets smaller thanN.
+Adaptive marked-union cutoff: M | X_M | Delta(X_M) | Q_M
+1 | 32768 | 68634527921/8388864000000 | 200
+2 | 67108864 | 21852060264020843/2199023288320000000000 | 200000
+For everyM there existX_M,Q_M; this does NOT assert one fixedX for allM.
+R-F(B)<2R/q: 15 exact finite controls passed.
+Local control: 733->367->23->3; q=61,t=1,U=10,V=0.
+Rootu=1; internal reset at367 hasu=4.
+F(tree)=1024/733; not a full(E)solution.
+Complete-core telescoping and dyadic denominator: 3 controls passed.
+Fixed-leaf all-u=1 runs stop before ord_leaf(2):
+leaf=3, order=2, prime run=[3, 5]
+leaf=7, order=3, prime run=[7, 13]
+leaf=31, order=5, prime run=[31, 61]
+leaf=127, order=7, prime run=[127]
+The run from3 includes5: generic chain control, not a P-tree.
+PASS: all exact finite component-limit controls passed.
+No general H2 solution or infinite-family existence is claimed.
