@@ -1,0 +1,26 @@
+name: Erdős 1052 even-even source diagnostic (not solved)
+on:
+  push:
+    branches:
+      - research/erdos1052-even-even-bad-source-dichotomy-20261129
+  pull_request:
+    paths:
+      - diagnostics/erdos1052_even_even_bad_source_audit.py
+      - .github/workflows/verify-erdos1052-even-even-source.yml
+  workflow_dispatch:
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source parity and H2 permitted dyadic layers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_even_even_bad_source_audit.py | tee even-even-result.txt
+          grep -Fq ERDOS1052_EVEN_EVEN_BAD_SOURCE_DICHOTOMY_EXACT_AUDIT_ACCEPTED even-even-result.txt
+      - name: Limit the scientific claim
+        run: |
+          echo "Exact finite arithmetic regression only, NOT an original H2 proof."
+          echo "Global reasoning is in the accompanying mathematical note."
