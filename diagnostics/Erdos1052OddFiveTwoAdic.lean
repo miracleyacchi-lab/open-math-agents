@@ -156,6 +156,29 @@ theorem not_fourteen_times_odd
   exact exclude_two_exponent_odd_multiple he hP E 14 t 29 ht
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
+/-- The squarefree prime support P is closed under every odd prime
+divisor q ≠ 5 of p+1 for p ∈ P. This closure holds for both parities
+of the five-exponent e; no parity assumptions are necessary. -/
+theorem support_closed_under_prime_successors
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p q : ℕ} (hp : p ∈ P)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hdiv : q ∣ p+1) : q ∈ P := by
+  have hdprod : q ∣ ∏ p ∈ P, (p+1) :=
+    hdiv.trans (Finset.dvd_prod_of_mem (fun p : ℕ => p+1) hp)
+  have hEq :
+      (∏ p ∈ P, (p+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  exact (FiveSupport.simple_prime (a:=a) (e:=e)
+    (F:=∏ p ∈ P, (p+1))
+    (G:=(2^a+1)*(1+5^e)) (P:=P)
+    (fun p hp => (hP p hp).1)
+    hq hq2 hq5 hEq hdprod).1
+
 /-- Every prime q of odd-parity successor p+1 with q ≡ 2 (mod 3)
 would be forced into the squarefree odd support, which is forbidden
 when the five exponent is odd. This controls a *second generation*
@@ -169,19 +192,8 @@ theorem no_bad_successor_prime_of_odd_five
     {p q : ℕ} (hp : p ∈ P)
     (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
     (hq3 : q%3=2) (hdiv : q ∣ p+1) : False := by
-  have hdprod : q ∣ ∏ p ∈ P, (p+1) :=
-    hdiv.trans (Finset.dvd_prod_of_mem (fun p : ℕ => p+1) hp)
-  have hEq :
-      (∏ p ∈ P, (p+1))*((2^a+1)*(1+5^e)) =
-        2^(a+1)*5^e*∏ p ∈ P, p := by
-    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
   have hqP : q ∈ P :=
-    (FiveSupport.simple_prime (a:=a) (e:=e)
-      (F:=∏ p ∈ P, (p+1))
-      (G:=(2^a+1)*(1+5^e))
-      (P:=P)
-      (fun p hp => (hP p hp).1)
-      hq hq2 hq5 hEq hdprod).1
+    support_closed_under_prime_successors hP E hp hq hq2 hq5 hdiv
   exact (FiveSupport.no_bad_simple_odd
     (fun p hp => (hP p hp).1) E he hqP) hq3
 
@@ -367,6 +379,7 @@ theorem unitary_perfect_odd_five_forces_vtwo_mod_four
   have hr := odd_five_exponent_forces_vtwo_mod_four ha he hP E
   simpa only [Nat.factorization_def n Nat.prime_two] using hr
 
+#print axioms support_closed_under_prime_successors
 #print axioms no_bad_successor_prime_of_odd_five
 #print axioms exclude_odd_five_multiple_of_seed
 #print axioms odd_five_exponent_not_divisible_by_43
