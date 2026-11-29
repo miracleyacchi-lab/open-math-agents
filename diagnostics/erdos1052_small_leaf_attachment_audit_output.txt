@@ -1,0 +1,49 @@
+SMALL-LEAF ATTACHMENT AUDIT
+X=1000000; complete prime-leaf enumeration: 25
+leaf | u | v | all allowed ordinary-prefix vertices | stopping value
+3 | 2 | 0 | [3] | (5, 'excluded vertex 5')
+7 | 3 | 0 | [7, 13] | (25, {5: 2})
+19 | 2 | 1 | [19, 37, 73] | (145, {5: 1, 29: 1})
+31 | 5 | 0 | [31, 61] | (121, {11: 2})
+79 | 4 | 1 | [79, 157, 313] | (625, {5: 4})
+127 | 7 | 0 | [127] | (253, {11: 1, 23: 1})
+199 | 3 | 2 | [199, 397] | (793, {13: 1, 61: 1})
+499 | 2 | 3 | [499, 997, 1993] | (3985, {5: 1, 797: 1})
+1249 | 1 | 4 | [1249] | (2497, {11: 1, 227: 1})
+1279 | 8 | 1 | [1279, 2557, 5113] | (10225, {5: 2, 409: 1})
+1999 | 4 | 3 | [1999] | (3997, {7: 1, 571: 1})
+4999 | 3 | 4 | [4999] | (9997, {13: 1, 769: 1})
+5119 | 10 | 1 | [5119] | (10237, {29: 1, 353: 1})
+8191 | 13 | 0 | [8191, 16381] | (32761, {181: 2})
+12799 | 9 | 2 | [12799] | (25597, {11: 1, 13: 1, 179: 1})
+20479 | 12 | 1 | [20479] | (40957, {7: 1, 5851: 1})
+31249 | 1 | 6 | [31249, 62497] | (124993, {11: 2, 1033: 1})
+49999 | 4 | 5 | [49999] | (99997, {19: 2, 277: 1})
+51199 | 11 | 2 | [51199, 102397, 204793] | (409585, {5: 1, 11: 2, 677: 1})
+79999 | 7 | 4 | [79999] | (159997, {193: 1, 829: 1})
+81919 | 14 | 1 | [81919] | (163837, {19: 1, 8623: 1})
+131071 | 17 | 0 | [131071] | (262141, {11: 1, 23831: 1})
+199999 | 6 | 5 | [199999] | (399997, {13: 1, 29: 1, 1061: 1})
+524287 | 19 | 0 | [524287, 1048573] | (2097145, {5: 1, 419429: 1})
+799999 | 8 | 5 | [799999] | (1599997, {7: 2, 32653: 1})
+All possible first-exception child labels: [3, 7, 13, 19, 31, 37, 61, 73, 79, 127, 157, 199, 313, 397, 499, 997, 1249, 1279, 1993, 1999, 2557, 4999, 5113, 5119, 8191, 12799, 16381, 20479, 31249, 49999, 51199, 62497, 79999, 81919, 102397, 131071, 199999, 204793, 524287, 799999, 1048573]
+Count: 41
+Pure-2 leaf first-exception child labels: [3, 7, 13, 31, 61, 127, 8191, 16381, 131071, 524287, 1048573]
+Count: 11
+The parent itself is not bounded by this enumeration.
+
+Exact local source control with a prime odd source exponent:
+1777 | 2^37+1; ord_1777(2)=74=2*37; t=0,q=37.
+1777+1=2*7*127; F(tree)=2048/1777; complete local tree only.
+From the small leaf 7, the first exceptional parent is the branching root.
+37 divides 7*127-1, but not 7-1 or 127-1.
+
+Affine path and odd-divisor transport controls:
+Exact path/congruence controls: 120
+For A_i=2^u_i*5^v_i*product(siblings), root=K*leaf-B.
+The root condition q | root-1 is q | K*leaf-B-1.
+For the last exceptional vertex followed by ordinary steps,
+q | w-1 iff 2^(u_w-1)*5^v_w*product(children) = 1 mod q.
+The first exception above the leaf need not be this last exception.
+PASS: all finite attachment and exact algebra controls verified.
+No infinite prime family or general H2 exclusion is claimed.
