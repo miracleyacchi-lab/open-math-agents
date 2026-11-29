@@ -394,6 +394,101 @@ theorem unitary_perfect_odd_five_forces_vtwo_mod_four
 #print axioms odd_five_exponent_forces_vtwo_mod_four
 #print axioms unitary_perfect_odd_five_forces_vtwo_mod_four
 
+
+/-- If the five exponent is odd, a prime in P that is 1 mod 3 and
+3 mod 8 must be 4 mod 5.  This excludes whole prime residue classes
+without factoring large successor integers. -/
+theorem no_support_prime_mod_eight_three_without_five
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p : ℕ} (hp : p ∈ P)
+    (hp3 : p%3=1) (hp8 : p%8=3)
+    (hp5 : p%5 ≠ 4) : False := by
+  let u := (p+1)/4
+  have heq : p+1 = 4*u := by
+    dsimp [u]
+    omega
+  have hu3 : u%3=2 := by omega
+  have hu2 : u%2=1 := by omega
+  have hu5 : u%5 ≠ 0 := by
+    intro hz
+    omega
+  obtain ⟨q,hqp,hqd,hqm⟩ :=
+    FiveExponent.prime_mod_three u hu3
+  have hq2 : q ≠ 2 := by
+    intro h
+    subst q
+    have hz : u%2=0 := Nat.mod_eq_zero_of_dvd hqd
+    omega
+  have hq5 : q ≠ 5 := by
+    intro h
+    subst q
+    have hz : u%5=0 := Nat.mod_eq_zero_of_dvd hqd
+    omega
+  have hqd' : q ∣ p+1 := by
+    refine hqd.trans ?_
+    refine ⟨4, ?_⟩
+    omega
+  exact no_bad_successor_prime_of_odd_five
+    he hP E hp hqp hq2 hq5 hqm hqd'
+
+/-- Positive form of the residue obstruction. -/
+theorem support_prime_mod_eight_three_forces_five
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p : ℕ} (hp : p ∈ P)
+    (hp3 : p%3=1) (hp8 : p%8=3) : p%5=4 := by
+  by_contra h
+  exact no_support_prime_mod_eight_three_without_five
+    he hP E hp hp3 hp8 h
+
+/-- 1627 divides 5^271+1, and 11 divides 1627+1. -/
+theorem odd_five_exponent_not_divisible_by_271
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    ¬ 271 ∣ e := by
+  rintro ⟨t, ht⟩
+  have htodd : Odd t := by
+    apply Nat.odd_iff.mpr
+    have hemod : e%2=1 := Nat.odd_iff.mp he
+    omega
+  exact (exclude_odd_five_multiple_of_seed he hP E 271 t 1627 11
+    htodd (by norm_num) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)) ht
+
+/-- 28867 divides 5^283+1, and 1031 divides 28867+1. -/
+theorem odd_five_exponent_not_divisible_by_283
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    ¬ 283 ∣ e := by
+  rintro ⟨t, ht⟩
+  have htodd : Odd t := by
+    apply Nat.odd_iff.mpr
+    have hemod : e%2=1 := Nat.odd_iff.mp he
+    omega
+  exact (exclude_odd_five_multiple_of_seed he hP E 283 t 28867 1031
+    htodd (by norm_num) (by decide) (by decide)
+    (by decide +kernel)
+    (by norm_num) (by decide) (by decide) (by decide) (by decide)) ht
+
+#print axioms no_support_prime_mod_eight_three_without_five
+#print axioms support_prime_mod_eight_three_forces_five
+#print axioms odd_five_exponent_not_divisible_by_271
+#print axioms odd_five_exponent_not_divisible_by_283
+
 end OddFiveTwoAdic
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3
