@@ -48,6 +48,38 @@ theorem odd_prime_square_not_divisor_successor
       (fun p hp => (hP p hp).1)
       hq hq2 hq5 hEqProd hqProd).2 hq2Prod
 
+/-- The prime-successor graph has no collisions: a given odd prime
+q≠5 cannot divide p+1 and r+1 for two *different* members
+p and r of the squarefree support P. Unlike the no_pair_bad
+lemma, this holds for every odd q≠5, not only for q=3. -/
+theorem no_shared_odd_prime_successor
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p r q : ℕ} (hp : p ∈ P) (hr : r ∈ P)
+    (hpr : p ≠ r)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqp : q ∣ p+1) (hqr : q ∣ r+1) : False := by
+  have hrErase : r ∈ P.erase p :=
+    Finset.mem_erase.mpr ⟨Ne.symm hpr, hr⟩
+  have hqErase : q ∣ ∏ x ∈ P.erase p, (x+1) :=
+    hqr.trans (Finset.dvd_prod_of_mem (fun x : ℕ => x+1) hrErase)
+  have hqSq : q^2 ∣ ∏ x ∈ P, (x+1) := by
+    rw [← Finset.mul_prod_erase P (fun x : ℕ => x+1) hp, pow_two]
+    exact mul_dvd_mul hqp hqErase
+  have hqProd : q ∣ ∏ x ∈ P, (x+1) :=
+    (dvd_pow_self q (by decide : 2 ≠ 0)).trans hqSq
+  have hEqProd :
+      (∏ x ∈ P, (x+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  exact (FiveSupport.simple_prime (a:=a) (e:=e)
+    (F:=∏ x ∈ P, (x+1))
+    (G:=(2^a+1)*(1+5^e)) (P:=P)
+    (fun x hx => (hP x hx).1)
+    hq hq2 hq5 hEqProd hqProd).2 hqSq
+
 /-- In particular 17 can never occur among the simple odd primes:
 17+1=18 is divisible by 3^2. -/
 theorem seventeen_not_in_simple_support
@@ -152,6 +184,7 @@ theorem unitary_perfect_no_odd_multiple_of_94
   exact no_odd_multiple_of_94 hP E t ht
 
 #print axioms odd_prime_square_not_divisor_successor
+#print axioms no_shared_odd_prime_successor
 #print axioms seventeen_not_in_simple_support
 #print axioms exclude_odd_multiple_by_nine_successor
 #print axioms no_odd_multiple_of_94
