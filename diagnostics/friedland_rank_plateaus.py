@@ -18,6 +18,22 @@ def critical_rank(a: int, b: int, c: int) -> int:
     denominator=a+b+c-2
     return (a*b*c+denominator-1)//denominator
 
+def critical_rank_staircase(a: int, b: int, c: int) -> int:
+    """Equivalent exact floor formula by distance from the critical edge.
+
+    Let B=(a-1)(b-1), d=B-c, s=a+b-2, D=c+s. Then
+      ab*c = (B+1)*D - s*(d+1).
+    Hence ceil(ab*c/D) = B+1-floor(s*(d+1)/D).
+    """
+    if not 3 <= a <= b <= c <= (a-1)*(b-1):
+        raise ValueError("outside critical range")
+    B=(a-1)*(b-1)
+    d=B-c
+    s=a+b-2
+    D=c+s
+    return B+1 - ((d+1)*s)//D
+
+
 def plateaus(a: int, b: int) -> list[tuple[int,int,int]]:
     if not 3 <= a <= b:
         raise ValueError("require 3 <= a <= b")
@@ -45,6 +61,7 @@ def main() -> None:
     count=sum(end-start+1 for _,start,end in p)
     assert count==(args.a-1)*(args.b-1)-args.b+1
     assert all(all(critical_rank(args.a,args.b,c)==r
+                   and critical_rank_staircase(args.a,args.b,c)==r
                    for c in range(start,end+1))
                for r,start,end in p)
     for r,start,end in p:
