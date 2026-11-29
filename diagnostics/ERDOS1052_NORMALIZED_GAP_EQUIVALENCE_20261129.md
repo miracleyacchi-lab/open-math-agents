@@ -196,3 +196,29 @@ https://www.erdosproblems.com/1052
 
 **No unconditional upper bound on a, no H2 proof,
 and no claim of original mathematical priority.**
+
+## Two new infinite odd-a exponent obstructions (formal candidates)
+
+The source-successor certificates for a=19 and a=25
+actually extend to **every odd multiple** a=19t or
+a=25t, t odd, independently of the parity of e.
+This follows from the elementary divisibility
+`x^d+1 | x^(dt)+1` for odd t.
+
+- For a=19t, the fixed prime chain
+  `174763|2^19+1`, `43691|174763+1`
+  forces a supported q=43691≡2 mod3, contradicting
+  the 3-source uniqueness for odd a.
+- For a=25t, the bad-mod3 prime 11 divides
+  `2^25+1`, so it is forced into the support.
+  Its successor factor 12 contains a second 3.
+
+These infinite families have been added as two EXTRA
+standalone Lean candidates:
+`no_odd_multiple_two_exponent_nineteen` and
+`no_odd_multiple_two_exponent_twentyfive`.
+Together with the original five candidates, the pinned
+checker now requires **seven** named theorem reports.
+**No kernel acceptance for these seven new declarations
+has yet been observed.** Previously accepted auxiliary
+theorems remain separate.
