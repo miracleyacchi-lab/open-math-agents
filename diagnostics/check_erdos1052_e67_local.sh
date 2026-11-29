@@ -82,6 +82,7 @@ import re,sys
 log=open(sys.argv[1],encoding="utf-8").read()
 ns="OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.EvenFiveNinetyFour."
 for name in ["odd_prime_square_not_divisor_successor",
+             "no_shared_odd_prime_successor",
              "seventeen_not_in_simple_support",
              "exclude_odd_multiple_by_nine_successor",
              "no_odd_multiple_of_94",
