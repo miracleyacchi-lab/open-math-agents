@@ -1,4 +1,4 @@
-# Audit twenty-four research lemma candidates against the pinned H2 parent.
+# Audit twenty-eight research lemma candidates against the pinned H2 parent.
 # This workflow does NOT prove H2; all new proofs require kernel acceptance.
 name: verify-erdos1052-support-residue
 on:
@@ -69,11 +69,12 @@ jobs:
           python3 -I -X utf8 diagnostics/erdos1052_h2_odd_dyadic_audit.py
           python3 -I -X utf8 diagnostics/erdos1052_residue_and_two_seeds.py
           python3 -I -X utf8 diagnostics/erdos1052_triangle_seeds.py
+          python3 -I -X utf8 diagnostics/erdos1052_dyadic_triangle_seeds.py
           echo ERDOS1052_NUMERICAL_CERTIFICATES_ACCEPTED
-      - name: Build immutable parent and audit twenty-four Lean theorems
+      - name: Build immutable parent and audit twenty-eight Lean theorems
         shell: bash
         run: |
           set -euo pipefail
           export PATH="$ELAN_HOME/bin:$PATH"
           bash diagnostics/check_erdos1052_odd_five_local.sh
-          echo ERDOS1052_TWENTYFOUR_SUPPLEMENTARY_LEMMAS_ACCEPTED
+          echo ERDOS1052_TWENTYEIGHT_SUPPLEMENTARY_LEMMAS_ACCEPTED
