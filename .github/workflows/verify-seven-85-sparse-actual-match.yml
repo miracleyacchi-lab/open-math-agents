@@ -1,13 +1,13 @@
 # Exact structured GF(11) finite quotient certificate.
-name: verify-seven-85-sparse-actual-match
+name: verify-seven-85-actual-match-fixed
 on:
   push:
-    branches: ["research/seven-85-border-grouped-matrix-20261129"]
+    branches: ["research/seven-85-border-actual-match-fix-20261129"]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: verify-seven-85-sparse-actual-match
+  group: verify-seven-85-actual-match-fixed
   cancel-in-progress: true
 jobs:
   check:
