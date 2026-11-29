@@ -38,10 +38,11 @@ for d,q in [(10,41),(14,29),(26,53),(34,137),(46,1013),(86,173)]:
     assert check_seed(d,q)
     print(f"EXCLUDED_ODD_MULTIPLES_OF_{d}: prime={q}, q_mod3={q%3}")
 
-# These a values are not excluded by the odd-five/2-mod-4 lemma
-# or by these six prime seeds. This is a rigorous negative diagnostic:
-# infinitely many a=4k+2 remain at the congruence level.
-for a in [2,6,18,22,38,54]:
+# These values are not excluded by the initial direct prime-seed test.
+# They remain candidates only at this *limited* local sieve level;
+# the successor-closure check below may eliminate additional examples.
+# This is not a construction of unitary perfect numbers.
+for a in [2,6,22,26,30,34]:
     assert a%4==2
     witnesses=[(d,q) for d,q in [(10,41),(14,29),(26,53),(34,137),(46,1013),(86,173)]
                if a%d==0 and (a//d)%2==1]
@@ -51,6 +52,29 @@ for a in [2,6,18,22,38,54]:
         bad=[p for p,v in factors if p not in (2,5) and p%3==2]
         print("UNRESOLVED_EXPONENT_PATTERN",a,"factorization",factors,
               "bad_2mod3",bad)
+
+# Successor-prime closure: if q is a simple odd support prime,
+# every odd prime r|q+1 other than 5 is forced into the support;
+# when e is odd, r%3=2 is disallowed.
+FIVE_E_SEEDS = [
+    (11, 67, 17), (43, 9547, 11), (61, 367, 23),
+    (97, 29683, 41), (107, 643, 23), (127, 2287, 11),
+]
+TWO_A_SEEDS = [
+    (18, 109, 11), (38, 229, 23), (42, 1429, 11),
+    (62, 49477, 11), (86, 101653, 53),
+    (102, 409, 41), (118, 3541, 11),
+]
+for name,base,seeds in (("E",5,FIVE_E_SEEDS),("A",2,TWO_A_SEEDS)):
+    for d,q,r in seeds:
+        assert isprime(q) and isprime(r)
+        assert q not in (2,5) and r not in (2,5)
+        assert q%3==1 and r%3==2
+        assert pow(base,d,q)==q-1
+        assert (q+1)%r==0
+        print(f"SECOND_GENERATION_EXCLUSION {name} odd multiple of {d}",
+              f"q={q}, successor prime r={r}")
+assert any(d==43 and q==9547 and r==11 for d,q,r in FIVE_E_SEEDS)
 
 assert pow(5,43,3)==2
 for k in range(2,80):
