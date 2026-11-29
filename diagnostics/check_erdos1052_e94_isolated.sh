@@ -22,7 +22,7 @@ git -C "$ROOT" show "FETCH_HEAD:diagnostics/erdos1052_e94_exact_seed.py" > "$ROO
 python3 -I -X utf8 "$ROOT/.oma/erdos1052-e94-seed.py"
 git -C "$ROOT" show "FETCH_HEAD:diagnostics/Erdos1052EvenFiveNinetyFour.lean" > "$SCRATCH"
 echo "CHECKING_E94_IN_PINNED_LEAN"
-if ! (cd "$FC" && lake env lean "$SCRATCH") > "$LOG" 2>&1; then
+if ! (cd "$FC" && timeout 600 lake env lean "$SCRATCH") > "$LOG" 2>&1; then
   echo "E94_LEAN_ERRORS" >&2
   grep -n -B 3 -A 7 'error:' "$LOG" | head -n 160 >&2 || true
   tail -n 60 "$LOG" >&2
