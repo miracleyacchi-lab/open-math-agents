@@ -76,6 +76,65 @@ def coeff_border(a,d,h,p,extra):
       else 0
 """
 
+def verify_packed_jacobian(case: str, base, extra, reference, p: int, a: int, d: int):
+    """Independently audit every coefficient described by the generated Lean
+    'entry' function against the direct geometric tangent/border Jacobian.
+    Generator-side arithmetic cannot replace Lean's kernel check.
+    """
+    isborder=case.endswith("-border")
+    size=d+2 if isborder else d
+    new_count=len(extra) if isborder else len(base)
+    stride=a+2*size
+    new_columns=new_count*stride
+    left=extra if isborder else base
+
+    def digit_at(points, index, part, coordinate):
+        return points[index][part][coordinate]
+
+    def generated_coeff(row: int, col: int) -> int:
+        if isborder:
+            width=size
+            arm=width*width-d*d
+            i=row//arm
+            q=row%arm
+            j=q//width if q<2*width else 2+(q-2*width)//2
+            k=q%width if q<2*width else (q-2*width)%2
+        else:
+            i=row//(d*d)
+            j=(row//d)%d
+            k=row%d
+        if col<new_columns:
+            t=col//stride
+            v=col%stride
+            if v<a:
+                return (int(v==i)*digit_at(left,t,1,j)*digit_at(left,t,2,k))%p
+            if v<a+size:
+                return (int(v-a==j)*digit_at(left,t,0,i)*digit_at(left,t,2,k))%p
+            return (int(v-a-size==k)*digit_at(left,t,0,i)*digit_at(left,t,1,j))%p
+        if not isborder:
+            return 0
+        z=col-new_columns
+        t=z//4
+        v=z%4
+        if v<2:
+            return (int(j<2 and 2<=k and v==j)
+                    *digit_at(base,t,0,i)*digit_at(base,t,2,k-2))%p
+        return (int(2<=j and k<2 and v-2==k)
+                *digit_at(base,t,0,i)*digit_at(base,t,1,j-2))%p
+
+    comparisons=0
+    for row_id,reference_row in enumerate(reference):
+        for col_id,expected in enumerate(reference_row):
+            actual=generated_coeff(row_id,col_id)
+            if actual!=expected:
+                raise AssertionError(
+                    f"{case}: coefficient mismatch at {row_id},{col_id}: "
+                    f"generated={actual}, original={expected}")
+            comparisons+=1
+    print(f"PACKED_JACOBIAN_ENTRY_AUDIT {case} ({len(reference)}x"
+          f"{len(reference[0])}) entries={comparisons}",flush=True)
+
+
 def generated(case: str) -> str:
     even=case.startswith("even-")
     isborder=case.endswith("-border")
@@ -88,6 +147,7 @@ def generated(case: str) -> str:
     n=len(matrix)
     m=len(matrix[0])
     B=verify_right_inverse(matrix,p,case,n,m)
+    verify_packed_jacobian(case,base,extra,matrix,p,a,d)
     ones=[sum(1<<c for c in range(m) if B[c][r]==1) for r in range(n)]
     twos=[sum(1<<c for c in range(m) if B[c][r]==2) for r in range(n)]
     namespace=("Even" if even else "Odd")+("Border" if isborder else "Base")
