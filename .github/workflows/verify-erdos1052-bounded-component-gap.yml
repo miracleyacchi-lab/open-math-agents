@@ -1,0 +1,21 @@
+# Exact rational illustrations of a human-proved GLOBAL compactness theorem.
+# No original H2 proof or universal bound on the number of components is claimed.
+name: verify-erdos1052-bounded-component-conditional-gap
+on:
+  push:
+    branches: ["research/erdos1052-bounded-components-equivalence-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-small-K-rationals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact Fraction bounds on a for K up to six
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_component_count_gap_audit.py
+          echo ERDOS1052_COMPONENT_COUNT_CONDITIONAL_DYADIC_BOUNDS_AUDITED
