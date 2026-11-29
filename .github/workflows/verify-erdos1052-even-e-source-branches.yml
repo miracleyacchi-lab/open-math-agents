@@ -1,0 +1,23 @@
+# Research-only exact arithmetic. H2 global upper bound is NOT proved.
+name: verify-erdos1052-even-e-source-branches
+on:
+  push:
+    branches: ["research/erdos1052-even-e-source-successor-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  two-exact-arithmetic-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit pasted LP claims and exact 13/313 source parity
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_even_e_lp_claim_audit.py
+      - name: Certify new a750/a778 infinite even-e exclusion families
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_a750_a778_even_e_certificates.py
+          echo ERDOS1052_TWO_NEW_EVEN_E_DYADIC_CLASSES_EXACTLY_CERTIFIED
