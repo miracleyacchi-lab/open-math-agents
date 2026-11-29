@@ -41,9 +41,8 @@ private theorem no_odd_two_exponent_of_odd_five_exponent
   have h3a' : 3 ∣ 2^a+1 := by simpa only [Nat.add_comm] using h3a
   have h3e : 3 ∣ 1+5^e := three_dvd_five_plus_one_of_odd he
   have h9 : 9 ∣ (2^a+1)*(1+5^e) := by
-    have hd := mul_dvd_mul h3a' h3e
-    norm_num at hd ⊢
-    exact hd
+    have hd : 3*3 ∣ (2^a+1)*(1+5^e) := mul_dvd_mul h3a' h3e
+    simpa only [show (3:ℕ)*3=9 by decide] using hd
   have h9all : 9 ∣ (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) :=
     h9.mul_right _
   exact (FiveSupport.no_nine (fun p hp => (hP p hp).1) E) h9all
@@ -101,6 +100,62 @@ theorem odd_five_exponent_forces_vtwo_mod_four
     exact hnotOdd (Nat.odd_iff.mpr (by omega))
   omega
 
+/-- An odd-exponent balance excludes odd multiples of any seed d for
+which 2^d+1 has an odd prime q≠5 with q≡2 (mod 3). Such a prime
+would belong to the squarefree support P, contradicting no_bad_simple_odd. -/
+theorem exclude_two_exponent_odd_multiple
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (d t q : ℕ) (ht : Odd t) (hq : q.Prime)
+    (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hq3 : q % 3 = 2) (hqd : q ∣ 2^d+1) :
+    a ≠ d*t := by
+  intro heq
+  have hlift : 2^d+1 ∣ 2^(d*t)+1 := by
+    simpa only [one_pow, pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^d) 1
+  have hdiv : q ∣ 2^a+1 := by
+    rw [heq]
+    exact hqd.trans hlift
+  have hE' :
+      (2^a+1)*((1+5^e)*(∏ p ∈ P, (p+1))) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc] using E
+  have hqP : q ∈ P :=
+    (FiveSupport.simple_prime
+      (a:=a) (e:=e) (F:=2^a+1)
+      (G:=(1+5^e)*(∏ p ∈ P, (p+1))) (P:=P)
+      (fun p hp => (hP p hp).1) hq hq2 hq5 hE' hdiv).1
+  exact (FiveSupport.no_bad_simple_odd
+    (fun p hp => (hP p hp).1) E he hqP) hq3
+
+/-- First infinite forbidden arithmetic progression: 41 | 2^10+1. -/
+theorem not_ten_times_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 10*t := by
+  exact exclude_two_exponent_odd_multiple he hP E 10 t 41 ht
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- Second infinite forbidden progression: 29 | 2^14+1. -/
+theorem not_fourteen_times_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 14*t := by
+  exact exclude_two_exponent_odd_multiple he hP E 14 t 29 ht
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply the balance obstruction directly to actual unitary-perfect
 numbers with 5 as their unique repeated odd prime. -/
 theorem unitary_perfect_odd_five_forces_vtwo_mod_four
@@ -132,6 +187,9 @@ theorem unitary_perfect_odd_five_forces_vtwo_mod_four
   have hr := odd_five_exponent_forces_vtwo_mod_four ha he hP E
   simpa only [Nat.factorization_def n Nat.prime_two] using hr
 
+#print axioms exclude_two_exponent_odd_multiple
+#print axioms not_ten_times_odd
+#print axioms not_fourteen_times_odd
 #print axioms odd_five_exponent_forces_vtwo_mod_four
 #print axioms unitary_perfect_odd_five_forces_vtwo_mod_four
 
