@@ -160,7 +160,12 @@ product_{p in P}(1+1/p)
 ```
 
 Therefore **every hypothetical actual odd-e H2 example would have
-some supported ordinary odd prime p>100000**.
+a SOURCE-ROOT ordinary odd prime p>100000**: if every source root
+were ≤100000, its entire descending successor subtree would
+also lie ≤100000, and hence P would be contained there,
+contradicting the exact dual bound. In particular at least one
+odd prime q>100000 must divide `2^a+1` or `5^e+1`.
+This is stronger than merely finding a large supported prime.
 
 This is a conditional lower bound for the LARGEST supported prime,
 NOT an upper bound on a. The external-predecessor loophole
