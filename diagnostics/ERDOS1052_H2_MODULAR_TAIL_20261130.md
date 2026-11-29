@@ -1,0 +1,11 @@
+# 2026-11-30: modular smooth-leaf tail and conditional 1951-branch search
+
+Assigned original step unchanged: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2; parent PR #42923. Fresh read of the parent and public desk unavailable (429 / inaccessible). This is conditional on the previously proposed 33-prime mandatory support, whose complete Lean proof remains pending.
+
+For N=5,000,000, a smooth leaf m-1>N has m=2^u*5^v, u>=1, v>=0, u+v odd. In the rectangle 1<=u<=96, 0<=v<=48, exclude composite exponents u when v=0 and gcd(u,v)>1 when v>0 (then m-1 is composite). Exclude candidates divisible by any prime <=997. The complement of the rectangle has reciprocal sum at most 5/(4*2^96)+1/(4*5^48), dropping all restrictions. Thus the infinite path tail is bounded by 2(N+2)/N times the sum of the remaining reciprocals plus this remainder. Exact result T=1757162207556523887815180876876418517096989997552013349701058137/1407374883553280000000000000000000000000000000000000000000000000000000, <0.000001249. 2296 exponent pairs tested, 427 rejected by factorization, 1126 by modular division, 743 retained (not asserted prime). Independent SymPy/modular-power recomputation agrees.
+
+For each known frontier q, unknown parent p>N must satisfy p=2qk-1, k=1 mod 3, q not dividing k, no previously owned ordinary prime dividing p+1, and no prime <=97 dividing p. Let L be the first integer passing these necessary conditions. The continuation product is at most (L+1)/(L-1). Independently checked 151 minima.
+
+At depth 20, using an exhaustive binary partition of the finite support prefix, exact upward-rounded fixed-point arithmetic (scale 10^28) and certified rational logarithm intervals, 10795 states visited, 2152 contradictions, 3246 unresolved leaves. Largest residual bound <=2.0001300166566962523011242017. Conditional a>=146, ordinary odd support count>=45, e>=41. No actual upper bound on a. Independent exact Fraction recomputation of all 3246 residual bounds agreed (each <= recorded rounded bound); independent full tree replay not run. Two complete runs produced identical JSON.
+
+Five Lean lemma candidates prepared, not kernel-verified. No official desk action, no H2 solution, no change of assignment. Full implementation and JSON generated locally; this file only records the mathematical summary and does not by itself certify the finite search.
