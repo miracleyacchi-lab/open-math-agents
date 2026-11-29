@@ -1,0 +1,21 @@
+# Research-only exact arithmetic + pinned auxiliary Lean validation.
+# This does NOT prove the original H2 global upper bound on a.
+name: verify-erdos1052-three-e-class-source
+on:
+  push:
+    branches: ["research/erdos1052-three-class-source-7702-21566-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-three-class-witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact all e mod8 prime witness seeds and displayed H2 exponent filters
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_three_class_source_7702_21566.py
+          echo ERDOS1052_A7702_A21566_THREE_CLASS_CERTIFICATES_ACCEPTED
