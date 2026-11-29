@@ -1,0 +1,82 @@
+Actual excluded v2(a) classes: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32
+Classes 20 and 24 are not in this list.
+
+r =  2: roots = [17]
+        obstruction: 3^2 divides 17 + 1
+r =  3: roots = [257]
+        forced edges = 257 -> 43, 43 -> 11
+        obstruction: 3 divides both successors of [257, 11]
+r =  4: roots = [65537]
+        obstruction: 3^2 divides 65537 + 1
+r =  5: roots = [641]
+        forced edges = 641 -> 107
+        obstruction: 3^2 divides 107 + 1
+r =  6: roots = [67280421310721]
+        obstruction: 3^2 divides 67280421310721 + 1
+r =  7: roots = [59649589127497217]
+        forced edges = 59649589127497217 -> 13562889751591, 13562889751591 -> 1440437
+        obstruction: 3 divides both successors of [59649589127497217, 1440437]
+r =  8: roots = [1238926361552897]
+        forced edges = 1238926361552897 -> 206487726925483, 206487726925483 -> 11621
+        obstruction: 3 divides both successors of [1238926361552897, 11621]
+r =  9: roots = [2424833]
+        obstruction: 3^2 divides 2424833 + 1
+r = 10: roots = [45592577]
+        obstruction: 3^2 divides 45592577 + 1
+r = 11: roots = [319489]
+        forced edges = 319489 -> 43, 319489 -> 743, 43 -> 11
+        obstruction: 3 divides both successors of [743, 11]
+r = 12: roots = [26017793]
+        obstruction: 3^2 divides 26017793 + 1
+r = 13: roots = [2663848877152141313]
+        obstruction: 3^2 divides 2663848877152141313 + 1
+r = 14: roots = [116928085873074369829035993834596371340386703423373313]
+        forced edges = 116928085873074369829035993834596371340386703423373313 -> 9661881871, 9661881871 -> 603867617
+        obstruction: 3^2 divides 603867617 + 1
+r = 15: roots = [2327042503868417]
+        obstruction: 3^2 divides 2327042503868417 + 1
+r = 16: roots = [825753601]
+        forced edges = 825753601 -> 113, 825753601 -> 3653777
+        obstruction: 3 divides both successors of [113, 3653777]
+r = 17: roots = [31065037602817]
+        forced edges = 31065037602817 -> 67, 31065037602817 -> 231828638827, 231828638827 -> 1028941
+        obstruction: 17 divides both successors of [67, 1028941]
+r = 18: roots = [13631489]
+        obstruction: 3^2 divides 13631489 + 1
+r = 19: roots = [70525124609]
+        forced edges = 70525124609 -> 3467
+        obstruction: 17^2 divides 3467 + 1
+r = 21: roots = [4485296422913]
+        forced edges = 4485296422913 -> 10487
+        obstruction: 3 divides both successors of [4485296422913, 10487]
+r = 22: roots = [64658705994591851009055774868504577]
+        obstruction: 3^2 divides 64658705994591851009055774868504577 + 1
+r = 23: roots = [167772161]
+        forced edges = 167772161 -> 27962027
+        obstruction: 3^2 divides 27962027 + 1
+r = 25: roots = [204393464266227713]
+        obstruction: 3^2 divides 204393464266227713 + 1
+r = 26: roots = [76861124116481]
+        forced edges = 76861124116481 -> 12810187352747
+        obstruction: 3 divides both successors of [76861124116481, 12810187352747]
+r = 27: roots = [151413703311361]
+        forced edges = 151413703311361 -> 179
+        obstruction: 3^2 divides 179 + 1
+r = 28: roots = [1766730974551267606529]
+        forced edges = 1766730974551267606529 -> 11
+        obstruction: 3 divides both successors of [1766730974551267606529, 11]
+r = 29: roots = [2405286912458753]
+        obstruction: 3^2 divides 2405286912458753 + 1
+r = 30: roots = [640126220763137, 1095981164658689]
+        obstruction: 3 divides both successors of [640126220763137, 1095981164658689]
+r = 31: roots = [46931635677864055013377]
+        forced edges = 46931635677864055013377 -> 3352259691276003929527, 3352259691276003929527 -> 159526159847
+        obstruction: 3^2 divides 159526159847 + 1
+r = 32: roots = [25409026523137]
+        forced edges = 25409026523137 -> 12704513261569, 12704513261569 -> 13, 12704513261569 -> 167
+        obstruction: 7 divides both successors of [13, 167]
+
+Verified 29 classes, 43 Lucas certificates,
+and 138 prime nodes (94 trial-division nodes plus base 2).
+No probabilistic primality assumptions. No Lean execution.
+EXACT_FERMAT_CERTIFICATES_ACCEPTED
