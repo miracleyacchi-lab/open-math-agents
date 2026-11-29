@@ -47,5 +47,4 @@ finite generic-rank equality in each listed format.
 
 These are **computer-assisted mathematical finite certificates**,
 not yet all individually accepted by the pinned Lean kernel.
-No general rectangular induction in a,b,c has been proved; c=26
-was not certified by this search, and the full conjecture remains open.
+No general rectangular induction in a,b,c has been proved. This particular GF(2) strip stops at c=25; a **separate GF(3) full-rank finite witness for c=26** is now available in [the 7×9×26 branch](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-seven-nine-twenty-six-gf3-20261129). The full conjecture remains open.
