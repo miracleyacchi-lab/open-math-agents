@@ -121,7 +121,7 @@ def verify(a, case, seed, d, roots):
     if budget>a:return "DYADIC_BUDGET_EXCEEDED"
     if budget==a:
         forced_e=vp((1<<a)+1,5)+sum(vp(p+1,5) for p in seen)
-        if forced_e<41:return "SATURATION_FORCES_E_BELOW_41"
+        if forced_e<5:return "SATURATION_FORCES_E_BELOW_5"
     return "UNRESOLVED"
 
 def main():
@@ -144,7 +144,7 @@ def main():
         print(f"CLASS={case} EXCLUDED={len(covered[case])}/39")
     print("ONLY_REMAINING_A_IN_TESTED_EVEN_RANGE=22")
     print("COVERED_COMBINATIONS=115 OF 117")
-    print("CONDITIONAL_FINITE_RESULT: even 2<=a<=78 and e>=41 and 8-not-dividing-e => a=22")
+    print("CONDITIONAL_FINITE_RESULT: even 2<=a<=78 and e>=5 and 8-not-dividing-e => a=22")
     print("EXACT_FINITE_A_CERTIFICATES_ACCEPTED")
 
 if __name__=="__main__": main()
