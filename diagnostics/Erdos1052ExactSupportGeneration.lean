@@ -118,6 +118,34 @@ theorem support_in_every_source_successor_closed_set
         Finset.le_max' _ p hpDiff
       omega
 
+
+/-- A root-incompatible supported q does not disappear when a finite
+truncation is taken. If it has no supported predecessor at or below
+the cutoff B, its required predecessor must lie STRICTLY ABOVE B.
+
+This is precisely the missing boundary condition in naive bounded
+source-root integer optimizations. The lemma is unconditional in B,
+and uses only the exact ancestor balance and prime divisibility. -/
+theorem non_source_prime_requires_external_parent
+    {a e B : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {q : ℕ} (hqP : q ∈ P)
+    (hNoTwoSource : ¬ q ∣ 2^a+1)
+    (hNoFiveSource : ¬ q ∣ 1+5^e)
+    (hNoSmallParent : ∀ p ∈ P, p ≤ B → ¬ q ∣ p+1) :
+    ∃ p ∈ P, B < p ∧ q ∣ p+1 := by
+  rcases support_prime_has_origin hP E hqP with
+    hTwo | hFive | ⟨p,hp,hqp⟩
+  · exact False.elim (hNoTwoSource hTwo)
+  · exact False.elim (hNoFiveSource hFive)
+  · refine ⟨p,hp,?_,hqp⟩
+    by_contra h
+    exact (hNoSmallParent p hp (by omega)) hqp
+
+#print axioms non_source_prime_requires_external_parent
+
 #print axioms support_prime_has_origin
 #print axioms odd_prime_successor_lt
 #print axioms support_in_every_source_successor_closed_set
