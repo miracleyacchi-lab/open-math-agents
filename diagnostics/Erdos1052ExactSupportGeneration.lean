@@ -64,9 +64,12 @@ theorem odd_prime_successor_lt
   have hqOdd : q % 2 = 1 :=
     Nat.odd_iff.mp (hq.odd_of_ne_two hq2)
   obtain ⟨k, hk⟩ := hdiv
-  have hkParity : (p+1)%2 = (q%2*(k%2))%2 := by
-    simpa only [Nat.mul_mod] using
-      congrArg (fun x : ℕ => x%2) hk
+  have hkParity : (p+1)%2 = k%2 := by
+    calc
+      (p+1)%2 = (q*k)%2 :=
+        congrArg (fun x : ℕ => x%2) hk
+      _ = k%2 := by
+        simp only [Nat.mul_mod, hqOdd, one_mul, Nat.mod_mod]
   have hkEven : k%2=0 := by omega
   have hkPositive : 0 < k := by
     by_contra h
