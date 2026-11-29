@@ -2,7 +2,8 @@ import OMAReductions.R_Erdos101_erdos_101_R2_H1_R3_H2_R1_H2_R2_H3_R3
 import Mathlib
 
 -- Step Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H3
--- Credit: @dogaozden
+-- Credit: @dogaozden (original proof)
+-- Shorter proof: apply Mathlib's existing affine-span uniqueness lemma.
 
 open EuclideanGeometry MvPolynomial Finset
 open scoped BigOperators Classical
@@ -15,11 +16,7 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R2_H1_R3_H2_R1_H2_R2_H3_R3.H1 :=
     intro p q hpq L hL hpL hqL
     simp only [EuclideanGeometry.linesWithPointsFor, Set.mem_setOf_eq, Set.mem_sep_iff] at hL
     obtain ⟨⟨a, -, b, -, hab, rfl⟩, -⟩ := hL
-    have hle : line[ℝ, p, q] ≤ line[ℝ, a, b] := affineSpan_pair_le_of_mem_of_mem hpL hqL
-    refine AffineSubspace.eq_of_direction_eq_of_nonempty_of_le ?_ ⟨p, left_mem_affineSpan_pair ℝ p q⟩ hle
-    apply Submodule.eq_of_le_of_finrank_eq (AffineSubspace.direction_le hle)
-    rw [direction_affineSpan, direction_affineSpan, vectorSpan_pair, vectorSpan_pair,
-      finrank_span_singleton (vsub_ne_zero.mpr hpq), finrank_span_singleton (vsub_ne_zero.mpr hab)]
+    exact affineSpan_pair_eq_of_mem_of_mem_of_ne hpL hqL hpq
   have c4 : ∀ L ∈ A, (S.filter (fun p => p ∈ L)).card = 4 := by
     intro L hL
     have h := hA L hL
