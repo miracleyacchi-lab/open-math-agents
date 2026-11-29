@@ -124,3 +124,59 @@ checker as a solution. It has **not** been translated into a
 kernel-accepted Lean theorem. It is a validated arithmetic result
 and an implementation starting point for a formal finite case
 split or global prime-graph structural lemma.
+
+## Extra structural pressure on the only unresolved even exponent a=22
+
+For a=22 we have the exact source factorization:
+
+```text
+2^22 + 1 = 5 * 397 * 2113.
+```
+
+The source primes 397,2113 and their iterated prime successors
+force the set {7,19,151,199,397,2113} into P.
+
+If **e is odd**, 3 is additionally forced, giving
+
+```text
+S_odd = {3,7,19,151,199,397,2113}.
+sum_(p in S_odd) v2(p+1) = 15.
+v5(2^22+1) + sum_(p in S_odd) v5(p+1) = 4.
+```
+
+Thus any additional support primes number **at most 7**.
+The exact balance requires their successor factors to contribute
+a total five-adic valuation e−4 ≥37. Some additional prime p
+therefore has **v5(p+1) ≥ ceil((e−4)/7) ≥6**,
+so p≥2·5^6−1=31249.
+
+If **e≡4 (mod 8)**, the source 5^4+1=626=2·313
+forces 313→157→79 in addition. Consequently
+
+```text
+S_e4 = {7,19,79,151,157,199,313,397,2113}.
+sum_(p in S_e4) v2(p+1) = 19.
+v5(2^22+1) + sum_(p in S_e4) v5(p+1) = 5.
+```
+
+At most **3 additional** support primes can exist.
+Because e≥41 and e≡4 (mod 8), e≥44. Their combined
+five-adic valuation is ≥39. Hence some additional prime
+p satisfies
+
+```text
+v5(p+1) ≥ ceil((e−5)/3) ≥ 13,
+p ≥ 2·5^13−1 = 2441406249.
+```
+
+This is a necessary **large-prime** requirement, not a
+contradiction, and no example of a unitary-perfect number
+with a=22 has been constructed.
+
+The independent exact checker
+`diagnostics/erdos1052_a22_fiveadic_pressure.py`
+reconstructs the forced sets and valuations from elementary
+trial division and validates the numerical bounds. The universal
+implication uses only the original identity (E) and the already
+established prime-support closure and budget lemmas.
+It is **not yet a Lean kernel theorem**.
