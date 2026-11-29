@@ -7,11 +7,60 @@ a Lean-kernel proof, and the original H2 upper bound remains open.
 """
 from fractions import Fraction
 from itertools import product
-from math import prod
-from erdos1052_force_13_19_three_source import (
-    prime, factor, admissible_dfs,
-    geometric_large_leaf_reciprocal_bound, required,
-)
+from math import prod, isqrt
+
+def prime(n):
+    return n >= 2 and all(n % j for j in range(2, isqrt(n) + 1))
+
+def factor(n):
+    original = n
+    out = []
+    j = 2
+    while j*j <= n:
+        if n % j:
+            j += 1
+            continue
+        v = 0
+        while n % j == 0:
+            n //= j
+            v += 1
+        out.append((j, v))
+        j += 1
+    if n > 1:
+        out.append((n, 1))
+    assert prod(p**v for p, v in out) == original and all(prime(p) for p, v in out)
+    return tuple(out)
+
+def admissible_dfs(p, omitted):
+    seen = set()
+    def visit(q):
+        if q in seen or q == omitted or not prime(q) or (q != 3 and q%3 != 1):
+            return False
+        seen.add(q)
+        for r, v in factor(q + 1):
+            if r in (2, 5):
+                continue
+            if v != 1 or not visit(r):
+                return False
+        return True
+    return visit(p)
+
+def geometric_large_leaf_reciprocal_bound(limit):
+    # Exact bound over ALL h,t, including unbounded t.
+    T = 1
+    while 5**T <= limit:
+        T += 1
+    terms = []
+    for t in range(T):
+        h = max(1, (limit // 5**t).bit_length())
+        if (h+t)%2 != 1:
+            h += 1
+        terms.append(Fraction(16, 3 * 2**h * 5**t))
+    terms.append(Fraction(35 if T%2 else 55, 18 * 5**T))
+    return sum(terms,Fraction(0)), tuple(terms)
+
+def required(a,e):
+    return Fraction(2**(a+1),2**a+1) * Fraction(5**e,5**e+1)
 
 def disjoint_descendants(limit, excluded):
     D={3:frozenset((3,))}
