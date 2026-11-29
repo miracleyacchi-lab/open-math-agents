@@ -38,13 +38,13 @@ python3 -I -X utf8 "$ROOT/.oma/erdos1052_corrected_even_e_lp_countermodels.py" \
 grep -Fx 'TWO_EVEN_E_SOURCE_AWARE_LOCAL_LP_COUNTERMODELS_ACCEPTED' \
   "$ROOT/.oma/erdos1052_even_e_local_lp_countermodels.log"
 
-echo "VERIFYING_SEVEN_PINNED_EVEN_E_SOURCE_AUXILIARY_LEMMAS"
+echo "VERIFYING_NINE_PINNED_EVEN_E_SOURCE_AUXILIARY_LEMMAS"
 if ! bash "$ROOT/.oma/check_erdos1052_even_five_sources_pinned.sh"     > "$ROOT/.oma/erdos1052_even_e_source_lean.log" 2>&1; then
   echo "EVEN_E_SOURCE_LEAN_CANDIDATES_NOT_ACCEPTED" >&2
   grep -n -A 6 -B 2 -E 'error:|FAILED|Missing Lean|Unexpected axiom'     "$ROOT/.oma/erdos1052_even_e_source_lean.log" | tail -n 130 >&2 || true
   tail -n 55 "$ROOT/.oma/erdos1052_even_e_source_lean.log" >&2
   exit 1
 fi
-grep -Fx 'ERDOS1052_EVEN_FIVE_SOURCE_SEVEN_LEMMAS_LEAN_KERNEL_ACCEPTED'   "$ROOT/.oma/erdos1052_even_e_source_lean.log"
-echo "ERDOS1052_EVEN_E_SOURCE_CERTIFICATES_AND_SEVEN_LEMMAS_ACCEPTED"
+grep -Fx 'ERDOS1052_EVEN_FIVE_SOURCE_NINE_LEMMAS_LEAN_KERNEL_ACCEPTED'   "$ROOT/.oma/erdos1052_even_e_source_lean.log"
+echo "ERDOS1052_EVEN_E_SOURCE_CERTIFICATES_AND_NINE_LEMMAS_ACCEPTED"
 echo "ORIGINAL_H2_UPPER_BOUND_STILL_UNPROVED"
