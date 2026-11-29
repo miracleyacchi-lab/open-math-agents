@@ -169,3 +169,29 @@ These constraints illustrate how a source prime generates a
 strictly decreasing successor chain with a unique odd-prime
 predecessor, but they do not currently force a uniform upper
 bound on a.
+
+## Owner-reported pinned-Lean acceptance — 2026-11-29
+
+The earlier 'candidate pending Lean verification' statements above
+record the status before the owner ran the checker. They are now
+**superseded for the nine named declarations in the isolated file**.
+
+The owner provided the exact Git Bash script output:
+
+```text
+EXIT_CODE=0
+PARENT_BUILD_ACCEPTED
+ERDOS1052_SOURCE_SUCCESSOR_NINE_LEMMAS_LEAN_KERNEL_ACCEPTED
+```
+
+The pinned checker requires `lake env lean` to succeed without
+`error:` or `sorryAx`, and it checks all nine named `#print axioms`
+reports against the standard permitted axiom set. This establishes
+**owner-machine Lean kernel acceptance of nine supplementary
+declarations**, including the modular support restriction, not a
+solution to H2 or Erdős 1052. The independent arithmetic audit
+remains separate.
+
+The original H2 still needs a bound `a = v₂(n) ≤ A` independent
+of the number `n`; the present finite residue and support
+obstructions do not establish one.
