@@ -25,6 +25,9 @@ jobs:
           sparse-checkout: |
             data
             reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean
+            diagnostics/SevenSquareCrossStandalone.lean
+            diagnostics/SevenSquareFamilyClosure.lean
+            diagnostics/SevenSquareSeedLink.lean
       - name: Pin the original upstream parent
         shell: bash
         run: |
@@ -95,7 +98,13 @@ jobs:
             printf '\n'
             sed '/^import /d' /tmp/real-parent/R1.H2.R2.H1.R1.lean
             printf '\n'
+            sed '/^import /d' diagnostics/SevenSquareCrossStandalone.lean
+            printf '\n'
+            cat diagnostics/SevenSquareFamilyClosure.lean
+            printf '\n'
             sed '/^import /d' "reductions/$STEM.R1.H2.R2.H1.R1.H2.R1.lean"
+            printf '\n'
+            cat diagnostics/SevenSquareSeedLink.lean
           } > "$OMA_FC/SevenSquareSplitOfficialAudit.lean"
           cd "$OMA_FC"
           grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
@@ -107,4 +116,6 @@ jobs:
           tail -100 /tmp/reduction.log
           if grep -q 'sorryAx\|error:' /tmp/reduction.log; then exit 1; fi
           grep -Fq "'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.main' depends on axioms:" /tmp/reduction.log
-          echo "EXACT_SEVEN_SQUARE_SPLIT_KERNEL_ACCEPTED"
+          grep -Fq "'OMA.SevenSquareSeedLink.remaining_square_target_of_seeds' depends on axioms:" /tmp/reduction.log
+          if grep -q "sorryAx" /tmp/reduction.log; then exit 1; fi
+          echo "EXACT_SEVEN_SQUARE_SPLIT_AND_SEED_LINK_KERNEL_ACCEPTED"
