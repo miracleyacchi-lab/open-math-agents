@@ -8,23 +8,26 @@ and **not** a claim that a=22 is realized by a unitary-perfect number.
 ## Exact conditional theorem
 
 Assume the already-published one-repeated-five unitary-perfect
-balance for n=2^a*5^e*∏_{p∈P}p, with a>0, e≥41, P a set of
+balance for n=2^a*5^e*∏_{p∈P}p, with a>0, e≥5, P a set of
 distinct odd primes other than 5:
 
 ```text
 (2^a + 1)(5^e + 1) ∏(p+1) = 2^(a+1) 5^e ∏p.     (E)
 ```
 
-Also assume **8∤e**, as in the residual H2 branch. The new finite
-certificate establishes:
+Also assume **8∤e**, as in the residual H2 branch. The combined
+prime-chain and exact product certificates establish:
 
 ```text
-2 ≤ a ≤ 78 and a even   ⇒   a = 22.
+2 ≤ a ≤ 78 and a even   ⇒   CONTRADICTION.
+Thus a even and e≥5 and 8∤e   ⇒   a≥80.
 ```
 
-This is a NECESSARY condition in the finite interval, not
-sufficiency, not a global lower/upper bound for a, and not a
-solution of H2. Odd a and a>78 are not treated.
+This is a finite-range exclusion giving a necessary LOWER bound on
+even a, not the global UPPER bound requested by H2.
+Odd a and a>78 are not treated. The first numerical sub-check
+narrows to a=22; the exact product inequality in the appended
+proof excludes a=22 as well.
 
 ## Why the exact checker proves a mathematical conditional
 
