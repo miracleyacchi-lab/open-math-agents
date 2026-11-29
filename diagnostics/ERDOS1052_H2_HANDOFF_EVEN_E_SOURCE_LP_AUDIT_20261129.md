@@ -149,3 +149,31 @@ cannot establish such a gap.
 
 Research-only Draft PR:
 https://github.com/miracleyacchi-lab/open-math-agents/pull/30
+
+## Owner-confirmed nine-lemma Lean acceptance — 2026-11-29 JST
+
+The repository owner executed the exact branch-pinned bundle on Git Bash.
+Its **actual supplied output** included:
+
+```text
+EXIT_CODE=0
+EVEN_E_H2_SOURCE_CLASS_AND_NEW_COLLISION_FAMILIES_ACCEPTED
+TWO_EVEN_E_SOURCE_AWARE_LOCAL_LP_COUNTERMODELS_ACCEPTED
+ERDOS1052_EVEN_FIVE_SOURCE_NINE_LEMMAS_LEAN_KERNEL_ACCEPTED
+ERDOS1052_EVEN_E_SOURCE_CERTIFICATES_AND_NINE_LEMMAS_ACCEPTED
+```
+
+The full branch-pinned script runs the exact arithmetic auditors, then
+compiles the immutable original ancestor with the isolated auxiliary
+Lean file and audits all NINE named declarations' standard axiom
+reports. Thus **nine auxiliary Lean declarations are now
+owner-machine kernel-accepted**, bringing the five main previously
+accepted auxiliary groups (14+5+9+3+3+7) plus this new nine to
+**50 named auxiliary declarations** in those groups.
+
+The formal verification does NOT prove the original H2 uniform bound.
+The local 66/70-prime forests are demonstrably NOT unitary-perfect
+numbers; their accepted exact arithmetic audits show why the proposed
+local LP strategy is not sufficient. Earlier references to awaiting
+Lean acceptance for this nine-declaration file are historical and
+are superseded by this report.
