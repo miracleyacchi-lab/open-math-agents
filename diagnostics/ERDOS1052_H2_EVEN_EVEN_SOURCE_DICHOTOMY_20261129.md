@@ -97,3 +97,15 @@ Suppose hypothetical ACTUAL H2 solutions exist with 4|a_j and t_j=v₂(a_j)→�
     γ(3)=1.
 
 This is a genuine NECESSARY feature of such a hypothetical unbounded sequence, not an exclusion of it. In particular, a proposed finite-prefix proof that incorrectly insists on γ(3)=0 cannot rule out the difficult v₂(a)→∞ branch. A global bound on all realizable escaped-parent configurations or on t itself would still be required to prove H2.
+
+## 2026-11-29 cross-source audit: a proposed shortcut is invalid
+
+The conjectured unconditional rule b|5^e+1 for even e is FALSE. In fact the source/parent dichotomy above proves the **opposite** under the exact balance: b never divides 5^e+1. The missing point is the prime 2: for even e, 5^e+1≡2(mod12) and its odd cofactor (5^e+1)/2≡1(mod3). Exact ordinary prime ownership and uniqueness of b then imply no odd source factor can be 2(mod3). Every odd q|5^e+1 is additionally 1(mod4), hence q≡1(mod12).
+
+More precisely, for each odd source prime q|5^e+1, v₂(q+1)=1, and the only possible exceptional odd factor of q+1 is b. Reducing q+1 modulo3 gives
+
+    b|q+1  iff  v₅(q+1) is odd.
+
+At most one such q exists. When τ=v₅(2^a+1) is even, b is already a dyadic source, so **all** such q have EVEN v₅(q+1). When τ=1, the single possible exceptional q is the 5-side SOURCE parent of b, not b itself; alternatively b may have a larger parent elsewhere in the support. The known fifth unitary-perfect n=2^18·5^4·3·7·11·13·19·37·79·109·157·313 has b=11 parent 109, not a 5-source factor (5^4+1=2·313).
+
+Therefore neither 4|a nor τ=2 is eliminated by a b² source/source collision, and τ=1 is NOT the sole surviving even-even case. The full source-root congruence proof and exact audit are appended to ERDOS1052_H2_FERMAT_ROOT_RIGIDITY_20261129.md in this research branch. Original H2 remains open.

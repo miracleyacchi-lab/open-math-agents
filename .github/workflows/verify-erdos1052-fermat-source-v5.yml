@@ -1,0 +1,30 @@
+name: Erdos1052 Fermat 3-root and 5-adic source audit (not solved)
+on:
+  push:
+    branches:
+      - research/erdos1052-fermat-root-source-v5-uniform-20261129
+  pull_request:
+    paths:
+      - diagnostics/erdos1052_fermat_root_lock_audit.py
+      - .github/workflows/verify-erdos1052-fermat-source-v5.yml
+  workflow_dispatch:
+jobs:
+  exact-integer-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Fermat factor and valuation certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_fermat_root_lock_audit.py | tee audit-result.txt
+          grep -Fq UNIFORM_SOURCE_V5_LE_2_OBSTRUCTION_41_101_ACCEPTED audit-result.txt
+          grep -Fq FERMAT_ROOT_LOCK_EXACT_ARITHMETIC_ACCEPTED audit-result.txt
+          grep -Fq EVEN_FIVE_SOURCE_ODD_COFACTOR_AND_ROOT_PARITY_ACCEPTED audit-result.txt
+          grep -Fq B_NOT_IN_EVEN_FIVE_SOURCE_POSITIVE_CONTROL_ACCEPTED audit-result.txt
+          grep -Fq FALSE_CROSS_SOURCE_B_SQUARED_ELIMINATION_REJECTED audit-result.txt
+          grep -Fq EVEN_FIVE_SOURCE_E74_ODD_MULTIPLE_COLLISION_ACCEPTED audit-result.txt
+      - name: Scope disclaimer
+        run: |
+          echo "Arithmetic regression only; no original H2 proof or Lean acceptance."
