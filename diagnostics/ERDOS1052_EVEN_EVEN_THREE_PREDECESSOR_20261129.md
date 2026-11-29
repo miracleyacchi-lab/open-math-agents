@@ -138,3 +138,48 @@ source/ancestor conditions force a **uniform upper bound
 on a**, rather than only constrain which roots and paths
 are permitted. The cutoff-128 theorem removes the
 3-free branch but leaves all 3-divisible scenarios open.
+
+## Negative source-factorization controls (important distinction)
+
+The source-order parity classification above is a theorem
+**conditional on the exact unitary-perfect identity**.
+It is NOT a statement about the factorization of `2^a+1`
+for every even integer a independent of the balance.
+
+For example:
+
+```text
+2^14+1 = 5·29·113,
+29 and 113 are distinct primes, each 2 (mod3).
+
+5^8+1 = 2·17·11489,
+17 and 11489 are distinct primes, each 2 (mod3).
+```
+
+The unchanged ancestor's `no_pair_bad` allows
+at most ONE supported prime congruent to 2 (mod3).
+The corresponding source closure would force two,
+so **both exponent seeds are already IMPOSSIBLE**
+for an actual solution of the balance; they are
+not examples contradicting the classification.
+
+Indeed for every odd t, divisibility of x^d+1
+into x^(d*t)+1 yields the stronger infinite-family
+auxiliary restrictions
+
+```text
+a != 14*t (for ANY parity of e);
+e !=  8*t (for ANY parity of a).
+```
+
+The first improves earlier odd-e-only exclusions;
+the second is already covered by the official H2
+hypothesis 8∤e. We added the generic two-bad-source
+and a=14×odd candidate theorems to
+`Erdos1052ThreeSupportRigidity.lean`, with an updated
+seven-declaration pinned checker. **No owner-machine Lean
+acceptance is claimed yet.**
+
+The revised exact integer audit marks a=14 and e=8
+as negative controls, rather than incorrectly treating
+their source factorizations as admissible cases.
