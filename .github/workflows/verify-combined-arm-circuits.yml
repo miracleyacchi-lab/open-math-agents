@@ -1,0 +1,80 @@
+name: verify-combined-arm-circuits
+on:
+  push:
+    branches: ["research/friedland-combined-arm-circuits-20261130"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node diagnostics/verify_combined_arm_circuits.js
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/CombinedArmCircuits.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Check standalone combined-arm circuit lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/CombinedArmCircuits.lean "$OMA_FC/CombinedArmCircuits.lean"
+          cd "$OMA_FC"
+          timeout 1200 "$ELAN_HOME/bin/lake" env lean CombinedArmCircuits.lean 2>&1 | tee /tmp/circuit.log
+          if grep -E 'sorryAx|error:' /tmp/circuit.log; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("/tmp/circuit.log").read_text()
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for n in ("arm_correction","complement_reconstruction","arm_saving_count","capacity_iff"):
+              name="OMA.CombinedArmCircuits."+n
+              m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(",") if a.strip()}<=allowed
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+          print("COMBINED_ARM_COMPONENTS_KERNEL_ACCEPTED")
+          PY
