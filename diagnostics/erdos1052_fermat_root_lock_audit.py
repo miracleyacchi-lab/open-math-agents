@@ -96,6 +96,18 @@ def audit_even_five_source_signs():
     assert q % 12 == 1 and v(q + 1, 2) == 1 and v(q + 1, 5) == 1
     assert factor_by_trial(q + 1) == {2: 1, 5: 1, 7: 1, 647: 1}
     assert 647 % 3 == 2 and prime_by_trial(647)
+    # Genuine all-a exclusion for e=74*odd: source and descendant 3 collision.
+    assert all(prime_by_trial(p) for p in (9769, 977, 163, 41))
+    assert pow(5, 74, 9769) == 9768
+    assert 9769+1 == 2*5*977
+    assert 977+1 == 2*3*163
+    assert 163+1 == 4*41
+    assert 41+1 == 2*3*7
+    assert 977 % 3 == 41 % 3 == 2
+    forbidden_e_d = {5,6,7,8,10,12,13,14,16,19,20,22,26,28,29,31,32,34,37,38}
+    assert 74 >= 41 and 74 % 8 != 0
+    assert all(74 % (2*d) != d for d in forbidden_e_d)
+    print("EVEN_FIVE_SOURCE_E74_ODD_MULTIPLE_COLLISION_ACCEPTED")
     print("EVEN_FIVE_SOURCE_ODD_COFACTOR_AND_ROOT_PARITY_ACCEPTED")
     print("B_NOT_IN_EVEN_FIVE_SOURCE_POSITIVE_CONTROL_ACCEPTED")
     print("FALSE_CROSS_SOURCE_B_SQUARED_ELIMINATION_REJECTED")
