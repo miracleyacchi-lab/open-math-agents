@@ -18,6 +18,18 @@ Initial research allocation: ~60% exploration and proof work on alternative open
 
 Pinned source: \`google-deepmind/formal-conjectures\` commit \`9097e2f90e66d2f6244209cb1c07f7120d17ec53\`, files \`FormalConjectures/ErdosProblems/{556,151,366,723,1160}.lean\`. **"Open" is a source-specific research status and must be rechecked before claiming a new result.** Left to Solve's numeric difficulty scores are not calibrated success probabilities.
 
+## Sixth candidate: OEIS A153330 conjecture3
+
+A new high-leverage arithmetic reduction was identified: all n≥28
+are representable as 5x+8y; the conjecture reduces to avoiding a
+finite set of 25 signed **values** of the Collatz stopping-time
+difference at infinitely many indices. A finite scan n≤100000 found
+no counterexample. See [A153330_CONJECTURE3_REDUCTION.md](./A153330_CONJECTURE3_REDUCTION.md).
+The pinned Lean statement's signed exclusions are slightly stronger
+than the prose's absolute-value exclusions, so this must be checked
+before any claimed proof. Treat this as exploratory third candidate,
+not an assured short solution.
+
 ## Executed finite audit for candidate 2 (#151)
 
 Source: [\`erdos151_small_graph_exhaust.cpp\`](./erdos151_small_graph_exhaust.cpp).
