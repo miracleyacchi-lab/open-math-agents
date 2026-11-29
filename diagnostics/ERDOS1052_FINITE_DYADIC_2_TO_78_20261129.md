@@ -293,3 +293,52 @@ the numerical certificates and the mathematical implications
 should not be confused with a checked Lean proof.
 
 H2's unbounded upper-limit problem remains open.
+
+## Global cardinality consequence for the still-unbounded even-a branch
+
+The new even-a exclusion gives **a≥80** if e≥41 and 8∤e.
+Using the same support-product identity for *any* such even a,
+we obtain a new NECESSARY lower bound on the number of
+distinct simple odd prime factors in P:
+
+```text
+e odd   => |P| >= 12.
+e even  => |P| >= 7.
+```
+
+Proof: for a≥80 and e≥41, the required product over P is at least
+
+```text
+L80 = [2^81/(2^80+1)] * [5^41/(5^41+1)].
+```
+
+This expression is increasing in both a and e.
+
+For odd e, the pinned `no_bad_simple_odd` theorem forces
+every p∈P except 3 to be 1 mod 3, and 3 itself is forced.
+If |P|≤11, its product is at most the product over the 11
+smallest eligible primes {3,7,13,19,31,37,43,61,67,73,79}:
+
+```text
+U11_odd = 78433484800/39526435533 ≈ 1.984329822.
+```
+
+For even e, no mod-3 condition is needed. If |P|≤6,
+the product is at most that over the 6 smallest primes
+excluding 2 and 5: {3,7,11,13,17,19}:
+
+```text
+U6_even = 92160/46189 ≈ 1.995280262.
+```
+
+Both U11_odd and U6_even are **strictly below L80**
+by exact rational comparisons. Hence |P|≥12 for odd e,
+and |P|≥7 for even e. These bounds remain necessary for
+all **even** a≥80 and e≥41, not just within the finite
+interval previously checked. A verifier with trial-division
+primality and exact Fraction comparisons is provided as
+`diagnostics/erdos1052_support_cardinality.py`.
+
+These are LOWER bounds on |P|, not a uniform upper bound on a.
+They also do not assert that any number satisfying all
+conditions actually exists.
