@@ -1,14 +1,15 @@
 # Reproduce the fourteen proved supplementary lemmas for the original
 # Erdos1052 H2 with the canonical pinned parent. This job does NOT prove H2.
-name: verify-erdos1052-odd-five
+name: verify-erdos1052-support-residue
 on:
   push:
-    branches: ["research/erdos1052-h2-odd-exponent-dyadic-20261129"]
+    branches: ["research/erdos1052-local-support-residue-20261129"]
     paths:
       - ".github/workflows/verify-erdos1052-odd-five.yml"
       - "diagnostics/Erdos1052OddFiveTwoAdic.lean"
       - "diagnostics/check_erdos1052_odd_five_local.sh"
       - "diagnostics/erdos1052_h2_odd_dyadic_audit.py"
+      - "diagnostics/erdos1052_residue_and_two_seeds.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -72,6 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -X utf8 diagnostics/erdos1052_h2_odd_dyadic_audit.py
+          python3 -I -X utf8 diagnostics/erdos1052_residue_and_two_seeds.py
           echo ERDOS1052_NUMERICAL_CERTIFICATES_ACCEPTED
       - name: Build immutable parent and audit fourteen Lean theorems
         shell: bash
@@ -79,4 +81,4 @@ jobs:
           set -euo pipefail
           export PATH="$ELAN_HOME/bin:$PATH"
           bash diagnostics/check_erdos1052_odd_five_local.sh
-          echo ERDOS1052_FOURTEEN_SUPPLEMENTARY_LEMMAS_ACCEPTED
+          echo ERDOS1052_EIGHTEEN_SUPPLEMENTARY_LEMMAS_ACCEPTED
