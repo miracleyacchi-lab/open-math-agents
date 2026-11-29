@@ -240,3 +240,8 @@ The missing work is not finite arithmetic but a
 all source-compatible supports**. The exact verifier
 `diagnostics/erdos1052_quantitative_gap_reduction.py`
 checks both 1.99999 and 2−10^-27 thresholds.
+
+Even the weaker gap `F(P) ≤ 2−10^-28` would imply the
+explicit uniform bound **a≤94**, by the exact inequalities
+`F(94,41)<2−10^-28<F(95,41)`. This threshold is closer
+to the critical gap but remains **unproved**.
