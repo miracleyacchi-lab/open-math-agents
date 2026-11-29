@@ -122,6 +122,12 @@ file with these nine new unverified declarations.
 
 The standard-library-only script also enumerates same-source
 collision witnesses for prime p≤250000 and minimal seed d≤2500.
+An independent implementation of the same finite order-and-factor
+scan yielded **163 exact witness quadruples** in this window:
+80 with base 2 and 83 with base 5. Different quadruples may imply
+the same forbidden exponent class; 163 is a count of certificates,
+not 163 independent new mathematical theorems.
+
 This bounded scan is a regression check and exploration aid.
 No finite scan establishes the assigned H2, whose key missing
 step is a uniform bound on the dyadic exponent a.
