@@ -1,0 +1,62 @@
+{
+  "U": 14,
+  "V": 7,
+  "depth": 4,
+  "leaves": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499,
+    1249,
+    1279,
+    1999,
+    4999,
+    5119,
+    8191,
+    12799,
+    20479,
+    31249,
+    49999,
+    51199,
+    79999,
+    199999,
+    799999
+  ],
+  "tail_increment_sum": [
+    "86317",
+    "128000000"
+  ],
+  "generic_no_three_upper_truncated": "1.680371929",
+  "refined_no_three_upper_truncated": "1.504820435",
+  "absent3_a_ge3_upper_truncated": "1.890418420",
+  "absent3_a2_upper_truncated": "1.558441558",
+  "odd_a2_upper_truncated": "1.904761904",
+  "odd_e_support_upper_truncated": "2.006427247",
+  "forced": [
+    {
+      "q": 7,
+      "upper_truncated": "1.637631126",
+      "strict_below_two": true
+    },
+    {
+      "q": 19,
+      "upper_truncated": "1.856924905",
+      "strict_below_two": true
+    },
+    {
+      "q": 31,
+      "upper_truncated": "1.937878807",
+      "strict_below_two": true
+    },
+    {
+      "q": 79,
+      "upper_truncated": "1.992206278",
+      "strict_below_two": true
+    }
+  ],
+  "prime_tests": 438,
+  "all_assertions_passed": true
+}
