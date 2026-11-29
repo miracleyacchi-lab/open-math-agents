@@ -23,7 +23,7 @@ namespace OddFiveTwoAdic
 
 private theorem three_dvd_five_plus_one_of_odd {e : ℕ} (he : Odd e) :
     3 ∣ 1 + 5^e := by
-  have h := Odd.nat_add_dvd_pow_add_pow 1 5 he
+  have h := he.nat_add_dvd_pow_add_pow 1 5
   have h3 : 3 ∣ 1+5 := by decide
   exact h3.trans (by simpa only [one_pow] using h)
 
@@ -35,7 +35,7 @@ private theorem no_odd_two_exponent_of_odd_five_exponent
     (he : Odd e) : ¬ Odd a := by
   intro ha
   have h3a : 3 ∣ 1+2^a := by
-    have h := Odd.nat_add_dvd_pow_add_pow 1 2 ha
+    have h := ha.nat_add_dvd_pow_add_pow 1 2
     have h3 : 3 ∣ 1+2 := by decide
     exact h3.trans (by simpa only [one_pow] using h)
   have h3a' : 3 ∣ 2^a+1 := by simpa only [Nat.add_comm] using h3a
@@ -116,7 +116,7 @@ theorem exclude_two_exponent_odd_multiple
   intro heq
   have hlift : 2^d+1 ∣ 2^(d*t)+1 := by
     simpa only [one_pow, pow_mul] using
-      Odd.nat_add_dvd_pow_add_pow (2^d) 1 ht
+      ht.nat_add_dvd_pow_add_pow (2^d) 1
   have hdiv : q ∣ 2^a+1 := by
     rw [heq]
     exact hqd.trans hlift
@@ -156,6 +156,186 @@ theorem not_fourteen_times_odd
   exact exclude_two_exponent_odd_multiple he hP E 14 t 29 ht
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
+/-- Every prime q of odd-parity successor p+1 with q ≡ 2 (mod 3)
+would be forced into the squarefree odd support, which is forbidden
+when the five exponent is odd. This controls a *second generation*
+of prime factors, not just factors of 5^e+1 or 2^a+1. -/
+theorem no_bad_successor_prime_of_odd_five
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    {p q : ℕ} (hp : p ∈ P)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hq3 : q%3=2) (hdiv : q ∣ p+1) : False := by
+  have hdprod : q ∣ ∏ p ∈ P, (p+1) :=
+    hdiv.trans (Finset.dvd_prod_of_mem (fun p : ℕ => p+1) hp)
+  have hEq :
+      (∏ p ∈ P, (p+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  have hqP : q ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=∏ p ∈ P, (p+1))
+      (G:=(2^a+1)*(1+5^e))
+      (P:=P)
+      (fun p hp => (hP p hp).1)
+      hq hq2 hq5 hEq hdprod).1
+  exact (FiveSupport.no_bad_simple_odd
+    (fun p hp => (hP p hp).1) E he hqP) hq3
+
+/-- A prime dividing 5^d+1 whose successor has a bad prime factor
+rules out *every odd multiple* d*t as the exponent at 5. -/
+theorem exclude_odd_five_multiple_of_seed
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (d t q r : ℕ) (ht : Odd t)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqdiv : q ∣ 5^d+1)
+    (hr : r.Prime) (hr2 : r ≠ 2) (hr5 : r ≠ 5)
+    (hr3 : r%3=2) (hrdiv : r ∣ q+1) :
+    e ≠ d*t := by
+  intro heq
+  have hlift : 5^d+1 ∣ 5^(d*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (5^d) 1
+  have hqofe : q ∣ 1+5^e := by
+    rw [heq]
+    simpa only [Nat.add_comm] using hqdiv.trans hlift
+  have hEq :
+      (1+5^e)*((2^a+1)*(∏ p ∈ P, (p+1))) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  have hp : q ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=1+5^e) (G:=(2^a+1)*(∏ p ∈ P, (p+1))) (P:=P)
+      (fun p hp => (hP p hp).1)
+      hq hq2 hq5 hEq hqofe).1
+  exact no_bad_successor_prime_of_odd_five
+    he hP E hp hr hr2 hr5 hr3 hrdiv
+
+/-- Explicitly exclude 43 as a factor of e for odd e.
+This removes the previous e=43 survivor *for all dyadic exponents a*.
+The finite certificate is 9547 | 5^43+1 and 11 | 9547+1. -/
+theorem odd_five_exponent_not_divisible_by_43
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    ¬ 43 ∣ e := by
+  rintro ⟨t, ht⟩
+  have htodd : Odd t := by
+    apply Nat.odd_iff.mpr
+    have hemod : e%2=1 := Nat.odd_iff.mp he
+    omega
+  exact (exclude_odd_five_multiple_of_seed he hP E 43 t 9547 11
+    htodd (by decide) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)) ht
+
+/-- The same second-generation obstruction rules out 11 | e for odd e;
+67 | 5^11+1 and 17 | 67+1. -/
+theorem odd_five_exponent_not_divisible_by_11
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    ¬ 11 ∣ e := by
+  rintro ⟨t, ht⟩
+  have htodd : Odd t := by
+    apply Nat.odd_iff.mpr
+    have hemod : e%2=1 := Nat.odd_iff.mp he
+    omega
+  exact (exclude_odd_five_multiple_of_seed he hP E 11 t 67 17
+    htodd (by decide) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)) ht
+
+/-- As above for 61: 367 | 5^61+1 and 23 | 367+1. -/
+theorem odd_five_exponent_not_divisible_by_61
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p) :
+    ¬ 61 ∣ e := by
+  rintro ⟨t, ht⟩
+  have htodd : Odd t := by
+    apply Nat.odd_iff.mpr
+    have hemod : e%2=1 := Nat.odd_iff.mp he
+    omega
+  exact (exclude_odd_five_multiple_of_seed he hP E 61 t 367 23
+    htodd (by decide) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)) ht
+
+/-- The same successor obstruction starts from 2^d+1 and rules out
+entire dyadic exponent residue classes a=d*t with odd t. -/
+theorem exclude_odd_two_multiple_of_seed
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (d t q r : ℕ) (ht : Odd t)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5)
+    (hqdiv : q ∣ 2^d+1)
+    (hr : r.Prime) (hr2 : r ≠ 2) (hr5 : r ≠ 5)
+    (hr3 : r%3=2) (hrdiv : r ∣ q+1) :
+    a ≠ d*t := by
+  intro heq
+  have hlift : 2^d+1 ∣ 2^(d*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^d) 1
+  have hqofa : q ∣ 2^a+1 := by
+    rw [heq]
+    exact hqdiv.trans hlift
+  have hEq :
+      (2^a+1)*((1+5^e)*(∏ p ∈ P, (p+1))) =
+        2^(a+1)*5^e*∏ p ∈ P, p := by
+    simpa only [mul_assoc] using E
+  have hp : q ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1) (G:=(1+5^e)*(∏ p ∈ P, (p+1))) (P:=P)
+      (fun p hp => (hP p hp).1)
+      hq hq2 hq5 hEq hqofa).1
+  exact no_bad_successor_prime_of_odd_five
+    he hP E hp hr hr2 hr5 hr3 hrdiv
+
+/-- 109 | 2^18+1; 11 | 109+1. -/
+theorem odd_five_exponent_excludes_eighteen_times_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 18*t := by
+  exact exclude_odd_two_multiple_of_seed he hP E 18 t 109 11
+    ht (by decide) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- 229 | 2^38+1; 23 | 229+1. -/
+theorem odd_five_exponent_excludes_thirtyeight_times_odd
+    {a e : ℕ} {P : Finset ℕ}
+    (he : Odd e)
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*∏ p ∈ P, p)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 38*t := by
+  exact exclude_odd_two_multiple_of_seed he hP E 38 t 229 23
+    ht (by decide) (by decide) (by decide)
+    (by decide +kernel)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply the balance obstruction directly to actual unitary-perfect
 numbers with 5 as their unique repeated odd prime. -/
 theorem unitary_perfect_odd_five_forces_vtwo_mod_four
@@ -187,6 +367,14 @@ theorem unitary_perfect_odd_five_forces_vtwo_mod_four
   have hr := odd_five_exponent_forces_vtwo_mod_four ha he hP E
   simpa only [Nat.factorization_def n Nat.prime_two] using hr
 
+#print axioms no_bad_successor_prime_of_odd_five
+#print axioms exclude_odd_five_multiple_of_seed
+#print axioms odd_five_exponent_not_divisible_by_43
+#print axioms odd_five_exponent_not_divisible_by_11
+#print axioms odd_five_exponent_not_divisible_by_61
+#print axioms exclude_odd_two_multiple_of_seed
+#print axioms odd_five_exponent_excludes_eighteen_times_odd
+#print axioms odd_five_exponent_excludes_thirtyeight_times_odd
 #print axioms exclude_two_exponent_odd_multiple
 #print axioms not_ten_times_odd
 #print axioms not_fourteen_times_odd
