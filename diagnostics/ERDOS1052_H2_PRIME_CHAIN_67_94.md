@@ -157,6 +157,33 @@ The separate, not-yet-compiled Lean source with a direct
 \`IsUnitaryPerfect\` application is
 [Erdos1052EvenFiveNinetyFour.lean](./Erdos1052EvenFiveNinetyFour.lean).
 
+## Latest verified status: 2026-11-29
+
+The owner ran the independent split checker, reporting:
+
+```text
+EXIT_CODE=1
+E94_ISOLATED_LEAN_ACCEPTED
+E67_PINNED_LUCAS_LEAN_FAILED=1
+.../Erdos1052SixtySevenPinned.lean:73:39: error: omega could not prove the goal
+RESULT_E94=0 RESULT_E67=1
+```
+
+**The six e=94/successor/no-collision Lean declarations are therefore
+kernel accepted in the owner's pinned environment**, independently
+of the e=67 Lucas formalization. The original fourteen accepted
+declarations remain accepted.
+
+The pinned e=67 generator's failure is isolated to the proof of
+`(-1 : ZMod p) ≠ 1` inside the Lucas certificate construction.
+The arithmetic 31-prime Lucas–Pratt certificate is fully verified,
+but that **is not a Lean kernel proof**. The generator's
+`omega` step was replaced with the pinned theorem
+`ZMod.neg_one_ne_one` and the local instance `Fact (2 < p)`
+at commit `74a4f4c202b7d93c079231366575df371c6cc8bf`.
+This revised generator has not yet passed an owner-machine Lean
+check and should not be counted as accepted.
+
 ## Pinned Mathlib compatibility: 2026-11-29 owner-machine check
 
 The owner ran \`check_erdos1052_e67_local.sh\` and reported:
