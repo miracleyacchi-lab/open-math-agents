@@ -93,7 +93,7 @@ odd-prime ≠5 closure of ALL ordinary prime factors in
 both A and B, including recursively all ordinary odd
 prime factors of p+1 for each p∈P.
 
-**Assume unique prime ownership:** every q≠2,5
+**Assume unique prime ownership:** every q≠2,5 WHICH OCCURS
 appears to total exponent exactly one across A,
 B, and the entire successor product. This requires
 source squarefreeness, complete source exhaustion,
