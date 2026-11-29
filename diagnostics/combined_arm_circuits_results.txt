@@ -1,0 +1,24 @@
+ARM n=3 rank=12 terms=3
+ARM n=4 rank=36 terms=8
+ARM n=5 rank=80 terms=15
+ARM n=6 rank=150 terms=24
+ARM n=7 rank=252 terms=35
+ARM n=8 rank=392 terms=48
+ARM n=9 rank=576 terms=63
+LOCAL a=4 b=4 k=1 n=2 r=7 rank=16
+LOCAL a=4 b=4 k=1 n=3 r=7 rank=32
+LOCAL a=5 b=5 k=2 n=3 r=13 rank=50
+LOCAL a=5 b=7 k=1 n=4 r=22 rank=105
+LOCAL a=6 b=6 k=2 n=3 r=22 rank=72
+LOCAL a=7 b=7 k=1 n=5 r=34 rank=196
+LOCAL a=7 b=7 k=4 n=3 r=31 rank=98
+LOCAL a=8 b=9 k=3 n=4 r=52 rank=216
+LOCAL a=5 b=9 k=2 n=4 r=29 rank=135
+LOCAL a=9 b=9 k=2 n=5 r=61 rank=324
+COMMON a=4 b=4 k=1 nmax=3 r=7 c=4 endpoint=4 rank=64
+COMMON a=5 b=5 k=2 nmax=3 r=13 c=8 endpoint=8 rank=200
+COMMON a=5 b=7 k=1 nmax=4 r=22 c=16 endpoint=16 rank=560
+COMMON a=7 b=7 k=1 nmax=5 r=34 c=27 endpoint=27 rank=1323
+COMMON a=7 b=7 k=4 nmax=3 r=31 c=20 endpoint=20 rank=980
+COMMON a=8 b=9 k=3 nmax=4 r=52 c=39 endpoint=39 rank=2808
+COMMON a=9 b=9 k=2 nmax=5 r=61 c=48 endpoint=48 rank=3888
