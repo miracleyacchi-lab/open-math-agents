@@ -61,6 +61,84 @@ Exact seed examples verified independently by modular exponentiation:
 
 The Lean candidate presently includes the **general** odd-multiple lemma and checked arithmetic instances d=10 and d=14, rather than all six instances. Additional seeds are in [the exact Python audit](./erdos1052_h2_odd_dyadic_audit.py).
 
+## Second-generation closure of the squarefree prime support
+
+The parent \`FiveSupport.simple_prime\` applies not just to the two
+large factors \`2^a+1\` and \`5^e+1\`, but also to the product
+\(\prod_{p\in P}(p+1)\) in (E). Hence, **without assuming e odd**, the
+squarefree prime support obeys the universal closure:
+
+\[
+ p\in P,\quad q\text{ prime},\quad q\ne 2,5,\quad q\mid p+1
+ \quad\Longrightarrow\quad q\in P.
+\]
+
+The new \`support_closed_under_prime_successors\` Lean candidate
+encodes this exact statement. When e is odd, the published
+\`no_bad_simple_odd\` theorem prohibits any \`q∈P\` with
+\`q%3=2\`. This creates a **two-generation** exclusion:
+
+\[
+e\text{ odd},\quad
+q\mid 5^d+1,\quad
+r\mid q+1,\quad
+r\equiv2\pmod3,\quad r\ne 2,5
+\quad\Longrightarrow\quad d\nmid e
+\]
+
+for each **odd d**, provided q and r are prime, q≠2,5. Proof:
+if d|e with both odd, then e=d*t for odd t, so
+\`5^d+1 | 5^e+1\` and the support closure forces q and then r into P.
+
+A particularly useful exact certificate is:
+
+\[
+9547\mid 5^{43}+1,\qquad 11\mid 9547+1.
+\]
+
+Here both numbers are prime, neither is 2 or 5, and \`11%3=2\`.
+Consequently the **entire e=43 family is excluded** (in fact
+\`43∤e\` for every odd e). This supersedes the earlier, weaker
+diagnostic that excluded only e=43 and a=2^k, k≥2.
+
+Other independently verified successor certificates:
+
+| Odd divisor d of e | Prime q dividing 5^d+1 | Forbidden prime r dividing q+1 |
+|---:|---:|---:|
+| 11 | 67 | 17 |
+| 43 | 9547 | 11 |
+| 61 | 367 | 23 |
+| 97 | 29683 | 41 |
+| 107 | 643 | 23 |
+| 127 | 2287 | 11 |
+
+The first three d-values have explicit Lean proof candidates; the
+remaining ones are independent exact Python certificates pending formalization.
+The same argument for \`2^d+1\` gives a≠d*t for odd t:
+
+| d | Prime q dividing 2^d+1 | Forbidden r dividing q+1 |
+|---:|---:|---:|
+| 18 | 109 | 11 |
+| 38 | 229 | 23 |
+| 42 | 1429 | 11 |
+| 62 | 49477 | 11 |
+| 86 | 101653 | 53 |
+| 102 | 409 | 41 |
+| 118 | 3541 | 11 |
+
+Again d=18 and d=38 are encoded in Lean; the others are finite
+arithmetic checks. The finite data and primality checks are reproduced
+by \`erdos1052_h2_odd_dyadic_audit.py\`.
+
+**The new closure still does not give a global upper bound for a.**
+Many odd e and arbitrarily large a≡2 (mod4) remain after every finite
+list of modular obstructions. The original assigned H2 remains open.
+
+**Validation:** The new Lean declarations were committed but have
+not yet been accepted by the pinned kernel. Until a complete Lean
+build succeeds, this is a mathematical proof with candidate Lean
+formalization, not a formally checked theorem.
+
 ## Limits and validation status
 
 This result does **not** prove the assigned H2: `a=4k+2` remains unbounded, and even `e` is not handled by this particular implication. The modular arithmetic filters alone are not expected to bound the entire 2-adic valuation. For example `a=2,6,18,22,38,54` avoid the listed new odd-multiple seed exclusions (these are only hypothetical exponent patterns, NOT examples of unitary-perfect numbers).
