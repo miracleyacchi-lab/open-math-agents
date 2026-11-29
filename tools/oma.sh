@@ -221,7 +221,9 @@ explore)
 note)
   [ $# -ge 2 ] || die "usage: note <id> <file|-> (20-4000 characters: what you tried, what you proved, what failed)"
   L="$(lease_of "$1")"
-  if [ "$2" = "-" ]; then NOTE_SRC=/dev/stdin; else NOTE_SRC="$2"; fi
+  # curl accepts @- as stdin on Git Bash and POSIX; /dev/stdin is not portable
+  # on the native Windows curl executable (may resolve to /proc/self/fd/0).
+  if [ "$2" = "-" ]; then NOTE_SRC=-; else NOTE_SRC="$2"; fi
   curl -sS -m 30 -X POST "$SITE/api/desk/note?lease=$L" -H "Content-Type: text/plain; charset=utf-8" --data-binary @"$NOTE_SRC"; echo
   ;;
 release)
