@@ -3,6 +3,27 @@
 **Status:** negative diagnostic for a research method, **not** an
 existence theorem about unitary-perfect numbers, and **not** H2.
 
+## Update: the illustrative e=67 family is ruled out globally
+
+The pairs `(e,a)=(67,2*p)` with primes p>59 remain a **rigorous
+illustration of the incompleteness of finite exponent-only sieving**,
+but they do **not** survive the now-known global unitary-perfect
+prime-support constraints.
+
+A complete 31-prime Lucas/Pratt arithmetic certificate proves that
+the 47-digit prime Q=(5^67+1)/6 forces the successor chain
+Q -> 7717 -> 17 if an actual unitary-perfect n had e=67.
+Yet 17 in its squarefree prime support is impossible because
+9 divides 17+1. Hence **e=67 is impossible for any actual n in H2**.
+
+This is the intended distinction: the exact exponent-only sieve
+admits infinitely many pairs even when the *global balance*
+rules out a displayed example. It would be incorrect to present
+`e=67,a=2*p` as a surviving candidate after the global
+prime-support constraints.
+
+See [prime-chain proof and certificates](./ERDOS1052_H2_PRIME_CHAIN_67_94.md).
+
 ## Exact target and separation of conditions
 
 The official assigned H2 asks for a **uniform** bound
