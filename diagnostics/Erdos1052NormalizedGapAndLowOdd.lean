@@ -141,6 +141,92 @@ theorem no_two_exponent_twentyfive
   exact (no_bad_simple_prime_when_two_exponent_odd
     hodd hP E h11) (by decide)
 
+
+/-- The 19-chain obstruction is hereditary to EVERY odd multiple
+of the exponent 19, independently of the parity of e. -/
+theorem no_odd_multiple_two_exponent_nineteen
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 19*t := by
+  intro ha
+  have hlift : 2^19+1 ∣ 2^(19*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^19) 1
+  have hpdiv : 174763 ∣ 2^a+1 := by
+    rw [ha]
+    exact (show 174763 ∣ 2^19+1 by norm_num).trans hlift
+  have hEsource :
+      (2^a+1)*((1+5^e)*(∏ x ∈ P, (x+1))) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc] using E
+  have hpP : 174763 ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1)
+      (G:=(1+5^e)*(∏ x ∈ P, (x+1))) (P:=P)
+      (fun x hx => (hP x hx).1)
+      (by norm_num) (by decide) (by decide)
+      hEsource hpdiv).1
+  have hqdiv : 43691 ∣ ∏ x ∈ P, (x+1) :=
+    (show 43691 ∣ 174763+1 by decide).trans
+      (Finset.dvd_prod_of_mem (fun x : ℕ => x+1) hpP)
+  have hEprod :
+      (∏ x ∈ P, (x+1))*((2^a+1)*(1+5^e)) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc,mul_comm,mul_left_comm] using E
+  have hqP : 43691 ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=∏ x ∈ P, (x+1))
+      (G:=(2^a+1)*(1+5^e)) (P:=P)
+      (fun x hx => (hP x hx).1)
+      (by norm_num) (by decide) (by decide)
+      hEprod hqdiv).1
+  have hodd : Odd a := by
+    obtain ⟨k,hk⟩ := ht
+    rw [ha,hk]
+    refine ⟨19*k+9, ?_⟩
+    omega
+  exact (no_bad_simple_prime_when_two_exponent_odd
+    hodd hP E hqP) (by decide)
+
+/-- 11 is a bad-mod-3 prime dividing 2^25+1. Its presence
+rules out EVERY odd multiple a=25*t, independent of e. -/
+theorem no_odd_multiple_two_exponent_twentyfive
+    {a e : ℕ} {P : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (E : (2^a+1)*(1+5^e)*(∏ x ∈ P, (x+1)) =
+      2^(a+1)*5^e*∏ x ∈ P, x)
+    (t : ℕ) (ht : Odd t) :
+    a ≠ 25*t := by
+  intro ha
+  have hlift : 2^25+1 ∣ 2^(25*t)+1 := by
+    simpa only [one_pow,pow_mul] using
+      ht.nat_add_dvd_pow_add_pow (2^25) 1
+  have hdiv : 11 ∣ 2^a+1 := by
+    rw [ha]
+    exact (show 11 ∣ 2^25+1 by norm_num).trans hlift
+  have hEq :
+      (2^a+1)*((1+5^e)*(∏ x ∈ P, (x+1))) =
+        2^(a+1)*5^e*∏ x ∈ P, x := by
+    simpa only [mul_assoc] using E
+  have h11 : 11 ∈ P :=
+    (FiveSupport.simple_prime (a:=a) (e:=e)
+      (F:=2^a+1) (G:=(1+5^e)*(∏ x ∈ P, (x+1))) (P:=P)
+      (fun x hx => (hP x hx).1)
+      (by decide) (by decide) (by decide) hEq hdiv).1
+  have hodd : Odd a := by
+    obtain ⟨k,hk⟩ := ht
+    rw [ha,hk]
+    refine ⟨25*k+12, ?_⟩
+    omega
+  exact (no_bad_simple_prime_when_two_exponent_odd
+    hodd hP E h11) (by decide)
+
+#print axioms no_odd_multiple_two_exponent_nineteen
+#print axioms no_odd_multiple_two_exponent_twentyfive
+
 #print axioms dyadic_normalized_gap_identity
 #print axioms dyadic_power_bounded_of_normalized_gap
 #print axioms no_bad_simple_prime_when_two_exponent_odd
