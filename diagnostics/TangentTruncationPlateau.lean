@@ -26,10 +26,7 @@ theorem spans_drop_last_third {a b c r : ℕ}
   refine ⟨u,v,(fun t k => w t k.castSucc),?_⟩
   intro i j k
   have hT : T' i j k.castSucc = T i j k := by
-    simp only [T', Fin.val_castSucc, dif_pos k.isLt]
-    congr 1
-    apply Fin.ext
-    rfl
+    simp [T', Fin.ext_iff]
   have hk := hw i j k.castSucc
   simpa only [hT] using hk
 
@@ -45,10 +42,7 @@ theorem spans_drop_last_second {a b c r : ℕ}
   refine ⟨u,(fun t j => v t j.castSucc),w,?_⟩
   intro i j k
   have hT : T' i j.castSucc k = T i j k := by
-    simp only [T', Fin.val_castSucc, dif_pos j.isLt]
-    congr 1
-    apply Fin.ext
-    rfl
+    simp [T', Fin.ext_iff]
   have hj := hw i j.castSucc k
   simpa only [hT] using hj
 
@@ -75,14 +69,16 @@ theorem spans_drop_many_third {a b c d r : ℕ}
     (hcd : c ≤ d) (hs : Spans a b d r) :
     Spans a b c r := by
   obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hcd
+  revert hs
   induction t with
   | zero =>
+      intro hs
       simpa only [Nat.add_zero] using hs
   | succ t ih =>
-      have hnext : Spans a b (c+t) r :=
-        spans_drop_last_third (c:=c+t) (by
-          simpa only [Nat.add_succ] using hs)
-      exact ih hnext
+      intro hs
+      apply ih
+      exact spans_drop_last_third (c:=c+t) (by
+        simpa only [Nat.add_succ] using hs)
 
 #print axioms SixSliceTensor.spans_drop_last_third
 #print axioms SixSliceTensor.spans_drop_last_second
