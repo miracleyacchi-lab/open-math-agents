@@ -1,4 +1,4 @@
-# Erdős 1052 H2: uniform FULL prime-reciprocal tail below 0.004
+# Erdős 1052 H2: uniform FULL prime-reciprocal tail below 1/450
 
 **2026-11-29 JST. Status:** a precise mathematical covering
 argument plus two independently executed deterministic C++17
@@ -209,6 +209,101 @@ The two prime-sieve implementations are independent at the
 arithmetic-implementation level; the proof that their sieve
 conditions are NECESSARY is the mathematical argument above.
 A future Lean formalization would be valuable but is not claimed.
+
+
+## Sharpened exact tail: sum < 1/450 (supersedes the coarse bound)
+
+The preceding `5/8192+4/12500` leaf estimate was a
+deliberately coarse `sqrt(B)` union bound. We can sum the
+same infinite double geometric series essentially exactly,
+with no floating-point approximation.
+
+For each fixed t≥0 with `5^t≤B=10^8`, define
+
+```text
+k_min(t)=max(1, bit_length(floor(B/5^t))).
+```
+
+Then `2^k5^t>B` holds for all k≥k_min(t), and
+
+```text
+sum_{k≥k_min(t)}4/(2^k5^t)
+ = 8/(2^k_min(t) 5^t).
+```
+
+Since `5^11≤10^8<5^12`, sum these exact
+fractions for `t=0,...,11`; for `t≥12`,
+every k≥1 is allowed, and the remaining
+geometric series contributes `1/5^11`.
+
+The complete leaf-path bound is therefore
+
+```text
+L_exact = sum_{t=0}^{11}
+          8/(2^k_min(t)5^t) + 1/5^11
+        = 574022113/819200000000000
+        ≈ 0.0000007007105871582.
+```
+
+The boundary ancestor contribution remains
+`221722/100000000=0.00221722`.
+Therefore the **strictly stronger universal full tail**
+
+```text
+sum_{p∈P,p>10^8}1/p
+ ≤ 221722/100000000
+   + 574022113/819200000000000
+ = 1816920646113/819200000000000
+ ≈ 0.002217920710587158
+ < 1/450
+```
+
+holds under the SAME original balance assumptions
+and the same independently checked 100m finite count.
+Hence
+
+```text
+prod_{p∈P,p>10^8}(1+1/p)
+ ≤ 819200000000000/817383079353887
+ < 450/449.
+```
+
+All these rational values are exact: the revised
+`diagnostics/erdos1052_uniform_full_tail_100m.py`
+checks the formulas using `fractions.Fraction`, including
+the infinite tail in closed geometric form.
+
+### Sharper original-H2 finite-prefix implication
+
+With e≥41 and prior independently validated
+a≥19, the new full-tail estimate yields
+
+```text
+prod_{p∈P,p≤10^8}(1+1/p)
+ ≥ F(19,41)*(1−1816920646113/819200000000000)
+ > 39911/20000 = 1.99555.
+```
+
+For odd a or odd e, the **first FIFTEEN**
+eligible primes have total product
+`228492260147200000/114593338438909833
+≈1.993940164934<1.99555`.
+Therefore **at least SIXTEEN supported primes**
+must lie in the finite prefix [1,10^8].
+For the even-even branch, the earlier lower bound of
+at least SEVEN primes in that prefix remains valid.
+
+These strengthen and supersede the earlier
+1.9937 and 15-prime necessary conditions. They
+still **do not exclude any full H2 solution**:
+the finite-prefix upper-bound incompatibility
+(including external predecessors and simultaneous
+source exponents) is not proved.
+
+This is a rigorous mathematical covering argument
+backed by finite deterministic computational counts,
+**not a new kernel-accepted Lean proof** and
+**not the H2 upper bound on a**.
 
 ## Exactly what remains unsolved
 
