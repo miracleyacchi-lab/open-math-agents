@@ -1,0 +1,98 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-friedland-four-square-kernel
+on:
+  push:
+    branches: ["research/friedland-four-square-all-m-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-friedland-four-square-kernel
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [even-base, even-border, odd-base, odd-border]
+    timeout-minutes: 45
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/certify_four_square_all_seeds.py
+            diagnostics/generate_four_square_lean.py
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Kernel-check exact GF2/GF3 modular right inverses
+        shell: bash
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -I -B -X utf8 diagnostics/generate_four_square_lean.py "$CASE" "$OMA_FC/FourSquareCert.lean"
+          cd "$OMA_FC"
+          timeout 1700 "$ELAN_HOME/bin/lake" env lean FourSquareCert.lean > /tmp/four-square-kernel.log 2>&1 || {
+            tail -180 /tmp/four-square-kernel.log
+            exit 1
+          }
+          tail -40 /tmp/four-square-kernel.log
+          if grep -q 'sorryAx\|error:' /tmp/four-square-kernel.log; then exit 1; fi
+          case "$CASE" in
+            even-base) TARGET=EvenBase;;
+            even-border) TARGET=EvenBorder;;
+            odd-base) TARGET=OddBase;;
+            odd-border) TARGET=OddBorder;;
+          esac
+          grep -Fq "'OMA.FourSquare.$TARGET.all_modular_rows' depends on axioms:" /tmp/four-square-kernel.log || {
+            echo "Missing exact modular kernel theorem for $TARGET"
+            exit 1
+          }
+          echo "FOUR_SQUARE_${CASE}_MODULAR_KERNEL_ACCEPTED"
