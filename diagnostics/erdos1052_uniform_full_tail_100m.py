@@ -34,7 +34,6 @@ assert CAP==110_861
 boundary_ancestor_bound=Fraction(2*CAP,B)
 # 2^13=8192 <=sqrt(B)=10000 <2^14, and
 # 5^5=3125 <=10000 <5^6=15625.
-assert 2**13 <= isqrt_B if False else True  # replaced by explicit checks below
 assert 2**13<=10000<2**14
 assert 5**5<=10000<5**6
 
