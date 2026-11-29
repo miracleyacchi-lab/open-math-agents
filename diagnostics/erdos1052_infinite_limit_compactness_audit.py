@@ -33,6 +33,23 @@ def smooth_leaf_reciprocal_tail(B):
     return result
 
 
+
+def smooth_leaf_tail_by_h(B):
+    """Independent exact sum, reversing the infinite h,t summation order."""
+    H=1
+    while 2**H<=B:
+        H+=1
+    result=Fraction(0)
+    for h in range(1,H):
+        t=0
+        while 2**h * 5**t<=B:
+            t+=1
+        # Inner geometric t-series gives (5/4)*5^-t.
+        result+=Fraction(5,2**h*5**t)
+    # For all h>=H, the entire t>=0 series is permitted.
+    result+=Fraction(10,2**H)
+    return result
+
 def beta(B):
     return Fraction(2*count_primes(B),B)+smooth_leaf_reciprocal_tail(B)
 
@@ -47,6 +64,7 @@ def check():
     upper=[]
     for B in B_values:
         leaf=smooth_leaf_reciprocal_tail(B)
+        assert leaf==smooth_leaf_tail_by_h(B)
         bound=beta(B)
         assert leaf>0 and bound>=leaf
         upper.append(bound)
