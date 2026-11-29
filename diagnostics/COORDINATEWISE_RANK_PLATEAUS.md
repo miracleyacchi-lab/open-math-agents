@@ -5,10 +5,10 @@ GF(p) rank computation: suppose `3≤a≤b≤c`, `a≤A`,
 `b≤B`, and `c≤C`. If the dimension-count generic-rank
 values are equal,
 
-[
+$$
 \left\lceil\frac{abc}{a+b+c-2}\right\rceil
 =\left\lceil\frac{ABC}{A+B+C-2}\right\rceil=r,
-]
+$$
 
 then any tangent-spanning configuration with `r` rank-one
 summands for the larger format `A×B×C` yields one for the
