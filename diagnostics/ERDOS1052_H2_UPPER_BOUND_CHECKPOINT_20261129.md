@@ -94,3 +94,21 @@ prime-successor or root-order deductions.
   (precise prior-art / logic caveat)
 
 **No official solved-claim submission is justified.**
+
+## User-confirmed pinned Lean kernel acceptance — 2026-11-29
+
+The owner supplied the Git Bash output for the exact pinned checker:
+
+```text
+ODD_TWO_EXIT=0
+PARENT_BUILD_ACCEPTED
+ERDOS1052_ODD_TWO_MOD_THREE_LEMMAS_LEAN_KERNEL_ACCEPTED
+```
+
+The checker requires the original upstream parent build, compiles the new
+Lean source, rejects `error:` and `sorryAx`, and audits the three
+named `#print axioms` reports against the standard permitted axioms.
+This **confirms owner-machine Lean acceptance of the three auxiliary
+lemmas**, not the official H2 upper-bound conjecture. Earlier statements
+in this file saying these lemmas were unverified are historical and
+superseded by this checkpoint.
