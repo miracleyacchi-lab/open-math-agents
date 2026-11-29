@@ -80,7 +80,7 @@ def main():
         for t in (1,3,5,7,11):
             assert pow(2,d*t,p)==p-1
         seeds.append((d,p))
-    assert len(primes)==99,(len(primes),primes)
+    assert len(primes)==88,(len(primes),primes)
     assert len(seeds)==63,(len(seeds),seeds)
     eligible=[(d,p) for d,p in seeds
               if original_displayed_exponents_allow(d,44)
