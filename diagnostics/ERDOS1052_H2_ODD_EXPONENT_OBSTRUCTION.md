@@ -134,9 +134,8 @@ by \`erdos1052_h2_odd_dyadic_audit.py\`.
 Many odd e and arbitrarily large a≡2 (mod4) remain after every finite
 list of modular obstructions. The original assigned H2 remains open.
 
-**Validation:** The newer successor-closure Lean declarations were committed but have
-not yet been accepted by the pinned kernel; the five original precursor
-lemmas were kernel accepted, as reported above. Until a complete Lean
+**Validation:** The newer successor-closure Lean declarations were also accepted by
+an additional pinned user-run Lean check (see 14-lemma status above). Until a complete Lean
 build succeeds, this is a mathematical proof with candidate Lean
 formalization, not a formally checked theorem.
 
@@ -201,6 +200,39 @@ remain accepted from the earlier log.
 The Python audit's complete 13 second-generation q/r seed triples
 were revalidated with an independent primality and modular-power
 check; all 13 are correct.
+
+## 2026-11-29: all fourteen supplementary Lean lemmas verified
+
+A subsequent user-run validation reported exactly:
+
+\`\`\`text
+EXIT_CODE=0
+PARENT_BUILD_ACCEPTED
+ERDOS1052_ODD_FIVE_TWO_ADIC_LEAN_KERNEL_ACCEPTED
+\`\`\`
+
+The checked script \`diagnostics/check_erdos1052_odd_five_local.sh\`
+requires the 14 exact named declarations to have valid
+\`#print axioms\` outputs, with no axioms beyond
+\`propext\`, \`Classical.choice\`, \`Quot.sound\`. It compiles against
+the original, SHA-pinned upstream parent (Git blob SHA
+\`bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8\`)
+and the repo's own pinned Formal Conjectures checkout.
+
+The earlier 5 theorems, plus all 9 new recursive-successor theorems,
+including **\`support_closed_under_prime_successors\`** and
+**\`odd_five_exponent_not_divisible_by_43\`**, are therefore now
+**Lean kernel accepted in the user's pinned environment**. This
+includes proofs of the odd-e exclusions \`11∤e\`, \`43∤e\`,
+\`61∤e\`, and the dyadic 18-/38-odd-multiple exclusions.
+
+**This is verification of supplementary lemmas, NOT proof of the assigned
+\`H2\` and NOT proof that unitary-perfect numbers are finite.**
+No official solved-claim PR is warranted until H2's uniform
+upper bound on a is proved.
+
+The next work item is an analytic uniform bound on a; finite lists
+of modular exclusions do not establish such a bound.
 
 ## Limits and validation status
 
