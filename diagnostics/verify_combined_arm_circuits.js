@@ -1,0 +1,23 @@
+// Exact GF(10007) arithmetic; no numerical rank estimation.
+function verify(){
+"use strict";
+const P=10007,mod=x=>((x%P)+P)%P,zero=n=>Array(n).fill(0),unit=(n,i)=>Array.from({length:n},(_,j)=>+(i===j));
+function pow(a,n){let b=1;for(;n;n=Math.floor(n/2),a=mod(a*a))if(n%2)b=mod(b*a);return b}
+function rank(A){let r=0,m=A.length,n=A[0].length;for(let j=0;j<n&&r<m;j++){let i=r;while(i<m&&!A[i][j])i++;if(i===m)continue;[A[i],A[r]]=[A[r],A[i]];let inv=pow(A[r][j],P-2);for(let k=j;k<n;k++)A[r][k]=mod(A[r][k]*inv);for(i=r+1;i<m;i++){let t=A[i][j];if(t)for(let k=j;k<n;k++)A[i][k]=mod(A[i][k]-t*A[r][k]);}r++;}return r;}
+function mulRoot(a,t){let b=zero(a.length+1);for(let k=0;k<a.length;k++){b[k]=mod(b[k]-t*a[k]);b[k+1]=mod(b[k+1]+a[k]);}return b;}
+function parameters(n){let v=Array.from({length:n},(_,i)=>i+1),m=Math.floor(n/2),w=v.map((_,i)=>n%2?(i<m?0:i===m?2:1):(i<m?0:1));for(let e=1;e<P;e++){let u=v.map((_,i)=>mod(1+w[i]*e+(i+1)*e*e));if(u.includes(0))continue;let lamb=u.flatMap((x,i)=>v.filter((_,j)=>j!==i).map(y=>mod(x*y)));if(new Set(lamb).size!==n*(n-1))continue;let qs=u.map((x,i)=>{let q=[1];for(let j=0;j<n;j++)if(j!==i){q=mulRoot(q,mod(x*v[j]));q=mulRoot(q,mod(u[j]*v[i]));}return q});if(rank(Array.from({length:2*n},(_,i)=>qs.flatMap(q=>[q[i]??0,q[i-1]??0])))===2*n)return {u,v};}throw Error("no parameters");}
+function arm(n){const h=n-1,F=[];for(let i=0;i<n;i++){let f=Array.from({length:n},(_,j)=>mod(1-(i===j?h:0)));for(let l=0;l<h;l++){if(i<h&&l===i||i===h&&l===h-1)continue;let e=unit(h,l);if(i===h)e[h-1]=P-1;F.push([e,f]);}}if(F.length!==n*(n-2))throw Error("arm count");return F;}
+function checkArm(n){let h=n-1,F=arm(n),Z=Array.from({length:n},(_,j)=>j<h?unit(h,j):Array(h).fill(P-1)),A=[];for(let i=0;i<h;i++)for(let j=0;j<n;j++)for(let w=0;w<h;w++){let row=zero(F.length*h+n*h);for(let t=0;t<F.length;t++)row[t*h+w]=mod(F[t][0][i]*F[t][1][j]);row[F.length*h+j*h+i]=Z[j][w];A.push(row);}let got=rank(A);if(got!==A.length)throw Error("arm rank");return got;}
+function factors(a,b,n,k){let r=a*b-a-b-k,F=[];for(let i=0;i<n;i++)F.push([unit(a,i),unit(b,i)]);if(n===2){for(let i=2;i<a;i++)for(let j=2;j<b;j++)F.push([unit(a,i),unit(b,j)]);}else{if(a+b-2*n<k*(n-1))throw Error("capacity");let {u,v}=parameters(n);for(let l=0;l<n*(n-3);l++)F.push([Array.from({length:a},(_,i)=>i<n?pow(u[i],l):0),Array.from({length:b},(_,i)=>i<n?pow(v[i],l):0)]);for(let i=n;i<a;i++)for(let j=n;j<b;j++)F.push([unit(a,i),unit(b,j)]);
+let ext=[...Array.from({length:a-n},(_,i)=>[0,n+i]),...Array.from({length:b-n},(_,j)=>[1,n+j])];
+for(let s=0;s<k;s++)for(const [e,f] of arm(n)){let x=zero(a),y=zero(b);for(let i=0;i<n;i++)x[i]=y[i]=f[i];for(let l=0;l<n-1;l++){let [side,j]=ext[s*(n-1)+l];(side?y:x)[j]=e[l];}F.push([x,y]);}
+for(const [side,j] of ext.slice(k*(n-1)))for(let l=0;l<n-1;l++){let f=unit(n,l);f[n-1]=P-1;F.push(side?[f.concat(zero(a-n)),unit(b,j)]:[unit(a,j),f.concat(zero(b-n))]);}
+}while(F.length<r)F.push([zero(a),zero(b)]);if(F.length!==r)throw Error(`count ${F.length}/${r}`);return F;}
+function local(a,b,F,ids){let n=ids.length,c=n-1,r=F.length,Z=ids.map((_,s)=>s<c?unit(c,s):Array(c).fill(P-1)),A=[];for(let i=0;i<a;i++)for(let j=0;j<b;j++)for(let w=0;w<c;w++){let row=zero(r*c+n*(a+b));for(let t=0;t<r;t++)row[t*c+w]=mod(F[t][0][i]*F[t][1][j]);for(let s=0;s<n;s++){let [x,y]=F[ids[s]],z=Z[s][w];row[r*c+s*(a+b)+i]=mod(y[j]*z);row[r*c+s*(a+b)+a+j]=mod(x[i]*z);}A.push(row);}let got=rank(A);if(got!==A.length)throw Error(`local ${a} ${b} ${n}: ${got}/${A.length}`);return got;}
+let out=[];for(let n=3;n<=9;n++)out.push(`ARM n=${n} rank=${checkArm(n)} terms=${n*(n-2)}`);
+for(let [a,b,k,n] of [[4,4,1,2],[4,4,1,3],[5,5,2,3],[5,7,1,4],[6,6,2,3],[7,7,1,5],[7,7,4,3],[8,9,3,4],[5,9,2,4],[9,9,2,5]]){let F=factors(a,b,n,k);out.push(`LOCAL a=${a} b=${b} k=${k} n=${n} r=${F.length} rank=${local(a,b,F,Array.from({length:n},(_,i)=>i))}`);}
+let state=20261130;function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state%P;}
+for(let [a,b,k] of [[4,4,1],[5,5,2],[5,7,1],[7,7,1],[7,7,4],[8,9,3],[9,9,2]]){let r=a*b-a-b-k,nmax=Math.min(a,Math.floor((a+b+k)/(k+2))),g=Math.ceil(r/nmax),c=r-g,F=Array.from({length:r},()=>[Array.from({length:a},rand),Array.from({length:b},rand)]),start=0,rows=0;for(let j=0;j<g;j++){let n=Math.min(nmax,r-start-(g-j-1));if(n>1)rows+=local(a,b,F,Array.from({length:n},(_,i)=>start+i));start+=n;}if(start!==r||rows!==a*b*c)throw Error("partition");let expected=Math.floor(r*(a+b-2)/(a+b+k));out.push(`COMMON a=${a} b=${b} k=${k} nmax=${nmax} r=${r} c=${c} endpoint=${expected} rank=${rows}`);}
+return out.join("\n")+"\n";
+}
+console.log(verify());
