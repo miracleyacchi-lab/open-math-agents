@@ -44,14 +44,30 @@ def source_tests():
         fac=factor(v)
         f=vp(v,5)
         bad=[p for p,k in fac if p not in (2,5) and p%3==2]
-        assert len(bad)==(1 if f%2==0 else 0),(a,f,fac,bad)
+        # Source factorization has an exact mod-3 parity, whether or
+        # not this exponent can belong to any actual balance.
+        assert len(bad)%2 == (1-f%2),(a,f,fac,bad)
         assert all(k==1 for p,k in fac if p not in (2,5))
-        print("TWO_SOURCE_BAD_ROOT_PARITY_CONTROL",a,f,bad)
+        if len(bad)>1:
+            # The parent no_pair_bad theorem would exclude this exponent.
+            assert a==14 and bad==[29,113]
+            print("TWO_SOURCE_ALREADY_FORBIDDEN_BY_TWO_BAD_PRIMES",a,bad)
+        else:
+            assert len(bad)==(1 if f%2==0 else 0)
+            print("TWO_SOURCE_BAD_ROOT_PARITY_CONTROL",a,f,bad)
     for e in (2,4,6,8):
         fac=factor(5**e+1)
-        assert e%2==0 and all(q%3==1 for q,k in fac if q!=2)
+        bad=[q for q,k in fac if q!=2 and q%3==2]
+        # As e is even, (5^e+1)/2 is 1 mod 3. Bad prime
+        # factors occur in an even number, so a nonempty pair
+        # is an immediate obstruction to the actual balance.
+        assert e%2==0 and len(bad)%2==0
         assert all(k==1 for q,k in fac if q not in (2,5))
-        print("EVEN_FIVE_SOURCE_HAS_NO_BAD_ODD_PRIMES",e,fac)
+        if bad:
+            assert e==8 and bad==[17,11489]
+            print("FIVE_SOURCE_ALREADY_FORBIDDEN_BY_TWO_BAD_PRIMES",e,bad)
+        else:
+            print("EVEN_FIVE_SOURCE_HAS_NO_BAD_ODD_PRIMES",e,fac)
 
 def known_unitary_perfect_control():
     a,e=18,4
