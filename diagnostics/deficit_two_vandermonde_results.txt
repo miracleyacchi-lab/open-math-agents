@@ -1,0 +1,31 @@
+POLYNOMIAL_BASIS n=3 rank=6 epsilon=3
+POLYNOMIAL_BASIS n=4 rank=8 epsilon=4
+POLYNOMIAL_BASIS n=5 rank=10 epsilon=2
+POLYNOMIAL_BASIS n=6 rank=12 epsilon=6
+POLYNOMIAL_BASIS n=7 rank=14 epsilon=7
+POLYNOMIAL_BASIS n=8 rank=16 epsilon=8
+POLYNOMIAL_BASIS n=9 rank=18 epsilon=9
+POLYNOMIAL_BASIS n=10 rank=20 epsilon=10
+POLYNOMIAL_BASIS n=11 rank=22 epsilon=11
+POLYNOMIAL_BASIS n=12 rank=24 epsilon=12
+POLYNOMIAL_BASIS n=13 rank=26 epsilon=13
+POLYNOMIAL_BASIS n=14 rank=28 epsilon=16
+POLYNOMIAL_BASIS n=15 rank=30 epsilon=17
+POLYNOMIAL_BASIS n=16 rank=32 epsilon=16
+EXPLICIT_LOCAL a=4 b=4 n=2 r=8 rank=16
+EXPLICIT_LOCAL a=4 b=4 n=3 r=8 rank=32
+EXPLICIT_LOCAL a=4 b=4 n=4 r=8 rank=48
+EXPLICIT_LOCAL a=4 b=7 n=4 r=17 rank=84
+EXPLICIT_LOCAL a=5 b=5 n=5 r=15 rank=100
+EXPLICIT_LOCAL a=5 b=8 n=5 r=27 rank=160
+EXPLICIT_LOCAL a=6 b=6 n=6 r=24 rank=180
+EXPLICIT_LOCAL a=6 b=9 n=6 r=39 rank=270
+EXPLICIT_LOCAL a=7 b=7 n=7 r=35 rank=294
+EXPLICIT_LOCAL a=8 b=8 n=8 r=48 rank=448
+COMMON_CONFIGURATION a=4 b=4 c=6 r=8 groups=2 rank=96
+COMMON_CONFIGURATION a=5 b=5 c=12 r=15 groups=3 rank=300
+COMMON_CONFIGURATION a=6 b=6 c=20 r=24 groups=4 rank=720
+COMMON_CONFIGURATION a=7 b=7 c=30 r=35 groups=5 rank=1470
+COMMON_CONFIGURATION a=8 b=8 c=42 r=48 groups=6 rank=2688
+COMMON_CONFIGURATION a=4 b=7 c=12 r=17 groups=5 rank=336
+COMMON_CONFIGURATION a=5 b=8 c=21 r=27 groups=6 rank=840
