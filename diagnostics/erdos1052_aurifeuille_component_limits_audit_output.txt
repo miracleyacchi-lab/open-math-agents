@@ -1,0 +1,38 @@
+ERDOS1052: exact Aurifeuille source-group audit
+Source identity, coprimality, 5-adic split: 50 odd exponents verified.
+
+Complete finite source controls:
+s | group(root count, leaf count, U, K, normalized C) | m | k | C2
+3 | [(0, 0, 0, 1, Fraction(5, 8)), (1, 1, 4, 0, Fraction(2, 1))] | 2 | 1 | 5/4
+5 | [(0, 0, 0, 2, Fraction(25, 32)), (1, 2, 6, 0, Fraction(2, 1))] | 4 | 2 | 25/16
+9 | [(2, 2, 7, 1, Fraction(5, 4)), (1, 1, 5, 2, Fraction(25, 16))] | 6 | 3 | 125/64
+11 | [(1, 1, 4, 3, Fraction(125, 128)), (1, 2, 9, 1, Fraction(5, 4))] | 9 | 4 | 625/512
+Complete source closures accepted: 4 ; ordinary square/collision rejected: 8
+These controls do not assert that a compatible five source exists.
+
+Maximal Mersenne-start Cunningham chain obstruction:
+All h=3..250 certified: {'small exact factor': 8, 'Phi_6(x) divides Phi_6(x^5)': 24, 'modulo 11': 216}
+h=3, composite index=2, proper factor=5, reason=small exact factor
+h=5, composite index=2, proper factor=11, reason=small exact factor
+h=7, composite index=1, proper factor=11, reason=small exact factor
+h=11, composite index=9, proper factor=13, reason=Phi_6(x) divides Phi_6(x^5)
+h=31, composite index=29, proper factor=4033, reason=Phi_6(x) divides Phi_6(x^5)
+h=61, composite index=59, proper factor=16773121, reason=Phi_6(x) divides Phi_6(x^5)
+Leaf lower bound, one-leaf budget, terminal-run equality: verified.
+Explicit normalized-minus positivity controls: 29400
+
+Exact positive split of the five budget:
+No positive budget split, k<=160: [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 87, 146]
+Corresponding forbidden odd-s thresholds: [23, 23, 33, 47, 61, 75, 89, 103, 117, 131, 405, 679]
+Every tested split equals the exact no-binary-carry condition.
+
+Two-sided bounded-cardinality gaps:
+Finite sets checked on both sides: 1584
+N | eta_N | odd s at/above which <=N vertices is impossible
+0 | 1/4 | 9
+1 | 1/64 | 17
+2 | 1/262144 | 41
+3 | 1/4611686018427387904 | 129
+Exponential source-group approximation: 300 exact controls passed.
+PASS: all exact source-group and composite certificates verified.
+The general fixed-e bound and arbitrary multiple-chain rationality remain unproved.

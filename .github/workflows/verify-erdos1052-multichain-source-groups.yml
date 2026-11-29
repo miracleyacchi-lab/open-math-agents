@@ -1,0 +1,31 @@
+name: Erdos1052 multichain source groups arithmetic (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-multichain-source-groups-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_LIMIT_COMPONENTS_AND_MULTICHAIN_OBSTRUCTIONS_20261129.md
+      - diagnostics/erdos1052_fixed_cutoff_quantifier_audit.py
+      - diagnostics/erdos1052_multichain_structure_audit.py
+      - diagnostics/erdos1052_two_chain_digit_sieve.py
+      - diagnostics/erdos1052_aurifeuille_component_limits_audit.py
+      - .github/workflows/verify-erdos1052-multichain-source-groups.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify cutoff quantifiers and bounded components
+        run: python3 -I -X utf8 diagnostics/erdos1052_fixed_cutoff_quantifier_audit.py
+      - name: Verify tail congruences and two-chain integer gaps
+        run: python3 -I -X utf8 diagnostics/erdos1052_multichain_structure_audit.py
+      - name: Verify complete binary-prefix prime certificates
+        run: python3 -I -X utf8 diagnostics/erdos1052_two_chain_digit_sieve.py
+      - name: Verify source-group identities, composite certificates and budget splits
+        run: python3 -I -X utf8 diagnostics/erdos1052_aurifeuille_component_limits_audit.py
+
