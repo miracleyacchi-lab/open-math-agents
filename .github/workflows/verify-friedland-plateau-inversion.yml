@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             data
             diagnostics/FriedlandPlateauInversion.lean
+            diagnostics/FriedlandCriticalRankStaircase.lean
             diagnostics/plateau_anchors_by_formula.py
       - name: Pinned formal-conjectures
         id: fc
@@ -86,3 +87,17 @@ jobs:
           if grep -q 'error:\|sorryAx' /tmp/plateau.log; then exit 1; fi
           grep -Fq "'OMA.FriedlandPlateau.quotient_eq_iff_interval' depends on axioms:" /tmp/plateau.log
           echo "FRIEDLAND_RANK_PLATEAU_INTERVAL_KERNEL_ACCEPTED"
+      - name: Lean proof of complete critical-rank arithmetic staircase
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/FriedlandCriticalRankStaircase.lean "$OMA_FC/FriedlandCriticalRankStaircase.lean"
+          cd "$OMA_FC"
+          timeout 5400 "$ELAN_HOME/bin/lake" env lean FriedlandCriticalRankStaircase.lean > /tmp/staircase.log 2>&1 || {
+            tail -160 /tmp/staircase.log
+            exit 1
+          }
+          tail -70 /tmp/staircase.log
+          if grep -q 'sorryAx\|error:' /tmp/staircase.log; then exit 1; fi
+          grep -Fq "'OMA.FriedlandStaircase.critical_rank_staircase' depends on axioms:" /tmp/staircase.log
+          echo "FRIEDLAND_CRITICAL_RANK_STAIRCASE_KERNEL_ACCEPTED"
