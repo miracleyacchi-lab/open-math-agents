@@ -49,12 +49,23 @@ def install(mod):
     seen.add(mod)
     tail=mod[len(prefix):].lstrip('_')
     src='reductions/Erdos1052.erdos_1052'+('.'+tail.replace('_','.') if tail else '')+'.lean'
-    content=subprocess.check_output(
-        ['git','-C',str(origin),'show',sha+':'+src],text=True)
+    # Read canonical immutable Git bytes, not Windows text-mode re-encoded
+    # stdin.  Python's subprocess text-mode stdin can introduce CRLF
+    # when hashing, although the original upstream blob is unchanged.
+    real_blob=subprocess.check_output(
+        ['git','-C',str(origin),'rev-parse',sha+':'+src],
+        text=True).strip()
+    content_bytes=subprocess.check_output(
+        ['git','-C',str(origin),'show',sha+':'+src])
+    content=content_bytes.decode('utf-8')
     if mod==initial:
-        sh=subprocess.check_output(['git','hash-object','--stdin'],input=content,text=True).strip()
-        assert sh=='bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8',sh
-    (out/(mod+'.lean')).write_text(content,encoding='utf-8')
+        expected='bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8'
+        if real_blob != expected:
+            raise RuntimeError(
+                f'Exact pinned H2 parent SHA mismatch: {real_blob}; expected {expected}')
+        print('PINNED_PARENT_BLOB_VERIFIED',real_blob,flush=True)
+    # The Lean source is written byte-for-byte as the upstream Git blob.
+    (out/(mod+'.lean')).write_bytes(content_bytes)
     for dep in re.findall(r'^import\s+OMAReductions\.(R_[A-Za-z0-9_]+)',content,re.M):
         install(dep)
 install(initial)
