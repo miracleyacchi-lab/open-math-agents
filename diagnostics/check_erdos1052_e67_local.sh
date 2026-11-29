@@ -62,6 +62,9 @@ PY_AUDIT
 SCRATCH_E94="$FC/Erdos1052EvenFiveNinetyFour.lean"
 LOG_E94="$ROOT/.oma/erdos1052-e94-lean.log"
 git -C "$ROOT" show "FETCH_HEAD:diagnostics/Erdos1052EvenFiveNinetyFour.lean" > "$SCRATCH_E94"
+git -C "$ROOT" show "FETCH_HEAD:diagnostics/erdos1052_e94_exact_seed.py" \
+  > "$ROOT/.oma/erdos1052-e94-seed.py"
+python3 -I -X utf8 "$ROOT/.oma/erdos1052-e94-seed.py"
 echo "CHECKING_EVEN_EXPONENT_94"
 if ! (cd "$FC" && lake env lean "$SCRATCH_E94") > "$LOG_E94" 2>&1; then
   echo "NEW_E94_LEAN_ERRORS (full log: $LOG_E94):" >&2
