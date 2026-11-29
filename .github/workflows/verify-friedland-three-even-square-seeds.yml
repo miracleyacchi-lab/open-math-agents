@@ -1,0 +1,15 @@
+name: verify-friedland-three-even-square-seeds
+on:
+  push:
+    branches: ["research/friedland-three-even-squares-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently verify base border and full tensor over GF3
+        run: python3 -I -B -X utf8 diagnostics/certify_three_even_square_seeds.py
