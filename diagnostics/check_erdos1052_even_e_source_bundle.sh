@@ -15,6 +15,7 @@ get() {
 
 get erdos1052_even_e_lp_claim_audit.py
 get erdos1052_a750_a778_even_e_certificates.py
+get erdos1052_corrected_even_e_lp_countermodels.py
 get check_erdos1052_even_five_sources_pinned.sh
 
 python3 -I -X utf8 "$ROOT/.oma/erdos1052_even_e_lp_claim_audit.py"   > "$ROOT/.oma/erdos1052_even_e_lp_claim.log" 2>&1 || {
@@ -28,6 +29,14 @@ python3 -I -X utf8 "$ROOT/.oma/erdos1052_a750_a778_even_e_certificates.py"   > "
     exit 1
   }
 grep -Fx 'ALL_EVEN_E_NOT_DIVISIBLE_BY_EIGHT_A750_A778_ODD_MULTIPLES_EXCLUDED'   "$ROOT/.oma/erdos1052_a750_a778.log"
+
+python3 -I -X utf8 "$ROOT/.oma/erdos1052_corrected_even_e_lp_countermodels.py" \
+  > "$ROOT/.oma/erdos1052_even_e_local_lp_countermodels.log" 2>&1 || {
+    tail -n 90 "$ROOT/.oma/erdos1052_even_e_local_lp_countermodels.log" >&2
+    exit 1
+  }
+grep -Fx 'TWO_EVEN_E_SOURCE_AWARE_LOCAL_LP_COUNTERMODELS_ACCEPTED' \
+  "$ROOT/.oma/erdos1052_even_e_local_lp_countermodels.log"
 
 echo "VERIFYING_SEVEN_PINNED_EVEN_E_SOURCE_AUXILIARY_LEMMAS"
 if ! bash "$ROOT/.oma/check_erdos1052_even_five_sources_pinned.sh"     > "$ROOT/.oma/erdos1052_even_e_source_lean.log" 2>&1; then
