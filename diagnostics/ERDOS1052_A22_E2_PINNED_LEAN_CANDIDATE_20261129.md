@@ -34,6 +34,7 @@ Lean artifact:
 - `diagnostics/Erdos1052TwentyTwoEvenFive.lean`
   - `no_shared_successor` (general no-collision lemma)
   - `no_twenty_two_with_five_exponent_twice_odd`
+  - `unitary_perfect_no_twenty_two_with_five_twice_odd` (original FormalConjectures predicate and untouched support condition)
 - `diagnostics/check_erdos1052_twenty_two_even_five_pinned.sh`
   pins the immutable official parent and checks permitted axioms.
 
@@ -49,8 +50,8 @@ echo "EXIT_CODE=$?"
 grep -E 'ACCEPTED|error:|FAILED|Missing Lean|Unexpected axiom' .oma/a22-e2-pinned-result.txt | tail -80
 ```
 
-Required marker to call the TWO new declarations accepted:
-`ERDOS1052_TWENTYTWO_E2_TWO_LEMMAS_LEAN_KERNEL_ACCEPTED`
+Required marker to call the THREE new declarations accepted:
+`ERDOS1052_TWENTYTWO_E2_THREE_LEMMAS_LEAN_KERNEL_ACCEPTED`
 plus EXIT_CODE=0. **No such verdict has been supplied yet.**
 
 Even after acceptance, a=22 with e odd or e≡4 mod8 and a>78
