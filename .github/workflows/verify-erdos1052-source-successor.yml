@@ -4,6 +4,8 @@ name: verify-erdos1052-source-successor
 on:
   push:
     branches: ["research/erdos1052-source-successor-collisions-20261129"]
+  pull_request:
+    branches: ["research/erdos1052-cross-factor-coprimality-20261129"]
   workflow_dispatch:
 permissions:
   contents: read
