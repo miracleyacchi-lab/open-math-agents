@@ -139,6 +139,76 @@ theorem full_tangent : SixSliceCertificate.covers
     (fun _ _ h => (squareCode ${a} ${d}).injective (Fin.ext h)) x y z inverse valid)
 
 #print axioms full_tangent
+
+private def e : Fin ${g} ⊕ (Fin ${g} ⊕ Fin 1) ≃ Fin ${r} :=
+  sumCode (Equiv.refl _) (sumCode (Equiv.refl _) (Equiv.refl _))
+private def B (l : Fin ${g}) (j : Fin ${d}) : ℂ := z (e (.inl l)).val j.val
+private def C (l : Fin ${g}) (k : Fin ${a}) : ℂ := x (e (.inl l)).val k.val
+private def A (l : Fin ${g}) (i : Fin ${d}) : ℂ := y (e (.inr (.inl l))).val i.val
+private def E (l : Fin ${g}) (k : Fin ${a}) : ℂ := x (e (.inr (.inl l))).val k.val
+
+private theorem uZero : ∀ (l : Fin ${g}) (i : Fin ${d}), y (e (.inl l)).val i.val = 0 := by
+  decide +kernel
+private theorem vZero : ∀ (l : Fin ${g}) (j : Fin ${d}), z (e (.inr (.inl l))).val j.val = 0 := by
+  decide +kernel
+private theorem wZero : ∀ k : Fin ${a}, x (e (.inr (.inr 0))).val k.val = 0 := by
+  decide +kernel
+private theorem pivotY : ∀ i : Fin ${d}, y (e (.inr (.inr 0))).val i.val =
+    (if i.val = 0 then 1 else 0) := by
+  decide +kernel
+private theorem pivotZ : ∀ j : Fin ${d}, z (e (.inr (.inr 0))).val j.val =
+    (if j.val = 0 then 1 else 0) := by
+  decide +kernel
+
+theorem arms : SixSliceTensor.Grid.ArmSpan
+    (fun i : Fin ${d} => if i.val=0 then (1 : ℂ) else 0)
+    (fun j : Fin ${d} => if j.val=0 then (1 : ℂ) else 0) B C A E := by
+  have hY (l : Fin ${g}) (i : Fin ${d}) :
+      (y (e (.inl l)).val i.val : ℂ) = 0 := by
+    rw [uZero l i,Nat.cast_zero]
+  have hZ (l : Fin ${g}) (j : Fin ${d}) :
+      (z (e (.inr (.inl l))).val j.val : ℂ) = 0 := by
+    rw [vZero l j,Nat.cast_zero]
+  have hX (k : Fin ${a}) : (x (e (.inr (.inr 0))).val k.val : ℂ) = 0 := by
+    rw [wZero k,Nat.cast_zero]
+  have hP : (fun i : Fin ${d} => (y (e (.inr (.inr 0))).val i.val : ℂ)) =
+      (fun i : Fin ${d} => if i.val=0 then (1 : ℂ) else 0) := by
+    funext i
+    rw [pivotY i]
+    by_cases h : i.val=0 <;> simp [h]
+  have hQ : (fun j : Fin ${d} => (z (e (.inr (.inr 0))).val j.val : ℂ)) =
+      (fun j : Fin ${d} => if j.val=0 then (1 : ℂ) else 0) := by
+    funext j
+    rw [pivotZ j]
+    by_cases h : j.val=0 <;> simp [h]
+  have H := arms_of_covers e hY hZ hX full_tangent
+  rw [hP,hQ] at H
+  exact H
+
+#print axioms arms
+${gadget ? "" : `
+private theorem center_a_nat : ∀ i : Fin ${d}, y (e (.inr (.inl 0))).val i.val =
+    (if i.val=0 then 1 else 0) := by decide +kernel
+private theorem center_b_nat : ∀ j : Fin ${d}, z (e (.inl 0)).val j.val =
+    (if j.val=0 then 1 else 0) := by decide +kernel
+private theorem center_long_nat : ∀ k : Fin ${a},
+    x (e (.inl 0)).val k.val = x (e (.inr (.inl 0))).val k.val := by decide +kernel
+
+theorem center_a : A 0 = (fun i : Fin ${d} => if i.val=0 then (1 : ℂ) else 0) := by
+  funext i
+  unfold A
+  rw [center_a_nat i]
+  by_cases h : i.val=0 <;> simp [h]
+theorem center_b : B 0 = (fun j : Fin ${d} => if j.val=0 then (1 : ℂ) else 0) := by
+  funext j
+  unfold B
+  rw [center_b_nat j]
+  by_cases h : j.val=0 <;> simp [h]
+theorem center_long : C 0 = E 0 := by
+  funext k
+  unfold C E
+  rw [center_long_nat k]
+`}
 end SixSliceCertificate.${ns}
 `;
 }
