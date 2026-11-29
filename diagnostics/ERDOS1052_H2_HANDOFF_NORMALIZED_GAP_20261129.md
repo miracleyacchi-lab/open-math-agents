@@ -69,11 +69,11 @@ suffice because small primes may have external predecessors.
 - `diagnostics/erdos1052_normalized_gap_criterion.py`
   (exact fractions & primality; independently locally verified)
 - `diagnostics/Erdos1052NormalizedGapAndLowOdd.lean`
-  (5 new auxiliary candidate theorems, not yet Lean accepted)
+  (7 new auxiliary candidate theorems, including odd-multiple a19/a25, not yet Lean accepted)
 - `diagnostics/check_erdos1052_normalized_gap_pinned.sh`
-  (isolated immutable parent compilation, five axiom audits)
+  (isolated immutable parent compilation, seven axiom audits)
 - `diagnostics/check_erdos1052_normalized_gap_bundle.sh`
-  (one-command Git Bash owner-machine arithmetic+Lean suite)
+  (one-command Git Bash owner-machine arithmetic+Lean seven-lemma suite)
 - Research-only draft PR #28.
 
 ## Next decisive mathematical issue
@@ -90,3 +90,19 @@ but violates these global constraints. Thus naive local
 finite optimizations do not prove any such prefix bound.
 No official solved claim or upper-bound theorem submission
 is justified at this checkpoint.
+
+## Supplementary infinite-family strengthening (added after initial draft)
+
+The exact a=19 and a=25 small-odd obstructions extend to
+**all odd multiples** `a=19*t` and `a=25*t` with odd t,
+for ANY parity of e, using
+`2^d+1 | 2^(d*t)+1` for odd t.
+
+Two new Lean candidate declarations have been added, and
+the isolated checker now audits **seven** total candidates:
+`no_odd_multiple_two_exponent_nineteen`,
+`no_odd_multiple_two_exponent_twentyfive`.
+The fixed-prime modular regressions were independently run
+in exact integer arithmetic (t=1,3,5,7,11).
+**The seven new candidate declarations are NOT YET
+owner-machine pinned Lean accepted**.
