@@ -6,16 +6,16 @@
 
 Write a unitary-perfect number whose **only repeated odd prime is 5** as
 
-[
-n=2^a 5^eprod_{p\in P}p,qquad a>0,
-]
+$$
+n=2^a 5^e\prod_{p\in P}p,\qquad a>0.
+$$
 
 where `P` consists of distinct odd primes other than 5. The merged parent gives the exact unitary balance
 
-[
-(2^a+1)(5^e+1)prod_{p\in P}(p+1)
-=2^{a+1}5^eprod_{p\in P}p. \tag{E}
-]
+$$
+(2^a+1)(5^e+1)\prod_{p\in P}(p+1)
+=2^{a+1}5^e\prod_{p\in P}p. \tag{E}
+$$
 
 The same merged parent proves:
 
@@ -26,9 +26,9 @@ The same merged parent proves:
 
 These established facts imply the following genuinely universal NECESSARY condition:
 
-[
-\boxed{\ e\text{ odd}\quad\Longrightarrow\quad a\equiv2\pmod4.\ }
-]
+$$
+\boxed{e\text{ odd}\quad\Longrightarrow\quad a\equiv2\pmod4.}
+$$
 
 **Proof, case 1, a odd.** Both `2^a+1` and `5^e+1` are divisible by 3, so 9 divides the left of (E), contradiction.
 
@@ -43,9 +43,10 @@ The previous team notes showed that **only the displayed exponent residue sieve*
 
 Further, whenever an odd prime `q≠5`, `q≡2 (mod 3)` satisfies `q|2^d+1`, the prime divisor also divides `2^{d t}+1` for every odd `t`. The same argument gives
 
-[
-e\text{ odd} \Longrightarrow a\ne d t \quad\text{for every odd }t.
-]
+$$
+e\text{ odd}\ \Longrightarrow\ a\ne d\,t
+\quad\text{for every odd }t.
+$$
 
 Exact seed examples verified independently by modular exponentiation:
 
