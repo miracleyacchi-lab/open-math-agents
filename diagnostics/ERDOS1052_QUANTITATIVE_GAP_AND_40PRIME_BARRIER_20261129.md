@@ -324,3 +324,92 @@ bound for *arbitrary actual H2 supports*, even before
 considering the infinite prime tail. Any future
 proof of sufficient condition (A) must incorporate
 boundary predecessors and simultaneous exponent constraints.
+
+## A provable UNIFORM part of the infinite prime tail
+
+The finite-cutoff correction above suggests a productive
+way to split the unbounded tail rather than treating every
+large supported prime in the same way.
+
+Assume at least ONE of a or e is odd, so the already proved
+3-source rigidity forces 3∈P and every other p∈P
+to satisfy p≡1 (mod3). All odd successor prime factors
+other than 5 stay inside P; none can repeat across
+successor factors.
+
+A standard-library exact sieve computes the **complete
+list of individually eligible primes p≤B** (prime p,
+p=3 or p≡1 mod3, all odd q≠5 dividing p+1 eligible
+with multiplicity one, and no two descendant paths
+colliding). The verified counts are
+
+```text
+B=100000      eligible primes = 450
+B=1000000     eligible primes = 1615.
+```
+
+These counts are genuine UPPER bounds on the number
+of actual supported primes ≤B, because each p∈P
+must satisfy every eligibility test. This argument
+DOES NOT rely on requiring all predecessors to
+lie below B: the test concerns only descendants,
+which are automatically smaller than p.
+
+Let
+
+```text
+X_B = { p∈P : p>B and
+        there exists q∈P with 3≤q≤B, q≠5, q|p+1 }.
+```
+
+By no shared odd successor, every p∈X_B has at least
+one q≤B assigned to it, and two DISTINCT p cannot
+be assigned the same q. Thus X_B injects into
+P∩[1,B], and
+
+```text
+|X_B| ≤ |P∩[1,B]| ≤ 1615   (B=1000000).
+```
+
+Since all p∈X_B are ≥B+1, we obtain the rigorously
+uniform and unbounded-exponent inequality
+
+```text
+sum_{p∈X_B} 1/p ≤ 1615/1000001 < 1/250.
+```
+
+Likewise
+
+```text
+prod_{p∈X_B}(1+1/p)
+  ≤ (1+1/1000001)^1615 < 1.002.
+```
+
+These are **exact rational inequalities**, checked by
+`diagnostics/erdos1052_uniform_boundary_tail.py`.
+The combinatorial injection proof applies to all real
+supports satisfying the stated 3-source condition,
+with NO bound on a or e. This is a *new genuine partial
+tail estimate*, not just finite sampling.
+
+**Exact remaining gap:** the rest of the large support
+
+```text
+Y_B = {p∈P : p>B and every odd q≠5 dividing p+1
+                 is also >B (or absent)}.
+```
+
+is NOT controlled by this estimate; its primes may
+form large-only predecessor chains or source roots,
+and their total reciprocal contribution may be
+unbounded under the currently used necessary
+conditions. Thus the bound for X_B does NOT establish
+a bound for the full tail P_{>B}, does NOT prove
+the earlier sufficient condition (B), and does NOT
+yet imply a uniform upper bound for a.
+
+The case **a and e both even** is also excluded from
+the 1615 bound: in that parity branch the no-bad-mod3
+support restriction does not necessarily hold. One
+must handle it separately rather than silently
+claiming the estimate for all H2 cases.
