@@ -94,3 +94,20 @@ Sources:
 - Previous component theorem: https://github.com/miracleyacchi-lab/open-math-agents/pull/38
 - Erdős problem #1052: https://www.erdosproblems.com/1052
 - Elementary prime-counting upper bound: https://isa-afp.org/browser_info/current/AFP/Prime_Distribution_Elementary/Elementary_Prime_Bounds.html
+
+
+## Corollary in the FIXED-e case: infinite Mersenne leaves OR an infinite prime ascent
+
+Suppose the hypothetical unbounded-a H2 sequence has e_j=e0 fixed, and S is the infinite compactness-limit support constructed above. **One of these two outcomes is necessary**:
+
+(A) S contains infinitely many distinct Mersenne primes of the form 2^h−1;
+
+(B) S contains an infinite ascending chain p₀<p₁<p₂<⋯ of primes with p_i | p_(i+1)+1 for every i, and hence p_(i+1)≥2p_i−1.
+
+**Proof.** Every supported p has a finite descending path to some terminal leaf ℓ, because every successor is a strictly smaller positive prime. A terminal leaf has no ordinary successor, so ℓ+1=2^h5^t. The fixed e0 valuation budget bounds the number of all supported primes with 5|p+1 by e0. Hence at most e0 terminal leaves have t≥1. If there are infinitely many terminal leaves, all but finitely many have t=0, yielding infinitely many Mersenne primes ℓ=2^h−1: case (A).
+
+Otherwise there are only finitely many terminal leaves. Each terminal leaf has at most ONE upward-parent chain by ordinary-prime uniqueness. Every p∈S is an ancestor of at least one terminal leaf. A union of finitely many finite ancestor chains would be finite, contradicting that S is infinite. Therefore some terminal leaf has an infinite upward chain, giving case (B). QED.
+
+This does NOT prove Mersenne primes are infinite, because case (B) may occur. Nor does either option prove a genuine H2 solution sequence exists. It identifies a concrete additional global dichotomy for the fixed-e version of the original problem.
+
+The companion arithmetic script now also reconstructs the terminal leaves of known genuine balanced controls: 60→{3}, 87360→{3,7}, and 146361946186458562560000→{3,7,19,79}; these checks do not replace the infinite combinatorial argument.
