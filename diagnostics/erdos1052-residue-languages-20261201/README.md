@@ -1,0 +1,41 @@
+# Erdős 1052 — divisibility-language obstruction and explicit conditional bound (2026-12-01 JST)
+
+Research only. Original H2 unchanged and unproved. The shared ledger was refreshed after 429 errors: blob 00f00853d74db21eb4651516bdc56d28fea8abb0, through section 17. Parent PR #42923 is merged; original H2 retains all hypotheses. Manual phase9 (66 Lean files, 293 audited declarations) and R2 branch 3fcc99e08f810e63d629b551344830161f348bc3 were reconciled: R2 still has the bounded-L and bounded-K-given-L hypotheses open, PR creation was denied, and whole-file check remains pending. No prior results are counted anew.
+
+## Divisibility-language theorem
+
+Use the positive-exponent exact balance (2^a+1)(5^e+1) product_P(p+1)=2^(a+1)5^e product_P p with distinct ordinary primes P (excluding 2,5). All ordinary children of p are the ordinary prime divisors of p+1; each has one supplier. L=actual leaves, B=branches, r0=roots, B+r0<=L. Unary means exactly one ordinary child, with multiplier 2^h 5^t, h>=1,t>=0.
+
+For any odd d>=3 choose a prime r|2^d-1 (r>=7). Each upward pure unary step q+1=2^h p with d|h has q=p-1 mod r. A block of such consecutive unary parents has length at most r-1 unless it contains r itself, when at most 2r-1. The exceptional prime occurs globally at most once. N_d counts these vertices and W_d counts all other unary vertices (including mixed). Maximal unary chains number <=L+B; deleting W_d vertices yields <=L+B+W_d blocks. Therefore
+N_d <= (r-1)(L+B+W_d)+r.
+In particular any infinite pure unary prime ray must have infinitely many exponents not divisible by d. Actual h need not be fixed or bounded.
+
+## Exact residue certificates
+
+For r=7,11,13,17, the product modulus is 17017, order lcm 120. States avoid 0,-1 mod each r: 7425 states. The labelled transition x->2^h x-1 is retained iff its target is also a state. Cyclic SCCs with a single internal labelled outgoing edge per vertex give the previously established periodic-affine obstruction M25.
+
+All unordered distinct pairs within each odd class mod4 were classified: 435 per class, 52 pass per class. Of each 52, 45 are two multiples of 3, already covered by the mod-7 argument. The 14 other accepted pairs mod120:
+class 1: (9,101),(17,93),(21,73),(21,89),(33,77),(41,69),(73,117).
+class 3: (3,47),(19,111),(27,103),(31,99),(43,87),(47,99),(51,79).
+C++ iterative Kosaraju and independent Python Tarjan agree on all 870; all edges checked for rank and internal labelled cycle consistency. Use exactly one actual exponent for each representative label. The earlier pairs (3,7),(3,31) mod360 are inherited. Secondary C++ triple/quad checks yielded only all-multiple-of-3 groups (120 triples,210 quads per class). Exploratory additional prime lifting (31,41,73 when feasible) did not certify (1,5),(1,9),(3,11); larger products skipped, no conclusion of existence.
+
+## Combined mode and explicit cap (paper proof)
+
+For each odd class 1,3 separately choose one mode, varying per solution: (i) at most two actual exponent representatives, a pair only if above certificate or M25; (ii) all odd exponents in that class divisible by one arbitrarily chosen odd d>=3. Let Dnew count the minimum number of bad unary vertices: mixed t>0, or odd h not permitted. Pure even h allowed. Dnew<=D* from M26; any number of distinct h divisible by d can now be allowed. No size bound on reps or d. Theorem: for fixed L0>=1,D0, L<=L0,Dnew<=D0 implies an explicit uniform bound on max(a,e).
+
+Choose witnesses for D<=D0. Mark nonunary vertices, bad unary vertices, remaining even unary vertices, parent of each edge between remaining odd unary vertices with different classes mod4, and first (least-prime) occurrence of each representative (or first permitted vertex in each divisor mode). There are <=4 first-occurrence marks. Good unary blocks <=L+B+D<=2L+D; mod3 permits at most two even steps in each (first child 3 allows an additional step). Good odd blocks <=3(2L+D). Their vertices >5 have mod5 state 1,2,3; transitions are 1->1 label1,1->2 label3,2->3 label1,3->3 label3. At most 3 changes of transition class plus initial vertex's own label, hence <=4 switches per block. Distinct marked vertices C<=30L+15D+4.
+
+For H>=20, a mark-free interval (H,U] consists of at most L0 pure odd unary paths attached to old prefix roots, each in one odd class. Write p_0<=H,p_1,...,p_k along a path. In divisor mode its first permitted occurrence is <=H, so d<=h there and we can choose r|2^d-1 with r<=2^h-1<=H. For i>=2 p_i and p_i+1 avoid divisibility by r (p_i ordinary prime >H, child p_(i-1)>H); p_i mod r is in 1..r-2, decreases by 1. Thus k<=r-1<=H regardless of multiplier sizes. In representative mode all occurring multipliers are <=H+1 because first occurrences are marked. p_2<=X=H(H+1)^2. Starting at p_2, the graph state is valid for every prime modulus. The path visits at most N=126225 SCCs (the largest inherited graph size). At initial prime b in a cyclic component of length l<=N, following b complete periods gives a multiple of b at some period (affine permutation modulo b), impossible for a strictly larger prime. Thus <N*b internal edges, plus at most one exit; an acyclic singleton also fits. The endpoint is <=T_H(b)=b(H+1)^(N*b+1). At most N visits gives size, hence count, <=Bstar(H)=T_H iterated N times at X. This also bounds divisor-mode count. Marking class transitions is essential: a divisor-mode vertex can be huge and cannot serve as an unbounded start of a representative-mode estimate. Total new vertices <=L0 Bstar(H) in a mark-free interval.
+
+K30 previously kernel checked: prefix root product R<=H^L0, max(a,e)>=2R^2+16 forces a new vertex at most 2^(2R^2+16). Define G(H)=2^(2 H^(2L0)+16), U(H)=G iterated L0 Bstar(H)+1 times at H, C0=30L0+15D0+4, H0=20, H_(i+1)=U(H_i). If max(a,e)>=ceil(log2 U(H)), every successive disjoint G interval contains a distinct new vertex, so (H,U(H)] must contain a mark. C0+1 disjoint U intervals force too many marks if max(a,e)>=ceil(log2 H_(C0+1)). Hence the explicit bound is
+max(a,e)<=ceil(log2 H_(C0+1))-1.
+No giant numerical evaluation attempted. This works even if d or representative values vary between solutions. It strengthens the prior effective but implicit König argument; it does not establish bounded L or Dnew. On fixed bounded-L exact classes, bounded Dnew is equivalent to bounded K by this theorem and |P|<=a, and choosing representative h1=1 for the converse. This is not the solution of either R2 child.
+
+## Executed checks and evidence
+
+Local package residue_languages_20261201.zip, commands:
+g++ -std=c++17 -O3 classify.cpp -o classify; ./classify 120 > certificates120.csv
+python audit.py > result.json
+The two graph algorithms agree on every one of 870 pairs. Regeneration byte-identical. Exact trial-division/closure checks: previous conditional 68-prime prefix plus 69 one-prime extensions and three actual controls (a,e)=(2,1),(6,1),(18,4), outside H2. Six d values for each of 73 sets, 438 count regressions; marked-event count checked for all. Base L=27,D*=Dnew=15, 46 marks. No extension improves D* in this run; no branch closed. 69 branches are not the full H2 space. The 100 distinct h=3+12j example shows broader allowed words, not a realized prime forest.
+
+Local SHA256: full README c410919842e19bb37484251a8764ca8ff49841d17584f446989493ccdc8acb68; classify.cpp be2779bea394cb25dc9b334821dc33d5eb57d913d79e7f7bb1db2827699b5bc7; recurrent.py d6e46a2e58ba48daf760580e1e38d124dc0ab2d47f2926a2579eaf517457d493; audit.py 8770ba4e7c8e0ca4c9cef99ea3de3d84dc8752e0f114cf50ba32cecb8d1db4bd; certificates120.csv 307d85ee0e0e6b03d16b5611f796e505c37de744dab9e1ebb8b6fe5115fcd85a; input 994eeedfb04ff8b818fd0a1ae5c69a16b3688c3d7355548ec942a8d8ffb363be; result e2e1a2b94ff311b82048b13432a454052673321263affa9d43a65e31af5094bb; Lean candidate 6a20dd65baa6cd933da4acff30da72fc32a2c8e40532482dfe07294239ceb873. This published summary is not the identical full local README. Lean/lake unavailable: 4 arithmetic candidates, no kernel execution or axiom audit, no new declaration count. No submission, lease/note/beat or assignment change. Further work must link complete source arithmetic to bound L or Dnew, not confuse local residue tests with absolute finiteness.
