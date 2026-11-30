@@ -9,7 +9,7 @@ private theorem spans_of_grouped_third {G : Type*} [DecidableEq G]
     (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ)
     (z : Fin r → Fin c → ℂ)
     (hz : ∀ t k, g t ≠ h k → z t k = 0)
-    (local : ∀ q : G, ∀ T : Fin a → Fin b → Fin c → ℂ,
+    (hlocal : ∀ q : G, ∀ T : Fin a → Fin b → Fin c → ℂ,
       ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ,
       ∃ w : Fin r → Fin c → ℂ,
       ∀ i j k, h k = q →
@@ -20,7 +20,7 @@ private theorem spans_of_grouped_third {G : Type*} [DecidableEq G]
   classical
   refine ⟨x,y,z,?_⟩
   intro T
-  choose u v w hw using fun q => local q T
+  choose u v w hw using fun q => hlocal q T
   refine ⟨fun t i => u (g t) t i, fun t j => v (g t) t j,
     fun t k => w (h k) t k, ?_⟩
   intro i j k
