@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "source_sha256": "8f46451777eb9e11dc1db2b4d70e8edc4abfa9aceb7f928b6bec14a0c407c3fb",
+  "source_path": "/workspace/scratch/8ae63d7eac75/task1/InterceptSupport.lean",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axiom_reports": [
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.intercept_cons_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.intercept_lt_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.four_pow_exception_le_intercept",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.dominant_positive_nondegenerate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.quotient_four_term_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1052Phase7.InterceptSupport.quotient_four_term_nondegenerate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "external_ESS_formalized": false,
+  "paper_theorem_independent_audit": "pass"
+}

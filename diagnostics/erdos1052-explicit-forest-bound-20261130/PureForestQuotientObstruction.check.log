@@ -1,0 +1,10 @@
+'Erdos1052Phase5.PureFiveChain.pure_component_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.PureFiveChain.no_complete_quotient_pure_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.actual_five_component_not_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.actual_complete_quotient_not_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

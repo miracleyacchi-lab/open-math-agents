@@ -1,0 +1,63 @@
+theorem Erdos1052Phase4.PureFiveChain.no_pure_equation_of_exact_divisibility : ∀ {b h R N : ℕ},
+  b = 1 ∨ b = 2 ∨ b = 4 → Even N → PureEquation b h R N → 4 * 5 ^ (b - 1) ∣ R → ¬4 * 5 ^ b ∣ R → False :=
+fun {b h R N} hb hNeven heq hlo hhi =>
+  Or.casesOn hb
+    (fun h_1 =>
+      Eq.ndrec (motive := fun {b} => PureEquation b h R N → 4 * 5 ^ (b - 1) ∣ R → ¬4 * 5 ^ b ∣ R → False)
+        (fun heq hlo hhi =>
+          hhi
+            (Eq.mpr (id (congrFun' (congrArg Dvd.dvd (congrArg (HMul.hMul 4) (pow_one 5))) R))
+              (b_one_forces_twenty heq
+                (Eq.mp
+                  (congrFun'
+                    (congrArg Dvd.dvd
+                      (Eq.trans (congrArg (HMul.hMul 4) (Eq.trans (congrArg (HPow.hPow 5) (tsub_self 1)) (pow_zero 5)))
+                        (mul_one 4)))
+                    R)
+                  hlo))))
+        (Eq.symm h_1) heq hlo hhi)
+    fun h_1 =>
+    Or.casesOn h_1
+      (fun h_2 =>
+        Eq.ndrec (motive := fun {b} => PureEquation b h R N → 4 * 5 ^ (b - 1) ∣ R → ¬4 * 5 ^ b ∣ R → False)
+          (fun heq hlo hhi =>
+            hhi
+              (id
+                (b_two_forces_hundred heq hNeven
+                  (Eq.mp (congrFun' (congrArg Dvd.dvd (congrArg (HMul.hMul 4) (pow_one 5))) R) hlo))))
+          (Eq.symm h_2) heq hlo hhi)
+      fun h_2 =>
+      Eq.ndrec (motive := fun {b} => PureEquation b h R N → 4 * 5 ^ (b - 1) ∣ R → ¬4 * 5 ^ b ∣ R → False)
+        (fun heq hlo hhi => hhi (id (b_four_forces_twenty_five_hundred heq hNeven hlo))) (Eq.symm h_2) heq hlo hhi
+theorem Erdos1052Phase4.PureFiveChain.no_pure_equation_of_factorization : ∀ {b h R N : ℕ},
+  b = 1 ∨ b = 2 ∨ b = 4 → 0 < R → Even N → PureEquation b h R N → 4 ∣ R → R.factorization 5 = b - 1 → False :=
+fun {b h R N} hb hRpos hNeven heq hR4 hval =>
+  have hbpos := Decidable.byContradiction fun a => no_pure_equation_of_factorization._proof_1_1 hb a;
+  have h5low :=
+    (Nat.Prime.pow_dvd_iff_le_factorization
+          (have this := of_decide_eq_true (id (Eq.refl true));
+          this)
+          (LT.lt.ne' hRpos)).mpr
+      (Decidable.byContradiction fun a => no_pure_equation_of_factorization._proof_1_2 hval a);
+  have hlo :=
+    Nat.Coprime.mul_dvd_of_dvd_of_dvd
+      (Nat.Coprime.pow_right (b - 1)
+        (have this := of_decide_eq_true (id (Eq.refl true));
+        this))
+      hR4 h5low;
+  have hhi := fun hhigh =>
+    have h5high := Dvd.dvd.trans (dvd_mul_left (5 ^ b) 4) hhigh;
+    have hle :=
+      (Nat.Prime.pow_dvd_iff_le_factorization
+            (have this := of_decide_eq_true (id (Eq.refl true));
+            this)
+            (LT.lt.ne' hRpos)).mp
+        h5high;
+    no_pure_equation_of_factorization._proof_1_3 hval hbpos hle;
+  no_pure_equation_of_exact_divisibility hb hNeven heq hlo hhi
+'Erdos1052Phase4.PureFiveChain.no_pure_equation_of_exact_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase4.PureFiveChain.no_pure_equation_of_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

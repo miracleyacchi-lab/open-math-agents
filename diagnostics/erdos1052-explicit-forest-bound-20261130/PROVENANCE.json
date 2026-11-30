@@ -1,0 +1,29 @@
+{
+  "research_date_jst": "2026-11-30",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "repository_destination": "diagnostics/erdos1052-explicit-forest-bound-20261130",
+  "parent_proof_commit": "4e083ca04741753b332511a8abee0e0e41d2d3cf",
+  "original_user_ledger_commit": "5fd3f68773ad04f40ed2f524b1a99bd9ba339ff6",
+  "observed_latest_ledger_commit": "cacc6bc12953831274c7e6f35611afea09294210",
+  "observed_latest_ledger_blob": "5890bcb9fe451058d49622608164843ddcd54a7d",
+  "inherited_phase6_package": "erdos1052_explicit_complexity_bound_20261130",
+  "inherited_phase6_was_local_unpublished": true,
+  "inherited_phase6_frozen_sources": 40,
+  "continuation_new_sources": 10,
+  "full_fresh_build_sources": 50,
+  "unique_audited_declarations": 200,
+  "main_theorem": "Erdos1052Phase3.ExactData.explicit_max_bound",
+  "upstream_theorem": "Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_exponents",
+  "external_primary_source": {
+    "authors": "Evertse, Schlickewei, Schmidt",
+    "title": "Linear equations in variables which lie in a multiplicative group",
+    "theorem": "1.1",
+    "url": "https://arxiv.org/pdf/math/0409604",
+    "role": "Fixed-intercept-support finiteness only; not a dependency of the Lean explicit bound"
+  },
+  "automatic_update_integrated_as_record": {
+    "ledger_commit": "cacc6bc12953831274c7e6f35611afea09294210",
+    "status": "The automatic addendum reports recovery and byte-identical replay of the pinned inputs; this continuation did not rerun that search. The 68-prime subset hypothesis is retained."
+  },
+  "no_official_submission": true
+}

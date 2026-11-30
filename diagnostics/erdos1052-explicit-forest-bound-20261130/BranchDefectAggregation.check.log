@@ -1,0 +1,22 @@
+'Erdos1052Phase7.BranchDefectAggregation.one_sub_prod_le_sum_one_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.grouped_strict_defect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.prod_le_prod_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.cutoff_product_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.cutoff_power_defect_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.all_extra_children_defect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.cutoff_branch_defect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.BranchDefectAggregation.rational_cutoff_branch_defect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
