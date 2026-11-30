@@ -353,3 +353,58 @@ C08の正しい入力回収とbyte-identical replayの報告を保持する。�
 - K20/K21の**条件付き明示上界そのものの形式化は完了**。これを原H2の無条件解決と同一視しない。
 - 次は、βに現れる大きな通常素因数を完全な両源の供給と結びつける定理、またはroot/extra-child集合の一定範囲内占有を強制する源算術を狙う。有限合同除外を増やすだけの作業に戻さない。
 - 公式担当変更、beat/note、H2提出、上流PRは行っていない。
+
+
+## 11. 手動研究 phase8：分岐 S-unit 有限性と一様尾部（2026-11-30）
+
+着手時に head `287644f9f530c35fcdb5c27acb7f9e14fd6793d6` を読み、前段の全成果と自動側 C08/C09 を確認した。
+終了時にも最新の台帳本文を再取得し、同じ blob `b4cd1dd280c8e928a3835e36eb4cdc795f6d8367` であることを確認。
+既存内容を全て保持し、Contents API の旧 blob SHA による競合検出付きで追記する。
+
+一次証拠：[証明コミット 26c29e860ecabbe4c17f503d67c9d5a238317887](https://github.com/miracleyacchi-lab/open-math-agents/commit/26c29e860ecabbe4c17f503d67c9d5a238317887)。
+親は `1cce877913a7feb6de4df15d19a2cc4767dd21ae`。
+ブランチは `research/erdos1052-intercept-support-forest-26c29e8`。
+基準パスは `diagnostics/erdos1052-intercept-support-forest-20261130/`。
+[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/README.md)、[検証記録](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/verification.json)、[監査](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/AUDIT.md)。
+
+### 新しい定理と厳密な適用範囲
+
+| ID | 仮定と結論 | 状態・一次ファイル |
+|---|---|---|
+| M12 | 固定 L0 と固定有限通常素数集合 S。実際の ExactData a e P、a,e≥1、L≤L0 に加え、全 canonical 圧縮一子区間の正の intercept β の通常素因数が S に入るなら、(a,e,P) は有限通り。従って K も有界。任意の分岐、両完全源、可変の全倍率・区間長を含む。 | **M**。[BOUNDED_LEAF_INTERCEPT_SUPPORT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/BOUNDED_LEAF_INTERCEPT_SUPPORT.md)。raw 展開の非退化性を仮定せず、最小零部分和→ESS の有限比テンプレート→全実数での正値乗法補間により源指数を固定。独立二重監査受理。ESS 全体および最終有限性定理を Lean 化した主張ではない |
+| M13 | J(P) を全圧縮 intercept の最大通常素因数（β=0 または通常素因数なしは1）とする。固定 L0 の実際の正指数解クラスで、K の一様有界性と J の一様有界性は同値。K≤K0 から J≤5^{A(L0,K0)}+1。系列では L≤L0 の下で K_j→∞ iff J_j→∞。従って max(a_j,e_j)→∞ なら J_j→∞。 | **M**。同ノート §§9–9.2。逆方向は M12、順方向は既存 K20 と β<A_segment<q_segment≤max(2^a+1,5^e+1)。どちらの一様有界性も葉数だけからは未証明 |
+| K24 | 全実数上の連続非零関数の正値保持、積の各因子への正値伝播、正値指数単項式差の傾き一致、単項式=単項式+正定数の傾き0、同一端点比の傾き一致、零和ブロックの全実数保存。加えて β とその約数の源高上界の自然数補題。 | **K**。PositiveMonomialRigidity.lean（9監査宣言）、InterceptPrimeCap.lean（4）。canonical skeleton / ESS / M12 の全接続は M と区別 |
+| K25 | 全ての ExactData a e P と m≥0 について、Σ_{p∈P,p>2^m}1/p≤[2(m+1)^2+4]/2^m、F(P)−F(P≤2^m)≤[4(m+1)^2+8]/2^m。L,K 上界や外部尾部仮定なし。実際の葉の factorization と指数対への単射まで導出。 | **K**。SmoothLeafTail.lean、SmoothGridTail.lean、ActualSmoothTail.lean。概念的な smooth-leaf tail は既存 global_graham §4/M05 の系であり、新規性は有限の明示式と実森への完全 Lean 接続 |
+| K26 | 既存の δ_p=1−ρ_p を正確に保ち、δ_p≤Σ_{q∈C(p)}1/q。全子が2^mより大きい実際の頂点集合の総δは K25 の一様尾部以下。cutoff=2^{2n+8} なら reciprocal tail / 対応する高子総δ≤2^{-n}。 | **K**。GrahamPenaltyTail.lean、SmoothTailModulus.lean。一般の形式的不等式は葉の負のδも許す。「非負の損失」と解釈する時は内部頂点または分岐に限定。最小子下界と両立し、巨大子だけを持つ分岐数から一様正損失を導かない |
+| K27 | S_m=P∩[1,2^m], D_m=∏_{p∈S_m}p, ε_m=[4(m+1)^2+8]/2^m とすると、1/(4D_m²)≤ε_m+2^{1−a} および同 e 版。m≤max(a,e) なら 2^m≤[16(m+1)^2+40]D_m²。 | **K**。UniformTailExclusion.lean。全実 prefix と両源の gap から導出。選択部分集合にすり替えない。D_m も増え得るため絶対指数上界ではない |
+| K28 | Q+β=A(W−1), A=2^H5^T, W=2^r5^u≥4, 0≤β<A, (5^b+1)Q=5^e+1, r≥1,b<e の完全商算術で 2β<Q, T+u+b<e。β>0,Q 素数なら β と5^e+1の共通素数は固定5^b+1を割る。b>0,5∤(W−1) なら v5((5^b+1)β+1)=T。先頭純2区間m後の純2リセット2^h,h≥2の affine identity から v2(β+1)=m+1。 | **K**。InterceptSourceArithmetic.lean。式・素数性・正値等の必要仮定は各宣言に明示。紙上で実鎖の affine identity と結ぶ。絶対 K/β-support 上界ではない |
+
+M12 の新機構では、素数ラベルを S-unit と置いていない。群は固定 G=<2,5,S>、零和ブロックの正規化後の直積階数は (2+|S|)(block_size−1)。
+二点の補間が全実数で源式を保つことから、根と全子の正値性を証明する。補間点の整数性・素数性・ExactBalance は要求しない。
+上から正値性、下から単項式形を伝播し、源の +1 が変動方向を排除する。
+ESS が直接与えるのは比の種類の有限性であり、指数の数値的高さ上界ではない。
+
+K28 には実際の control ExactData(18,4) も含む：
+P={3,7,11,13,19,37,79,109,157,313}、109→11→3 の intercept は11。
+11 は実際の内部頂点で、両完全源を割らない。e=4 は H2 の e≥41 の外、根109は二進源で、五進完全商例ではない。
+従って「intercept 素因数は常に源の根」という一般推論はできないが、H2 の反例とはしていない。
+
+### 完全な検証・公開照合
+
+同梱 verify.py を Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` で実行。
+コマンドは `ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib`。
+
+- 59 Lean ソースを新しい出力先で全ビルド、全て exit0。親50ソースの SHA256 は不変。
+- 248件の公理出力、246個の相異なる監査宣言。そのうち今回新規46。前段200を含む累計であり加算しない。
+- propext / Classical.choice / Quot.sound のみ、sorry/admit/新規公理なし、新規9ファイルに警告なし。
+- 既存のローカル proof olean は再利用せず、pinned Mathlib のみ再利用。
+- M12/M13 と解析補題は task3 と root が独立監査。tail/gap/penalty の6モジュールは task1 が独立意味監査。監査ファイルのハッシュを最終成果物と一致確認。
+- [MANIFEST.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/MANIFEST.json) を含む **244公開ファイルの Git blob を全件一致**確認。研究ブランチ先端、主証明文書、verification.json も公開コミットから読戻し確認。
+- 上記は公式チェッカーの受理ではない。公式担当変更、beat/note、H2提出、上流PRなし。
+
+### 残る壁と次の担当範囲
+
+1. **O**：葉数だけから K 有界。今回、固定葉数クラスで「J の一様有界性」と厳密に同値化できたが、J の固定支持は未証明。完全源算術により大きな intercept 素因数を制御する必要がある。
+2. **O**：L→∞の排除。K26 は最小子が大きい分岐の総ペナルティが一様に小さいことを示す。増えた root/extra-child の一定範囲内占有を源算術から強制する機構が必要。
+3. **O**：原H2の絶対 a 上界、一般の L5≥3。K20/K21 の条件付き明示上界は完成済みで再証明不要。
+4. 自動側 C08/C09 と条件付き69枝の範囲を保持。元入力不足は解消済みの記録を尊重し、今回は探索を再実行していない。
