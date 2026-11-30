@@ -285,3 +285,71 @@ Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
 - 新しい会話添付 replay_fermat_20261130.zip、SHA256 491d5b8b7726f3179adf100f7f629ef515f9a4610aca22794e59cd71f26848a0（回収した元入力、コード、厳密結果、ログ、SHA256SUMS）。
 
 今後は69枝を全H2の候補数と扱わない。局所上界改善が頭打ちであり、手動研究のL,K増大・Graham恒等式・源構造を使った全称的な排除との接続を優先する。原H2の絶対a上界は未証明。担当変更・beat・note・公式提出なし。
+
+
+## 10. 手動研究の引継ぎ完了：明示上界の全体 Lean 化（2026-11-30）
+
+指定された 4e083ca / 5fd3f6 から続行し、前チャットの phase6 完成ファイルと40ソースの検証記録を回収した。
+着手後に最新台帳 head `cacc6bc12953831274c7e6f35611afea09294210` を取得し、自動研究の C08・C09 も照合。
+終了前にも同じ head と本文を再取得し、既存の全記録を保持して本節を追記する。
+
+一次証拠：
+[証明コミット 1cce877913a7feb6de4df15d19a2cc4767dd21ae](https://github.com/miracleyacchi-lab/open-math-agents/commit/1cce877913a7feb6de4df15d19a2cc4767dd21ae)。
+親は `4e083ca04741753b332511a8abee0e0e41d2d3cf`。
+ブランチは `research/erdos1052-explicit-forest-bound-1cce877`。
+基準パスは `diagnostics/erdos1052-explicit-forest-bound-20261130/`。
+
+### 完成した主定理
+
+$$
+N=2L_0+K_0,\quad C(H)=H2^H,\quad D(x)=x^x,\quad
+U(H)=64(L_0+1)D(C(H))^2,
+$$
+$$
+H_0=2,\quad H_{i+1}=U(H_i),\qquad A(L_0,K_0)=2C(H_N)^2+4.
+$$
+
+| ID | 正確な仮定・結論 | 検証区分・一次ファイル |
+|---|---|---|
+| K20 | `ExactData a e P`, 実際の全葉数 `E.Ltotal≤L0`, 実際の内部 `M(p)≠2` 頂点数 `E.Ktotal≤K0` から `max a e≤exponentCap L0 K0`。上記 A と同じ関数。正の a,e を明示した版もあり、核の定理はそれ以上の領域で成立。 | **K**。[ExactExplicitBound.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/ExactExplicitBound.lean)。M09の存在定理とphase6紙上明示式を完全形式化。interval forcing / tail / gap を結論仮定として残していない |
+| K21 | 元の `IsUnitaryPerfect n` と `∀p,(p.Prime∧p≠2∧p²∣n)↔p=5`、nから直接定義した actualLeaves と actualInternalExceptions の上界から `max(v₂(n),v₅(n))≤A(L0,K0)`。有効な複雑度逸走の選言も証明。 | **K**。[UpstreamExplicitBound.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/UpstreamExplicitBound.lean)。L,Kの上界は追加仮定のまま |
+| K22 | 一子倍率語の正奇数intercept β、β<A、`4^K≤3β+1`、完全五進商の4項式 `DAW−DA−Dβ−5^e=1` と全非空部分和の非零性。 | **K**。[InterceptSupport.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/InterceptSupport.lean)。ESSそのものは形式化・公理化しない |
+| M10 | 固定 b≥1、完全五進商 `(5^b+1)Q=5^e+1` の一子鎖で、正のβの通常素因数が固定有限集合Sに含まれれば、Kを制限せず全鎖タプルは有限。4変数・群rank=6+|S|。β=0の空鎖はrank3の2変数式で別処理。従って e_j→∞ なら β_jの最大通常素因数→∞。b∈{1,2,4}にも一様。 | **M**、初等部K22。[INTERCEPT_SUPPORT_FINITE.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/INTERCEPT_SUPPORT_FINITE.md)、[独立監査](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/INTERCEPT_INDEPENDENT_AUDIT.md)。ESS Theorem1.1を一次論文で照合。解の個数上界を高さ上界に読み替えない |
+| K23 | 分岐ごとの選択子以外の集合 E_p が互いに素で、局所 `ρ_p<∏_{q∈E_p}(1−1/q)` のとき、非空分岐集合Bについて `Σ_B(1−ρ_p)>1−∏_{q∈E}(1−1/q)`。さらに X>1、N_E(X)=|E∩[1,X]| なら `Σ_B(1−ρ_p)>1−(1−1/X)^N≥N/(X+N)`。 | **K**：明示した局所条件・有限集合条件の下の一般有理式。[BranchDefectAggregation.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/BranchDefectAggregation.lean)。次数上限不要。実際の森では |E|=L−r |
+| M11 | K23と実際の全森のGraham恒等式から、`1−(1−1/X)^N_E(X)≥log(Uκ R_G/F(P))` は不可能条件。残りH2範囲では右辺<53/100を使用可。 | **M**、有限代数はK23。[BRANCH_DEFECT_AGGREGATION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/BRANCH_DEFECT_AGGREGATION.md)。葉数だけからN_E(X)の下界は導けない |
+
+### 主定理が実際の両森に届くことの検証
+
+- allForest.nodes=P、子はp+1の全通常素因数。供給一意性を元の(E)から使用。
+- Ktotalは**内部**M≠2だけを数える。葉や分岐M=2をKに混入しない。
+- critical集合は葉・分岐・内部例外の合併で、実際に個数≤2L+Kを証明。
+- 純倍率2鎖の長さと高さを、有限下降およびchecked Cunningham算術から導出。
+- 上方誘導森の葉数が増えないこと、選択子への単射、有限和から実際の逆数tail≤2L/Tを導出。
+- finite product inequalityで積tail≤4L/Tを導出。対数・極限・無限級数は不使用。
+- 両方の源に一様な有理数ギャップと実際のprefix分母≤C^Cを証明。eの事前上限なし。
+- cutoff forcingとN+1個の互いに素な区間の有限数え上げまで接続。
+- 詳細：[EXPLICIT_FINITE_BOUND.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/EXPLICIT_FINITE_BOUND.md)、[semantic audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/FINITE_BOUND_SEMANTIC_AUDIT.md)、[bridge audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/TASK3_BRIDGES_AUDIT.md)。
+
+### 実行した統合検証と公開物
+
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/verification.json)、[fresh_build.log](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/fresh_build.log)、[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/AUDIT.md)。
+
+Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+`ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib` を実行。
+新規出力先で **50 Leanソース全てexit0**。前段40ソース（そのうち4e083caの35ソース）をバイト不変で保持、今回新規10ソース。
+202件の公理出力は **200個の相異なる監査宣言**。140に対する新規60であり、過去の累計と足し合わせない。
+許可公理 propext / Classical.choice / Quot.sound のみ。ローカル既存olean再利用なし、sorry/admit/新規公理なし。
+[MANIFEST.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/MANIFEST.json)と照合して **206ファイルの公開Git blobを全件一致**確認、研究ブランチ先端も読戻し確認。
+
+### 自動側との同期と残る正確な課題
+
+C08の正しい入力回収とbyte-identical replayの報告を保持する。以前の「原入力欠落」は現在の未解決障害として繰り返さない。
+ただし今回その探索は再実行しておらず、69枝は依然として既知68素数集合を仮定した条件付き範囲である。
+今回の200宣言には自動側の未ビルド候補を追加していない。
+
+- **O**：一般の実際の両森における `∀L0 ∃K0, L≤L0⇒K≤K0`。M10のβ支持条件を葉数だけから導くことも未証明。
+- **O**：L→∞の排除。`Σ(d_p−1)=L−r` は分岐個数の上界を与え、下界ではない。distinct primesだけでは正の一様逆数和下界がない。
+- **O**：原H2の全称a上界、一般のL5≥3。
+- K20/K21の**条件付き明示上界そのものの形式化は完了**。これを原H2の無条件解決と同一視しない。
+- 次は、βに現れる大きな通常素因数を完全な両源の供給と結びつける定理、またはroot/extra-child集合の一定範囲内占有を強制する源算術を狙う。有限合同除外を増やすだけの作業に戻さない。
+- 公式担当変更、beat/note、H2提出、上流PRは行っていない。
