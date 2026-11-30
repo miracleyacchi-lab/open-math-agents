@@ -1,0 +1,14 @@
+'Erdos1052Phase7.InterceptSupport.intercept_cons_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.InterceptSupport.intercept_lt_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.InterceptSupport.four_pow_exception_le_intercept' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.InterceptSupport.dominant_positive_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.InterceptSupport.quotient_four_term_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.InterceptSupport.quotient_four_term_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

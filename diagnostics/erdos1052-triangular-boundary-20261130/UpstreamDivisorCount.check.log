@@ -1,0 +1,36 @@
+theorem Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_roots : ∀ {n s v : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      Odd v → n.factorization 5 = 2 ^ s * v → v.divisors.card ≤ (ordinaryFactors (5 ^ n.factorization 5 + 1)).card :=
+fun {n s v} hn hr hv he =>
+  have h := ExactData.odd_part_divisor_count_le_five_roots (exactData hn hr) hv he;
+  Eq.mp (congrArg (LE.le v.divisors.card) (congrArg Finset.card (ExactData.fiveForest_roots (exactData hn hr)))) h
+theorem Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_leaves : ∀ {n s v : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      Odd v → n.factorization 5 = 2 ^ s * v → v.divisors.card ≤ (actualFiveLeaves n).card :=
+fun {n s v} hn hr hv he =>
+  have h := ExactData.odd_part_divisor_count_le_five_leaves (exactData hn hr) hv he;
+  Eq.mp (congrArg (LE.le v.divisors.card) (congrArg Finset.card (normalized_fiveLeaves_eq hn hr))) h
+theorem Erdos1052Phase4.UnitaryDivisorCount.upstream_H2_three_add_odd_part_divisor_count_le_total_leaves : ∀
+  {n s v : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      41 ≤ n.factorization 5 →
+        ¬8 ∣ n.factorization 5 → Odd v → n.factorization 5 = 2 ^ s * v → 3 + v.divisors.card ≤ (actualLeaves n).card :=
+fun {n s v} hn hr he41 h8 hv he =>
+  have h :=
+    ExactData.three_add_odd_part_divisor_count_le_total_leaves (exactData hn hr) (factorization_two_pos hn hr)
+      (Decidable.byContradiction fun a =>
+        upstream_H2_three_add_odd_part_divisor_count_le_total_leaves._proof_1_1 he41 he a)
+      h8 hv he;
+  h
+'Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase4.UnitaryDivisorCount.upstream_H2_three_add_odd_part_divisor_count_le_total_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

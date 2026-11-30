@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "verdict": "Accepted as a conditional paper theorem; auxiliary Lean statements match the all-real proof.",
+  "independently_read": [
+    "paper",
+    "analytic_helpers",
+    "analytic_helper_log",
+    "source_support",
+    "source_support_log",
+    "audit"
+  ],
+  "new_analytic_axiom_reports": 3,
+  "analytic_log_no_sorry_or_errors": true,
+  "fresh_rebuild": "Parent performs the integrated rebuild; no duplicate child rebuild.",
+  "local_examples": "Paper diagnostic examples; no missing new Lean module dependency.",
+  "unproved_bridge": "A bounded leaf count alone does not supply a bounded triangular certificate.",
+  "sha256": {
+    "paper": "a297367cc876f54005bf4b907690612b8b6f77cf06973aefc522347e98ca63c7",
+    "analytic_helpers": "67760a65c544ff5353a3f098779ff08a311829ff226333585ef7535fda85358f",
+    "analytic_helper_log": "18bfb97cec98113b509e53f72745617a6c9b7f834a91dffcaf56cdde5d2f2953",
+    "source_support": "bd6bbad029ebe1764190f09ad4be4316706156db166e88a25a196bb0d3fab1d5",
+    "source_support_log": "1a692930179f921c279e08a22cef176ead61d8e2aee75b5a62391c3eeed24467",
+    "audit": "4ce7b810c98a83bcb4706a4d22f67079f206d45bb5d9d7f8927c072b6de6e842"
+  },
+  "additional_corollaries_audited": [
+    "Bounded positive G-unit additive length with R0=D0=0",
+    "Binary popcount criterion on canonical intercepts, wt2(0)=0",
+    "Uniform K bound iff uniform binary-weight bound at fixed leaf cap",
+    "Full K_j divergence iff full maximum binary-weight divergence",
+    "Every fixed G has divergent maximum positive additive length when K_j diverges",
+    "Normalization invariance ell_G(beta/A)=ell_G(beta)",
+    "Explicit binary-weight cap 3*A(L0,K0)+1"
+  ],
+  "term_cap_zero_boundary": "Explicitly stated in the frozen paper: apply with max(1,T0); T0=0 means no positive intercept.",
+  "final_freeze_confirmed_by_author": true
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "forests_including_empty": 5914,
+  "maximum_forest_vertices": 7,
+  "exceptional_subsets_checked": 5317,
+  "maximum_forest_vertices_for_all_exceptional_subsets": 6,
+  "multiplier_words": 9331,
+  "integer_segments_checked": 37324,
+  "multiplier_alphabet": [
+    2,
+    4,
+    8,
+    10,
+    20,
+    40
+  ],
+  "bottoms": [
+    3,
+    7,
+    19,
+    31
+  ],
+  "maximum_segment_edges": 5,
+  "verified_identities": [
+    "S = L+B-R_B-E_BB",
+    "S <= 2L-R and exceptional-step concentration",
+    "top = A*bottom-beta",
+    "Delta = sum(prefix*(M-2)) and 0 <= Delta < A",
+    "3*Delta >= 2*(4^k-1)",
+    "product(rho) = A*(bottom-1)/(top-1) > (bottom-1)/bottom",
+    "sum(loss) <= 1/(bottom-1)-1/(top-1) < 1/(bottom-1)"
+  ],
+  "local_prime_control": [
+    7933,
+    3967,
+    31
+  ],
+  "integer_only_source_control": {
+    "Q": 521,
+    "composite_child": 261
+  },
+  "scope": {
+    "finite_checks_are_sanity_controls_for_paper_proofs": true,
+    "arbitrary_integer_segments_are_not_claimed_prime": true,
+    "local_prime_control_is_not_claimed_ExactData": true,
+    "claims_K_bound_from_L": false,
+    "claims_actual_unbounded_family": false,
+    "claims_H2_solved": false
+  }
+}

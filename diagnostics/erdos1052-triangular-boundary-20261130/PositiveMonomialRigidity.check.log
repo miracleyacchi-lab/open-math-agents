@@ -1,0 +1,27 @@
+'Erdos1052Phase8.PositiveMonomialRigidity.positive_difference_slopes_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.continuous_positive_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.factors_positive_of_nonzero_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.positive_difference_constant_slope_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.positive_monomial_sub_one_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.positive_unary_difference_is_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.source_monomial_slopes_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.equal_endpoint_ratios_slopes_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.PositiveMonomialRigidity.zero_sum_block_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

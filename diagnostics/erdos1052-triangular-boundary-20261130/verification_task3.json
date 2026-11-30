@@ -1,0 +1,235 @@
+{
+  "status": "TASK3_ACTUAL_FOREST_SOURCE_TAIL_AND_UPSTREAM_BOUND_ACCEPTED",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependency_build": "previously verified phase6 .verification-build and current parent root_formal; new files compiled locally",
+  "files": {
+    "ExactForestCutoff.lean": "103721eba705b5a9cd565d415dbbc5129b017c4b01b9c2286c2fd7d17004e475",
+    "ExactAbundanceGap.lean": "dd63ade82e087b3550d78c63130399023b24559253160df0962dd1456ae8650f",
+    "ForestReciprocalTail.lean": "9cc4bc076057360369b51aafa3193e7d42383ed0bb952ff80b96c421756af249",
+    "UpstreamExplicitBound.lean": "3c37d9a3bb9308edb568f87456f5721eeed9d94f52c589b30df49bd1bf55b501"
+  },
+  "axiom_reports": [
+    {
+      "declaration": "Erdos1052Phase7.ExactForestCutoff.exists_marked_pure_segment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase7.ExactForestCutoff.empty_marked_interval_bounds_nodes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Forest.NatForest.card_branches_add_roots_le_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.criticalVertices_card_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.noncritical_pure_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.empty_critical_interval_bounds_nodes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.prime_prefix_eq_of_empty_critical_interval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactForestCutoff.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.binary_normalized_source_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.five_normalized_source_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.subset_uniform_five_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.subset_uniform_two_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.subset_denominator_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.bounded_subset_uniform_five_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.bounded_subset_uniform_two_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ExactAbundanceGap.lean"
+    },
+    {
+      "declaration": "Erdos1052Forest.NatForest.upperForest_leaves_card_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Forest.NatForest.sum_weight_le_twice_leaf_sum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Forest.NatForest.reciprocal_tail_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.child_doubling_scale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.reciprocal_tail_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.reciprocal_tail_le_of_leaves_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "ForestReciprocalTail.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.UnitaryNormalization.normalized_internalExceptions_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UpstreamExplicitBound.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_exponents",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UpstreamExplicitBound.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_dyadic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UpstreamExplicitBound.lean"
+    },
+    {
+      "declaration": "Erdos1052Phase3.UnitaryNormalization.upstream_complexity_escape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UpstreamExplicitBound.lean"
+    }
+  ],
+  "audited_declaration_count": 24,
+  "full_conditional_global_bound_imported_from_parent": true,
+  "upstream_conditional_bound_Lean_checked": true,
+  "leaf_and_exception_bounds_are_hypotheses": true,
+  "original_H2_proved": false
+}

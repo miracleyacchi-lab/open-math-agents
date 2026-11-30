@@ -1,0 +1,126 @@
+{
+  "status": "ACCEPTED",
+  "Lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "builds": [
+    {
+      "file": "ForestCharges.lean",
+      "command": [
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake",
+        "env",
+        "bash",
+        "-c",
+        "export LEAN_PATH=\"/workspace/scratch/ad552cdbcb96/research_phase6:/workspace/scratch/ad552cdbcb96/research_phase4:/workspace/scratch/ad552cdbcb96/research_phase3:$LEAN_PATH\"; exec /tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean --root /workspace/scratch/ad552cdbcb96/research_phase6 /workspace/scratch/ad552cdbcb96/research_phase6/ForestCharges.lean -o /workspace/scratch/ad552cdbcb96/research_phase6/ForestCharges.olean"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+      "exit_code": 0,
+      "axiom_declarations": 6,
+      "log": "ForestCharges.log"
+    },
+    {
+      "file": "MultiChildGraham.lean",
+      "command": [
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake",
+        "env",
+        "bash",
+        "-c",
+        "export LEAN_PATH=\"/workspace/scratch/ad552cdbcb96/research_phase6:/workspace/scratch/ad552cdbcb96/research_phase4:/workspace/scratch/ad552cdbcb96/research_phase3:$LEAN_PATH\"; exec /tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean --root /workspace/scratch/ad552cdbcb96/research_phase6 /workspace/scratch/ad552cdbcb96/research_phase6/MultiChildGraham.lean -o /workspace/scratch/ad552cdbcb96/research_phase6/MultiChildGraham.olean"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+      "exit_code": 0,
+      "axiom_declarations": 8,
+      "log": "MultiChildGraham.log"
+    }
+  ],
+  "distinct_axiom_declarations": 14,
+  "axioms": {
+    "Erdos1052Forest.NatForest.sum_extra_children_add_card_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Forest.NatForest.extra_children_pairwise_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Forest.NatForest.roots_disjoint_extraChildren": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Forest.NatForest.extraChildren_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Forest.NatForest.chargedVertices_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Forest.NatForest.cutVertices_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.rho_split_selected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.unaryRho_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.unaryRho_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.rho_le_at_multiplier_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.rho_le_unselected_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.rho_lt_unselected_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.branch_residual_penalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1052Phase6.MultiChildGraham.rho_split_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_scope": "The two new source files were compiled afresh using existing audited dependency .olean imports. The parent package performs its own complete fresh build.",
+  "checker": {
+    "command": [
+      "python",
+      "research_phase6/multi_child_check.py"
+    ],
+    "exit_code": 0,
+    "log": "multi_child_check.log"
+  },
+  "sha256": {
+    "ForestCharges.lean": "e576681abd743d7d47d171ccfeb45de2164f27c1cad7baec3e8c6c7ee59264bc",
+    "MultiChildGraham.lean": "f427134e8df1cd87190c19662d54dfe9c1dab845dd729e66dd8d0c9854f67b7f",
+    "MULTI_CHILD_GRAHAM.md": "1d77ef30e475db63e1fa7729af80a78a67f5b84a08ccfacbbd8af9931843f27d",
+    "multi_child_check.py": "1daa4f310fb1bd29c980fed2f170d6aef7e8102a411c76645982a6c8bd27eae0",
+    "multi_child_certificates.json": "e3ba88fa36842125be0d2c0362f5c90cf50c6b6ef3b9b659236143b8d6ae7598"
+  },
+  "formal_scope": "Generic finite forest cardinalities and local rational Graham expressions. Complete global/log integration is paper-only.",
+  "absolute_H2_bound_proved": false
+}

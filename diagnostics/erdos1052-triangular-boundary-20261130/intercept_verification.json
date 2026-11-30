@@ -1,0 +1,62 @@
+{
+  "status": "INTERCEPT_FOUR_TERM_INTERFACE_ACCEPTED",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "8f46451777eb9e11dc1db2b4d70e8edc4abfa9aceb7f928b6bec14a0c407c3fb",
+  "fresh_output": true,
+  "axiom_reports": [
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.intercept_cons_odd",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.intercept_lt_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.four_pow_exception_le_intercept",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.dominant_positive_nondegenerate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.quotient_four_term_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase7.InterceptSupport.quotient_four_term_nondegenerate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "external_ESS_formalized": false,
+  "intercept_support_finiteness_paper_proved": true,
+  "scope": "fixed b, complete five-source quotient, unary chain, fixed finite intercept prime support",
+  "bounded_L_implies_bounded_K_proved": false,
+  "absolute_H2_bound_proved": false
+}

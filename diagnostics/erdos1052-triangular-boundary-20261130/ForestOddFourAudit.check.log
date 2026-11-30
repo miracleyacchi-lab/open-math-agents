@@ -1,0 +1,22 @@
+'Erdos1052Forest.NatForest.sum_card_children_add_card_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.card_roots_le_card_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.children_card_le_one_of_card_leaves_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.eraseRoot_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.eraseRoot_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.exists_descendant_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.roots_eq_of_common_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.disjoint_descendantLeaves_of_distinct_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_roots_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_leaves_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.BinarySource.delete_single_binary_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.BinarySource.four_dvd_exponent_impossible_of_leaves_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

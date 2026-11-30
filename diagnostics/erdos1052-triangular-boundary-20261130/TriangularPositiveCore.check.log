@@ -1,0 +1,9 @@
+'Erdos1052Phase9.TriangularPositiveCore.positive_everywhere_of_nonnegative_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_slopes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_is_monomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

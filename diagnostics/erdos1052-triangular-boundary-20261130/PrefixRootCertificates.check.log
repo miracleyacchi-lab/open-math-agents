@@ -1,0 +1,10 @@
+'Erdos1052Phase3.ExactData.prefix_uniform_five_root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.prefix_uniform_two_root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.uniform_prefix_root_gap_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.uniform_prefix_root_gap_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.uniform_prefix_root_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.prefix_integer_root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.source_integer_gap_le_binary_and_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.uniform_prefix_root_mass_both' depends on axioms: [propext, Classical.choice, Quot.sound]

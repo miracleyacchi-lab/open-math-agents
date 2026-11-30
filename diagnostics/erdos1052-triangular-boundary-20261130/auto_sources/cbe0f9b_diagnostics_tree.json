@@ -1,0 +1,703 @@
+{
+  "commit": "cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef",
+  "tree_sha": "07defda7a4bb19695d8afd0e24d495984a7ea776",
+  "truncated": false,
+  "entries": [
+    {
+      "path": "ERDOS1052_E94_VERIFIED_DONE_NOTE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f20197fd636d927fcbeeaea990f7b825471c06d8",
+      "size": 1643,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/f20197fd636d927fcbeeaea990f7b825471c06d8"
+    },
+    {
+      "path": "ERDOS1052_EXTERNAL_RESEARCH_LANDSCAPE_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e1e6fc2fd8d3b66b5e7b63d8bba0d5d05803c9",
+      "size": 8845,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/e1e1e6fc2fd8d3b66b5e7b63d8bba0d5d05803c9"
+    },
+    {
+      "path": "ERDOS1052_EXTERNAL_RESEARCH_SURVEY_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "686514c5efe90a204fc2b843041095a8629c37f1",
+      "size": 8353,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/686514c5efe90a204fc2b843041095a8629c37f1"
+    },
+    {
+      "path": "ERDOS1052_H2_ADAPTIVE_CUTOFF_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "534bf4dfc911afeac6971b42e62c7b371997b1d0",
+      "size": 4797,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/534bf4dfc911afeac6971b42e62c7b371997b1d0"
+    },
+    {
+      "path": "ERDOS1052_H2_CHECKPOINT_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b48e1f97685be3a3e99b149294f2a9bbe595a655",
+      "size": 4259,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/b48e1f97685be3a3e99b149294f2a9bbe595a655"
+    },
+    {
+      "path": "ERDOS1052_H2_CROSS_FACTOR_COPRIMALITY_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7bc9d216c149a905d71871e08e456bf801218a",
+      "size": 5721,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/5a7bc9d216c149a905d71871e08e456bf801218a"
+    },
+    {
+      "path": "ERDOS1052_H2_DISJOINT_FRONTIER_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1032c7845f13c93bbf2c8e8a5cf3364e04742399",
+      "size": 4138,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/1032c7845f13c93bbf2c8e8a5cf3364e04742399"
+    },
+    {
+      "path": "ERDOS1052_H2_DYADIC_TRIANGLES_34_86_758_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "142c79bb65cc1bc351dc881e81f7c6378e60df52",
+      "size": 1840,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/142c79bb65cc1bc351dc881e81f7c6378e60df52"
+    },
+    {
+      "path": "ERDOS1052_H2_EVEN_LAYER_ONE_GLOBAL_BOUND_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a4d4d45b119b7cca163e4f45dfdf79c430dbdef",
+      "size": 7666,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/7a4d4d45b119b7cca163e4f45dfdf79c430dbdef"
+    },
+    {
+      "path": "ERDOS1052_H2_FORBIDDEN_SUCCESSOR_TRIANGLES_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ace23f4eed1a609a3a880bd247af037c1f21a650",
+      "size": 2534,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/ace23f4eed1a609a3a880bd247af037c1f21a650"
+    },
+    {
+      "path": "ERDOS1052_H2_FORCED_FOREST_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bdc95f2b3f6a43b9042e08571e1ded34610b480",
+      "size": 7676,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/5bdc95f2b3f6a43b9042e08571e1ded34610b480"
+    },
+    {
+      "path": "ERDOS1052_H2_FOUR_MORE_ODD_EXPONENT_EXCLUSIONS_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d59179ad27856be01f73e95cb343c8a39259305c",
+      "size": 2202,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/d59179ad27856be01f73e95cb343c8a39259305c"
+    },
+    {
+      "path": "ERDOS1052_H2_LEAF_PATH_GLOBAL_BOUND_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de8dd601385a200ab63821e2f8056e5a086ea58c",
+      "size": 6545,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/de8dd601385a200ab63821e2f8056e5a086ea58c"
+    },
+    {
+      "path": "ERDOS1052_H2_MODULAR_TAIL_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db1438ff6a87de83367f73c02697490ee1a3357b",
+      "size": 2363,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/db1438ff6a87de83367f73c02697490ee1a3357b"
+    },
+    {
+      "path": "ERDOS1052_H2_ODD_EXPONENT_OBSTRUCTION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da0fb9172b0a6240d3cd18fee6fd94db701df4ef",
+      "size": 11064,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/da0fb9172b0a6240d3cd18fee6fd94db701df4ef"
+    },
+    {
+      "path": "ERDOS1052_H2_OWNED_PREDECESSOR_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d841d47f0fe999ffb0d694cb0b23031496f2204",
+      "size": 6789,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/0d841d47f0fe999ffb0d694cb0b23031496f2204"
+    },
+    {
+      "path": "ERDOS1052_H2_OWNER_CHAIN_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c81e9ec6c4cc24d623a825c8e0d71c1a18f28d2",
+      "size": 3075,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/8c81e9ec6c4cc24d623a825c8e0d71c1a18f28d2"
+    },
+    {
+      "path": "ERDOS1052_H2_PRIME_CHAIN_67_94.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49704f5c0f4bb5e7e7d0dca9834d90100d77b5ca",
+      "size": 11039,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/49704f5c0f4bb5e7e7d0dca9834d90100d77b5ca"
+    },
+    {
+      "path": "ERDOS1052_H2_SIEVE_LIMITATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "435b165023792fcdc2288c87a8b996fce549f759",
+      "size": 4598,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/435b165023792fcdc2288c87a8b996fce549f759"
+    },
+    {
+      "path": "ERDOS1052_H2_SMALLEST_CHILD_BOUND_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66619fa8033a62b0a10a9ba48f55846637ce3c73",
+      "size": 7832,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/66619fa8033a62b0a10a9ba48f55846637ce3c73"
+    },
+    {
+      "path": "ERDOS1052_H2_SOURCE_SUCCESSOR_COLLISIONS_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ca79d9ef006720f161622483ddd30a809d4c5a",
+      "size": 7625,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/40ca79d9ef006720f161622483ddd30a809d4c5a"
+    },
+    {
+      "path": "ERDOS1052_H2_TEAM_NOTE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c561dac9a9cdc4701bb09cdbfddc0f98252c0c23",
+      "size": 1357,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/c561dac9a9cdc4701bb09cdbfddc0f98252c0c23"
+    },
+    {
+      "path": "ERDOS1052_H2_VERIFIED_DONE_NOTE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "772fca6927dc1a5068057940b29f77b142957b14",
+      "size": 1442,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/772fca6927dc1a5068057940b29f77b142957b14"
+    },
+    {
+      "path": "ERDOS1052_PACKING_DUAL_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40dce7a4715f9b9fb1fbac66991b3feba94dd102",
+      "size": 4257,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/40dce7a4715f9b9fb1fbac66991b3feba94dd102"
+    },
+    {
+      "path": "ERDOS1052_SUPPORT_RESIDUE_AND_271_283_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a6e5a912ea2c78003b77e43638c5832288be8f2",
+      "size": 2934,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/5a6e5a912ea2c78003b77e43638c5832288be8f2"
+    },
+    {
+      "path": "ERDOS1052_TRIANGLE_SIEVE_RESULTS_20261129.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a95f1613090a65d4c08bb52516f2bec05f33ce36",
+      "size": 2129,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/a95f1613090a65d4c08bb52516f2bec05f33ce36"
+    },
+    {
+      "path": "Erdos1052AdaptiveCutoff.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb3dba328af5ce082e1f46a89f41f5475e8cedb0",
+      "size": 1107,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/eb3dba328af5ce082e1f46a89f41f5475e8cedb0"
+    },
+    {
+      "path": "Erdos1052CrossFactorCoprime.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41c4ffa47d58d5d95c1d688ce04f66ddd1b19971",
+      "size": 4586,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/41c4ffa47d58d5d95c1d688ce04f66ddd1b19971"
+    },
+    {
+      "path": "Erdos1052DisjointFrontier.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "980634ea024530d81279c75bfc40bd16120ba7c4",
+      "size": 2100,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/980634ea024530d81279c75bfc40bd16120ba7c4"
+    },
+    {
+      "path": "Erdos1052EvenFiveNinetyFour.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "062c71dce109124240b784e055f6228feefd5bb8",
+      "size": 7973,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/062c71dce109124240b784e055f6228feefd5bb8"
+    },
+    {
+      "path": "Erdos1052EvenLayerOne.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "425b22f4e3656e37d60d327f4725993ab0ddd474",
+      "size": 5543,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/425b22f4e3656e37d60d327f4725993ab0ddd474"
+    },
+    {
+      "path": "Erdos1052ForcedForest.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cf7f054f6f6e108c7995713fe11f7e509047248",
+      "size": 4598,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/3cf7f054f6f6e108c7995713fe11f7e509047248"
+    },
+    {
+      "path": "Erdos1052LeafPath.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89dc390140652b3dbb095e44335168b9d41c8372",
+      "size": 2637,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/89dc390140652b3dbb095e44335168b9d41c8372"
+    },
+    {
+      "path": "Erdos1052OddFiveTwoAdic.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "275dd92e9e7519d5a2151e505b1874b0c05de723",
+      "size": 27151,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/275dd92e9e7519d5a2151e505b1874b0c05de723"
+    },
+    {
+      "path": "Erdos1052OwnedPredecessor.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c7f44ab0ab82dc2cd92c43c21ce6526a86098fd",
+      "size": 5121,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/6c7f44ab0ab82dc2cd92c43c21ce6526a86098fd"
+    },
+    {
+      "path": "Erdos1052OwnerChain.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "885f79898c21a2fa756928f8f7b5ed04b0068670",
+      "size": 855,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/885f79898c21a2fa756928f8f7b5ed04b0068670"
+    },
+    {
+      "path": "Erdos1052PackingDual.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa594165d4026be11c1048138a8edc61b7c68604",
+      "size": 1987,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/fa594165d4026be11c1048138a8edc61b7c68604"
+    },
+    {
+      "path": "Erdos1052PrefixJump.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a11d6f9fe42548eaf874791c82c06963a7ebdf7",
+      "size": 2353,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/1a11d6f9fe42548eaf874791c82c06963a7ebdf7"
+    },
+    {
+      "path": "Erdos1052RootSource.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48ac7cdc7398723e6dcc21c9acb0faf8b90c3a38",
+      "size": 2254,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/48ac7cdc7398723e6dcc21c9acb0faf8b90c3a38"
+    },
+    {
+      "path": "Erdos1052SixtySevenExclusion.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b0c498710284cfe9f58dd0b66bdb23430f2bb65",
+      "size": 6629,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/9b0c498710284cfe9f58dd0b66bdb23430f2bb65"
+    },
+    {
+      "path": "Erdos1052SmallestChild.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a04c0297359e23c4b18db86c60bfd76daa14671",
+      "size": 7075,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/4a04c0297359e23c4b18db86c60bfd76daa14671"
+    },
+    {
+      "path": "Erdos1052SourceSuccessorCollision.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f2b9790c26e887c8b584ef4bfd20f1fcef1ce2f",
+      "size": 9094,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/5f2b9790c26e887c8b584ef4bfd20f1fcef1ce2f"
+    },
+    {
+      "path": "PREFIX_EXCLUSION_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28a4149be1d0045a88afbab42242b667cc51d813",
+      "size": 5010,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/28a4149be1d0045a88afbab42242b667cc51d813"
+    },
+    {
+      "path": "ROOT_SOURCE_AUDIT_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a93cbffc7b7574cb4df25f59b2babb0fd5bd765a",
+      "size": 2528,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/a93cbffc7b7574cb4df25f59b2babb0fd5bd765a"
+    },
+    {
+      "path": "check_erdos1052_both_isolated.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b68dcebd5ce3c34abef07d80bc1405a7fa7e1a6",
+      "size": 1556,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/0b68dcebd5ce3c34abef07d80bc1405a7fa7e1a6"
+    },
+    {
+      "path": "check_erdos1052_cross_factor_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e43b94038e97d9b748f96a2fb53fcbb200f532e",
+      "size": 5262,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/0e43b94038e97d9b748f96a2fb53fcbb200f532e"
+    },
+    {
+      "path": "check_erdos1052_e67_local.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a4314aae6379212a27acb05e141d41e5155eda5",
+      "size": 737,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/2a4314aae6379212a27acb05e141d41e5155eda5"
+    },
+    {
+      "path": "check_erdos1052_e67_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f16f302c6b5db41ee26e62773fea1c0ed76ac7bc",
+      "size": 2846,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/f16f302c6b5db41ee26e62773fea1c0ed76ac7bc"
+    },
+    {
+      "path": "check_erdos1052_e94_isolated.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d044f938c7e25ebb08f0794260509ca430bcc43",
+      "size": 2366,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/6d044f938c7e25ebb08f0794260509ca430bcc43"
+    },
+    {
+      "path": "check_erdos1052_even_layer_one_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a54f451f22207a5d70d7dc2d94defe405482cd9",
+      "size": 5207,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/4a54f451f22207a5d70d7dc2d94defe405482cd9"
+    },
+    {
+      "path": "check_erdos1052_forced_forest_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01fa37cae0c41ce636420e9e845bfc9ae4559d79",
+      "size": 5175,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/01fa37cae0c41ce636420e9e845bfc9ae4559d79"
+    },
+    {
+      "path": "check_erdos1052_leaf_path_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "378d0a05999b8c099b79f65bb83db22229d1336b",
+      "size": 5111,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/378d0a05999b8c099b79f65bb83db22229d1336b"
+    },
+    {
+      "path": "check_erdos1052_odd_five_local.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd24aa7499a0c7a0d6b3f99a3d3f4d71f4f47114",
+      "size": 6254,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/cd24aa7499a0c7a0d6b3f99a3d3f4d71f4f47114"
+    },
+    {
+      "path": "check_erdos1052_owned_predecessor_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "199cc7f46875e43a62ad19c01cc638af4f2545c2",
+      "size": 5294,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/199cc7f46875e43a62ad19c01cc638af4f2545c2"
+    },
+    {
+      "path": "check_erdos1052_smallest_child_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31a03440df504e3e3c7b64ba9807fd9a019da72",
+      "size": 5331,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/e31a03440df504e3e3c7b64ba9807fd9a019da72"
+    },
+    {
+      "path": "check_erdos1052_source_successor_pinned.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "703a8b442bdfaca1b1dcbf6760f932a3858913f9",
+      "size": 5457,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/703a8b442bdfaca1b1dcbf6760f932a3858913f9"
+    },
+    {
+      "path": "erdos1052_adaptive_prefix_20261130.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f656e420d04dea6c8623ad7f0884cf5d302eaba3",
+      "size": 2884,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/f656e420d04dea6c8623ad7f0884cf5d302eaba3"
+    },
+    {
+      "path": "erdos1052_cross_factor_coprimality_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18a121f7263d1aacb341d63dafb80b9e2c50d386",
+      "size": 3571,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/18a121f7263d1aacb341d63dafb80b9e2c50d386"
+    },
+    {
+      "path": "erdos1052_disjoint_frontier_20261130.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6cb569e6a4c7a77f6e1899bde523ef7c6aa09ff",
+      "size": 4793,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/a6cb569e6a4c7a77f6e1899bde523ef7c6aa09ff"
+    },
+    {
+      "path": "erdos1052_dyadic_triangle_seeds.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "544dcc8aef123ac8a5c5165f449d51279b9d17eb",
+      "size": 602,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/544dcc8aef123ac8a5c5165f449d51279b9d17eb"
+    },
+    {
+      "path": "erdos1052_e67_pratt_certificate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9491418b64c9128fbd8fb918daafdaacbd89bd8d",
+      "size": 3190,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/9491418b64c9128fbd8fb918daafdaacbd89bd8d"
+    },
+    {
+      "path": "erdos1052_e94_exact_seed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7e05dae08ba425f68d3960c5549cb42f8b51186",
+      "size": 1292,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/c7e05dae08ba425f68d3960c5549cb42f8b51186"
+    },
+    {
+      "path": "erdos1052_even_layer_one_bound.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24da7cd72b5a136d1e1019f9b3162b5f50d71dc7",
+      "size": 3718,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/24da7cd72b5a136d1e1019f9b3162b5f50d71dc7"
+    },
+    {
+      "path": "erdos1052_even_layer_one_bound_result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4df3b95ca3642d5fb344229f8f8e1437c23efac4",
+      "size": 10137,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/4df3b95ca3642d5fb344229f8f8e1437c23efac4"
+    },
+    {
+      "path": "erdos1052_forced_forest_audit.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "182acea888dbbb6a9c94d71c264108437d6a961c",
+      "size": 4969,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/182acea888dbbb6a9c94d71c264108437d6a961c"
+    },
+    {
+      "path": "erdos1052_four_more_odd_exponent_seeds.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc55a2df55741ce68cdaae74929cf4e367b59fd4",
+      "size": 711,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/fc55a2df55741ce68cdaae74929cf4e367b59fd4"
+    },
+    {
+      "path": "erdos1052_frontier_cutoff_bound.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5f1c03cfa5a13fe8bb2d07f11844e702b5a8ae2",
+      "size": 4076,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/e5f1c03cfa5a13fe8bb2d07f11844e702b5a8ae2"
+    },
+    {
+      "path": "erdos1052_h2_odd_dyadic_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af4fa719d46bd600313ceca5b68105e08eaa798e",
+      "size": 3255,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/af4fa719d46bd600313ceca5b68105e08eaa798e"
+    },
+    {
+      "path": "erdos1052_h2_sieve_unbounded.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4109996617aa0e003092be28d9432fd8daf05169",
+      "size": 2276,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/4109996617aa0e003092be28d9432fd8daf05169"
+    },
+    {
+      "path": "erdos1052_leaf_path_bound.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27ededdfba3e3bb0608c2e63a03f56332fd8211f",
+      "size": 3139,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/27ededdfba3e3bb0608c2e63a03f56332fd8211f"
+    },
+    {
+      "path": "erdos1052_leaf_path_bound_result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef113b16d9f0a8a60907398f67f6b89e33f0c781",
+      "size": 1088,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/ef113b16d9f0a8a60907398f67f6b89e33f0c781"
+    },
+    {
+      "path": "erdos1052_modular_tail_bound.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed51bccd6a5bf343d06be5f834768104751c2e53",
+      "size": 8438,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/ed51bccd6a5bf343d06be5f834768104751c2e53"
+    },
+    {
+      "path": "erdos1052_owned_predecessor_bound.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f065fc233019322274803e185fa92d486f488726",
+      "size": 4364,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/f065fc233019322274803e185fa92d486f488726"
+    },
+    {
+      "path": "erdos1052_owned_predecessor_bound_result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd4c61cc5878725783b1f8eb62fc6f8017701300",
+      "size": 3549,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/fd4c61cc5878725783b1f8eb62fc6f8017701300"
+    },
+    {
+      "path": "erdos1052_owner_chain_20261130.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43d3d3857aeddedf22097aeb022049ce7ae8db4d",
+      "size": 5084,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/43d3d3857aeddedf22097aeb022049ce7ae8db4d"
+    },
+    {
+      "path": "erdos1052_packing_dual_verify.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fcbe1c3b69bfa3bc3fb59bd577102fd039b89c1",
+      "size": 6779,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/2fcbe1c3b69bfa3bc3fb59bd577102fd039b89c1"
+    },
+    {
+      "path": "erdos1052_pinned_prefix_tree_20261130.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3d7952cb426229abc98d7ff6ac458dc52002a16",
+      "size": 3042,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/a3d7952cb426229abc98d7ff6ac458dc52002a16"
+    },
+    {
+      "path": "erdos1052_residue_and_two_seeds.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2db89304ad21bfdfbbc2d2e6821d866ab28737e7",
+      "size": 904,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/2db89304ad21bfdfbbc2d2e6821d866ab28737e7"
+    },
+    {
+      "path": "erdos1052_root_source_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2409aeeae35869c1075ecdb4225f2c43f3d43c85",
+      "size": 3967,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/2409aeeae35869c1075ecdb4225f2c43f3d43c85"
+    },
+    {
+      "path": "erdos1052_smallest_child_bound.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97adfd4cb0159996abab230e945173c01fe71508",
+      "size": 3822,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/97adfd4cb0159996abab230e945173c01fe71508"
+    },
+    {
+      "path": "erdos1052_smallest_child_bound_result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb9367c11de18551f7415c63402b0440fc884e70",
+      "size": 2036,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/cb9367c11de18551f7415c63402b0440fc884e70"
+    },
+    {
+      "path": "erdos1052_source_successor_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33397bf789ccec08865fb6e55ae431c3d02aa40f",
+      "size": 3404,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/33397bf789ccec08865fb6e55ae431c3d02aa40f"
+    },
+    {
+      "path": "erdos1052_triangle_seeds.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07051dcf89b4854d0427ce7ed84df08f8757dfaf",
+      "size": 918,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/07051dcf89b4854d0427ce7ed84df08f8757dfaf"
+    },
+    {
+      "path": "erdos1052_triangle_sieve.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eff1da9b6c52aeb667e28ad9bf798e1a4467ebaf",
+      "size": 1958,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/eff1da9b6c52aeb667e28ad9bf798e1a4467ebaf"
+    },
+    {
+      "path": "erdos1052_verify_disjoint_sources_20261130.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6920019d32107b187694de7d70a3ca83b8b0f1d",
+      "size": 1957,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/b6920019d32107b187694de7d70a3ca83b8b0f1d"
+    },
+    {
+      "path": "frontier_prefix_certificate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36a8a92ebeba942802637a7188ce6fe3718f10c7",
+      "size": 3707,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/36a8a92ebeba942802637a7188ce6fe3718f10c7"
+    },
+    {
+      "path": "generate_erdos1052_e67_pinned.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c7d7d51b0e55282da6a0108d20488128fca46d",
+      "size": 6363,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/53c7d7d51b0e55282da6a0108d20488128fca46d"
+    }
+  ]
+}

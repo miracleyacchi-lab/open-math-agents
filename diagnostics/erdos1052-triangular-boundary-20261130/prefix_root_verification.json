@@ -1,0 +1,297 @@
+{
+  "status": "verified",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "parent_package": "erdos1052_intercept_support_forest_20261130",
+  "new_files": 4,
+  "printed_axiom_reports": 29,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Actual ExactData finite-prefix cancellation, reduced denominator, both-source completion, root-load certificates and explicit first-extension bound; no claim of leaf divergence exclusion or H2 proof",
+  "files": [
+    {
+      "file": "ExactPrefixRootProduct.lean",
+      "sha256": "ac0660bda5ec2b8f3736cb227201d74768693d8cc3f07035f54af4dded3e2035",
+      "compiler_exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "log_sha256": "02d438576fcb53e8890cc0f8338c292256892cd318863dcf9e08868c73f87db7",
+      "axiom_reports": [
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_root_cancellation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_ratio_eq_root_quotient",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefixRootProduct_dvd_prefix_denominator",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_smooth_coprime_root_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Forest.NatForest.root_product_cancellation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase9.PrefixRootProduct.smoothNumerator_eq_powers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ExactPrefixCompletion.lean",
+      "sha256": "a3ff4e2245fa2cd761566defd20276c7cd20ef751d28216eed8d635b00b90605",
+      "compiler_exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "log_sha256": "8f65a97b6961268e3d8feeffa9c68719597130cfdeefe396af0fc96105ef9131",
+      "axiom_reports": [
+        {
+          "declaration": "Erdos1052Phase3.ExactData.allForest_roots_eq_source_factors",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_root_product_source_boundary",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_completion_equation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Forest.NatForest.mem_lowerBoundaryRoots_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Forest.NatForest.lower_roots_partition",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Forest.NatForest.lower_root_product_partition",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PrefixRootCertificates.lean",
+      "sha256": "ad2f8bb89b0d2c37b9576e38872007693cc4a705d437cd5341fc822432b99086",
+      "compiler_exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "log_sha256": "73cbf4e68d4f16c40db336d4c4f91569703127054079a386497a5308f4253460",
+      "axiom_reports": [
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_uniform_five_root_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_uniform_two_root_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.uniform_prefix_root_gap_binary",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.uniform_prefix_root_gap_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.prefix_integer_root_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.source_integer_gap_le_binary_and_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass_both",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PrefixResolution.lean",
+      "sha256": "e6e293890f9eea4765d6c945dc378ec23b9aca8351c7ba14a8186fc615f7fc9c",
+      "compiler_exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "log_sha256": "31a2303d91c87a4b80bffebe81991157e79b79eb9cd61f1bb92e4842b5994afc",
+      "axiom_reports": [
+        {
+          "declaration": "Erdos1052Phase3.ExactData.ratio_mono_on_subsets",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.abundance_tail_explicit_modulus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_contained",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_stable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.forced_vertex_below_resolution",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.next_vertex_children_subset_boundary",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase3.ExactData.forced_boundary_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase9.PrefixResolution.modulus_below_root_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Erdos1052Phase9.PrefixResolution.source_error_le_modulus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "EXACT_PREFIX_ROOT_COMPLETION.md",
+  "note_sha256": "ad6f1133b4a6cc081f25b6ae4fda4137332bf1886e2acb7d90fb0654478eb94c",
+  "independent_root_review": "Passed; reviewer identified containment strengthening, now formalized. Forced extension requires no cutoff-ordering assumption.",
+  "frozen_lean_sources": true,
+  "original_agent_note_sha256": "5db493e6b43009f150386d8847cc867bf258f61a09d59d5a26134a049e835c93",
+  "integration_note_edits": [
+    "Corrected TeX spacing in D squared",
+    "Updated component verification filename after integration"
+  ]
+}

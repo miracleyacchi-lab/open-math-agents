@@ -1,0 +1,6 @@
+'Erdos1052Phase3.ExactData.reciprocal_tail_explicit_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.high_child_defect_explicit_modulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.SmoothGridTail.tail_numerator_le_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase8.SmoothGridTail.tail_bound_at_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]

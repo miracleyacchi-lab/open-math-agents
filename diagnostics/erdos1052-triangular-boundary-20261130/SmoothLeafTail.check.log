@@ -1,0 +1,13 @@
+'Erdos1052Forest.NatForest.lowerForest_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Forest.NatForest.upper_boundary_leaves_card_le_small_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.reciprocal_mass_le_twice_leaf_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.reciprocal_tail_le_small_and_large_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.reciprocal_tail_le_actual_leaf_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

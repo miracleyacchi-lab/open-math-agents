@@ -1,0 +1,12 @@
+'Erdos1052Phase7.FiniteThreshold.chainCap_monotone' depends on axioms: [propext]
+'Erdos1052Phase7.FiniteThreshold.nextCutoff_gt_chainCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.cutoff_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.card_ge_of_interval_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.exponent_le_cap_of_cutoff_forcing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.both_exponents_le_cap_of_cutoff_forcing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

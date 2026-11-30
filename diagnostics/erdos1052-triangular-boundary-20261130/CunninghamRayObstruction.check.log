@@ -1,0 +1,13 @@
+/workspace/scratch/8ae63d7eac75/erdos1052_triangular_boundary_20261130/CunninghamRayObstruction.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Erdos1052Phase5.CunninghamRay.prime_dvd_later_ray_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.CunninghamRay.later_ray_term_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.CunninghamRay.no_infinite_odd_prime_multiplier_two_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

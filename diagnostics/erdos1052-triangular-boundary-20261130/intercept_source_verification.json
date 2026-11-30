@@ -1,0 +1,88 @@
+{
+  "status": "INTERCEPT_COMPLETE_SOURCE_ARITHMETIC_ACCEPTED",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "41a072effb123da4dcbb98de118cba6771ce50f20713c98ab852f9b7acaec72d",
+  "fresh_new_source_output": true,
+  "prior_BalanceCore_olean_reused": true,
+  "axiom_reports": [
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.twice_intercept_lt_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.intercept_prime_source_divisor_fixed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.component_five_budget_strict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.exact_power_divisibility_transfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.intercept_five_valuation_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.first_reset_intercept_two_valuation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.control_exactData",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptSourceArithmetic.actual_internal_intercept_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "axiom_report_count": 8,
+  "new_results": [
+    "2*beta<Q under affine chain endpoint bounds",
+    "positive intercept prime divisors shared with complete source divide fixed D",
+    "component smooth five cost T+u+b<e",
+    "v5((5^b+1)*beta+1)=T from complete source and affine hypotheses",
+    "first dyadic reset fixes v2(beta+1)=m+1",
+    "ExactData(18,4) control with internal intercept prime 11"
+  ],
+  "all_actual_forest_intercepts_have_fixed_support": false,
+  "bounded_L_implies_bounded_K_proved": false,
+  "original_H2_proved": false,
+  "control_is_in_H2": false,
+  "control_is_fixed_D_full_five_quotient": false
+}

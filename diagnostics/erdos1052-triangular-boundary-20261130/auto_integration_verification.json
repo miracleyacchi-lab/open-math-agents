@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "research_phase5/auto_frontier_source_check.py"
+  ],
+  "cwd": "/workspace/scratch/ad552cdbcb96",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "exit_code": 0,
+  "wall_seconds": 0.04115465499853599,
+  "scope": "52 finite source-label certificates; all-odd-H2 lifting depends on previously checked phase4 Graham forcing",
+  "source_set_matches_retrieved_commit_AST": true,
+  "root_label_counts": {
+    "owned_source_collision": 12,
+    "wrong_order_layer": 38,
+    "bad_prime_duplicates_source_3": 2
+  },
+  "files": {
+    "auto_integration_audit.md": {
+      "bytes": 15100,
+      "sha256": "bb9438144c57112194e3a233ee0dd74bcc966eb65b628de45a42ff5312a70736"
+    },
+    "auto_frontier_source_check.py": {
+      "bytes": 8718,
+      "sha256": "998ee43df61cccad98d50c7bbbc9dd0980ae3b826450a0652bf89ab5d556deaa"
+    },
+    "auto_frontier_source_check.json": {
+      "bytes": 35974,
+      "sha256": "25712191c962c56d45ba284e04b6c9e1f2b9118c1e0b3662434e4647f609a600"
+    },
+    "auto_frontier_source_check.log": {
+      "bytes": 594,
+      "sha256": "6f558680cbd0dbd737b070fc379945a4761b84f34d9200ad60e7a15266a12a71"
+    },
+    "auto_sources/retrieval_provenance.json": {
+      "bytes": 7440,
+      "sha256": "996a2e0bc92ea44c1b84c82ce130f0536b3085dd32289819e619ed18981024e5"
+    },
+    "auto_sources/cbe0f9b_diagnostics_tree.json": {
+      "bytes": 27978,
+      "sha256": "101c7be610e2e4101e75308311327edf95d22f176014b8fd9bf1f48611425070"
+    }
+  },
+  "full_77_72_69_search_rerun": false,
+  "matching_pinned_archive_available": false,
+  "lean_checked": false,
+  "original_H2_proved": false
+}

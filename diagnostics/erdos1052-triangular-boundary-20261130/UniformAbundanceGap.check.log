@@ -1,0 +1,7 @@
+'Erdos1052Phase6.UniformAbundanceGap.numerator_lt_twice_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase6.UniformAbundanceGap.uniform_positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.UniformAbundanceGap.uniform_positive_gap_of_div_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

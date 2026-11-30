@@ -1,0 +1,10 @@
+'Erdos1052Phase3.ExactData.prefix_root_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.prefix_ratio_eq_root_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.prefixRootProduct_dvd_prefix_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.prefix_smooth_coprime_root_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.root_product_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase9.PrefixRootProduct.smoothNumerator_eq_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
