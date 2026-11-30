@@ -602,3 +602,37 @@ d=2R−B>0。正整数 z に対して 2z/(z+1)>B/R、正整数 G が B と dz �
 - [実行コード](https://github.com/miracleyacchi-lab/open-math-agents/commit/3c1112df49b88fb9eefbc13effd80ef7980740d2)、[入力](https://github.com/miracleyacchi-lab/open-math-agents/commit/6f794c2a2d47aec207c94bd500eac4f57a97ffc9)、[Lean候補](https://github.com/miracleyacchi-lab/open-math-agents/commit/45d1bdbb58820cefddfa89d136982a98cc0c48ea)、[独立検証器](https://github.com/miracleyacchi-lab/open-math-agents/commit/6671dcabe6bbce5f3b02236cc472f76accde8e06)。4ファイル公開blobと実行/ローカル版一致。
 - Python実行版SHA256 35e170bb98a5d8f28b6994e9723a5a9d4c6a8a22ba1a6f6d0bb1ab73c2a25f67、Lean候補 d872e01ef0260843f841969d7b90fd514c104f975445550255af2af422af79ad、独立検証器 f2995018880b619aa8af57209abfc5738125af65477fa137e9516fd5cdc266af、result.json 90c194529ef15d01e14d1b58df75d35655dc866ca85a28617f92c30074f0d118。結果全体・長い証明ノートは会話添付 critical_resolution_20261130.zip。
 - 次の課題：無限個の重要頂点を持つ局所極限を二源の完全供給から排除する。一般のL,K上界、一般のL₅≥3、原H2のa絶対上界はいずれも未証明。有限解像の反復停止を仮定してはならない。
+
+
+## 15. 前回未反映分の回収：倍率変化数と可変代表指数（2026-11-30の研究、12-01同期）
+
+前回のHTTP 429で未反映だった LEDGER_PENDING.md を回収。既存§14の成果と区別する。開始時の旧blob 8202a621b15fca60edf6bf58eb394f8f7530bc85。前回の診断READMEは研究ブランチ research/erdos1052-multiplier-variation-20261130、blob 21198948e99502613266985fd3d2cee221234243 を読戻し済みとの記録。対象IDは変更なし。
+
+**M22（紙上）**：正指数ExactDataの完全普通素数森で、M(p)=2^h(p)5^t(p)、L=葉数、B=分岐数、r=根数、K=内部M≠2の個数。J=一子頂点pとその一子の子qの間で倍率が異なる辺数。J≤2K、B+r≤L。葉・分岐・子が非一子の一子頂点・変化辺の親を変化重要頂点とすると C≤2(L+B)+J≤4L−2r+J。一定倍率Mの上向き経路は開始素数bを法としたアフィン置換の0への復帰で高々b−1辺。変化重要頂点が(H,U]に無ければ全cutoff頂点≤Cstar(H)=H(H+1)^H。L≤L0、J≤J0、L0≥1、H0=2、H_(i+1)=(16L0+9)Cstar(H_i)^(2L0)、N=4L0+J0+1ならmax(a,e)<ceil(log2 H_N)。両源非空ならN=4L0+J0−3可。K20の条件付き上界、K29の根積、既存尾部評価を使用。L有界クラスでJ有界⇔K有界。全称L,J有界性は未証明。
+
+**M23（紙上）**：実際の完全prefixの各一子根から既存倍率一定の有限延長を列挙。F<2の選択の両源離散目標への最小正gap δを得る。2^m>Hかつ[4(m+1)^2+10]/2^m<δならmax(a,e)≥m⇒(H,2^m]に変化重要頂点。従って発散解列の局所極限にも無限個の変化重要頂点、極限葉数が有限なら無限個の倍率変化。一般の反復停止は未証明。
+
+**M24（紙上）**：各解ごと一つずつh1≡1,h3≡3 mod4の正奇数代表を任意に選ぶ。一子頂点のうちt>0または奇数hがその代表と異なる個数D、偶数hは制限なし。mod3でgood一子区間の偶数h辺は最初のみ、mod5で奇数hの遷移は1→1、1→2、2→3、3→3。good区間当たり変化≤5、区間数≤L+B+D、bad接触辺≤2DよりJ≤10L+7D。L,D有界なら代表の大きさに依存せず指数有界。D自体の上限は未証明。
+
+**C12（前回実行記録）**：2,490 affine period比較、10万以下の普通素数9,590開始点、倍率2,4,8,16の6,230辺、最大7辺、最大終点697212343。実解a=18,e=4の11prefix、条件付き68素数+69枝。K=23〜24,J=15〜16、71延長選択保持、67枝に一定倍率延長なし、2枝に1辺候補、m=40〜43、新規閉鎖0。独立検算 INDEPENDENT_VARIATION_CERTIFICATES_ACCEPTED 9590 69 11、生成2回一致。添付 multiplier_variation_20261130.zip。Python SHA256 d6fc5d85e12d9f73cbdfb2f212d4e85cb1c6dd8732a845aead0bead4f8036fbb、独立検証器 b357a5b4f30eca810ed35131cf6eed52b032429d0cd9a4b18f55ae43ab9ef822、入力994eeedfb04ff8b818fd0a1ae5c69a16b3688c3d7355548ec942a8d8ffb363be、結果e244a127b3d8e6c5e905d5284f4b588909257eed751f898105a65f8e5e64acf3。実行コマンド python variation.py conditional_inputs.json > result.json; python independent.py result.json conditional_inputs.json。Lean候補8算術宣言、SHA256 2dea19568b0408777054e75febccaa86b410dc35f9053f940f550da3cb603862、カーネル・公理未監査。README以外の個別公開ファイルの読戻しは未確認。今回再実行・再計上なし。
+
+
+## 16. 自動研究：ラベル付き合同グラフの周期性と二代表指数の有限性（2026-12-01）
+
+今回の開始時取得は429。研究を前回確認済みblobとローカル資料から進め、終了時に共有台帳を再取得し同blob 8202a621b15fca60edf6bf58eb394f8f7530bc85 を確認。上流親PR #42923のmergedとH2の正確な型、手動phase9のverification.json（blob d7e84331fd984b7d8a7dbba8f046acd7cce6102a）を再取得確認。66ファイル・293相異なる監査宣言を維持。既存§12〜15と照合し、有限合同排除を全H2解決と数えない。
+
+**M25+C13（紙上定理＋厳密有限グラフ証明書）**：純二進一子素数列 q=2^h p−1 で全頂点とその子が19より大きければ、r∈{7,11,13,17,19}に対し0,−1 mod rを避ける（素数性と唯一子条件）。N=323323、ord_r(2)は3,10,12,8,18、lcm=360。Vは全5法で0,−1を避ける126225残余。異なる指数剰余h mod360に対する辺 x→(2^h x−1) mod N をラベル付きで作る。全状態はNと互いに素なので異なるラベルは異なる行先。循環強連結成分（SCC）がすべて単一有向サイクルなら、任意の無限歩行は最終的に周期的ラベル列。各剰余につき実際の指数が一つに固定されていれば実倍率も周期的。周期ごとの素数 b_j は固定アフィン式 b_(j+1)=M b_j−B（M=2^H、B>0）。mod b_0で置換、0軌道が高々b_0回で復帰するためb_0より大きい後続素数がb_0で割れ矛盾。残余通過を素数性と扱わない。
+- (3,7) mod360：126225状態、143360ラベル辺、126191 SCC、循環長1,3,3,8,24、分岐循環SCC 0。
+- (3,31) mod360：同状態/辺数、126132 SCC、循環長1,2,3,3,5,8,8,8,24,41、分岐循環SCC 0。
+- 負対照 (1,5) は分岐SCCサイズ50106、(1,9) は68,71,466,544,568,3728。任意の2指数対へ一般化不可。同じ剰余に複数の実指数を許す場合も未証明。
+全辺のSCC rank単調性・各循環成分の一意ラベル辺と全頂点巡回を検査し、独立の反復型Kosaraju/Tarjanの全分割一致。生成2回byte-identical。
+
+**M26（紙上・有効条件付き有限性）**：正指数ExactData(a,e,P)の全葉数L。各解でh1≡1 mod4の代表一つ、h3≡3 mod4の任意代表一つ、またはh3の実代表二つ（剰余対(3,7)または(3,31) mod360）を選択。値の上限なし、解ごと可変。混合倍率または代表にない奇数hの一子頂点数の最小D*（偶数h全許可）。固定L0,D0についてL≤L0,D*≤D0ならmax(a,e)の計算可能な一様上界が存在。M24の一代表モードを包含。証明：無限下方閉包一意親森で有限葉なら、全頂点が有限葉の上方親経路の合併、少なくとも1本が無限。分岐数有限、bad有限、小素数を除いた尾部は純二進一子。mod3で偶数hは最初の高々1辺、mod5により最終状態1又は3に固定。一定実倍率またはM25で無限素数列矛盾。有限prefix木はF<2の離散目標gapδとK25により、max(a,e)≥mなら(H,2^m]に次の素数が必須、mは[4(m+1)^2+10]/2^m<δを満たすもの。全候補を有限列挙しL,D*制約を保つ。無限枝なら代表モードを固定、各代表を一定または∞へ向かう部分列にし、極限森で有限代表以外をbadと数えると固定D0以下（D0+1固定証人で反証）。無限素数尾部矛盾。Königの補題で木は有限、全節点の最大m−1が有効上界。巨大な上界の数値計算は未実施。L有界の発散解列ならD*→∞。D*を葉数だけから抑えることは未証明。
+
+**C14（今回実行）**：旧68素数条件付きprefixと69一素数拡張、実解(a,e)=(18,4)対照を試し割り、閉包・一意親で再確認。基底L=27、混合一子12、奇数h≡1頻度{1:18,5:3}、h≡3頻度{3:8}、D=D*=15。69枝中68は従来Dと同じ、追加p=421369471の枝のみh≡3頻度{3:8,7:1}となりD=16→D*=15。閉鎖0、69は全H2候補数ではない。
+
+**P（Lean候補）**：Erdos1052PeriodicAffine.lean 5宣言（合成アフィン式、差の整除性）。Lean/lake/pin環境なし、カーネル・公理監査なし。SCC全体やKönig接続を形式化済みとはしない。既存293宣言に加算しない。
+- [公開研究報告](https://github.com/miracleyacchi-lab/open-math-agents/blob/b07208f7117515a79867e19e54b4f9fcbd4e6429/diagnostics/erdos1052-modular-scc-20261201/README.md)。
+- [公開コード](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-multiplier-variation-20261130/diagnostics/erdos1052-modular-scc-20261201/audit.py) 読戻しblob 02e09a3ee5d56f7267400203e51d9b3a595cea47 は実行版一致。入力は[既存公開commit 7785b50](https://github.com/miracleyacchi-lab/open-math-agents/blob/7785b505e07ae064c33a03d7256d3a69cb2311aa/diagnostics/erdos1052-critical-resolution-20261130/conditional_inputs.json) のblob a0d6cd4abce1d3e640511c68ce463cd2f63ecbaf と一致。
+- 添付 modular_scc_20261201.zip に全ソース、結果、証明全文、SHA256SUMS、旧未反映記録を同梱。実行 python audit.py conditional_inputs.json > result.json。コードSHA256 bca1983e24cfce228b4578ccd127f4a99209027c540f59f23670af388e2dbbe5、結果476d09c76a97ec255d61e3995266c1d0cfb3cd711da0086af7a1f2455f5746c5、Lean候補6c9683d014215606c95920fa5e44064f68804cdd20c69b3d04bb67ec3832a463。個別Lean・結果ファイルの公開は未確認。
+- 次の課題：完全二源条件から奇数hの頻度・D*の増大を抑える、またはL無界の排除。原H2の絶対a上界、L,D*の無条件上界、一般L5≥3は未証明。公式提出・beat/note・lease・担当変更なし。
