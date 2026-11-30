@@ -265,3 +265,23 @@ Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
 3. M09 の条件付き a 上界を有限の有理数ギャップと有限 Cunningham 鎖障害から明示化する。極限・部分列を使わない有限回の閾値再帰と、Lean に接続する算術補題を構成する。
 
 今回も原 H2、L 有界から K 有界への全称命題、一般の L₅≥3 は、証明が完了するまで O として保持する。終了時に最新台帳を再取得して、正確な成果・コミット・検証記録を追記する。
+
+
+## 自動研究追記（2026-11-30）：69分岐の原入力再現と経路上界の改善
+
+対象H2は変更なし。開始時に共通台帳、親PR #42923の正確なH2型、手動研究コミット 4e083ca04741753b332511a8abee0e0e41d2d3cf（35 Leanソース・115相異なる監査宣言）の記録を取得した。手動phase6の葉数・例外数上界およびS-unit研究には重複着手しない。
+
+**C08（既存結果の再現性回復、新規排除ではない）**：§8の自動研究入力欠落を、以前の会話添付 prefix_tree_20261130.zip から回収して解消。owner_chain.py、prior_result.json、owner_result.json の全3 SHA256 pin一致。owner_chain.py の77→72結果と pinned_deep_tree.py の72→69結果をバイト完全一致で再実行。独立子候補列挙 audit_closed.py は3閉鎖木、54節点、51辺で成功。以前の公開GitHub側の入力ハッシュ不一致自体は修復していない。正しい入力は新しい添付ZIPに同梱。旧上界ルーチンの独立形式検証ではない。
+
+**C09（新規、条件付き）**：奇数eの既知68素数集合Sを仮定した枝に限る。C=2498未満の親倍率cは2,5-smoothでu+v奇数。素数候補n>10000には小素数除数がなく、各b∈{2,3,5,7,11}で b^(n−1)≡1 mod n。失敗のみを合成数証明として除外し、通過を素数性とは扱わない。V0(p)=(p+1)/(p−1)、Vd(p)=(p+1)/p × max(1,Cp/(Cp−2), max_{c<Cで適格} V(d−1)(cp−1)) は、従来の鎖分割の仮定の下で任意長の有限経路を上から評価する。有限深さdは実際の経路長制限ではない。旧上界とのminを採用。厳密Fraction計算で深さ4のsmooth-tail候補562→154、69枝すべての上界改善。最小追加素因数の条件付き全体cutoff 3900969649→3121399999（そこでの総約数和比上界約1.999999999732476<2）。ただし以前の生存69枝は既に新cutoff以下なので新規閉鎖0。深さ8、5e12窓拡張、1800節点再帰試行でも追加排除なし。最近接枝 r=2906790499 の上界は依然2を約2.3233e−11上回る。
+
+**P（Lean候補）**：Erdos1052FermatPath.lean の chain_step, high_multiplier。追加公理/sorryなしのソースのみ、Lean/lakeおよびpin環境を発見できずカーネル実行・公理監査なし。115宣言へ加算しない。
+
+一次資料：
+- [計算コード commit 47e7dec](https://github.com/miracleyacchi-lab/open-math-agents/commit/47e7dec039cd2e96acb982424f400460feb16399)
+- [Lean候補 commit 17979f2](https://github.com/miracleyacchi-lab/open-math-agents/commit/17979f2effb458e070fde640f68e11b6b5f7bff8)
+- [cutoff再現 commit 86978f1](https://github.com/miracleyacchi-lab/open-math-agents/commit/86978f1e853425aed02865c8aa9a75b0b20ee8c1)
+- [詳細報告 commit cd6d1e1](https://github.com/miracleyacchi-lab/open-math-agents/commit/cd6d1e12aaeeb8c500b430b7cc4c5b48069eedd0)
+- 新しい会話添付 replay_fermat_20261130.zip、SHA256 491d5b8b7726f3179adf100f7f629ef515f9a4610aca22794e59cd71f26848a0（回収した元入力、コード、厳密結果、ログ、SHA256SUMS）。
+
+今後は69枝を全H2の候補数と扱わない。局所上界改善が頭打ちであり、手動研究のL,K増大・Graham恒等式・源構造を使った全称的な排除との接続を優先する。原H2の絶対a上界は未証明。担当変更・beat・note・公式提出なし。
