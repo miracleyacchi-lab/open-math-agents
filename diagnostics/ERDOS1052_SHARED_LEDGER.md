@@ -182,3 +182,74 @@ Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。
 3. 自動研究の cbe0f9b0 とその依存コミットを読み、68素数・69枝という条件付き範囲を確認し、実際の二森定理・全場合の強制と照合する。自動側の既存有限枝計算は繰り返さない。
 
 終了時に最新台帳を再取得し、この段階の成果・検証・未解決点を追記する。
+
+## 8. 手動・自動研究の終了時統合：4e083ca（2026-11-30）
+
+開始時は head `4b5b869a7ba5c5808c65e5062f758fc3bcd189bb` を読み、
+前段の成果を `6fc0b5c8ede118bbda9679f3d6b6004ec0c62096` で統合した。
+終了時にも最新版の head と本文を再取得し、同じ `6fc0b5c` であることを確認した上で、この節を追記する。
+既存記録を削除せず、予期した head に対する更新で競合を検出する。
+
+今回の証明・監査・証明書の一次証拠：
+[コミット 4e083ca04741753b332511a8abee0e0e41d2d3cf](https://github.com/miracleyacchi-lab/open-math-agents/commit/4e083ca04741753b332511a8abee0e0e41d2d3cf)。
+親は `ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c`。
+ブランチは `research/erdos1052-bounded-exception-integration-4e083ca`。
+基準パスは `diagnostics/erdos1052-bounded-exception-integration-20261130/`。
+
+### 新しい成果と正確な検証区分
+
+| ID | 仮定と結論 | 状態・一次ファイル |
+|---|---|---|
+| K16 | b∈{1,2,4}, N>0 偶数なら `2^h(5^b+1)(2^R−1)=5^b(5^N−1)` は不可能。5進の厳密な整除条件は式から導出する。従って奇数 p>1 と完全商 `Q(5^b+1)=5^(bp)+1` から、全 h,R に対して `Q−1≠2^h(2^R−1)`。p,Q の素数性はこの算術段階には不要。 | K。CompletePureFiveObstruction.lean, CompleteQuotientPureObstruction.lean。K15の追加整除仮定を解消 |
+| K17 | `ExactData a e P`, b∈{1,2,4}, 奇数 p>1, e=bp, Ordinary Q と完全商の等式から、実際の五進森に子孫 q と実際の子 z が存在し `q+1≠2z`。源からの所属、実際の下降からの標準形、混合した葉の5進費用0まで導出。一子成分なら例外倍率が少なくとも1個存在。 | K。PureForestQuotientObstruction.lean, MultiplierTwoSourceObstruction.lean。M06の当該接続を完成。分岐成分では非2辺があっても smooth multiplier M≠2 とは限らない。L₅≤2だけから完全な素数商を導く還元は別途必要 |
+| K18 | 正の有限列で `2w_i≤w_(i+1)` なら、各項は以前の総和を厳密に上回り、任意の非空な符号付き部分和は非零。 | K。DoublingSignedSums.lean。S-unit 定理全体を形式化したという意味ではない |
+| K19 | 奇素数 q に対し `2^(q−1)(q−1)+1` は q で割れ、q より大きいので合成数。従って `f(j+1)+1=2f(j)` を満たす無限の奇素数列は存在しない。 | K。CunninghamRayObstruction.lean。コンパクト性や全森の上界を仮定・追加していない |
+| M08 | 固定 b≥1,K≥0。完全商 `(5^b+1)Q=5^e+1` から始まる一子鎖で、内部倍率 `2^h5^t≠2` が K 個なら、e、全倍率、全ての倍率2区間長、終端 `2^r5^u` を含む組は有限通り。各指数の事前上限なし。合成数頂点も許した整数鎖の定理。 | M、初等部はK18、有限代数検算はC。bounded_exception_chains.md, BOUNDED_EXCEPTION_AUDIT.md。ESS Theorem1.1を非退化性を証明して適用。変数数2K+3、使用する直積群の階数4K+5。明示式は解の個数の上界であり最大指数の上界ではない |
+| M09 | 全体 P=D₂⊔D₅ の葉数 L(P)、内部頂点で smooth multiplier M(p)≠2 の個数 K(P) を用い、`∀L₀ K₀, ∃A(L₀,K₀), ∀a e P, ExactData a e P → a,e≥1 → L≤L₀ → K≤K₀ → a≤A`。e、倍率、素数、倍率2区間長は全て可変。 | M、最後の素数列排除はK19。BOTH_FORESTS_COMPACTNESS.md, BOTH_FORESTS_COMPACTNESS_AUDIT.md。一様尾部2L₀/B、対角極限、有限極限の偶奇矛盾、有限分岐・例外からの無限倍率2列。数値Aなし。全H2でのL,K上限を証明したものではない |
+| C06 | `(E),a≡2 mod4,e>0奇数,103∈P` だけで、明示した26素数はどちらの源も割れない。52ラベルのうち38は位数の層、12は103→13→7の重複供給、2は23/29を経る3の重複供給。前段の103強制を用いると**奇数eのH2全体**に適用。1951・33素数・68素数集合は不要。 | M+C。auto_integration_audit.md, auto_frontier_source_check.py/json。前段のno103 Graham証明書の正確な有理数とハッシュを照合。偶数eの全枝には拡張していない。Lean化は未実施 |
+| C07 | 明示された68素数集合 S⊆P を仮定すれば、積から `P∩[1,227903678]=S`。26候補には境界より大きい親が必要。全通常根は3以外この境界より大きい。重み288と74から条件付き a≥290、元H2では e≥79。 | M+C、条件付き。auto_integration_audit.md §7。26は親への接続本数で、異なる親が26個とは限らない。Sの全場合強制、a/eの上界、当該枝全体の排除は未証明 |
+
+M08から、五進二葉残余で e が無限大に向かう族には例外段数も無限大に向かう必要がある。
+M09から、実際の解で a_j→∞ なら **L(P_j)+K(P_j)→∞**。葉数が有界なら K(P_j)→∞。
+これは全解の構造量を抑えたという結論ではない。
+
+### 自動研究の再現性・適用範囲の確認
+
+`90514cc`, `81ab975`, `bbf713f`, `a78b692`, `57ba9bb`, `43f9df9`, `cbe0f9b` の依存ファイルを照合。
+12個の取得ファイルを元のバイト列で保存し、Git blob と SHA-256 を検証した。
+出典は `auto_sources/retrieval_provenance.json`。
+
+- cbe0f9b の「残り69枝」は特定68素数集合を含む分岐の報告であり、H2全体を69枝へ還元したものではない。
+- pinned wrapperが要求する `owner_chain.py` の SHA-256 は `faf7dece1d23986b8820ac7dc1e2d2a60d01a9cac9383468945c796e98909285`。
+  公開されている依存ファイルは `d92b0f54f3c2589e48c93a3ef3f9ac2b0f131b693f4346a4163f918a27159c3f` で不一致。
+- 要求された `prior_result.json`, `owner_result.json` は、取得した diagnostics tree 内にはなかった。元ZIPの同一ファイルが必要。
+- pinの解除や別内容への差し替えは行っていない。したがって「条件付き69枝残余の報告、同一入力での再実行未確認」とする。数学が偽だと判定したわけではない。
+- 前段のGraham探索、自動側の77/72/69枝探索は重複実行しなかった。今回新規に再計算したのは小さな52ラベル証明書とその条件付き積・付値の検算。
+
+### 検証記録と公開物の照合
+
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/verification.json)、
+[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/AUDIT.md)、
+[README.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/README.md)。
+
+実行コマンド：`ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib`。
+Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+
+35ソースを新規出力先へ全ビルド、全てexit0。前段29ソースはバイト不変、新規6ソース。
+117件の公理出力は115個の相異なる宣言、そのうち新しい名前空間の監査対象は19個。
+以前の96個を含む累計であり、96+115とは数えない。使用公理は propext / Classical.choice / Quot.sound のみ。
+ローカルの既存 .olean は再利用せず、sorry/admit/新規公理なし。
+
+二つの新規計算器もexit0：一子鎖9,330件、任意符号部分和116,544件、完全商の整数例7件、および源ラベル52件。
+整数例を素数森やH2解と称していない。ESSやコンパクト性の全体をLean公理に追加していない。
+134ファイル全ての公開Git blobをmanifestと照合し、ブランチ先端を読戻し確認。
+これは公式チェッカーの受理や原H2の提出を意味しない。
+
+### 方法上の注意と次回の優先課題
+
+- `BRANCHING_S_UNIT_LIMIT.md`：完全な局所素数木1301→{3,7,31}の生の展開には −64+64=0 が現れる。一子鎖の非退化性を分岐へ無条件に流用しない。項を整理すればこの例の退化は消えるため、S-unit法全体の不可能性やExactBalanceの反例を主張しない。
+- 原H2、一般の L₅≥3、全称の a≤A は引き続き **O**。
+- K=0の完全商成分排除はK17まで完成。以後は同じ純鎖排除・τ(v)形式化を繰り返さず、K≥1の完全な残余を扱う。
+- 次の数学的課題は、両方の森の葉・分岐・例外の増大を、単一解の源供給と収支から制御すること。各損失 (M−2)/(p−1) が小さくなり得るため、例外数だけから損失の発散を仮定しない。
+- M09は固定eの分類を経由せず a に届くが、L,Kの一様上限は未証明。条件を外せるまで原目標の解決としない。
+- 次回も着手時にこの共有ブランチを再取得し、他研究の更新・担当範囲と照合する。
