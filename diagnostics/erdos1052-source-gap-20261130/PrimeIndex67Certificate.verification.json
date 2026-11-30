@@ -1,0 +1,29 @@
+{
+  "theorem": "Erdos1052PrimeIndex67.cyclotomic_prime",
+  "type": "Nat.Prime 11293772630057337854244300009061892827351888021",
+  "mathematical_number": "(5^67 + 1) / 6",
+  "number_identity_checked_by_python": true,
+  "proof_method": "Full Lucas primality criterion with recursive certificates for every prime divisor of n-1; kernel-checked modular exponentiation",
+  "source_file": "/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean",
+  "source_sha256": "07dec2688d7de915ea92e56d3f794872b4de57b804c5b05eb0c116e4b1cc1f40",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "criterion_source_url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LucasPrimality.lean",
+  "command": "PATH=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin:$PATH lake env lean -R /workspace/scratch/ad552cdbcb96/research_resolution -o /workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.olean /workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean",
+  "command_cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+  "exit_code": 0,
+  "checked_at_utc": "2026-11-30 06:09:10",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "log_file": "/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.check.log",
+  "log_sha256": "39ad4acb0d7d81fef5917dd96dd9c6514d3e710c8b85e7da628ed99cb7b13e9b",
+  "lucas_certificate_count": 10,
+  "small_prime_lemma_count": 15,
+  "native_decide_used": false,
+  "sorry_used": false,
+  "warnings": "10 instances of the unnecessarySeqFocus style linter; no errors",
+  "scope": "Proves the displayed integer is prime. ExactBalance applications and exponent exclusion are in the separate PrimeIndex67Exclusion.lean bridge."
+}

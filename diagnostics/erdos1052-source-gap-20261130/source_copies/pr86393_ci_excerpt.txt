@@ -1,0 +1,23 @@
+2026-11-29T11:55:00.1703005Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T11:55:01.2481003Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T11:55:01.2521845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T11:55:01.3185937Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T11:55:08.5698472Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T11:55:08.5699145Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T11:55:08.5700785Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T11:55:08.5702582Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T11:55:08.5703281Z HEAD is now at 46f7091d Merge 0e6ee12f460d6c9af94cfe77fb0dd9f6e5db8fe9 into 709db46d229ea266d174bdf51e043ffb349ddd60
+2026-11-29T11:55:08.6063953Z [36;1m# HEAD is GitHub's merge of the pull request into the current base: its first parent is that base, so this[0m
+2026-11-29T11:55:08.6065465Z [36;1mgit diff --name-status HEAD^1 HEAD > /tmp/diff.txt[0m
+2026-11-29T11:55:08.6072540Z [36;1m# proofs/ is outside the sparse checkout: write out the submitted file (its content as committed; a symbolic[0m
+2026-11-29T11:55:08.6073668Z [36;1mif [ ! -e "$F" ]; then mkdir -p "$(dirname "$F")"; git show "HEAD:$F" > "$F"; fi[0m
+2026-11-29T11:55:10.1099063Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-11-29T11:55:10.1099605Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-29T11:55:10.1101189Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-11-29T11:56:55.1650479Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-11-29T11:56:55.9507282Z ##[group]Run python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'
+2026-11-29T11:56:55.9508154Z [36;1mpython3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'[0m
+2026-11-29T11:56:56.1480077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T11:56:56.1525929Z http.https://github.com/.extraheader
+2026-11-29T11:56:56.1539654Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T11:56:56.1601026Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"

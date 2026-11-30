@@ -1,0 +1,466 @@
+{
+  "scope": "Specified finite ordinary forest; not an exact-balance solution",
+  "support": [
+    3,
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    487,
+    499,
+    823,
+    997,
+    1249,
+    1279,
+    1459,
+    1993,
+    1999,
+    2503,
+    2539,
+    2557,
+    2917,
+    4999
+  ],
+  "cardinality": 29,
+  "all_primes_checked_by_complete_trial_division": true,
+  "ordinary_successor_multiplicities_all_one": true,
+  "all_ordinary_children_present": true,
+  "three_parentless": true,
+  "all_other_vertices_one_mod_three": true,
+  "successor_factorizations": {
+    "3": {
+      "2": 2
+    },
+    "7": {
+      "2": 3
+    },
+    "13": {
+      "2": 1,
+      "7": 1
+    },
+    "19": {
+      "2": 2,
+      "5": 1
+    },
+    "31": {
+      "2": 5
+    },
+    "37": {
+      "2": 1,
+      "19": 1
+    },
+    "61": {
+      "2": 1,
+      "31": 1
+    },
+    "73": {
+      "2": 1,
+      "37": 1
+    },
+    "79": {
+      "2": 4,
+      "5": 1
+    },
+    "103": {
+      "2": 3,
+      "13": 1
+    },
+    "127": {
+      "2": 7
+    },
+    "157": {
+      "2": 1,
+      "79": 1
+    },
+    "199": {
+      "2": 3,
+      "5": 2
+    },
+    "313": {
+      "2": 1,
+      "157": 1
+    },
+    "397": {
+      "2": 1,
+      "199": 1
+    },
+    "487": {
+      "2": 3,
+      "61": 1
+    },
+    "499": {
+      "2": 2,
+      "5": 3
+    },
+    "823": {
+      "2": 3,
+      "103": 1
+    },
+    "997": {
+      "2": 1,
+      "499": 1
+    },
+    "1249": {
+      "2": 1,
+      "5": 4
+    },
+    "1279": {
+      "2": 8,
+      "5": 1
+    },
+    "1459": {
+      "2": 2,
+      "5": 1,
+      "73": 1
+    },
+    "1993": {
+      "2": 1,
+      "997": 1
+    },
+    "1999": {
+      "2": 4,
+      "5": 3
+    },
+    "2503": {
+      "2": 3,
+      "313": 1
+    },
+    "2539": {
+      "2": 2,
+      "5": 1,
+      "127": 1
+    },
+    "2557": {
+      "2": 1,
+      "1279": 1
+    },
+    "2917": {
+      "2": 1,
+      "1459": 1
+    },
+    "4999": {
+      "2": 3,
+      "5": 4
+    }
+  },
+  "roots": [
+    3,
+    397,
+    487,
+    823,
+    1249,
+    1993,
+    1999,
+    2503,
+    2539,
+    2557,
+    2917,
+    4999
+  ],
+  "binary_charge": 71,
+  "five_charge": 21,
+  "abundance_numerator": 1125899906842624000000000000000000000,
+  "abundance_denominator": 562855524995554946869694753048303451,
+  "strict_excess_integer": 188856851514106260610493903393098,
+  "source_type_checks": [
+    {
+      "prime": 3,
+      "order_of_two": 2,
+      "order_of_five": 2,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": true
+    },
+    {
+      "prime": 7,
+      "order_of_two": 3,
+      "order_of_five": 6,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 13,
+      "order_of_two": 12,
+      "order_of_five": 4,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 19,
+      "order_of_two": 18,
+      "order_of_five": 9,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 31,
+      "order_of_two": 5,
+      "order_of_five": 3,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 37,
+      "order_of_two": 36,
+      "order_of_five": 36,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 61,
+      "order_of_two": 60,
+      "order_of_five": 30,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 73,
+      "order_of_two": 9,
+      "order_of_five": 72,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 79,
+      "order_of_two": 39,
+      "order_of_five": 39,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 103,
+      "order_of_two": 51,
+      "order_of_five": 102,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 127,
+      "order_of_two": 7,
+      "order_of_five": 42,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 157,
+      "order_of_two": 52,
+      "order_of_five": 156,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 199,
+      "order_of_two": 99,
+      "order_of_five": 33,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 313,
+      "order_of_two": 156,
+      "order_of_five": 8,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 397,
+      "order_of_two": 44,
+      "order_of_five": 396,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 487,
+      "order_of_two": 243,
+      "order_of_five": 54,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 499,
+      "order_of_two": 166,
+      "order_of_five": 249,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 823,
+      "order_of_two": 411,
+      "order_of_five": 274,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 997,
+      "order_of_two": 332,
+      "order_of_five": 332,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 1249,
+      "order_of_two": 156,
+      "order_of_five": 624,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 1279,
+      "order_of_two": 639,
+      "order_of_five": 639,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 1459,
+      "order_of_two": 486,
+      "order_of_five": 243,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 1993,
+      "order_of_two": 996,
+      "order_of_five": 1992,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 1999,
+      "order_of_two": 333,
+      "order_of_five": 999,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 2503,
+      "order_of_two": 1251,
+      "order_of_five": 2502,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 2539,
+      "order_of_two": 2538,
+      "order_of_five": 1269,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 2557,
+      "order_of_two": 2556,
+      "order_of_five": 2556,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 2917,
+      "order_of_two": 972,
+      "order_of_five": 2916,
+      "binary_root_possible_when_a_is_2_mod_4": true,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    },
+    {
+      "prime": 4999,
+      "order_of_two": 357,
+      "order_of_five": 119,
+      "binary_root_possible_when_a_is_2_mod_4": false,
+      "five_root_passes_odd_exponent_prime_divisor_filter": false
+    }
+  ],
+  "five_source_root_counterexample": {
+    "prime": 1549,
+    "exponent": 43,
+    "closure": [
+      31,
+      1549
+    ],
+    "order_of_five": 86,
+    "five_to_exponent_mod_prime": 1548,
+    "is_full_exact_balance_solution": false
+  },
+  "core_compatible_root_passing_all_e_filters": {
+    "prime": 16366174207,
+    "exponent_prime": 2727695701,
+    "closure": [
+      31,
+      61,
+      1951,
+      16366174207
+    ],
+    "core_union": [
+      3,
+      7,
+      13,
+      19,
+      31,
+      37,
+      61,
+      73,
+      79,
+      103,
+      127,
+      157,
+      199,
+      313,
+      397,
+      499,
+      1951,
+      16366174207
+    ],
+    "all_core_union_primes_checked_by_complete_trial_division": true,
+    "exponent_checked_by_complete_trial_division": true,
+    "core_union_ordinary_parent_map": {
+      "7": 13,
+      "19": 37,
+      "31": 61,
+      "37": 73,
+      "13": 103,
+      "79": 157,
+      "157": 313,
+      "199": 397,
+      "61": 1951,
+      "1951": 16366174207
+    },
+    "order_of_five": 5455391402,
+    "five_to_exponent_mod_prime": 16366174206,
+    "half_residue_filter_remainders": {
+      "5": 1,
+      "6": 1,
+      "7": 3,
+      "8": 5,
+      "10": 1,
+      "12": 13,
+      "13": 3,
+      "14": 17,
+      "16": 21,
+      "19": 31,
+      "20": 21,
+      "22": 5,
+      "26": 29,
+      "28": 45,
+      "29": 13,
+      "31": 59,
+      "32": 21,
+      "34": 5,
+      "37": 53,
+      "38": 69
+    },
+    "large_divisor_filter_remainders": {
+      "11497": 9457,
+      "18013": 5124,
+      "11071": 579
+    },
+    "all_original_H2_exponent_e_filters_verified": true,
+    "is_full_exact_balance_solution": false
+  }
+}

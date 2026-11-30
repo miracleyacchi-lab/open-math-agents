@@ -1,0 +1,7 @@
+'Erdos1052PrimeIndex67.support_product_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052PrimeIndex67.seventeen_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052PrimeIndex67.odd_five_exponent_not_dvd_67_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052PrimeIndex67.odd_five_exponent_not_dvd_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052PrimeIndex67.five_exponent_mod_134_ne_67' depends on axioms: [propext, Classical.choice, Quot.sound]

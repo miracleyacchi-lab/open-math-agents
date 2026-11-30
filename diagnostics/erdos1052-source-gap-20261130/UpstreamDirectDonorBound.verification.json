@@ -1,0 +1,16 @@
+{
+  "status": "accepted locally",
+  "compiler": "Lean 4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_pr": 86393,
+  "upstream_head": "0e6ee12f460d6c9af94cfe77fb0dd9f6e5db8fe9",
+  "author": "ryouiki",
+  "upstream_ci_job": 141331525576,
+  "extracted_body_verbatim": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256": "cfa7209031c8a900a39ff26562e59765b397a1f15030e131c31a3308e38940de"
+}

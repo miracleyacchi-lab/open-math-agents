@@ -1,0 +1,23 @@
+Research notes and code for the specified Erdős 1052 repeated-five branch.
+The original H2 is not proved in this package.
+
+UpstreamDirectDonorBound.lean preserves the theorem bodies of @ryouiki,
+lefttosolve2/open-math-agents PR #86393, head
+0e6ee12f460d6c9af94cfe77fb0dd9f6e5db8fe9. The original namespace and names
+are preserved. The source repository uses Apache-2.0.
+
+dependencies/Rigidity.lean and dependencies/NeutralBridge.lean are unchanged
+copies from our preceding research commit
+432f47821c9ad3aa3989e6f2561f997cdd35c84a, originally saved under
+diagnostics/erdos1052-construction-rigidity-20261130/.
+
+The restored global-followup and leaf-bound files are previous research
+artifacts supplied by the user. Their rerun is not presented as new research.
+
+The exact Matveev lower bound used in construction_attack.md is credited
+to E. M. Matveev and linked to the primary research sources consulted.
+No Lean formalization of that entire argument is claimed.
+
+Public PR code retained in source_copies/ remains attributed to its original
+authors as recorded in source_review.md and the accompanying PR metadata.
+No third-party literature PDF or scan is redistributed in the package.

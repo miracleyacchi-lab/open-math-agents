@@ -1,0 +1,26 @@
+2026-11-30T05:13:18.6867033Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T05:13:20.3440044Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T05:13:20.3579919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T05:13:20.4145184Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T05:13:28.7521849Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T05:13:28.7522650Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T05:13:28.7524230Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T05:13:28.7527034Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T05:13:28.7528158Z HEAD is now at 79fe2763 Merge cb5ffde62cafd460eb9b404a574d3c6ef8ca4fe5 into 15d193c30674531b55175a397062c0599988f20a
+2026-11-30T05:13:28.7960063Z [36;1m# HEAD is GitHub's merge of the pull request into the current base: its first parent is that base, so this[0m
+2026-11-30T05:13:28.7960821Z [36;1m# diff is exactly the pull request's change, however far main moved since the pull request was opened.[0m
+2026-11-30T05:13:28.7961612Z [36;1mgit diff --name-status HEAD^1 HEAD > /tmp/diff.txt[0m
+2026-11-30T05:13:28.7962882Z [36;1m[ "$(wc -l < /tmp/diff.txt)" = "1" ] || { echo "verdict=rejected" >> "$GITHUB_OUTPUT"; echo '{"verdict":"rejected","reason":"a pull request must add exactly one file under proofs/, reductions/ or statements/ and change nothing else"}' > verdict.json; exit 0; }[0m
+2026-11-30T05:13:28.7968314Z [36;1m# proofs/ is outside the sparse checkout: write out the submitted file (its content as committed; a symbolic[0m
+2026-11-30T05:13:28.7969784Z [36;1mif [ ! -e "$F" ]; then mkdir -p "$(dirname "$F")"; git show "HEAD:$F" > "$F"; fi[0m
+2026-11-30T05:13:28.8357225Z [36;1m  # comments and whitespace not counted (tools/prooflen.py, from main: the pull request changes one file only).[0m
+2026-11-30T05:13:29.4742769Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-11-30T05:13:29.4743304Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-30T05:13:29.4744636Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-11-30T05:14:41.1370794Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-11-30T05:14:42.0926609Z ##[group]Run python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'
+2026-11-30T05:14:42.0927495Z [36;1mpython3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'[0m
+2026-11-30T05:14:42.3155086Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T05:14:42.3207382Z http.https://github.com/.extraheader
+2026-11-30T05:14:42.3221890Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T05:14:42.3329759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"

@@ -1,0 +1,932 @@
+{
+  "scope": "Abundant finite forest with source-compatible ordinary roots; not E",
+  "support": [
+    3,
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    487,
+    499,
+    823,
+    997,
+    1249,
+    1279,
+    1459,
+    1993,
+    1999,
+    2503,
+    2539,
+    2557,
+    2917,
+    5119,
+    3999218749,
+    131420466949,
+    141986871049,
+    395804630656249
+  ],
+  "ordinary_parent_map": {
+    "7": 13,
+    "19": 37,
+    "31": 61,
+    "37": 73,
+    "13": 103,
+    "79": 157,
+    "157": 313,
+    "199": 397,
+    "61": 487,
+    "103": 823,
+    "499": 997,
+    "73": 1459,
+    "997": 1993,
+    "313": 2503,
+    "127": 2539,
+    "1279": 2557,
+    "1459": 2917,
+    "5119": 3999218749,
+    "823": 131420466949,
+    "1249": 131420466949,
+    "2557": 131420466949,
+    "487": 141986871049,
+    "1999": 141986871049,
+    "2917": 141986871049,
+    "1993": 395804630656249,
+    "2503": 395804630656249,
+    "2539": 395804630656249
+  },
+  "root_cover": [
+    {
+      "children": [
+        487,
+        1999,
+        2917
+      ],
+      "five_exponent": 2,
+      "prime": 141986871049,
+      "order_of_two": 23664478508
+    },
+    {
+      "children": [
+        823,
+        1249,
+        2557
+      ],
+      "five_exponent": 2,
+      "prime": 131420466949,
+      "order_of_two": 43806822316
+    },
+    {
+      "children": [
+        1993,
+        2503,
+        2539
+      ],
+      "five_exponent": 6,
+      "prime": 395804630656249,
+      "order_of_two": 65967438442708
+    },
+    {
+      "children": [
+        5119
+      ],
+      "five_exponent": 8,
+      "prime": 3999218749,
+      "order_of_two": 1333072916
+    }
+  ],
+  "a": 64746986541528478272797377192013461480198,
+  "e": 2727695701,
+  "binary_roots": [
+    397,
+    3999218749,
+    131420466949,
+    141986871049,
+    395804630656249
+  ],
+  "five_roots": [
+    3
+  ],
+  "all_H2_exponent_filters_checked": true,
+  "ordinary_source_valuations_all_exactly_one_at_roots": true,
+  "ordinary_sources_absent_at_all_included_nonroots": true,
+  "all_forced_core_edges_preserved": true,
+  "abundance_numerator": 70368744177664000000000000000000000000000000000000,
+  "abundance_denominator": 35178635234976280378578901914884937855054194203191,
+  "strict_excess_integer": 11473707711439242842196170230124289891611593618,
+  "binary_successor_charge": 82,
+  "five_successor_charge": 36,
+  "complete_source_factorizations_claimed": false,
+  "explicit_omitted_binary_source_prime": 29,
+  "omitted_source_prime_would_cause_collision_at": 3,
+  "exact_stopping_budgets_match": false,
+  "full_exact_balance_solution_claimed": false,
+  "complete_n_minus_one_prime_certificates": {
+    "2": {
+      "base_prime": 2
+    },
+    "3": {
+      "n_minus_one_factorization": {
+        "2": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2
+      }
+    },
+    "5": {
+      "n_minus_one_factorization": {
+        "2": 2
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 4
+      }
+    },
+    "11": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "5": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 10,
+        "5": 4
+      }
+    },
+    "13": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 12,
+        "3": 3
+      }
+    },
+    "23": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "11": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 22,
+        "11": 2
+      }
+    },
+    "2393": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "13": 1,
+        "23": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2392,
+        "13": 135,
+        "23": 2306
+      }
+    },
+    "7": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 6,
+        "3": 2
+      }
+    },
+    "19": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 18,
+        "3": 7
+      }
+    },
+    "29": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "7": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 28,
+        "7": 16
+      }
+    },
+    "1103": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "19": 1,
+        "29": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1102,
+        "19": 749,
+        "29": 64
+      }
+    },
+    "101477": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "23": 1,
+        "1103": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 101476,
+        "23": 60913,
+        "1103": 96534
+      }
+    },
+    "626518999": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "7": 3,
+        "101477": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 626518998,
+        "3": 409847264,
+        "7": 149206699,
+        "101477": 550847075
+      }
+    },
+    "395804630656249": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "3": 1,
+        "11": 1,
+        "2393": 1,
+        "626518999": 1
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 395804630656248,
+        "3": 60748933542836,
+        "11": 154587589079513,
+        "2393": 75804459909009,
+        "626518999": 229152757717349
+      }
+    },
+    "17": {
+      "n_minus_one_factorization": {
+        "2": 4
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 16
+      }
+    },
+    "7039": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "17": 1,
+        "23": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 7038,
+        "3": 302,
+        "17": 933,
+        "23": 4481
+      }
+    },
+    "2593": {
+      "n_minus_one_factorization": {
+        "2": 5,
+        "3": 4
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2592,
+        "3": 1137
+      }
+    },
+    "25931": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "5": 1,
+        "2593": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 25930,
+        "5": 17849,
+        "2593": 1024
+      }
+    },
+    "1555861": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "5": 1,
+        "25931": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1555860,
+        "3": 1046528,
+        "5": 775796,
+        "25931": 1503687
+      }
+    },
+    "131420466949": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "7039": 1,
+        "1555861": 1
+      },
+      "witness": 6,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 131420466948,
+        "3": 88171009712,
+        "7039": 70655074077,
+        "1555861": 69491346346
+      }
+    },
+    "199": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "11": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 198,
+        "3": 106,
+        "11": 125
+      }
+    },
+    "139": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "23": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 138,
+        "3": 96,
+        "23": 64
+      }
+    },
+    "2503": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "139": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2502,
+        "3": 1276,
+        "139": 1143
+      }
+    },
+    "73": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "3": 2
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 72,
+        "3": 8
+      }
+    },
+    "41": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "5": 1
+      },
+      "witness": 6,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 40,
+        "5": 10
+      }
+    },
+    "83": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "41": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 82,
+        "41": 4
+      }
+    },
+    "1993": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "3": 1,
+        "83": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1992,
+        "3": 1680,
+        "83": 1966
+      }
+    },
+    "113": {
+      "n_minus_one_factorization": {
+        "2": 4,
+        "7": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 112,
+        "7": 49
+      }
+    },
+    "227": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "113": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 226,
+        "113": 4
+      }
+    },
+    "181": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 2,
+        "5": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 180,
+        "3": 48,
+        "5": 59
+      }
+    },
+    "2369291": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "17": 1,
+        "181": 1
+      },
+      "witness": 6,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2369290,
+        "5": 810137,
+        "7": 1343559,
+        "11": 1279478,
+        "17": 988114,
+        "181": 729743
+      }
+    },
+    "141986871049": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "3": 1,
+        "11": 1,
+        "227": 1,
+        "2369291": 1
+      },
+      "witness": 41,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 141986871048,
+        "3": 126690207277,
+        "11": 40133156650,
+        "227": 107678451026,
+        "2369291": 75566253896
+      }
+    },
+    "397": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 2,
+        "11": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 396,
+        "3": 362,
+        "11": 290
+      }
+    },
+    "79": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "13": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 78,
+        "3": 23,
+        "13": 18
+      }
+    },
+    "37": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 2
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 36,
+        "3": 26
+      }
+    },
+    "1999": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 3,
+        "37": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1998,
+        "3": 808,
+        "37": 1309
+      }
+    },
+    "2069989": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "17": 1,
+        "73": 1,
+        "139": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2069988,
+        "3": 1965672,
+        "17": 1059581,
+        "73": 1493040,
+        "139": 1825737
+      }
+    },
+    "3999218749": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "7": 1,
+        "23": 1,
+        "2069989": 1
+      },
+      "witness": 10,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 3999218748,
+        "3": 3538991445,
+        "7": 1963066875,
+        "23": 351606556,
+        "2069989": 2556548016
+      }
+    },
+    "71": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "5": 1,
+        "7": 1
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 70,
+        "5": 54,
+        "7": 45
+      }
+    },
+    "853": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "71": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 852,
+        "3": 632,
+        "71": 684
+      }
+    },
+    "5119": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "853": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 5118,
+        "3": 1682,
+        "853": 729
+      }
+    },
+    "157": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "13": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 156,
+        "3": 12,
+        "13": 130
+      }
+    },
+    "31": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 30,
+        "3": 25,
+        "5": 16
+      }
+    },
+    "1249": {
+      "n_minus_one_factorization": {
+        "2": 5,
+        "3": 1,
+        "13": 1
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1248,
+        "3": 1155,
+        "13": 994
+      }
+    },
+    "1279": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "71": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1278,
+        "3": 774,
+        "71": 1157
+      }
+    },
+    "997": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "83": 1
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 996,
+        "3": 304,
+        "83": 9
+      }
+    },
+    "2917": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 6
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2916,
+        "3": 247
+      }
+    },
+    "103": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "17": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 102,
+        "3": 56,
+        "17": 72
+      }
+    },
+    "487": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 5
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 486,
+        "3": 232
+      }
+    },
+    "47": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "23": 1
+      },
+      "witness": 5,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 46,
+        "23": 25
+      }
+    },
+    "2539": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 3,
+        "47": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2538,
+        "3": 306,
+        "47": 685
+      }
+    },
+    "1459": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 6
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 1458,
+        "3": 339
+      }
+    },
+    "499": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "83": 1
+      },
+      "witness": 7,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 498,
+        "3": 139,
+        "83": 384
+      }
+    },
+    "61": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 1,
+        "5": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 60,
+        "3": 47,
+        "5": 9
+      }
+    },
+    "137": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "17": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 136,
+        "17": 122
+      }
+    },
+    "823": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 1,
+        "137": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 822,
+        "3": 648,
+        "137": 729
+      }
+    },
+    "313": {
+      "n_minus_one_factorization": {
+        "2": 3,
+        "3": 1,
+        "13": 1
+      },
+      "witness": 10,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 312,
+        "3": 214,
+        "13": 103
+      }
+    },
+    "2557": {
+      "n_minus_one_factorization": {
+        "2": 2,
+        "3": 2,
+        "71": 1
+      },
+      "witness": 2,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 2556,
+        "3": 835,
+        "71": 2013
+      }
+    },
+    "127": {
+      "n_minus_one_factorization": {
+        "2": 1,
+        "3": 2,
+        "7": 1
+      },
+      "witness": 3,
+      "full_power_residue": 1,
+      "reduced_power_residues": {
+        "2": 126,
+        "3": 107,
+        "7": 4
+      }
+    }
+  }
+}

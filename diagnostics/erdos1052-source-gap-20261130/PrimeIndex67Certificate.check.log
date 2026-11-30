@@ -1,0 +1,31 @@
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:62:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:76:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:91:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:104:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:120:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:137:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:153:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:168:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:183:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/ad552cdbcb96/research_resolution/PrimeIndex67Certificate.lean:207:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Erdos1052PrimeIndex67.cyclotomic_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

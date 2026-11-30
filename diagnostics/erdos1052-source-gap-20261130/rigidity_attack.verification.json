@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-30",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_snapshot": "a281424dd2b3c2298ce896065a48a01f50f853e5",
+  "scope": "Counterexamples to relaxed forest or individual-root exclusions, not counterexamples to H2 and not a proof of H2",
+  "checks": [
+    {
+      "script": "rigidity_attack_probe.py",
+      "sha256": "d865ca4695b45fd41bcd073da7c9d7915367636e9cbb2eee7e8cea68ae9430ec",
+      "exit_code": 0,
+      "result": "rigidity_attack_probe_result.json",
+      "result_sha256": "8cc53a2aae5d6d5e92c3395da3757b25640ad48c5cf7d63329ea23cff0777d25",
+      "log": "rigidity_attack_probe.check.log",
+      "verification": "Exact integer arithmetic; complete trial division or complete n-minus-one primality certificates",
+      "lean_kernel_check_claimed": false
+    },
+    {
+      "script": "eligible_abundant_forest_probe.py",
+      "sha256": "e158b0b720a0c91303669f4a63c343c804292f33370319a292624882793daa3e",
+      "exit_code": 0,
+      "result": "eligible_abundant_forest_result.json",
+      "result_sha256": "272f58167088a076fe4f13ddc46022a134e74d5480a7a2bcb0c0a8659b631a62",
+      "log": "eligible_abundant_forest.check.log",
+      "verification": "Exact integer arithmetic; complete trial division or complete n-minus-one primality certificates",
+      "lean_kernel_check_claimed": false
+    }
+  ],
+  "unverified_exploratory_candidates_included": false
+}

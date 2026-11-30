@@ -1,0 +1,190 @@
+{
+  "verified_at_utc": "2026-11-30T06:10:22.602839+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_H2_proved": false,
+  "unbounded_actual_solution_family_constructed": false,
+  "matveev_argument_formalized": false,
+  "formal_scope": "ExactBalance implies e % 134 != 67; existing direct donor inequality.",
+  "modules": [
+    {
+      "file": "dependencies/Rigidity.lean",
+      "sha256": "b575758c4d95609b508945d78eff4749bb4d8ca92ee36f0c61b10ea142f57454",
+      "exit_code": 0,
+      "expected_axiom_checks": 5,
+      "printed_axioms": {
+        "Erdos1052Rigidity.top_prime_not_dvd_successor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.odd_prime_abundance_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.source_support_flow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.support_mono_of_complete_source_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.support_mono_of_seed_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "passed": true,
+      "log": "Rigidity.check.log"
+    },
+    {
+      "file": "dependencies/NeutralBridge.lean",
+      "sha256": "d78db852b51d75b8bc59dcffc2fb91d9d9c8c55a2be27f85f6438bea918698c0",
+      "exit_code": 0,
+      "expected_axiom_checks": 3,
+      "printed_axioms": {
+        "Erdos1052Construction.seed_dvd_of_odd_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.neutral_of_balance_of_seed_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.neutral_of_balance_of_odd_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "passed": true,
+      "log": "NeutralBridge.check.log"
+    },
+    {
+      "file": "PrimeIndex67Certificate.lean",
+      "sha256": "07dec2688d7de915ea92e56d3f794872b4de57b804c5b05eb0c116e4b1cc1f40",
+      "exit_code": 0,
+      "expected_axiom_checks": 1,
+      "printed_axioms": {
+        "Erdos1052PrimeIndex67.cyclotomic_prime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "passed": true,
+      "log": "PrimeIndex67Certificate.check.log"
+    },
+    {
+      "file": "PrimeIndex67Exclusion.lean",
+      "sha256": "4c1fe4c73e29b8b24507fb473bda0ed16b242dad6aa15c9512c291eda7442da1",
+      "exit_code": 0,
+      "expected_axiom_checks": 5,
+      "printed_axioms": {
+        "Erdos1052PrimeIndex67.support_product_squarefree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052PrimeIndex67.seventeen_not_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052PrimeIndex67.odd_five_exponent_not_dvd_67_of_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052PrimeIndex67.odd_five_exponent_not_dvd_67": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052PrimeIndex67.five_exponent_mod_134_ne_67": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "passed": true,
+      "log": "PrimeIndex67Exclusion.check.log"
+    },
+    {
+      "file": "UpstreamDirectDonorBound.lean",
+      "sha256": "cfa7209031c8a900a39ff26562e59765b397a1f15030e131c31a3308e38940de",
+      "exit_code": 0,
+      "expected_axiom_checks": 1,
+      "printed_axioms": {
+        "OMA.DirectDonorThree.bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "passed": true,
+      "log": "UpstreamDirectDonorBound.check.log"
+    }
+  ],
+  "python_audits": [
+    {
+      "file": "construction_attack_probe.py",
+      "sha256": "7902944632bf8965ebf8af8b081ec98457a9da9d4cd838ec636c40f8d1e295c0",
+      "exit_code": 0,
+      "passed": true,
+      "log": "construction_attack_probe.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    },
+    {
+      "file": "rigidity_attack_probe.py",
+      "sha256": "d865ca4695b45fd41bcd073da7c9d7915367636e9cbb2eee7e8cea68ae9430ec",
+      "exit_code": 0,
+      "passed": true,
+      "log": "rigidity_attack_probe.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    },
+    {
+      "file": "eligible_abundant_forest_probe.py",
+      "sha256": "e158b0b720a0c91303669f4a63c343c804292f33370319a292624882793daa3e",
+      "exit_code": 0,
+      "passed": true,
+      "log": "eligible_abundant_forest_probe.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    },
+    {
+      "file": "prime_index_source_audit.py",
+      "sha256": "0657462dd0a4e046dbd31ae1eccc5e6f17ab6eb5cac97393ced12b52873df451",
+      "exit_code": 0,
+      "passed": true,
+      "log": "prime_index_source_audit.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    },
+    {
+      "file": "recovered_tail_archives/erdos1052_global_followup/erdos1052_global_followup_verify.py",
+      "sha256": "1cd297a8313330c82660ec23e4e6e593f3e1c846f5c8876c109a45fa766dcf9a",
+      "exit_code": 0,
+      "passed": true,
+      "log": "erdos1052_global_followup_verify.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    },
+    {
+      "file": "recovered_tail_archives/erdos1052_leaf_bound_research/erdos1052_leaf_bound_verify.py",
+      "sha256": "ad820b8149ca49e9bcb986b1415f3c0e13a678208ca2ed2bee81e4416334fb27",
+      "exit_code": 0,
+      "passed": true,
+      "log": "erdos1052_leaf_bound_verify.replay.log",
+      "scope": "Exact stated certificate; not a global search cutoff."
+    }
+  ],
+  "all_passed": true,
+  "total_printed_axiom_checks": 15
+}

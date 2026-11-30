@@ -1,0 +1,103 @@
+{
+  "scope": "Abundant finite forest with source-compatible ordinary roots; not E",
+  "support": [
+    3,
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    487,
+    499,
+    823,
+    997,
+    1249,
+    1279,
+    1459,
+    1993,
+    1999,
+    2503,
+    2539,
+    2557,
+    2917,
+    5119,
+    3999218749,
+    131420466949,
+    141986871049,
+    395804630656249
+  ],
+  "root_cover": [
+    {
+      "children": [
+        487,
+        1999,
+        2917
+      ],
+      "five_exponent": 2,
+      "prime": 141986871049,
+      "order_of_two": 23664478508
+    },
+    {
+      "children": [
+        823,
+        1249,
+        2557
+      ],
+      "five_exponent": 2,
+      "prime": 131420466949,
+      "order_of_two": 43806822316
+    },
+    {
+      "children": [
+        1993,
+        2503,
+        2539
+      ],
+      "five_exponent": 6,
+      "prime": 395804630656249,
+      "order_of_two": 65967438442708
+    },
+    {
+      "children": [
+        5119
+      ],
+      "five_exponent": 8,
+      "prime": 3999218749,
+      "order_of_two": 1333072916
+    }
+  ],
+  "a": 64746986541528478272797377192013461480198,
+  "e": 2727695701,
+  "binary_roots": [
+    397,
+    3999218749,
+    131420466949,
+    141986871049,
+    395804630656249
+  ],
+  "five_roots": [
+    3
+  ],
+  "all_H2_exponent_filters_checked": true,
+  "ordinary_source_valuations_all_exactly_one_at_roots": true,
+  "ordinary_sources_absent_at_all_included_nonroots": true,
+  "all_forced_core_edges_preserved": true,
+  "abundance_numerator": 70368744177664000000000000000000000000000000000000,
+  "abundance_denominator": 35178635234976280378578901914884937855054194203191,
+  "strict_excess_integer": 11473707711439242842196170230124289891611593618,
+  "binary_successor_charge": 82,
+  "five_successor_charge": 36,
+  "complete_source_factorizations_claimed": false,
+  "exact_stopping_budgets_match": false,
+  "full_exact_balance_solution_claimed": false
+}
+All exact assertions passed.

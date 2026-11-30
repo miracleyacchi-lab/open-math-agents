@@ -1,0 +1,19 @@
+{
+  "status": "partial mathematical theorem; original H2 unresolved",
+  "formalization": "Matveev argument and complete normal-form bridge not Lean-checked",
+  "independent_internal_audit": "rigidity agent reviewed sections1-5; no gap identified",
+  "files": {
+    "construction_attack.md": "aac63c98cfa87c6f49a643b491b4993bc01f8ed161b81ceb93e3094d48b7c039",
+    "construction_attack_probe.py": "7902944632bf8965ebf8af8b081ec98457a9da9d4cd838ec636c40f8d1e295c0",
+    "construction_attack_probe_result.json": "b9436dcf226c6e8acb422487bff05b871631ffadefd2760da21576f9e59d1085"
+  },
+  "primary_sources": {
+    "matveev": "https://doi.org/10.1070/IM2000v064n06ABEH000314",
+    "explicit_form_opened": "https://math.colgate.edu/~integers/s84/s84.pdf",
+    "explicit_form_location": "Theorem4,page3",
+    "independent_rational_form": "https://archive.mpim-bonn.mpg.de/id/eprint/5026/1/mpim-preprint_2023-35.pdf",
+    "independent_rational_form_location": "Theorem 7"
+  },
+  "arithmetic_check": "construction_attack_probe.py completed exit0 using exact trial division",
+  "scope_note": "Documentation references updated after audit; the mathematical proof and its hypotheses are unchanged."
+}

@@ -1,0 +1,47 @@
+41_component [3, 7, 41, 163, 409] max_set [3, 7, 41, 163] max_product 256/163 max_roots 1 feasible 3
+41_component [19, 37, 73, 151, 379, 607, 739, 757] max_set [19, 37, 73] max_product 80/73 max_roots 1 feasible 9
+41_component [31, 61, 487, 619, 991] max_set [31, 61, 487] max_product 512/487 max_roots 1 feasible 6
+41_component [79, 157, 313, 631] max_set [79, 157, 313] max_product 320/313 max_roots 1 feasible 5
+41_component [127] max_set [127] max_product 128/127 max_roots 1 feasible 2
+41_component [199, 397] max_set [199, 397] max_product 400/397 max_roots 1 feasible 3
+41_component [499, 997] max_set [499, 997] max_product 1000/997 max_roots 1 feasible 3
+41_exact_upper 24739011624960000000000/12735338267079923890027 decimal 1.9425484511007332 required_6_3 1600/819 feasible_component_subsets 31
+GLOBAL_41_EXCLUSION_CERTIFICATE_ACCEPTED
+b=None forbid=      (7,) B=100000 eligible=219 upper=0.476911711068 margin=0.216173959361
+b=None forbid=     (13,) B=100000 eligible=370 upper=0.621348023168 margin=0.071737647261
+b=None forbid=     (19,) B=100000 eligible=275 upper=0.602856498868 margin=0.090229171561
+b=None forbid=     (31,) B=100000 eligible=323 upper=0.645211428168 margin=0.047874242261
+b=None forbid=     (37,) B=100000 eligible=367 upper=0.661350115668 margin=0.031735554761
+b=None forbid=     (61,) B=100000 eligible=401 upper=0.679826916968 margin=0.013258753461
+b=None forbid=     (73,) B=100000 eligible=418 upper=0.682257966968 margin=0.010827703461
+b=None forbid=     (79,) B=100000 eligible=389 upper=0.672884430368 margin=0.020201240061
+b=None forbid=    (103,) B=100000 eligible=432 upper=0.685653392368 margin=0.007432278061
+b=None forbid=    (127,) B=100000 eligible=417 upper=0.687017714668 margin=0.006067955761
+b=None forbid=    (157,) B=100000 eligible=421 upper=0.687185610468 margin=0.005900059961
+b=None forbid=    (199,) B=100000 eligible=425 upper=0.687844632968 margin=0.005241037461
+b=None forbid=    (313,) B=100000 eligible=439 upper=0.692031504768 margin=0.001054165661
+b=None forbid=    (397,) B=100000 eligible=437 upper=0.693034222468 margin=0.000051447961
+b=None forbid=    (499,) B=100000 eligible=440 upper=0.691945478468 margin=0.001140191961
+b=  23 forbid=     (19,) B=100000 eligible=294 upper=0.641086022768 margin=0.052000124498
+b=  23 forbid=     (31,) B=100000 eligible=332 upper=0.683440952068 margin=0.009645195198
+b=  29 forbid=     (19,) B=100000 eligible=269 upper=0.628055504468 margin=0.065030642798
+b=  29 forbid=     (31,) B=100000 eligible=320 upper=0.670410433768 margin=0.022675713498
+b=  29 forbid=     (37,) B=100000 eligible=367 upper=0.686549121268 margin=0.006537025998
+b=  47 forbid=     (19,) B=100000 eligible=250 upper=0.614506496868 margin=0.078579650398
+b=  47 forbid=     (31,) B=100000 eligible=286 upper=0.656861426168 margin=0.036224721098
+b=  47 forbid=     (37,) B=100000 eligible=341 upper=0.673000113668 margin=0.020086033598
+b=  47 forbid=     (61,) B=100000 eligible=361 upper=0.691476914968 margin=0.001609232298
+b=  47 forbid=     (79,) B=100000 eligible=351 upper=0.684534428368 margin=0.008551718898
+b=  59 forbid=     (19,) B=1000000 eligible=724 upper=0.608391971202 margin=0.084694176065
+b=  59 forbid=     (31,) B=1000000 eligible=895 upper=0.650746900502 margin=0.042339246765
+b=  59 forbid=     (37,) B=1000000 eligible=1108 upper=0.666867588002 margin=0.026218559265
+b=  59 forbid=     (61,) B=1000000 eligible=1206 upper=0.685346916702 margin=0.007739230565
+b=  59 forbid=     (73,) B=1000000 eligible=1252 upper=0.687775439302 margin=0.005310707965
+b=  59 forbid=     (79,) B=1000000 eligible=1139 upper=0.678413659802 margin=0.014672487465
+b=  59 forbid=    (127,) B=1000000 eligible=1271 upper=0.692553187002 margin=0.000532960265
+b=  59 forbid=    (157,) B=1000000 eligible=1268 upper=0.692696839902 margin=0.000389307365
+b=  11 forbid=  (19, 31) B=100000 eligible=263 upper=0.653005658368 margin=0.040080488898
+b=  11 forbid=  (19, 61) B=100000 eligible=333 upper=0.687621147168 margin=0.005465000098
+b=  11 forbid=  (19, 79) B=100000 eligible=335 upper=0.680678660568 margin=0.012407486698
+DUAL_CERTIFICATES_ACCEPTED 36 lower_log 0.6930861472661596
+ERDOS1052_GLOBAL_FOLLOWUP_EXACT_CERTIFICATES_ACCEPTED
