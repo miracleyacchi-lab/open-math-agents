@@ -1,0 +1,88 @@
+name: verify-mixed-pencil-blocks
+on:
+  push:
+    branches: ["research/friedland-mixed-pencil-blocks-20261130"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: diagnostics
+      - run: python -m pip install numpy
+      - run: python diagnostics/friedland_mixed_pencil.py
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean
+            diagnostics/MixedPencilBlocks.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build registered R3 and check research lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3.lean"
+          cp diagnostics/MixedPencilBlocks.lean "$OMA_FC/MixedPencilBlocks.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1800 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3
+          timeout 1200 "$ELAN_HOME/bin/lake" env lean MixedPencilBlocks.lean 2>&1 | tee /tmp/mixed.log
+          python3 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("/tmp/mixed.log").read_text()
+          assert "sorryAx" not in log and "error:" not in log
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for n in ("variable_blocks","singleton_sum","h3_candidates"):
+              name="FriedlandMixed."+n
+              m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(",") if a.strip()}<=allowed
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+          print("MIXED_PENCIL_COMPONENTS_KERNEL_ACCEPTED")
+          PY
