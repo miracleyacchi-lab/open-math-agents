@@ -1,0 +1,17 @@
+theorem Erdos1052Phase3.ExactData.three_le_binary_leaves : ∀ {a e : ℕ} {P : Finset ℕ} (E : ExactData a e P),
+  0 < a → 2 ≤ e → ¬8 ∣ e → 3 ≤ E.L2 :=
+fun {a e} {P} E ha he h8 =>
+  Decidable.byContradiction fun h =>
+    have hc :=
+      two_leaf_classification E ha (Decidable.byContradiction fun a_1 => three_le_binary_leaves._proof_1_1 E h a_1);
+    And.casesOn (excludes_small_binary_exponents E he h8) fun h1 right =>
+      And.casesOn right fun h2 right =>
+        And.casesOn right fun h6 h10 => three_le_binary_leaves._proof_1_2 E ha hc h1 h2 h6 h10
+theorem Erdos1052Phase3.ExactData.H2_three_le_binary_leaves : ∀ {a e : ℕ} {P : Finset ℕ} (E : ExactData a e P),
+  0 < a → 41 ≤ e → ¬8 ∣ e → 3 ≤ E.L2 :=
+fun {a e} {P} E ha he h8 =>
+  three_le_binary_leaves E ha (Decidable.byContradiction fun a_1 => H2_three_le_binary_leaves._proof_1_1 he a_1) h8
+'Erdos1052Phase3.ExactData.three_le_binary_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.H2_three_le_binary_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.BinarySource.two_leaf_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.BinarySource.exists_two_leaf_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,55 @@
+{
+  "status": "FIXED_SUPPORT_BOUNDED_LEAF_FINITE_PAPER_PROOF_INDEPENDENTLY_ACCEPTED",
+  "audited_file": "BOUNDED_LEAF_INTERCEPT_SUPPORT.md",
+  "audited_source_sha256": "46282db8caf3695540c9f60c6282e26cd224b45e09ea5cd66aaa3be4ad2a9239",
+  "conditions": [
+    "ExactData a e P",
+    "a,e>=1",
+    "L(P)<=L0",
+    "one fixed finite ordinary prime support for every positive canonical affine intercept"
+  ],
+  "conclusion": "finitely many (a,e,P), hence bounded K and source exponents",
+  "checks": [
+    "finite skeleton and zero-pattern classification",
+    "prime labels eliminated as polynomials, not assumed units",
+    "fixed coefficient tuple via finite c cap",
+    "minimal vanishing blocks imply ESS nondegeneracy",
+    "direct-product rank uses dimension factor",
+    "fixed monomial ratios preserve identities for all real t",
+    "root and descendant positivity by continuity and nonvanishing",
+    "bottom-up leaf/branch/unary exponential rigidity",
+    "one exponent pair per template",
+    "fixed exponent pair gives finite prime support choices"
+  ],
+  "external_primary_source": "https://arxiv.org/pdf/math/0409604",
+  "external_theorem": "Theorem 1.1 and definition of nondegenerate solution, printed pages 807-808",
+  "external_primary_source_independently_read": true,
+  "full_ESS_based_result_Lean_formalized": false,
+  "bounded_L_alone_implies_bounded_K": false,
+  "original_H2_proved": false,
+  "mathematical_correction_required": false,
+  "helper_semantic_audits": [
+    {
+      "file": "PositiveMonomialRigidity.lean",
+      "source_sha256": "59c2f1c2c79a5d64a05c2abe638789fffab1dfae2ced358cc724e3141b47e69f",
+      "audited_declarations": 9,
+      "status": "accepted",
+      "full_real_time_quantifiers_checked": true
+    },
+    {
+      "file": "InterceptPrimeCap.lean",
+      "source_sha256": "0a56d1a08804d90ad7ecf4f9906c672fcb3999788577ee668d17e6a5d73210bf",
+      "audited_declarations": 4,
+      "status": "accepted",
+      "full_real_time_quantifiers_checked": false
+    }
+  ],
+  "additional_corollaries_checked": [
+    "one-source positive skeleton variant with positive initial vertices retained",
+    "uniform K bounded iff J bounded at fixed leaf cap",
+    "explicit K bound implies J<=5^A+1",
+    "K_j->infinity iff J_j->infinity at fixed leaf cap"
+  ],
+  "one_source_positive_vertex_scope_clarification_requested": true,
+  "one_source_positive_vertex_scope_clarification_applied": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "UNIFORM_SMOOTH_TAIL_SEMANTIC_AUDIT_ACCEPTED",
+  "sources_sha256": {
+    "SmoothLeafTail.lean": "535f52a834b27f8a567d282911c215240b852a564b288c2cfe9f2833f18f0e14",
+    "SmoothGridTail.lean": "4a85ef9a0e40f6488bc8fd90b0393715e6ee2721a64617ed7f595f3165e19698",
+    "ActualSmoothTail.lean": "46b9a60be8097eda9b9e8bbd7e3d229549a6a448e1281238c9ecef23d63fcdfe",
+    "UniformTailExclusion.lean": "7fb063f73af06c5be66fa434c881b8ac57d0c84dc7c5f51617c59356a38431e5",
+    "GrahamPenaltyTail.lean": "b8949b22630b70a19834d850eeb188c9218084f7c16bf2dc359b7e0d2ad0e941",
+    "SmoothTailModulus.lean": "89e0e8357e648b45446f8afa083ded23f67fe870cb576a1434ee8e92c073ba3f"
+  },
+  "full_ExactData_support": true,
+  "leaf_count_premise": false,
+  "exception_count_premise": false,
+  "all_natural_m_including_zero": true,
+  "reciprocal_tail": "(2*(m+1)^2+4)/2^m",
+  "abundance_tail": "(4*(m+1)^2+8)/2^m",
+  "prefix_mass_hypothesis": "m <= max(a,e)",
+  "prefix_mass": "2^m <= (16*(m+1)^2+40)*D_m^2",
+  "source_error_base_swap_checked": true,
+  "independent_semantic_review": true,
+  "unconditional_H2_proved": false,
+  "graham_defect_matches_actual_multiplier_formula": true,
+  "high_child_defect_upper_bound_checked": true,
+  "generic_J_scope": "signed defect upper bound; nonnegative penalty interpretation restricted to internal vertices/branches",
+  "explicit_tail_modulus": "cutoff 2^(2*n+8), reciprocal and high-child defect sums <= 2^(-n), all n>=0"
+}

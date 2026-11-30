@@ -1,0 +1,22 @@
+'Erdos1052Phase8.InterceptSourceArithmetic.twice_intercept_lt_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.intercept_prime_source_divisor_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.component_five_budget_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.exact_power_divisibility_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.intercept_five_valuation_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.first_reset_intercept_two_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.control_exactData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase8.InterceptSourceArithmetic.actual_internal_intercept_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

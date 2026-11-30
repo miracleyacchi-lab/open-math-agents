@@ -1,0 +1,10 @@
+'Erdos1052Phase3.ExactData.critical_interval_of_large_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.explicit_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.positive_explicit_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.explicit_bound_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.explicit_bound_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.complexity_escape_of_large_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

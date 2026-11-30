@@ -1,0 +1,244 @@
+{
+  "status": "pass",
+  "lean_version": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "base_commit_prefix": "1cce877",
+  "files": [
+    {
+      "file": "SmoothLeafTail.lean",
+      "source_sha256": "535f52a834b27f8a567d282911c215240b852a564b288c2cfe9f2833f18f0e14",
+      "printed_axiom_reports": 5,
+      "exit_code": 0
+    },
+    {
+      "file": "SmoothGridTail.lean",
+      "source_sha256": "4a85ef9a0e40f6488bc8fd90b0393715e6ee2721a64617ed7f595f3165e19698",
+      "printed_axiom_reports": 3,
+      "exit_code": 0
+    },
+    {
+      "file": "ActualSmoothTail.lean",
+      "source_sha256": "46b9a60be8097eda9b9e8bbd7e3d229549a6a448e1281238c9ecef23d63fcdfe",
+      "printed_axiom_reports": 6,
+      "exit_code": 0
+    },
+    {
+      "file": "GrahamPenaltyTail.lean",
+      "source_sha256": "b8949b22630b70a19834d850eeb188c9218084f7c16bf2dc359b7e0d2ad0e941",
+      "printed_axiom_reports": 4,
+      "exit_code": 0
+    },
+    {
+      "file": "SmoothTailModulus.lean",
+      "source_sha256": "89e0e8357e648b45446f8afa083ded23f67fe870cb576a1434ee8e92c073ba3f",
+      "printed_axiom_reports": 4,
+      "exit_code": 0
+    }
+  ],
+  "axiom_reports": [
+    {
+      "theorem": "Erdos1052Forest.NatForest.lowerForest_leaves",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothLeafTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.upper_boundary_leaves_card_le_small_leaves",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothLeafTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.reciprocal_mass_le_twice_leaf_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothLeafTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.reciprocal_tail_le_small_and_large_leaves",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothLeafTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.reciprocal_tail_le_actual_leaf_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothLeafTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase8.SmoothGridTail.finite_geometric_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothGridTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase8.SmoothGridTail.finite_double_geometric_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothGridTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase8.SmoothGridTail.capped_smooth_grid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothGridTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.reciprocal_tail_le_capped_leaf_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.actual_leaf_smooth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.actual_leaf_pair_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.actual_leaf_capped_sum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.reciprocal_tail_le_uniform_dyadic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.abundance_tail_le_uniform_dyadic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "ActualSmoothTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.grahamDefect_le_children_reciprocals",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "GrahamPenaltyTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.grahamDefect_sum_le_reciprocal_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "GrahamPenaltyTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.grahamDefect_eq_multiplier_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "GrahamPenaltyTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.high_child_defect_sum_le_uniform_dyadic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "GrahamPenaltyTail.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.reciprocal_tail_explicit_modulus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothTailModulus.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.high_child_defect_explicit_modulus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothTailModulus.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase8.SmoothGridTail.tail_numerator_le_power",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothTailModulus.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase8.SmoothGridTail.tail_bound_at_modulus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "SmoothTailModulus.lean"
+    }
+  ],
+  "new_printed_axiom_reports": 22,
+  "actual_exact_data_instantiation": true,
+  "leaf_count_hypothesis": false,
+  "exception_count_hypothesis": false,
+  "claims_original_H2_proved": false,
+  "conceptual_tail_previously_known": true
+}

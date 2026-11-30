@@ -1,0 +1,40 @@
+{
+  "status": "INTERCEPT_PRIME_CAP_ACCEPTED",
+  "source_sha256": "0a56d1a08804d90ad7ecf4f9906c672fcb3999788577ee668d17e6a5d73210bf",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "fresh_output": true,
+  "axiom_reports": [
+    {
+      "declaration": "Erdos1052Phase8.InterceptPrimeCap.multiplier_lt_top",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptPrimeCap.intercept_lt_top",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptPrimeCap.source_height_le_five_cap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase8.InterceptPrimeCap.intercept_divisor_le_five_cap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "full_ESS_theorem_Lean_checked": false
+}

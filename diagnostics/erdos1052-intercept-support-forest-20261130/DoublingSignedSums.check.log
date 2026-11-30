@@ -1,0 +1,5 @@
+'Erdos1052Phase5.DoublingSignedSums.sum_range_lt_of_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.DoublingSignedSums.signed_subsum_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.DoublingSignedSums.signed_subsum_ne_zero_of_subset_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

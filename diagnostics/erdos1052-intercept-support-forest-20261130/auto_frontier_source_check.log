@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "frontier": [
+    1249,
+    1993,
+    2917,
+    4999,
+    5077,
+    15607,
+    31981,
+    79999,
+    102259,
+    160183,
+    199999,
+    204793,
+    327619,
+    409579,
+    524287,
+    635149,
+    639949,
+    655351,
+    1249939,
+    1249999,
+    1310719,
+    2499949,
+    3276799,
+    3291949,
+    4095199,
+    4194271
+  ],
+  "root_label_obstructions": {
+    "owned_source_collision": 12,
+    "wrong_order_layer": 38,
+    "bad_prime_duplicates_source_3": 2
+  },
+  "derived_cutoff": 227903678,
+  "two_weight": 288,
+  "five_weight_plus_c1": 74,
+  "original_H2_proved": false
+}
