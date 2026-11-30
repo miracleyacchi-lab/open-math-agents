@@ -408,3 +408,140 @@ P={3,7,11,13,19,37,79,109,157,313}、109→11→3 の intercept は11。
 2. **O**：L→∞の排除。K26 は最小子が大きい分岐の総ペナルティが一様に小さいことを示す。増えた root/extra-child の一定範囲内占有を源算術から強制する機構が必要。
 3. **O**：原H2の絶対 a 上界、一般の L5≥3。K20/K21 の条件付き明示上界は完成済みで再証明不要。
 4. 自動側 C08/C09 と条件付き69枝の範囲を保持。元入力不足は解消済みの記録を尊重し、今回は探索を再実行していない。
+
+## 12. 手動研究 phase9：正 S-unit 加法長と境界根の有限拡張（2026-11-30）
+
+対象は引き続き原 H2
+`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2`。
+親証明コミットは `26c29e860ecabbe4c17f503d67c9d5a238317887`。
+
+- 新証明コミット：[378456cea23de1fc2c0374bb6c5925e84e9a35de](https://github.com/miracleyacchi-lab/open-math-agents/commit/378456cea23de1fc2c0374bb6c5925e84e9a35de)。
+- 研究ブランチ：`research/erdos1052-triangular-boundary-378456c`。
+- 成果物：[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/README.md)。
+- **原 H2、無条件の L 有界 ⇒ K 有界、および L→∞ 排除は未解決。** K20/K21 の明示 A(L0,K0) は継承し、既存59 Leanソースはすべて不変。
+
+### M14：三角型の正係数多項式 intercept 条件で一般分岐有限性
+
+**M（紙上証明・独立監査済み）**。固定 L0,R0,T0,D0 と固定有限普通素数集合 S を取る。実際の両源解で L≤L0、全分岐と葉に加えた unary marks≤R0 とし、分割後の全非空区間の β が
+
+    β_v = Σ_(ν≤s_v) u_(vν) ∏_ℓ ℓ^(d_(vνℓ)),
+    s_v≤T0, Σ_ℓ d_(vνℓ)≤D0, u_(vν)∈G=<2,5,S>
+
+と記述でき、参照する retained top/bottom label ℓ は実素数値で q_v より厳密に小さいとする。この追加証明条件の下で (a,e,P) 全体は有限。β 自身の素数支持を固定する必要はない。
+
+空区間 q=z を先に同定し、全 distinct q/z の素数値順で依存関係を消去する。普通素数ラベルは S-unit 変数に置かない。有限個の polynomial patterns、最小零和 block、固定群 G^(block_size−1) の ESS により ratio template が有限。全実数補間上、全ラベルが非負の配置なら完全源から下降伝播して全ラベルが正となる。正値領域が非空の開閉集合であるため全実数直線で正値性が成立する。有限正単項和に対する剛性を小さいラベル順で適用し、各 template で両源指数を固定する。
+
+普通 intercept 因子が retained actual labels に含まれる場合も、分割後の全区間を覆う bounded closed marking と総重複度上界があれば適用可能。単なる「因子が P 内にある」という仮定から、その marking を推論していない。局所素数鎖 63463→7933→3967→31 は full β=25 だが、7933で切ると下 β=3 となり、分割による支持保存が一般に偽であることを示す。この鎖自体を両源解とは主張しない。
+
+主文書：[TRIANGULAR_INTERCEPT_CRITERION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/TRIANGULAR_INTERCEPT_CRITERION.md)。最終 SHA256 は `a297367cc876f54005bf4b907690612b8b6f77cf06973aefc522347e98ca63c7`。全体定理と外部 ESS 入力の Lean 化は未実施。
+
+### M15：正 S-unit 加法長と二進 intercept weight の厳密な同値化
+
+**M（M14の系・独立監査済み）**。R0=D0=0 とすれば、固定葉数上界の下で各 canonical β が固定 G の正元の高々 T0 個の和であるだけで実解全体は有限。T0=0 は max(1,T0) で処理する。β の普通素因数支持は仮定しない。
+
+    W2(P) = max_(canonical segments v) wt2(β_v), wt2(0)=0
+
+と置くと、二進展開が正の2冪の和を与えるため、固定 L0 の実解クラスで
+
+    K の一様有界性 ⇔ W2 の一様有界性。
+
+また L(P_j)≤L0 の任意の実解列について
+
+    K(P_j)→∞ ⇔ W2(P_j)→∞。
+
+各固定 digit cap のクラスが有限なので、部分列上の非有界性だけでなく列全体の発散が成立する。逆方向には既存 A から β<q≤5^A+1≤2^(3A+1)、従って W2≤3A+1 を使う。さらに、任意の固定 G に対し最大の最小正 G-unit 加法長も発散する。A∈G による正規化は ell_G(β/A)=ell_G(β) を満たす。
+
+葉数だけから W2 や加法長を有界にする証明はない。binary run 数の有界性は符号付き表示になるため、この正値性の系からは結論していない。M13 の素因数支持 J の逃避条件に、これらの加法的複雑さの逃避条件が加わった。
+
+### K29：実 prefix の正確な既約根積と両源 completion
+
+**K（Lean checked）**。S_T=P∩[1,T]、その根集合 R_T、D_T=∏_(r∈R_T)r、N_T=∏_(p∈S_T)M_p=2^(Σh_p)5^(Σt_p) とすると、完全子集合の一意消去から
+
+    F(S_T)=N_T/D_T, gcd(N_T,D_T)=1。
+
+D_T は全 prefix 素数積の代わりに使える正確な既約分母。境界集合 B_T={q≤T:∃p>T,q∈C(p)} に対し、R_T は見えている完全源の真の根と B_T の disjoint union。
+U_T=P\S_T に対する完全な残余式は
+
+    (2^a+1)(5^e+1) N_T ∏_(p∈U_T)(p+1)
+      =2^(a+1)5^e D_T ∏_(p∈U_T)p。
+
+上方森を unary と仮定せず、普通因子を落としていない。
+`ExactPrefixRootProduct.lean` 6宣言、`ExactPrefixCompletion.lean` 6宣言。
+
+### K30：根積必要条件と、追加仮定のない有限境界拡張
+
+**K（Lean checked）**。一様 tail と K29 の既約分母により、L/K の上界なしで
+
+    m≤max(a,e) ⇒ 2^m≤[16(m+1)^2+40] D_(2^m)^2,
+    m≤min(a,e) ⇒ 2^m≤[4(m+1)^2+12] D_(2^m)。
+
+さらに k(D)=2D^2+16, U(D)=2^k(D) と置けば、全実 prefix について
+
+    S_(U(D_H)) ⊆ S_H ⇒ max(a,e)<k(D_H),
+
+従って
+
+    max(a,e)≥k(D_H)
+      ⇒ ∃p∈P, H<p≤U(D_H) ∧ C(p)⊆B_H。
+
+**H≤U(D_H) は入力仮定ではない。** 包含版と比の単調性で不要と判明し、最終 Lean 定理から除去済み。最小新頂点の全子は旧境界根であり、新 smooth leaf または既存境界根への有限範囲の attachment が必要になる。新頂点は unary の場合もあり、葉数増加は強制しない。
+
+更新時には D_old=QC、p+1=MQ として D_new=M D_old−C、N_new=M N_old、(2D−N)_new=M(2D−N)_old−2C。D と C の大きさ・素因数支持は更新のたびに変わり得るので、全過程の有限終了や L 有界性は出ていない。
+`PrefixRootCertificates.lean` 8宣言、`PrefixResolution.lean` 9宣言。
+主文書：[EXACT_PREFIX_ROOT_COMPLETION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/EXACT_PREFIX_ROOT_COMPLETION.md)。
+
+### K31：全実数正値性の解析核と完全支持の一意性
+
+**K（Lean checked）**。`TriangularPositiveCore.lean` の3補題は、有限連続関数族の非負境界条件から全実数正値性を導くこと、および正の指数単項式から有限個の正単項式を引いたものが常に正なら全傾きが等しいことを検証。`SourceSupportUniqueness.lean` の4補題は既存 complete reachability から (a,e) ごとの P の一意性と、各源成分が自分の源指数のみで決まることを検証。ESS や M14/M15 の全体定理を axiom として追加していない。
+
+### M16：固定支持における解の個数の明示評価
+
+**M（紙上証明・独立監査済み）**。M12 の同じ固定支持 S、L0≥1 のクラスで N=2L0、T=3^N+2、d=2+|S| とすれば、実解 triple 数は
+
+    3N[4(N+1)]^N T^(2T) 3^[T(6T)^(3T)(dT+1)]
+
+以下。raw source term 数、partition 数、両式合計の block 数≤T、ESS の正しい直積階数、template内の指数対一意性と K31 の P 一意性から導く。これは解数評価であり、最大 a/e がこの値以下になることは示していない。群を解ごとに変えた無限和集合の評価でもない。
+主文書：[QUANTITATIVE_FIXED_SUPPORT_COUNT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/QUANTITATIVE_FIXED_SUPPORT_COUNT.md)。
+
+### K32 / M17：完全 dyadic 鎖の bitIndices と有効な例外増大率
+
+**K32（Lean checked）**。Path は全内部方程式 q_i+1=2^(h_i)q_(i+1) を保持し、終端 z+1=2^r を明示する。h_i≥1、s_j=Σ_(i<j)h_i、H=s_n として
+
+    (2^(H+r)−Q).bitIndices = [s_0,...,s_n],
+    K = 連続する bitIndices 間の gap>1 の個数。
+
+`DyadicChainDigits.lean` 11宣言。素数性はこの算術 identity の仮定でも結論でもない。R=H+r を canonical binary length と同定する紙上部分では r≥2 が必須。
+
+**M17（紙上証明）**。Q=(5^(bp)+1)/(5^b+1)、b∈{1,2,4}、p≥3奇数、e=bp の完全 dyadic arithmetic path では Q≡1 mod4、Qのone-run数=K+2。k=wt2(5^b+1)∈{2,3,5} とし、符号付き2冪の carry/borrow を明示的に扱うと DC_2(5^e+1)≤4k(K+2)−1。
+Bugeaud–Cipu–Mignotte Theorem3.1 を N=5^e+1>32 に適用し、DC_5(N)=2 と合わせて
+
+    K≥( [log log(5^e+1)/(log log log(5^e+1)+C)]−2 )/(4k)−2,
+
+従って十分大きい e では K≥c_b log e/log log e（有効に計算可能な正定数）を得る。C の数値評価は行っていない。これは必要な例外数の下界であり、例外発散排除や全中間項の素数性を示すものではない。
+
+実葉が2^r5^u−1、u>0なら K_ar(Q)=K_internal+1_(r≥2)+K_ar(5^u) となるため、uが変動する場合は下界を実内部Kだけへ転用できない。内部倍率に5を含む場合も別扱い。既存mod15/h≡1 mod4の結果は新規扱いせず継承と明記。
+主文書：[DYADIC_CHAIN_DIGITS.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/DYADIC_CHAIN_DIGITS.md)。外部一次資料：https://irma.math.unistra.fr/~bugeaud/travaux/Ribfinal1.pdf （Theorem3.1、印刷p3）。
+
+### C10：phase8整数ブロック模型の K 表記訂正
+
+旧 `UNIFORM_SMOOTH_TAIL.md` §6 の「内部例外1」は表示された block-edge coefficient に対する **K_block=1**。原問題の K(P) と同一ではない。129→65 では129+1=2·65だが、最大smooth因子は10。表示内部ラベルで数値smooth因子≠2を数えると1+floor(N/4)であり、これも valid prime forest の K(P) ではない。模型は複合数ブロックを含む。
+
+新成果物で注記訂正し、旧文を `PRIOR_PHASE8_UNIFORM_SMOOTH_TAIL.md` として保存。有限 telescoping と limit2 は正しく、実森の Lean tail 定理や M12 に変更はない。
+
+### 統合検証と公開確認
+
+- Lean4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+- **全66 Leanファイル fresh build 成功**。継承59ファイルの SHA256 はすべて一致、新規7ファイル。
+- **新規47宣言、累計293 distinct declarations、295 raw axiom reports**。公理は標準 `propext`, `Classical.choice`, `Quot.sound` の部分集合のみ。新規ソースにwarningなし、sorry/admit/追加axiomなし。
+- 既存ローカルproof oleanは再利用せず、pinned Mathlibのみ再利用。全ファイルの記録コンパイル時間合計121.949秒。
+- M14/M15 は root と task3、M16 は task1/task2、prefix4モジュールは root/task1、dyadic紙上橋は root が独立監査。境界仮定や混合終端に関する修正を最終版へ反映済み。
+- 一次定理ESS1.1とdigit-change3.1は紙上引用として使用し、Lean axiomにはしていない。
+- [verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/verification.json)、[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/AUDIT.md)、MANIFEST.json を保存。
+- **282公開ファイルの Git blob 全件一致**、研究ブランチ先端、主証明文書、verification.json を公開コミットから読戻し確認。
+- 公式チェッカーへの提出・担当変更・lease/beat/note・上流PRなし。自動側C08/C09と条件付き69枝の範囲を保持し、今回は探索を再実行していない。
+
+### 未解決事項と引継ぎ
+
+1. **O**：葉数だけから K 有界。M15により、正S-unit加法長または W2 を完全源算術から有界化することが厳密な次目標になった。M14の bounded triangular certificate を一様に構成することでも十分。
+2. **O**：L→∞ 排除。K30は全固定prefixに有限の次拡張を強制するが、D_Hと残存根cofactorが更新され続ける可能性を排除していない。
+3. **O**：原H2の絶対a上界と一般L5≥3。K20/K21の条件付き明示上界は完成済みで再証明不要。M17の増大下界をK上界と取り違えないこと。
