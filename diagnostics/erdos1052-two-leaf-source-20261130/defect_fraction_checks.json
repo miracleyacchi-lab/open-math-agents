@@ -1,0 +1,163 @@
+{
+  "exact_balance_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "leaf_last": 3,
+      "deficit0": 1,
+      "stop_target0": 4,
+      "survival_product": [
+        1,
+        1
+      ],
+      "exp_log_mass": [
+        1,
+        1
+      ],
+      "rates": [],
+      "source_diagonalization_checked": true
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "leaf_last": 3,
+      "deficit0": 25,
+      "stop_target0": 64,
+      "survival_product": [
+        16,
+        25
+      ],
+      "exp_log_mass": [
+        25,
+        16
+      ],
+      "rates": [
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "source_diagonalization_checked": true
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "leaf_last": 3,
+      "deficit0": 16357723,
+      "stop_target0": 32768000,
+      "survival_product": [
+        8192000,
+        16357723
+      ],
+      "exp_log_mass": [
+        16357723,
+        8192000
+      ],
+      "rates": [
+        [
+          52429,
+          16357723
+        ],
+        [
+          52429,
+          8152647
+        ],
+        [
+          37999,
+          4050109
+        ],
+        [
+          5291,
+          401211
+        ],
+        [
+          143,
+          4949
+        ],
+        [
+          143,
+          2403
+        ],
+        [
+          11,
+          113
+        ],
+        [
+          7,
+          51
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "source_diagonalization_checked": true
+    }
+  ],
+  "deficit_multiplicity_control": {
+    "a": 18,
+    "e": 4,
+    "delta": 2403,
+    "factorization": {
+      "3": 3,
+      "89": 1
+    },
+    "ordinary3_multiplicity": 1
+  },
+  "relaxed_algebra_controls": [
+    {
+      "h": 4,
+      "t": 0,
+      "cost": 4,
+      "p": 15,
+      "rate": [
+        3,
+        19
+      ],
+      "is_full_source_balance": false,
+      "primality_not_assumed": true
+    },
+    {
+      "h": 2,
+      "t": 39,
+      "cost": 80,
+      "p": 7275957614183425903320312499,
+      "rate": [
+        3,
+        7275957614183425903320312503
+      ],
+      "is_full_source_balance": false,
+      "primality_not_assumed": true
+    },
+    {
+      "h": 100,
+      "t": 0,
+      "cost": 100,
+      "p": 1267650600228229401496703205375,
+      "rate": [
+        3,
+        1267650600228229401496703205379
+      ],
+      "is_full_source_balance": false,
+      "primality_not_assumed": true
+    },
+    {
+      "h": 1,
+      "t": 100,
+      "cost": 201,
+      "p": 15777218104420236108234571305655724593464128702180460095405578613281249,
+      "rate": [
+        3,
+        15777218104420236108234571305655724593464128702180460095405578613281253
+      ],
+      "is_full_source_balance": false,
+      "primality_not_assumed": true
+    }
+  ],
+  "h2_proved": false,
+  "compression_proved": false
+}

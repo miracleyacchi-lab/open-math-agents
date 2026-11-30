@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "polynomial_identities": 7,
+  "mod11_rows": 4,
+  "branch_controls": 398,
+  "two_leaf_exponents": [
+    1,
+    2,
+    6,
+    10
+  ],
+  "original_h2_proved": false
+}

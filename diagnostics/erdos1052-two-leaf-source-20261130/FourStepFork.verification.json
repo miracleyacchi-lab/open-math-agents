@@ -1,0 +1,81 @@
+{
+  "verified_at_utc": "2026-11-30T07:30:50.208118+00:00",
+  "source": "FourStepFork.lean",
+  "sha256": "5c175b4d633602d1c3a2c603af61d8d118fdfbbe98b58e8729a228c545ab855b",
+  "lean_version": "Lean 4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "axioms": {
+    "Erdos1052FourStepFork.p0_source": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.successor_identities": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.p0_as_double": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.all_four_odd": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.residues_mod_five": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.all_four_not_dvd_five": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.p4_factorization": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.p4_gt_three": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.three_dvd_p4": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.p4_not_prime": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.not_all_stages_prime": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.sixteen_pow_mod_fifteen": [
+      "propext"
+    ],
+    "Erdos1052FourStepFork.sixteen_pow_param": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.power_four_n_add_five": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.power_four_k_add_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.power_parameter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FourStepFork.power_four_step_obstruction": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_audit_passed": true,
+  "fresh_output": true,
+  "original_h2_proved": false,
+  "forest_formalized": false,
+  "leaf_classification_formalized": false,
+  "scope": "All natural z: four exact successor identities, odd factors not divisible by 5, final factor composite. Every m>=5 with m%4=1 yields z with 2^m=480z+32. Graph implication to fork/collision is not formalized.",
+  "compile_command": "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake env /tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean --root /workspace/scratch/ad552cdbcb96/research_internal_next /workspace/scratch/ad552cdbcb96/research_internal_next/FourStepFork.lean -o /workspace/scratch/ad552cdbcb96/research_internal_next/FourStepFork.olean",
+  "compile_cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+  "axiom_theorem_count": 17,
+  "provenance_note": "fork_kernel_provenance.md"
+}

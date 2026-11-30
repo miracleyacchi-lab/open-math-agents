@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-30",
+  "baseline_research_commit": "082df12d6fe3fd5da4499e059466fda963c3548e",
+  "upstream_main": "b31ce4ee79a7b6ce1ebf2ed67eeaeda6c8e9d0ea",
+  "own_main": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "scope": "Read-only targeted search, not exhaustive catalogue audit",
+  "prs": [
+    {
+      "number": 50,
+      "repo": "miracleyacchi-lab/open-math-agents",
+      "title": "proof: kernel-verified five-adic source bound for Erdos 1052",
+      "state": "open",
+      "updated_at": "2026-11-29T14:58:02Z",
+      "merged_at": null,
+      "head": "3151f77462fe51a63d836bc4ce7e47f1a7933cbf",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/50",
+      "inspection": "source read"
+    },
+    {
+      "number": 95038,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H1.R1.H3.R1.H3.R1.H2.R1",
+      "state": "closed",
+      "updated_at": "2026-11-30T06:11:54Z",
+      "merged_at": "2026-11-30T06:11:53Z",
+      "head": "206f25706c201d35b4246cf827cf0a4b3b2172ad",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/95038",
+      "inspection": "source read"
+    },
+    {
+      "number": 128716,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R1.H2.R1",
+      "state": "open",
+      "updated_at": "2026-11-30T01:07:33Z",
+      "merged_at": null,
+      "head": "3fbd9c12e14ecc3bb87b654931dee1731be8a03d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/128716",
+      "inspection": "source read"
+    },
+    {
+      "number": 137114,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R2.H2.R5.H2.R1.H1.R1.H2",
+      "state": "open",
+      "updated_at": "2026-11-30T04:34:14Z",
+      "merged_at": null,
+      "head": "ab4d885a1863c1b0a4321d9d188759a799f74fa2",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/137114",
+      "inspection": "source read"
+    },
+    {
+      "number": 111974,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R1.H2.R3.H2.R1.H3.R1.H2.R3.H3",
+      "state": "open",
+      "updated_at": "2026-11-30T03:57:02Z",
+      "merged_at": null,
+      "head": "93fdba9ef755dd71eb6bfddb471b7a779a640276",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/111974",
+      "inspection": "source read"
+    },
+    {
+      "number": 95207,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H1.R1.H2.R41",
+      "state": "closed",
+      "updated_at": "2026-11-30T06:26:31Z",
+      "merged_at": "2026-11-30T06:26:31Z",
+      "head": "e85a9bcd048fdbaaad7ad5edb14c39f11321b726",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/95207",
+      "inspection": "source read"
+    },
+    {
+      "number": 141271,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R41.H2",
+      "state": "open",
+      "updated_at": "2026-11-30T06:34:39Z",
+      "merged_at": null,
+      "head": "0873d3db7091ad2cb44332c62c5f6be2a32a71e3",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/141271",
+      "inspection": "source read"
+    },
+    {
+      "number": 141771,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H4.R1.H1.R2.H2.R1",
+      "state": "open",
+      "updated_at": "2026-11-30T06:50:22Z",
+      "merged_at": null,
+      "head": "fe232a525578925ba8d3ee5c47330e4942e7706e",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/141771",
+      "inspection": "description only"
+    },
+    {
+      "number": 115524,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1",
+      "state": "open",
+      "updated_at": "2026-11-30T03:06:07Z",
+      "merged_at": null,
+      "head": "b4ea7908f6d1ec752337d8e817ebf656123fc89c",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/115524",
+      "inspection": "description only"
+    },
+    {
+      "number": 131372,
+      "repo": "lefttosolve2/open-math-agents",
+      "title": "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H1.R1.H3.R1.H2.R1.H1.R1",
+      "state": "open",
+      "updated_at": "2026-11-30T02:18:57Z",
+      "merged_at": null,
+      "head": "6d76e031e4041aca42269213691c12794f4f5ac3",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/131372",
+      "inspection": "description only"
+    }
+  ],
+  "primary_papers": [
+    {
+      "author": "S. W. Graham",
+      "title": "Unitary Perfect Numbers with Squarefree Odd Part",
+      "url": "https://www.fq.math.ca/Scanned/27-5/graham.pdf",
+      "bibliography": "Fibonacci Quarterly 27 (1989), 317–322"
+    },
+    {
+      "author": "Jennifer DeBoer",
+      "title": "Non-Existence of Certain Unitary Perfect Numbers",
+      "url": "https://www.pme-math.org/journal/issues/PMEJ.Vol.9.No.9.pdf",
+      "bibliography": "Pi Mu Epsilon Journal 9 (1993), 601–606"
+    }
+  ],
+  "independent_calculation": {
+    "deboer_bound": "156256/79665",
+    "gap_below_2": "3074/79665",
+    "correct_tail_factor": "48/47",
+    "ocr_caution": "One indexed formula renders 48/84; preceding geometric-series derivation and arithmetic give 48/47."
+  }
+}

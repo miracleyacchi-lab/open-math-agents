@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "claim": "Exact counterexample to restarting the binary-source theorem on fork children",
+  "a": 22,
+  "source_factorization": {
+    "5": 1,
+    "397": 1,
+    "2113": 1
+  },
+  "successor_factorizations": {
+    "2113": {
+      "2": 1,
+      "7": 1,
+      "151": 1
+    },
+    "151": {
+      "2": 3,
+      "19": 1
+    },
+    "19": {
+      "2": 2,
+      "5": 1
+    },
+    "7": {
+      "2": 3
+    },
+    "397": {
+      "2": 1,
+      "199": 1
+    },
+    "199": {
+      "2": 3,
+      "5": 2
+    }
+  },
+  "children": {
+    "2113": [
+      7,
+      151
+    ],
+    "151": [
+      19
+    ],
+    "19": [],
+    "7": [],
+    "397": [
+      199
+    ],
+    "199": []
+  },
+  "ordinary_visits_all_once": true,
+  "leaves": [
+    7,
+    19,
+    199
+  ],
+  "H": 13,
+  "T": 3,
+  "W": 19,
+  "abundance": {
+    "numerator": 1024000,
+    "denominator": 838861
+  },
+  "fork_child_orders_of_two": {
+    "7": 3,
+    "151": 15
+  },
+  "neither_child_divides_any_binary_plus_source": true,
+  "full_exact_balance_solution_claimed": false,
+  "original_h2_proved": false
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "parent_research_commit": "082df12d6fe3fd5da4499e059466fda963c3548e",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "support_files": [
+    {
+      "path": "support/source_completeness_probe.py",
+      "sha256": "744b4ce20f750fa3c1c1941ca289a775d1873239e30ad2fb5d8f375f9c7a0f0a",
+      "source": "https://github.com/miracleyacchi-lab/open-math-agents/blob/082df12d6fe3fd5da4499e059466fda963c3548e/diagnostics/erdos1052-single-solution-design-20261130/source_completeness_probe.py",
+      "modified": false,
+      "remote_git_blob_sha": "a076fd22f10bab6a42ae365f69eaef47c678e8bf",
+      "remote_match_verified": true
+    }
+  ],
+  "local_replay_changes": [
+    "defect_fraction_checks.py and two_leaf_audit.py import the copied support file within this package; arithmetic unchanged."
+  ],
+  "contributors_in_session": [
+    "global_source_arithmetic: all-exponent assembly and complete-source controls; inheritance obstruction",
+    "internal_defect_attack: independent structural audit; normalized-deficit analysis",
+    "literature_global_review: primary literature and PR review; Lean arithmetic kernels",
+    "root: four-step polynomial obstruction; integration; fresh verification"
+  ],
+  "prior_methods": [
+    "PR41: binary five-adic source bound, optional in this classification",
+    "PR43: source partition and five-source forced components",
+    "PR44: earlier one-leaf classification",
+    "PR48 section11: modulo11 and cyclotomic obstruction for the negative trinomial family"
+  ],
+  "new_result_scope": "Mathematical classification of complete collision-free binary sources with at most two leaves; local arithmetic formalized, forest theorem not yet Lean formalized.",
+  "absolute_h2_bound_proved": false,
+  "worldwide_novelty_claimed": false
+}

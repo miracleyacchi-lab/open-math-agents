@@ -1,0 +1,96 @@
+{
+  "verified_at_utc": "2026-11-30T07:37:56.898979+00:00",
+  "source": "MinusFork.lean",
+  "sha256": "19a1c566c677a9757c9a20d0cb129927064602e90102cb0e2803f351e3ffd8e0",
+  "lean_version": "Lean 4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "axiom_theorem_count": 17,
+  "axioms": {
+    "Erdos1052MinusFork.q_of_balance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.residue_polynomials": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.residue_cofactors_gt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.residue_nonprimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.power_twenty_parameter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.nonmultiple_five_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.fifth_power_factorization": [
+      "propext"
+    ],
+    "Erdos1052MinusFork.fifth_power_factors_gt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.fifth_power_q_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.fifth_power_q_nonprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.multiple_five_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.q_pow_formula": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.q_pow_odd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.q_pow_gt_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.q_successor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.q_pow_mod_five": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052MinusFork.minus_family_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_audit_passed": true,
+  "fresh_output": true,
+  "original_h2_proved": false,
+  "forest_formalized": false,
+  "leaf_classification_formalized": false,
+  "scope": "For all m>=4 with m%4=0, q_j=((2^m)^2-2^m)/2^j+1 is nonprime for some j<=5 with j<m. All earlier terms are >1, odd and not divisible by 5, and q_i+1=2*q_(i+1). General q_pow_gt_one is provided separately. No graph or global H2 theorem.",
+  "compile_command": "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake env /tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean --root /workspace/scratch/ad552cdbcb96/research_internal_next /workspace/scratch/ad552cdbcb96/research_internal_next/MinusFork.lean -o /workspace/scratch/ad552cdbcb96/research_internal_next/MinusFork.olean",
+  "compile_cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+  "provenance_note": "fork_kernel_provenance.md"
+}

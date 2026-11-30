@@ -1,0 +1,237 @@
+{
+  "checked_at_utc": "2026-11-30T07:47:07.543571+00:00",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sympy_version": "1.14.0",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": {
+    "source_arithmetic_check.py": "2ddb7f364331a10f63b2707e0eaff51b6cbcf43c063377f1f2f8dd93d2427f38",
+    "two_leaf_audit.py": "c44af370abae28fdfe91f880fb6d3ab0c3b5e384116a4a3421119a00835f7fee",
+    "defect_fraction_checks.py": "3e4bb40aca17e73cd6097d03dc053692a1e7cc13b6d6d5d89d0c578832dacc90",
+    "iteration_barrier_check.py": "4e850a5b8bfd29b89acfea0fc83d8a5763e1e58aee4371b4766da317ab455efa",
+    "FourStepFork.lean": "5c175b4d633602d1c3a2c603af61d8d118fdfbbe98b58e8729a228c545ab855b",
+    "MinusFork.lean": "19a1c566c677a9757c9a20d0cb129927064602e90102cb0e2803f351e3ffd8e0",
+    "support/source_completeness_probe.py": "744b4ce20f750fa3c1c1941ca289a775d1873239e30ad2fb5d8f375f9c7a0f0a",
+    "target_H2.txt": "4d27ce5f660de53776cae532d05895ee91fe715fb520c3c6e520e707a68d4b40"
+  },
+  "checks": {
+    "source_arithmetic_check.py": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/source_arithmetic_check.py"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/research_internal_next",
+      "exit_code": 0,
+      "log": "verification/source_arithmetic_check.log"
+    },
+    "two_leaf_audit.py": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/two_leaf_audit.py"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/research_internal_next",
+      "exit_code": 0,
+      "log": "verification/two_leaf_audit.log"
+    },
+    "defect_fraction_checks.py": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/defect_fraction_checks.py"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/research_internal_next",
+      "exit_code": 0,
+      "log": "verification/defect_fraction_checks.log"
+    },
+    "iteration_barrier_check.py": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/iteration_barrier_check.py"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/research_internal_next",
+      "exit_code": 0,
+      "log": "verification/iteration_barrier_check.log"
+    },
+    "FourStepFork.lean": {
+      "command": [
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake",
+        "env",
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean",
+        "--root",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/FourStepFork.lean",
+        "-o",
+        "/tmp/erdos1052-fork-verify-ryz8vk_l/FourStepFork.olean"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+      "exit_code": 0,
+      "log": "verification/FourStepFork.log",
+      "axioms": {
+        "Erdos1052FourStepFork.p0_source": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.successor_identities": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.p0_as_double": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.all_four_odd": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.residues_mod_five": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.all_four_not_dvd_five": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.p4_factorization": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.p4_gt_three": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.three_dvd_p4": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.p4_not_prime": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.not_all_stages_prime": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.sixteen_pow_mod_fifteen": [
+          "propext"
+        ],
+        "Erdos1052FourStepFork.sixteen_pow_param": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.power_four_n_add_five": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.power_four_k_add_one": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.power_parameter": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FourStepFork.power_four_step_obstruction": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "axiom_theorem_count": 17,
+      "fresh_olean_output": true
+    },
+    "MinusFork.lean": {
+      "command": [
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lake",
+        "env",
+        "/tmp/erdos1052-runtime/lean-4.33.1-linux/bin/lean",
+        "--root",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next",
+        "/workspace/scratch/ad552cdbcb96/research_internal_next/MinusFork.lean",
+        "-o",
+        "/tmp/erdos1052-fork-verify-ryz8vk_l/MinusFork.olean"
+      ],
+      "cwd": "/workspace/scratch/ad552cdbcb96/mathlib",
+      "exit_code": 0,
+      "log": "verification/MinusFork.log",
+      "axioms": {
+        "Erdos1052MinusFork.q_of_balance": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.residue_polynomials": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.residue_cofactors_gt_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.residue_nonprimes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.power_twenty_parameter": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.nonmultiple_five_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.fifth_power_factorization": [
+          "propext"
+        ],
+        "Erdos1052MinusFork.fifth_power_factors_gt_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.fifth_power_q_factorization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.fifth_power_q_nonprime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.multiple_five_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.q_pow_formula": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.q_pow_odd": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.q_pow_gt_one": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.q_successor": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.q_pow_mod_five": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052MinusFork.minus_family_obstruction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "axiom_theorem_count": 17,
+      "fresh_olean_output": true
+    }
+  },
+  "axiom_theorem_count": 34,
+  "manifest_check": null,
+  "mathematical_leaf_classification_proof": "source_arithmetic.md",
+  "independent_mathematical_audit": "two_leaf_audit.md",
+  "all_finite_controls_passed": true,
+  "arithmetic_kernels_lean_checked": true,
+  "whole_forest_classification_lean_checked": false,
+  "absolute_h2_bound_proved": false,
+  "unbounded_family_of_exact_solutions_constructed": false
+}
