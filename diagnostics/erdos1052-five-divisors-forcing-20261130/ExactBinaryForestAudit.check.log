@@ -1,0 +1,7 @@
+Erdos1052Phase3.ExactData.binarySource {a e : ℕ} {P : Finset ℕ} (E : Erdos1052Phase3.ExactData a e P) (ha : 0 < a) :
+  Erdos1052Phase3.BinarySource a
+Erdos1052Phase3.ExactData.two_leaf_classification {a e : ℕ} {P : Finset ℕ} (E : Erdos1052Phase3.ExactData a e P)
+  (ha : 0 < a) (hL : E.L2 ≤ 2) : a = 1 ∨ a = 2 ∨ a = 6 ∨ a = 10
+'Erdos1052Phase3.ExactData.binaryForest_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.binarySource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.two_leaf_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
