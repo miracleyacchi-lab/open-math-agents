@@ -1,0 +1,79 @@
+name: verify-four-mark-three-plane
+on:
+  push:
+    branches: ["research/friedland-four-mark-three-plane-20261130"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 diagnostics/verify_four_mark_three_plane.py
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/FourMarkThreePlaneCertificates.lean
+            diagnostics/FourMarkThreePlaneAlgebra.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - name: Kernel check and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/FourMarkThreePlane{Certificates,Algebra}.lean "$OMA_FC/"
+          cd "$OMA_FC"
+          timeout 1800 "$ELAN_HOME/bin/lake" env lean FourMarkThreePlaneCertificates.lean 2>&1 | tee /tmp/four.log
+          timeout 600 "$ELAN_HOME/bin/lake" env lean FourMarkThreePlaneAlgebra.lean 2>&1 | tee -a /tmp/four.log
+          python3 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("/tmp/four.log").read_text()
+          assert "sorryAx" not in log and "error:" not in log
+          allowed={"propext","Classical.choice","Quot.sound"}
+          names=["FourMarkThreePlane."+n+"_complex_det" for n in ("inner","a01","a10","a02","a11","a20","a03","a12","a21","a30")]
+          names += ["FourMarkThreePlaneAlgebra."+n for n in ("arm","cross","sample_count","family_balance","family_budget")]
+          for name in names:
+              m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(",") if a.strip()}<=allowed
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in log,name
+          print("FOUR_MARK_COMPONENTS_KERNEL_ACCEPTED")
+          PY
