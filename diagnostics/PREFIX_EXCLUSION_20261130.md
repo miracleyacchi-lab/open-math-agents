@@ -1,0 +1,25 @@
+# H2: exact exclusion of the previous LP witness prefix
+
+2026-11-30 JST. Parent on upstream main reread, blob bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8; PR #42923 merged at cc913ee9e59872de1983bc519cb412219c9a636f. Public desk unavailable in this run. No desk action or lease change. H2 has not been changed or proved.
+
+## Claim and scope
+
+For an actual balance (2^a+1)(1+5^e) prod(p+1) = 2^(a+1)5^e prod(p) with ordinary prime support P (distinct primes other than 2,5), odd e>=41 and a=2 mod 4, the intersection of P with [1,5000000] cannot be exactly the 50-element set S in frontier_prefix_certificate.py. This is the earlier LP witness (33-prime core plus 17 additional primes). This claim does not need the earlier, not fully formalized proof of mandatory core: it assumes an exact prefix as a conditional hypothesis. It does not exclude all supersets of S, the entire 1951 branch, or give a uniform upper bound on a.
+
+## Proof
+
+By FiveSupport.simple_prime, every ordinary prime occurs at most once on the entire left side, and every ordinary child q|p+1 belongs to P. By FiveSupport.no_bad_simple_odd, all ordinary primes other than 3 are 1 mod 3, and 3 is owned by the five-component. Select at each ordinary p its smallest ordinary child if it has any. A selected child q is strictly smaller than p, and has at most one parent. These edges partition P into disjoint paths. In reverse order every successive vertex r satisfies r>=2p-1. The identity (p+1)/p * (r+1)/(r-1) <= (p+1)/(p-1) follows by multiplying positive denominators, leaving r>=2p-1. Induction bounds every path starting at p by (p+1)/(p-1).
+
+New refinement: for p>3 with p=1 mod 3, a reverse parent r=2pk-1 also equals 1 mod 3, so k=1 mod 3. If 2p-1 is composite, k cannot be 1, hence k>=4 and r>=8p-1. In this case the path product is at most (p+1)/p * 8p/(8p-2), including paths with no next vertex. In the implementation a proper divisor of 2p-1 suffices to apply this refinement. Otherwise use the original telescoping bound.
+
+Take the fixed exact prefix S, and pay its product B exactly. The 17 frontier elements are the elements of S not owned by any successor of S or by the five-root 3. The large segment of a selected path containing small vertices starts at a prime p>N whose selected child is a frontier q. There can be at most one such segment per q. Write p=2qk-1, k=1 mod 3. Factor k exactly for p<=M=200000000: every ordinary prime r in k must have multiplicity one, be larger than q, be 1 mod 3, and either exceed N or lie in the frontier. This is necessary, not sufficient. For all admissible p<=M use the refined path bound above; for p>M use (M+2)/M (since p-1>=M). The maximum is a valid upper factor for each frontier, even if no segment actually exists. The product can overcount but not undercount.
+
+All remaining paths have no vertex <=N and start at distinct leaves p=2^u 5^v-1>N, u>=1,v>=0. Odd e implies u+v odd. For v>0 a common divisor of u,v >1 makes p composite by difference of powers; for v=0 the Mersenne exponent u must be prime (u>1). Sieve the rectangle 1<=u<=96, 0<=v<=48 by primes <=10000: a divisible p is composite because p>N. Survivors need not be prime; retaining them is safe. Sum their refined path excesses with rational upward rounding at scale 10^40. For the complement, with m=2^u5^v=p+1>N+1, the old excess 2/(m-2) is <=[2(N+2)/N]/m. Dropping all filters, the two geometric strips have reciprocal sum 5/(4*2^96)+1/(4*5^48). Let T be the sum of excess upper bounds including this complement. The product of factors (1+x_i) is at most 1/(1-T) by (1+x_i)(1-x_i)<=1 and prod(1-x_i)>=1-sum x_i for nonnegative x_i with sum <1.
+
+The exact prefix contributes 152 to the 2-adic weight; since v2(1+5^e)=1 and a>0, the full weight equals a, so a>=154 from a=2 mod 4. Thus the full unitary ratio is at most B * prod(frontier bounds)/(1-T) * (1+2^-154)*(1+5^-41). The script computes this exactly and checks it is <19999999/10000000<2, contradicting unitary perfection. No bound on the actual maximum prime, a, or e is assumed.
+
+## Executed results
+
+59568 possible multipliers tested; 37 admissible finite parents (counted with frontier labels); 568 retained leaf exponent pairs in the rectangle. T approx 0.0000004122676324253458. Full upper approx 1.999999278308689, strict gap approx 0.0000007216913108250489. The earlier witness majorant was 2.00000217844006. Repeated execution gave byte-identical JSON. The Python implementation uses only standard library, deterministic trial division by sieved primes, exact Fraction, and upward rational rounding, no probabilistic primality or floating decision.
+
+Reproduce: python frontier_prefix_certificate.py > frontier_prefix_result.json. The 3 Lean candidates in Erdos1052PrefixJump.lean use the exact parent module; this runtime has no Lean executable, so no kernel acceptance claimed. The finite computation and complete path partition theorem are not Lean-verified. Do not submit as H2 solution. Prior 20 verified auxiliary lemmas are unaffected.
