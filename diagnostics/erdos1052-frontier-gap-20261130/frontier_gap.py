@@ -156,5 +156,4 @@ def main():
         cutoff_max=max(r['universal_next_cutoff'] for r in rows),
         new_exclusions=0,rows=rows),indent=2))
 
-
 if __name__=='__main__':main()
