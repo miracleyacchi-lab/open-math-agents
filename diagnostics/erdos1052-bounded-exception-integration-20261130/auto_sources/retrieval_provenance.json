@@ -1,0 +1,130 @@
+{
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "access": "read-only GitHub connector",
+  "records": [
+    {
+      "path": "diagnostics/erdos1052_pinned_prefix_tree_20261130.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_pinned_prefix_tree_20261130.py",
+      "blob_sha": "a3d7952cb426229abc98d7ff6ac458dc52002a16",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef/diagnostics/erdos1052_pinned_prefix_tree_20261130.py",
+      "encoding": "utf-8",
+      "bytes": 3042,
+      "sha256": "7c6cb60f75c9ba607c74b298972c64786c2cd854ec1217de7e9272404fe40232",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/erdos1052_owner_chain_20261130.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_owner_chain_20261130.py",
+      "blob_sha": "43d3d3857aeddedf22097aeb022049ce7ae8db4d",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/43f9df969adb01808235fb7aa75fd6eb2044852b/diagnostics/erdos1052_owner_chain_20261130.py",
+      "encoding": "utf-8",
+      "bytes": 5084,
+      "sha256": "d92b0f54f3c2589e48c93a3ef3f9ac2b0f131b693f4346a4163f918a27159c3f",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/erdos1052_disjoint_frontier_20261130.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_disjoint_frontier_20261130.py",
+      "blob_sha": "a6cb569e6a4c7a77f6e1899bde523ef7c6aa09ff",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/57ba9bbcc24498217344e696e736e2f8b2ebafeb/diagnostics/erdos1052_disjoint_frontier_20261130.py",
+      "encoding": "utf-8",
+      "bytes": 4793,
+      "sha256": "f30e615d02751b32227bf21a898d27b2b53eee62de620c24d4ef807928f7d1d9",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/ROOT_SOURCE_AUDIT_20261130.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/ROOT_SOURCE_AUDIT_20261130.md",
+      "blob_sha": "a93cbffc7b7574cb4df25f59b2babb0fd5bd765a",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/81ab975bac4135eff0d0cc6a25317e579fdd08eb/diagnostics/ROOT_SOURCE_AUDIT_20261130.md",
+      "encoding": "utf-8",
+      "bytes": 2528,
+      "sha256": "7ba8946bc720a78b2c75ff732d3496e0d9ba49003312ab94284045ad992d34b7",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_ADAPTIVE_CUTOFF_20261130.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/ERDOS1052_H2_ADAPTIVE_CUTOFF_20261130.md",
+      "blob_sha": "534bf4dfc911afeac6971b42e62c7b371997b1d0",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/a78b692e910a4d1025f244ec1fe4f4cdd53e1bb1/diagnostics/ERDOS1052_H2_ADAPTIVE_CUTOFF_20261130.md",
+      "encoding": "utf-8",
+      "bytes": 4797,
+      "sha256": "df49f610453bb34f87d2e7c63f531c2a39366c1d38f1bca547dbb263c2b49a8e",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/PREFIX_EXCLUSION_20261130.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/PREFIX_EXCLUSION_20261130.md",
+      "blob_sha": "28a4149be1d0045a88afbab42242b667cc51d813",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/bbf713f9509b37ba6a1eccfed49b40efe1c00a54/diagnostics/PREFIX_EXCLUSION_20261130.md",
+      "encoding": "utf-8",
+      "bytes": 5010,
+      "sha256": "5b8b7c8acce1eccd205992f7450af0e3fc5adef2e3e67fef0da297b790c4d547",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/erdos1052_packing_dual_verify.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_packing_dual_verify.py",
+      "blob_sha": "2fcbe1c3b69bfa3bc3fb59bd577102fd039b89c1",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/90514cce0209bd3be190f6589796b12bb8002b01/diagnostics/erdos1052_packing_dual_verify.py",
+      "encoding": "utf-8",
+      "bytes": 6779,
+      "sha256": "3f5d31f8afca6146118344c2425e3ec88b8b9fdf53eebbb6fa3f82f1323be065",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/ERDOS1052_SHARED_LEDGER.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/ERDOS1052_SHARED_LEDGER.md",
+      "blob_sha": "db17037044bb910b988c19339508a921bfcc8235",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/4b5b869a7ba5c5808c65e5062f758fc3bcd189bb/diagnostics/ERDOS1052_SHARED_LEDGER.md",
+      "encoding": "utf-8",
+      "bytes": 14608,
+      "sha256": "c12bbdd1336927899fa9605d19f646f62ff1d6e879cfd57d5e43e1adbc6eda5d",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_DISJOINT_FRONTIER_20261130.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/ERDOS1052_H2_DISJOINT_FRONTIER_20261130.md",
+      "blob_sha": "1032c7845f13c93bbf2c8e8a5cf3364e04742399",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef/diagnostics/ERDOS1052_H2_DISJOINT_FRONTIER_20261130.md",
+      "encoding": "utf-8",
+      "bytes": 4138,
+      "sha256": "75d0c9924a1c514128b21f169b9bcc0bb242be50ded528c831aa79ceeab9ddd1",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_OWNER_CHAIN_20261130.md",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/ERDOS1052_H2_OWNER_CHAIN_20261130.md",
+      "blob_sha": "8c81e9ec6c4cc24d623a825c8e0d71c1a18f28d2",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef/diagnostics/ERDOS1052_H2_OWNER_CHAIN_20261130.md",
+      "encoding": "utf-8",
+      "bytes": 3075,
+      "sha256": "034ba6c5ff60b1ab6a9b91efbc75257b09e6557f39baf0eb82c641de3f043945",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/erdos1052_root_source_audit.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_root_source_audit.py",
+      "blob_sha": "2409aeeae35869c1075ecdb4225f2c43f3d43c85",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef/diagnostics/erdos1052_root_source_audit.py",
+      "encoding": "utf-8",
+      "bytes": 3967,
+      "sha256": "c62d737e5c5ac1519d0679755be7a254b7c3a8d4a8618979458de2b232b62e6a",
+      "git_blob_verified": true
+    },
+    {
+      "path": "diagnostics/erdos1052_modular_tail_bound.py",
+      "local_path": "/workspace/scratch/ad552cdbcb96/research_phase5/auto_sources/erdos1052_modular_tail_bound.py",
+      "blob_sha": "ed51bccd6a5bf343d06be5f834768104751c2e53",
+      "url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef/diagnostics/erdos1052_modular_tail_bound.py",
+      "encoding": "utf-8",
+      "bytes": 8438,
+      "sha256": "be4c6a1e88abebd6e7ad2cf648aaf8e06336097b6881502d50175a3a9414b5f9",
+      "git_blob_verified": true
+    }
+  ],
+  "latest_owner_chain_same_blob_at_cbe0f9b": true,
+  "pinned_owner_chain_sha256_expected": "faf7dece1d23986b8820ac7dc1e2d2a60d01a9cac9383468945c796e98909285",
+  "pinned_owner_chain_sha256_retrieved": "d92b0f54f3c2589e48c93a3ef3f9ac2b0f131b693f4346a4163f918a27159c3f",
+  "pinned_owner_chain_matches": false
+}

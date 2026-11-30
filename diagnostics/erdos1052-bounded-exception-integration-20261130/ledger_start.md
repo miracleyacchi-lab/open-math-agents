@@ -1,0 +1,132 @@
+# Erdős 1052 — 共同研究台帳 / Shared research ledger
+
+**基準日：2026-11-30（JST）｜状態：原 H2 未証明**
+
+自動研究と手動研究の共通入口。正式な対象・数学的主張・証明の適用範囲・検証証拠・次の課題を一元管理する。これは研究記録であり、公式提出ファイルではない。
+
+## 0. 更新ルール
+
+- すべての研究チャットは着手時にこのブランチ上の最新版を読み、対象 H2 の親還元、最新研究ブランチ、コミット、PR、検証ログを照合する。別チャットの結果も照合し、同じ計算や証明を重複実行しない。
+- 終了時に、結果の正確な量化・仮定・結論・証明ファイル・コミット SHA・検証コマンド・結果・未解決点を追加する。既存の結果は削除せず、訂正は明記する。競合時は最新版を再取得してマージし、他の研究記録を上書きしない。
+- **K** = Lean のカーネル受理が実行ログ／検証記録で報告されている（公式採点とは別）、**M** = 紙上証明／数学的導出（K でない）、**C** = 厳密計算証明書（適用範囲を明記）、**P** = 候補・条件付き・未検証、**O** = 未解決。以前の報告は証拠が揃うまで昇格しない。
+- GitHub 書き込みの失敗時は成功と称さない。ローカル差分を残し、次回復旧時に統合する。手動チャットと自動タスクの会話全文が同期されるわけではない。
+- Left to Solve の担当変更、返却、公式提出、beat/note を無断で行わない。認証済みの実機操作はユーザーに依頼する。公式 One-file ルールを維持する。既存の担当が別 ID の研究と混在しないようにする。
+- 最新の検証記録を過去の固定プロンプトより優先する。ただし元の命題や適用範囲を変更しない。
+
+## 1. 原命題と記号
+
+対象：[Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2)（LEAD の報告あり）。
+[上流親還元 PR #42923](https://github.com/lefttosolve2/open-math-agents/pull/42923) はマージ済み（今回 API で確認、2026-11-28 23:08:35 UTC）。
+[正確な H2 の型](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/target_H2.txt)。
+
+n はユニタリ完全数。5 は唯一の平方で割る奇素数。a=v₂(n), e=v₅(n)≥41。P は 2,5 を除く通常素因数集合。親の合同除外すべてに加えて 8∤e を仮定する。
+
+$$n=2^a5^e\prod_{p\in P}p$$
+$$ (2^a+1)(5^e+1)\prod_{p\in P}(p+1)=2^{a+1}5^e\prod_{p\in P}p\quad\text{(E)}.$$
+
+**ゴール：** すべての該当 n に共通する有限な絶対定数 A が存在し a≤A。固定 a の有限性、a の下界、個々の指数族の排除、特定分岐の排除ではない。
+
+## 2. 証明・形式検証済みの中核
+
+| ID | 主張（適用範囲を含む） | 状態・証拠 |
+|---|---|---|
+| K01 | e が奇数なら a≡2 (mod 4)。a=10t,14t などの奇数倍を排除。 | K：11/29 ユーザー実機 14 補題、EXIT_CODE=0 |
+| K02 | e 奇数のとき 43∤e 等の素数連鎖排除、通常奇素因数の子への閉包。 | K：同じ14補題。全ての指数を排除するわけではない |
+| K03 | e=94t（t 奇数）は不可能。異なる通常素数 p,r の p+1,r+1 は通常素数を共有できず、通常素数の平方は左辺を割れない。 | K：11/29 E94_ISOLATED_LEAN_ACCEPTED、6補題 |
+| K04 | (E) の仮定の下で v₅(2^a+1)≤2（125∤2^a+1）。一般の任意の a には成立しない。 | K：PR #50 の検証報告、下記の統合コミットにも SourceFiveCap |
+| K05 | IsUnitaryPerfect と唯一の重複奇素数 5 の仮定から偶数性と (E) を導く。通常素数閉包・一意な供給元・厳密な子の下降を構成。 | K：統合コミット 2e097d2, BalanceCore / UnitaryNormalization |
+| K06 | 2^a+1 と 5^e+1 をそれぞれ源とする森 D₂,D₅ は互いに素で P=D₂⊔D₅。L=L₂+L₅。 | K：同、ExactBinaryForest / ExactFiveForest |
+| K07 | 完全な二進源の森で a>0 かつ葉数 L₂≤2 が可能なのは a∈{1,2,6,10} に限る（明示的実現もあり）。 | K：同、TwoLeafClassification / BinarySourceWitnesses |
+| K08 | 実際の (E) で a>0,e≥2,8∤e なら L₂≥3。元の n の仮定へ接続済み。 | K：同、ExactData.three_le_binary_leaves、upstream_H2_three_le_binary_leaves |
+| K09 | 実際の (E) で e≥5,8∤e なら L₅≥2。元の n でも L=L₂+L₅≥5。 | K：同、upstream_H2_two_le_five_leaves、upstream_H2_five_le_total_leaves |
+| K10 | a>0 のもとで Σ_{p∈P}v₂(p+1)=a。 | K：同、SmallExponentExclusion |
+
+### K01–K04 の参照
+
+- [奇数指数・14補題のブランチ](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052OddFiveTwoAdic.lean)
+- [偶数指数94・6補題](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052EvenFiveNinetyFour.lean)
+- [5進源上界 PR #50](https://github.com/miracleyacchi-lab/open-math-agents/pull/50)
+- e=67t（t奇数）の排除は Lucas–Pratt 厳密証明書で報告済みだが、最終 Lean 公理監査の再実行が未確認（P/C）。古い失敗は private 定理の名前監査であり、修正コミット 068ac3507d602927f880837edb18393651c52ea9 を要再検証。
+- K01–K03 は今回新たに再実行したわけではなく、ユーザー提供ログに基づく。公式ノート #274223 は補助結果共有の報告であり H2 の DONE ではない。
+
+### K05–K10 の一次証拠
+
+[統合コミット 2e097d213e8b7e4447bcde38f84bdfc2da48dc40](https://github.com/miracleyacchi-lab/open-math-agents/commit/2e097d213e8b7e4447bcde38f84bdfc2da48dc40)：
+[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/README.md)、
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/verification.json)、
+[semantic audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/semantic_audit.md)。
+
+今回コミット差分から上記の記録を確認。Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。22モジュール、72監査宣言、許可公理 propext / Classical.choice / Quot.sound のみと記録されている。これは72個の相異なる新発見という意味ではない。14+6+72 を重複なく合算できない。今回の環境で再ビルドしたという意味でもない。
+
+## 3. 紙上・厳密計算の成果（K と区別）
+
+辺 p→q は通常素数 q|p+1。根は二進源または五進源の通常素因数。葉 ℓ は ℓ+1=2^h5^t (h≥1,t≥0)。記号 D₂,D₅,L₂,L₅ は上記の完全な森に対するもの。
+
+| ID | 成果 | 状態・意義 |
+|---|---|---|
+| M01 | e=2^s v, s∈{0,1,2}, v奇数に対して五進源の根数 r₅、葉数 L₅≥τ(v)。 | M、円分因子と供給元一意性。L₅=2 なら v は奇素数 |
+| M02 | 厳密な Graham 型望遠積恒等式（下記）。 | M、根・分岐補正を含む全森の評価 |
+| M03 | 葉の重み h+2t、合計 W に対して W≥(4/3)L^{3/2}−L、L³≤81W²/64。特に L₂³≤81a²/64。 | M、指数 2/3 は未改善 |
+| M04 | 二進森の負担 W₂=Σ(h+2t) について a≥24 で a/2<W₂≤a とする先行予算評価。 | M/K の個別範囲は元の予算証明書を照合。圧縮条件は未証明 |
+| M05 | 固定された閉包済み集合に対し、残りの素因数を十分大きくすると約数和への追加寄与が 1 に近づく（無限級数による一様尾部）。 | M/C、有限分岐への道。ただし深さの一様上界はない |
+| C01 | e=67 の素数 Q の完全 Lucas–Pratt 証明書と Q→7717→17 の矛盾。 | C/M、最終 Lean 監査未確認 |
+| C02 | 7∈P、3∈P、各偶奇分岐の追加構造、e≤(a+4)a! 等の先行成果。 | 報告あり。個々の仮定と検証ファイルを再照合してから利用。e の a 依存上界は目標そのものではない |
+
+Graham 恒等式（G:根集合、𝓛:葉集合、Ch(p):子集合、M_p=2^{h_p}5^{t_p}）：
+
+$$F(P)=\prod_{p\in P}\frac{p+1}{p}
+=\prod_{g\in G}\left(1-\frac1g\right)
+\prod_{\ell\in\mathcal L}\frac{\ell+1}{\ell-1}
+\prod_{p\notin\mathcal L}\frac{M_p\prod_{q\in\mathrm{Ch}(p)}(q-1)}{p-1}.$$
+
+各内部補正は (0,1]。正の一様損失は未証明。実際の目標値は
+$$F(P)=\frac{2}{(1+2^{-a})(1+5^{-e})}<2.$$
+F(P)<2 だけでは矛盾にならない（総約数和比 σ*(n)/n なら 2 未満が矛盾）。
+
+[五進源の詳細](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/five_source.md)、
+[Graham 評価](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/global_graham.md)、
+[圧縮方針の限界](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/compression_limits.md)。
+
+## 4. 自動研究の履歴（11/29–30、条件付き報告）
+
+以下は自動チャットの研究報告を集約したもの。今回全証明書の再取得・再実行は行えていない。特に必須集合や境界評価の前提が証明されているか、他の枝で利用可能かを監査するまで P/C として扱う。旧報告の「全範囲」は数値切断の外を評価したという意味で、H2 全体の解決ではない。
+
+| 段階 | 報告された成果 | 状態 |
+|---|---|---|
+| 依存森の構成、固定 (a,e) の支持一意性 | 有限探索から構造解析に移行 | K06 が構造を包含、一意性の形式化範囲は要照合 |
+| 奇数 e の葉・経路上界 | 7,19,31,79 等、16 必須素数 | P/C |
+| 487 / 1951 分岐 | 61 の供給元の排他性、1951 枝33必須素数 | P/C。排他性は (E) から厳密、存在強制は数値証明書要監査 |
+| 1951 枝の強化 | 12703/12799/15991 のうち2個以上、a の条件付き下界 98→134→146→154、通常奇素数49個以上 | P/C。下界であり一様上界ではない |
+| 線形計画・乗法位数 | 厳密双対証明書、500万以下の生成元候補、50素数の完全一致枝の排除 | P/C |
+| 適応的境界 | 68素数集合を含む候補に対し次の素数 r>227903678 と報告 | P/C |
+| 排他的経路・再帰探索 | 同じ68素数候補の r を77個に限定、5+3個の枝を排除、残り69枝 | P/C、他の候補や e の枝は未解決 |
+| 偶数 e | e≡2 mod4 で大きな a の合同条件、例外素数 b∈{11,23,29,47,59} と報告 | P/C、e≡4 mod8 も残る |
+
+参照：
+[線形計画証明書](https://github.com/miracleyacchi-lab/open-math-agents/commit/90514cce0209bd3be190f6589796b12bb8002b01)、
+[生成元制約](https://github.com/miracleyacchi-lab/open-math-agents/commit/81ab975bac4135eff0d0cc6a25317e579fdd08eb)、
+[50素数候補の排除記録](https://github.com/miracleyacchi-lab/open-math-agents/commit/bbf713f9509b37ba6a1eccfed49b40efe1c00a54)、
+[適応的境界](https://github.com/miracleyacchi-lab/open-math-agents/commit/a78b692e910a4d1025f244ec1fe4f4cdd53e1bb1)、
+[77枝の計算](https://github.com/miracleyacchi-lab/open-math-agents/commit/57ba9bbcc24498217344e696e736e2f8b2ebafeb)、
+[72枝への更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/43f9df969adb01808235fb7aa75fd6eb2044852b)、
+[69枝への更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef)。
+これらのリンクは過去の作業報告から採録。各コミット内容の確認が取れ次第更新する。
+
+## 5. 残っている最重要課題（共通バックログ）
+
+| 優先 | 課題 | 完了条件 |
+|---|---|---|
+| 1 | L₅=2 の無限残余（e=2^s p, p奇素数）。Q=Φ_{2p}(5^{2^s}) が素数、基礎成分以外は一本の完全鎖。 | 全 s=0,1,2 を覆う数学的証明と Lean、または正確に限定された残余。L₅≥3, L≥6 を目標とする |
+| 2 | 付値予算・Graham 恒等式から全称 a 上界につながる新機構。W₂≤C(L₂+1)a^θ (θ<1/3) は十分条件に過ぎず未証明。 | すべての適格な実際の素数森に適用可能な定理 |
+| 3 | 自動研究の葉/経路・根供給制約を厳密な二森分割と統合。先行証明書の完全性・仮定を再監査。 | 個々の69枝だけでなく全分岐に適用する上界、または有限深さの証明 |
+| 4 | e偶数の二層および e奇数の残余全体を処理。 | 元 H2 の仮定を全て保持して一様上界 |
+| 5 | 形式化、実機再検証、許可公理監査、公式 One-file への集約。 | 原 H2 そのままの Lean 証明、公式チェッカー受理 |
+
+負の成果：複合数を許した弱い経路モデルで a=3k, x=2^k, q_j=(x²−x)/2^j+1 の長鎖が作れる。このモデルだけでは劣線形の個別・直鎖負担を導けない。ただし実際の素数森や H2 の反例ではない。有限合同除外の列挙だけでも一様上界は保証されない。
+
+## 6. 確認状況と更新履歴
+
+- 2026-11-30：共有台帳初版。GitHub で研究ブランチ一覧、親 PR #42923 のマージ、統合コミット 2e097d2 の差分（README、verification.json、target_H2.txt、semantic audit 等）を取得した。Contents API の一部は HTTP 429 で取得できず、全ブランチの全定理と自動研究の全証明書は未照合。現時点の主要成果の索引であり、全宣言の網羅表ではない。
+- 初版の決定：専用ブランチで管理し、証明ブランチと混ぜない。H2 は未証明、正式なリースを更新／変更したとは主張しない。
+- 次の更新者：最新の手動研究と自動研究の差分を確認して、重複のない ID を付し、証拠と正確な検証状態を追記する。
+

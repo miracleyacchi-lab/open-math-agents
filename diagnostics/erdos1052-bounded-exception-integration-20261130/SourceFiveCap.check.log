@@ -1,0 +1,2 @@
+'Erdos1052Phase3.BinarySource.not_125_dvd_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.BinarySource.five_source_exponent_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]

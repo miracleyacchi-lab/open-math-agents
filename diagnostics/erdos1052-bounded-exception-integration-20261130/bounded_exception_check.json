@@ -1,0 +1,301 @@
+{
+  "status": "pass",
+  "scope": "finite algebra and nondegeneracy controls; ESS is an external paper theorem",
+  "integer_chains_checked": 9330,
+  "internal_length_range": [
+    0,
+    4
+  ],
+  "multipliers": [
+    2,
+    4,
+    8,
+    10,
+    20,
+    40
+  ],
+  "terminals": [
+    4,
+    8,
+    10,
+    16,
+    20,
+    40
+  ],
+  "max_K_checked": 4,
+  "arbitrary_signed_subsums_checked": 116544,
+  "complete_quotient_integer_controls": [
+    {
+      "b": 1,
+      "odd_multiplier": 3,
+      "e": 3,
+      "Q": 21,
+      "vertices": [
+        21,
+        11,
+        3
+      ],
+      "multipliers": [
+        2,
+        4
+      ],
+      "terminal": 4,
+      "K": 1,
+      "weights": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 1,
+      "odd_multiplier": 5,
+      "e": 5,
+      "Q": 521,
+      "vertices": [
+        521,
+        261,
+        131,
+        33,
+        17,
+        9
+      ],
+      "multipliers": [
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "terminal": 10,
+      "K": 1,
+      "weights": [
+        8,
+        16,
+        128,
+        640
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 2,
+      "odd_multiplier": 3,
+      "e": 6,
+      "Q": 601,
+      "vertices": [
+        601,
+        301,
+        151,
+        19
+      ],
+      "multipliers": [
+        2,
+        2,
+        8
+      ],
+      "terminal": 20,
+      "K": 1,
+      "weights": [
+        8,
+        32,
+        64,
+        640
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 4,
+      "odd_multiplier": 3,
+      "e": 12,
+      "Q": 390001,
+      "vertices": [
+        390001,
+        195001,
+        97501,
+        48751,
+        3047,
+        381,
+        191,
+        3
+      ],
+      "multipliers": [
+        2,
+        2,
+        2,
+        16,
+        8,
+        2,
+        64
+      ],
+      "terminal": 4,
+      "K": 3,
+      "weights": [
+        16,
+        128,
+        256,
+        1024,
+        4096,
+        131072,
+        262144,
+        524288
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 1,
+      "odd_multiplier": 7,
+      "e": 7,
+      "Q": 13021,
+      "vertices": [
+        13021,
+        6511,
+        407,
+        51,
+        13,
+        7
+      ],
+      "multipliers": [
+        2,
+        16,
+        8,
+        4,
+        2
+      ],
+      "terminal": 8,
+      "K": 3,
+      "weights": [
+        4,
+        32,
+        64,
+        256,
+        512,
+        1024,
+        4096,
+        16384
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 2,
+      "odd_multiplier": 5,
+      "e": 10,
+      "Q": 375601,
+      "vertices": [
+        375601,
+        187801,
+        93901,
+        46951,
+        5869,
+        587,
+        147,
+        37,
+        19
+      ],
+      "multipliers": [
+        2,
+        2,
+        2,
+        8,
+        10,
+        4,
+        4,
+        2
+      ],
+      "terminal": 20,
+      "K": 4,
+      "weights": [
+        16,
+        64,
+        128,
+        640,
+        1280,
+        2560,
+        5120,
+        10240,
+        40960,
+        409600
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    },
+    {
+      "b": 4,
+      "odd_multiplier": 5,
+      "e": 20,
+      "Q": 152344140001,
+      "vertices": [
+        152344140001,
+        76172070001,
+        38086035001,
+        19043017501,
+        9521508751,
+        595094297,
+        297547149,
+        5950943,
+        185967,
+        11623,
+        1453,
+        727,
+        91,
+        23,
+        3
+      ],
+      "multipliers": [
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        50,
+        32,
+        16,
+        8,
+        2,
+        8,
+        4,
+        8
+      ],
+      "terminal": 4,
+      "K": 8,
+      "weights": [
+        32,
+        256,
+        1024,
+        25600,
+        51200,
+        819200,
+        1638400,
+        13107200,
+        26214400,
+        104857600,
+        419430400,
+        1677721600,
+        3355443200,
+        6710886400,
+        13421772800,
+        53687091200,
+        107374182400,
+        214748364800
+      ],
+      "all_vertices_claimed_prime": false,
+      "collision_free_source_claimed": false,
+      "ExactBalance_claimed": false
+    }
+  ],
+  "claims_all_exponent_computational_search": false,
+  "claims_H2_solved": false
+}

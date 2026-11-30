@@ -1,0 +1,15 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
+import FourDivSource
+
+#print axioms Erdos1052Forest.NatForest.sum_card_children_add_card_roots
+#print axioms Erdos1052Forest.NatForest.card_roots_le_card_leaves
+#print axioms Erdos1052Forest.NatForest.children_card_le_one_of_card_leaves_le_two
+#print axioms Erdos1052Forest.NatForest.eraseRoot_roots
+#print axioms Erdos1052Forest.NatForest.eraseRoot_leaves
+#print axioms Erdos1052Forest.NatForest.exists_descendant_leaf
+#print axioms Erdos1052Forest.NatForest.roots_eq_of_common_descendant
+#print axioms Erdos1052Forest.NatForest.disjoint_descendantLeaves_of_distinct_roots
+#print axioms Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_roots_card_le_two
+#print axioms Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_leaves_card_le_two
+#print axioms Erdos1052Phase3.BinarySource.delete_single_binary_root
+#print axioms Erdos1052Phase3.BinarySource.four_dvd_exponent_impossible_of_leaves_card_le_two

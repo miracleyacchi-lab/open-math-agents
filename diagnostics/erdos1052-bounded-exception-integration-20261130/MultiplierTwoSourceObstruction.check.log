@@ -1,0 +1,12 @@
+'Erdos1052Phase5.PureFiveChain.pure_component_of_all_internal_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.actual_five_component_not_all_internal_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.actual_complete_quotient_not_all_internal_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.actual_complete_quotient_has_non_two_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
