@@ -24,6 +24,8 @@ jobs:
             data
             diagnostics/FourMarkThreePlaneCertificates.lean
             diagnostics/FourMarkThreePlaneAlgebra.lean
+            diagnostics/FourMarkThreePlaneGlue.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean
       - name: Pinned formal-conjectures
         id: fc
         shell: bash
@@ -58,10 +60,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp diagnostics/FourMarkThreePlane{Certificates,Algebra}.lean "$OMA_FC/"
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3.lean"
+          cp diagnostics/FourMarkThreePlane{Certificates,Algebra,Glue}.lean "$OMA_FC/"
           cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1800 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R3
           timeout 1800 "$ELAN_HOME/bin/lake" env lean FourMarkThreePlaneCertificates.lean 2>&1 | tee /tmp/four.log
           timeout 600 "$ELAN_HOME/bin/lake" env lean FourMarkThreePlaneAlgebra.lean 2>&1 | tee -a /tmp/four.log
+          timeout 600 "$ELAN_HOME/bin/lake" env lean FourMarkThreePlaneGlue.lean 2>&1 | tee -a /tmp/four.log
           python3 - <<'PY'
           import pathlib,re
           log=pathlib.Path("/tmp/four.log").read_text()
@@ -69,6 +76,7 @@ jobs:
           allowed={"propext","Classical.choice","Quot.sound"}
           names=["FourMarkThreePlane."+n+"_complex_det" for n in ("inner","a01","a10","a02","a11","a20","a03","a12","a21","a30")]
           names += ["FourMarkThreePlaneAlgebra."+n for n in ("arm","cross","sample_count","family_balance","family_budget")]
+          names += ["FourMarkThreePlaneGlue.many_third"]
           for name in names:
               m=re.search(re.escape("'"+name+"'")+" depends on axioms: \\[([^\\]]*)\\]",log)
               if m:
