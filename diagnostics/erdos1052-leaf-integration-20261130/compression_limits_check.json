@@ -1,0 +1,548 @@
+{
+  "status": "EXACT_ALGEBRAIC_PATH_CONTROLS_ACCEPTED",
+  "controls": [
+    {
+      "k": 4,
+      "a": 12,
+      "max_cost": 5,
+      "path_cost": 8,
+      "unary_only_cost": 3,
+      "J": 1
+    },
+    {
+      "k": 8,
+      "a": 24,
+      "max_cost": 9,
+      "path_cost": 16,
+      "unary_only_cost": 7,
+      "J": 1
+    },
+    {
+      "k": 12,
+      "a": 36,
+      "max_cost": 13,
+      "path_cost": 24,
+      "unary_only_cost": 11,
+      "J": 1
+    },
+    {
+      "k": 16,
+      "a": 48,
+      "max_cost": 17,
+      "path_cost": 32,
+      "unary_only_cost": 15,
+      "J": 1
+    },
+    {
+      "k": 20,
+      "a": 60,
+      "max_cost": 21,
+      "path_cost": 40,
+      "unary_only_cost": 19,
+      "J": 1
+    },
+    {
+      "k": 24,
+      "a": 72,
+      "max_cost": 25,
+      "path_cost": 48,
+      "unary_only_cost": 23,
+      "J": 1
+    },
+    {
+      "k": 28,
+      "a": 84,
+      "max_cost": 29,
+      "path_cost": 56,
+      "unary_only_cost": 27,
+      "J": 1
+    },
+    {
+      "k": 32,
+      "a": 96,
+      "max_cost": 33,
+      "path_cost": 64,
+      "unary_only_cost": 31,
+      "J": 1
+    },
+    {
+      "k": 36,
+      "a": 108,
+      "max_cost": 37,
+      "path_cost": 72,
+      "unary_only_cost": 35,
+      "J": 1
+    },
+    {
+      "k": 40,
+      "a": 120,
+      "max_cost": 41,
+      "path_cost": 80,
+      "unary_only_cost": 39,
+      "J": 1
+    },
+    {
+      "k": 44,
+      "a": 132,
+      "max_cost": 45,
+      "path_cost": 88,
+      "unary_only_cost": 43,
+      "J": 1
+    },
+    {
+      "k": 48,
+      "a": 144,
+      "max_cost": 49,
+      "path_cost": 96,
+      "unary_only_cost": 47,
+      "J": 1
+    },
+    {
+      "k": 52,
+      "a": 156,
+      "max_cost": 53,
+      "path_cost": 104,
+      "unary_only_cost": 51,
+      "J": 1
+    },
+    {
+      "k": 56,
+      "a": 168,
+      "max_cost": 57,
+      "path_cost": 112,
+      "unary_only_cost": 55,
+      "J": 1
+    },
+    {
+      "k": 60,
+      "a": 180,
+      "max_cost": 61,
+      "path_cost": 120,
+      "unary_only_cost": 59,
+      "J": 1
+    },
+    {
+      "k": 64,
+      "a": 192,
+      "max_cost": 65,
+      "path_cost": 128,
+      "unary_only_cost": 63,
+      "J": 1
+    },
+    {
+      "k": 68,
+      "a": 204,
+      "max_cost": 69,
+      "path_cost": 136,
+      "unary_only_cost": 67,
+      "J": 1
+    },
+    {
+      "k": 72,
+      "a": 216,
+      "max_cost": 73,
+      "path_cost": 144,
+      "unary_only_cost": 71,
+      "J": 1
+    },
+    {
+      "k": 76,
+      "a": 228,
+      "max_cost": 77,
+      "path_cost": 152,
+      "unary_only_cost": 75,
+      "J": 1
+    },
+    {
+      "k": 80,
+      "a": 240,
+      "max_cost": 81,
+      "path_cost": 160,
+      "unary_only_cost": 79,
+      "J": 1
+    },
+    {
+      "k": 84,
+      "a": 252,
+      "max_cost": 85,
+      "path_cost": 168,
+      "unary_only_cost": 83,
+      "J": 1
+    },
+    {
+      "k": 88,
+      "a": 264,
+      "max_cost": 89,
+      "path_cost": 176,
+      "unary_only_cost": 87,
+      "J": 1
+    },
+    {
+      "k": 92,
+      "a": 276,
+      "max_cost": 93,
+      "path_cost": 184,
+      "unary_only_cost": 91,
+      "J": 1
+    },
+    {
+      "k": 96,
+      "a": 288,
+      "max_cost": 97,
+      "path_cost": 192,
+      "unary_only_cost": 95,
+      "J": 1
+    },
+    {
+      "k": 100,
+      "a": 300,
+      "max_cost": 101,
+      "path_cost": 200,
+      "unary_only_cost": 99,
+      "J": 1
+    },
+    {
+      "k": 104,
+      "a": 312,
+      "max_cost": 105,
+      "path_cost": 208,
+      "unary_only_cost": 103,
+      "J": 1
+    },
+    {
+      "k": 108,
+      "a": 324,
+      "max_cost": 109,
+      "path_cost": 216,
+      "unary_only_cost": 107,
+      "J": 1
+    },
+    {
+      "k": 112,
+      "a": 336,
+      "max_cost": 113,
+      "path_cost": 224,
+      "unary_only_cost": 111,
+      "J": 1
+    },
+    {
+      "k": 116,
+      "a": 348,
+      "max_cost": 117,
+      "path_cost": 232,
+      "unary_only_cost": 115,
+      "J": 1
+    },
+    {
+      "k": 120,
+      "a": 360,
+      "max_cost": 121,
+      "path_cost": 240,
+      "unary_only_cost": 119,
+      "J": 1
+    },
+    {
+      "k": 124,
+      "a": 372,
+      "max_cost": 125,
+      "path_cost": 248,
+      "unary_only_cost": 123,
+      "J": 1
+    },
+    {
+      "k": 128,
+      "a": 384,
+      "max_cost": 129,
+      "path_cost": 256,
+      "unary_only_cost": 127,
+      "J": 1
+    },
+    {
+      "k": 132,
+      "a": 396,
+      "max_cost": 133,
+      "path_cost": 264,
+      "unary_only_cost": 131,
+      "J": 1
+    },
+    {
+      "k": 136,
+      "a": 408,
+      "max_cost": 137,
+      "path_cost": 272,
+      "unary_only_cost": 135,
+      "J": 1
+    },
+    {
+      "k": 140,
+      "a": 420,
+      "max_cost": 141,
+      "path_cost": 280,
+      "unary_only_cost": 139,
+      "J": 1
+    },
+    {
+      "k": 144,
+      "a": 432,
+      "max_cost": 145,
+      "path_cost": 288,
+      "unary_only_cost": 143,
+      "J": 1
+    },
+    {
+      "k": 148,
+      "a": 444,
+      "max_cost": 149,
+      "path_cost": 296,
+      "unary_only_cost": 147,
+      "J": 1
+    },
+    {
+      "k": 152,
+      "a": 456,
+      "max_cost": 153,
+      "path_cost": 304,
+      "unary_only_cost": 151,
+      "J": 1
+    },
+    {
+      "k": 156,
+      "a": 468,
+      "max_cost": 157,
+      "path_cost": 312,
+      "unary_only_cost": 155,
+      "J": 1
+    },
+    {
+      "k": 160,
+      "a": 480,
+      "max_cost": 161,
+      "path_cost": 320,
+      "unary_only_cost": 159,
+      "J": 1
+    },
+    {
+      "k": 164,
+      "a": 492,
+      "max_cost": 165,
+      "path_cost": 328,
+      "unary_only_cost": 163,
+      "J": 1
+    },
+    {
+      "k": 168,
+      "a": 504,
+      "max_cost": 169,
+      "path_cost": 336,
+      "unary_only_cost": 167,
+      "J": 1
+    },
+    {
+      "k": 172,
+      "a": 516,
+      "max_cost": 173,
+      "path_cost": 344,
+      "unary_only_cost": 171,
+      "J": 1
+    },
+    {
+      "k": 176,
+      "a": 528,
+      "max_cost": 177,
+      "path_cost": 352,
+      "unary_only_cost": 175,
+      "J": 1
+    },
+    {
+      "k": 180,
+      "a": 540,
+      "max_cost": 181,
+      "path_cost": 360,
+      "unary_only_cost": 179,
+      "J": 1
+    },
+    {
+      "k": 184,
+      "a": 552,
+      "max_cost": 185,
+      "path_cost": 368,
+      "unary_only_cost": 183,
+      "J": 1
+    },
+    {
+      "k": 188,
+      "a": 564,
+      "max_cost": 189,
+      "path_cost": 376,
+      "unary_only_cost": 187,
+      "J": 1
+    },
+    {
+      "k": 192,
+      "a": 576,
+      "max_cost": 193,
+      "path_cost": 384,
+      "unary_only_cost": 191,
+      "J": 1
+    },
+    {
+      "k": 196,
+      "a": 588,
+      "max_cost": 197,
+      "path_cost": 392,
+      "unary_only_cost": 195,
+      "J": 1
+    },
+    {
+      "k": 200,
+      "a": 600,
+      "max_cost": 201,
+      "path_cost": 400,
+      "unary_only_cost": 199,
+      "J": 1
+    },
+    {
+      "k": 204,
+      "a": 612,
+      "max_cost": 205,
+      "path_cost": 408,
+      "unary_only_cost": 203,
+      "J": 1
+    },
+    {
+      "k": 208,
+      "a": 624,
+      "max_cost": 209,
+      "path_cost": 416,
+      "unary_only_cost": 207,
+      "J": 1
+    },
+    {
+      "k": 212,
+      "a": 636,
+      "max_cost": 213,
+      "path_cost": 424,
+      "unary_only_cost": 211,
+      "J": 1
+    },
+    {
+      "k": 216,
+      "a": 648,
+      "max_cost": 217,
+      "path_cost": 432,
+      "unary_only_cost": 215,
+      "J": 1
+    },
+    {
+      "k": 220,
+      "a": 660,
+      "max_cost": 221,
+      "path_cost": 440,
+      "unary_only_cost": 219,
+      "J": 1
+    },
+    {
+      "k": 224,
+      "a": 672,
+      "max_cost": 225,
+      "path_cost": 448,
+      "unary_only_cost": 223,
+      "J": 1
+    },
+    {
+      "k": 228,
+      "a": 684,
+      "max_cost": 229,
+      "path_cost": 456,
+      "unary_only_cost": 227,
+      "J": 1
+    },
+    {
+      "k": 232,
+      "a": 696,
+      "max_cost": 233,
+      "path_cost": 464,
+      "unary_only_cost": 231,
+      "J": 1
+    },
+    {
+      "k": 236,
+      "a": 708,
+      "max_cost": 237,
+      "path_cost": 472,
+      "unary_only_cost": 235,
+      "J": 1
+    },
+    {
+      "k": 240,
+      "a": 720,
+      "max_cost": 241,
+      "path_cost": 480,
+      "unary_only_cost": 239,
+      "J": 1
+    },
+    {
+      "k": 244,
+      "a": 732,
+      "max_cost": 245,
+      "path_cost": 488,
+      "unary_only_cost": 243,
+      "J": 1
+    },
+    {
+      "k": 248,
+      "a": 744,
+      "max_cost": 249,
+      "path_cost": 496,
+      "unary_only_cost": 247,
+      "J": 1
+    },
+    {
+      "k": 252,
+      "a": 756,
+      "max_cost": 253,
+      "path_cost": 504,
+      "unary_only_cost": 251,
+      "J": 1
+    },
+    {
+      "k": 256,
+      "a": 768,
+      "max_cost": 257,
+      "path_cost": 512,
+      "unary_only_cost": 255,
+      "J": 1
+    },
+    {
+      "k": 512,
+      "a": 1536,
+      "max_cost": 513,
+      "path_cost": 1024,
+      "unary_only_cost": 511,
+      "J": 1
+    },
+    {
+      "k": 1024,
+      "a": 3072,
+      "max_cost": 1025,
+      "path_cost": 2048,
+      "unary_only_cost": 1023,
+      "J": 1
+    },
+    {
+      "k": 2048,
+      "a": 6144,
+      "max_cost": 2049,
+      "path_cost": 4096,
+      "unary_only_cost": 2047,
+      "J": 1
+    }
+  ],
+  "scope": "Composite-allowed paths with source identity, not complete prime forests",
+  "universal_proof": "compression_limits.md, Sections 4 and 5",
+  "not_proved": [
+    "Unbounded family of prime-path or ExactBalance solutions",
+    "Impossibility of full-source sublinear arithmetic estimates",
+    "Asymptotic optimality of the coefficient 1/2"
+  ]
+}

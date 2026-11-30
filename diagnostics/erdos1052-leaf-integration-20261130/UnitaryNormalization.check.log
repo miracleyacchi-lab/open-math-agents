@@ -1,0 +1,27 @@
+'Erdos1052Phase3.UnitaryNormalization.two_dvd_of_repeated_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.UnitaryNormalization.exactData' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Erdos1052Phase3.UnitaryNormalization.upstream_H2_three_le_binary_leaves : ∀ {n : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      41 ≤ n.factorization 5 → ¬8 ∣ n.factorization 5 → 3 ≤ #(actualBinaryLeaves n) :=
+fun {n} hn hr he h8 =>
+  have h := ExactData.H2_three_le_binary_leaves (exactData hn hr) (factorization_two_pos hn hr) he h8;
+  Eq.mp (congrArg (LE.le 3) (congrArg card (normalized_binaryLeaves_eq hn hr))) h
+'Erdos1052Phase3.UnitaryNormalization.upstream_H2_three_le_binary_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.UnitaryNormalization.upstream_H2_two_le_five_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Erdos1052Phase3.UnitaryNormalization.upstream_H2_five_le_total_leaves : ∀ {n : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      41 ≤ n.factorization 5 → ¬8 ∣ n.factorization 5 → 5 ≤ #(actualLeaves n) :=
+fun {n} hn hr he h8 =>
+  have h := ExactData.H2_five_le_total_leaves (exactData hn hr) (factorization_two_pos hn hr) he h8;
+  h
+'Erdos1052Phase3.UnitaryNormalization.upstream_H2_five_le_total_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

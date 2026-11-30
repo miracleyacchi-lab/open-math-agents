@@ -1,0 +1,26 @@
+{
+  "upstream_repository": "google-deepmind/formal-conjectures",
+  "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_file": "FormalConjectures/ErdosProblems/1052.lean",
+  "upstream_blob_sha": "8bf54d338ce698892379cac20cec50c8daa6f5c0",
+  "upstream_url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1052.lean",
+  "definitions": {
+    "properUnitaryDivisors": "def properUnitaryDivisors (n : \u2115) : Finset \u2115 :=\n  {d \u2208 Finset.Ico 1 n | d \u2223 n \u2227 d.Coprime (n / d)}",
+    "IsUnitaryPerfect": "def IsUnitaryPerfect (n : \u2115) : Prop :=\n  \u2211 i \u2208 properUnitaryDivisors n, i = n \u2227 0 < n"
+  },
+  "copied_scope": "Only these exact definitions and their original Apache copyright; no unfinished upstream theorems imported.",
+  "helper_source_pr": "https://github.com/lefttosolve2/open-math-agents/pull/138568",
+  "helper_source_local": "research_resolution/source_copies/pr138568.lean",
+  "helper_scope": "Proved helpers from mem_udiv through prod_eq_two_mul; normalization and evenness proved locally.",
+  "definition_sha256": {
+    "properUnitaryDivisors": "dcfac990739a90cf18ee4e8a6be144d8f1afcb898457baae924a1b6f21ea341b",
+    "IsUnitaryPerfect": "9d847dc50010c62524074b49fbfb04de2fd00fb53b7593cc125c0a64d8504086"
+  },
+  "definitions_combined_sha256": "e9d9751e7a0ba6f069f7c2e2ca479b44aa9c6e06e91f5fdb1899aee3b5c5aeee",
+  "definitions_match_pinned_upstream_verbatim": true,
+  "copied_helper_block_sha256": "36afd97b1cf873fe26061e99fbc23617c6376a3f571ac41f78065328a2730438",
+  "local_module_sha256": {
+    "UpstreamDefinitions.lean": "58e360642ab2c36512ec19074820be40a45e6030b2ed19d35066b205733cd3f1",
+    "UnitaryNormalization.lean": "353aa07ff7a5e68baeac157b66260ee72887908ff3943f5f4c65f3eddedb27a0"
+  }
+}

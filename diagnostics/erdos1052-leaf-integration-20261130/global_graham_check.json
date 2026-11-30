@@ -1,0 +1,592 @@
+{
+  "ok": true,
+  "no_three_global_upper": {
+    "numerator": 12288,
+    "denominator": 6815
+  },
+  "prior_PR44_stronger_no_three_upper": {
+    "numerator": 838860800,
+    "denominator": 493936569
+  },
+  "comparison_R_4_2": {
+    "numerator": 400,
+    "denominator": 221
+  },
+  "source13_no_bad_prime_certificate": {
+    "B": 10000,
+    "source_constraints": [
+      13
+    ],
+    "admissible_vertices": 106,
+    "small_leaves": [
+      3,
+      7,
+      19,
+      31,
+      79,
+      127,
+      199,
+      499,
+      1249,
+      1279,
+      1999,
+      4999,
+      5119,
+      8191
+    ],
+    "maximizing_paths": [
+      {
+        "leaf": 3,
+        "path": [
+          3
+        ],
+        "product": {
+          "numerator": 4,
+          "denominator": 3
+        }
+      },
+      {
+        "leaf": 7,
+        "path": [
+          13,
+          7
+        ],
+        "product": {
+          "numerator": 16,
+          "denominator": 13
+        }
+      },
+      {
+        "leaf": 19,
+        "path": [
+          2917,
+          1459,
+          73,
+          37,
+          19
+        ],
+        "product": {
+          "numerator": 3200,
+          "denominator": 2917
+        }
+      },
+      {
+        "leaf": 31,
+        "path": [
+          9739,
+          487,
+          61,
+          31
+        ],
+        "product": {
+          "numerator": 10240,
+          "denominator": 9739
+        }
+      },
+      {
+        "leaf": 79,
+        "path": [
+          2503,
+          313,
+          157,
+          79
+        ],
+        "product": {
+          "numerator": 2560,
+          "denominator": 2503
+        }
+      },
+      {
+        "leaf": 127,
+        "path": [
+          5077,
+          2539,
+          127
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5077
+        }
+      },
+      {
+        "leaf": 199,
+        "path": [
+          397,
+          199
+        ],
+        "product": {
+          "numerator": 400,
+          "denominator": 397
+        }
+      },
+      {
+        "leaf": 499,
+        "path": [
+          1993,
+          997,
+          499
+        ],
+        "product": {
+          "numerator": 2000,
+          "denominator": 1993
+        }
+      },
+      {
+        "leaf": 1249,
+        "path": [
+          1249
+        ],
+        "product": {
+          "numerator": 1250,
+          "denominator": 1249
+        }
+      },
+      {
+        "leaf": 1279,
+        "path": [
+          5113,
+          2557,
+          1279
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5113
+        }
+      },
+      {
+        "leaf": 1999,
+        "path": [
+          1999
+        ],
+        "product": {
+          "numerator": 2000,
+          "denominator": 1999
+        }
+      },
+      {
+        "leaf": 4999,
+        "path": [
+          4999
+        ],
+        "product": {
+          "numerator": 5000,
+          "denominator": 4999
+        }
+      },
+      {
+        "leaf": 5119,
+        "path": [
+          5119
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5119
+        }
+      },
+      {
+        "leaf": 8191,
+        "path": [
+          8191
+        ],
+        "product": {
+          "numerator": 8192,
+          "denominator": 8191
+        }
+      }
+    ],
+    "prefix_product": {
+      "numerator": 59029581035870565171200000000000000000000000,
+      "denominator": 29808315749508891096804724610737189597641711
+    },
+    "tail_sum": {
+      "numerator": 24029,
+      "denominator": 12800000
+    },
+    "tail_geometric_certificate": {
+      "terms": [
+        {
+          "t": 0,
+          "first_h": 14,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 4096
+          }
+        },
+        {
+          "t": 1,
+          "first_h": 11,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 2560
+          }
+        },
+        {
+          "t": 2,
+          "first_h": 9,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 3200
+          }
+        },
+        {
+          "t": 3,
+          "first_h": 7,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 4000
+          }
+        },
+        {
+          "t": 4,
+          "first_h": 5,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 5000
+          }
+        },
+        {
+          "t": 5,
+          "first_h": 2,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 3125
+          }
+        }
+      ],
+      "remaining_t_from": 6,
+      "remaining_sum": {
+        "numerator": 1,
+        "denominator": 6250
+      }
+    },
+    "global_upper": {
+      "numerator": 3136268133716302071891208272617213808947560626439546460546157464518656,
+      "denominator": 1576336628755632609521909531163526172939986686434932053089141845703125
+    }
+  },
+  "no_bad_prime_without_source13_control": {
+    "B": 10000,
+    "source_constraints": [],
+    "admissible_vertices": 121,
+    "small_leaves": [
+      3,
+      7,
+      19,
+      31,
+      79,
+      127,
+      199,
+      499,
+      1249,
+      1279,
+      1999,
+      4999,
+      5119,
+      8191
+    ],
+    "maximizing_paths": [
+      {
+        "leaf": 3,
+        "path": [
+          3
+        ],
+        "product": {
+          "numerator": 4,
+          "denominator": 3
+        }
+      },
+      {
+        "leaf": 7,
+        "path": [
+          823,
+          103,
+          13,
+          7
+        ],
+        "product": {
+          "numerator": 1024,
+          "denominator": 823
+        }
+      },
+      {
+        "leaf": 19,
+        "path": [
+          2917,
+          1459,
+          73,
+          37,
+          19
+        ],
+        "product": {
+          "numerator": 3200,
+          "denominator": 2917
+        }
+      },
+      {
+        "leaf": 31,
+        "path": [
+          9739,
+          487,
+          61,
+          31
+        ],
+        "product": {
+          "numerator": 10240,
+          "denominator": 9739
+        }
+      },
+      {
+        "leaf": 79,
+        "path": [
+          2503,
+          313,
+          157,
+          79
+        ],
+        "product": {
+          "numerator": 2560,
+          "denominator": 2503
+        }
+      },
+      {
+        "leaf": 127,
+        "path": [
+          5077,
+          2539,
+          127
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5077
+        }
+      },
+      {
+        "leaf": 199,
+        "path": [
+          397,
+          199
+        ],
+        "product": {
+          "numerator": 400,
+          "denominator": 397
+        }
+      },
+      {
+        "leaf": 499,
+        "path": [
+          1993,
+          997,
+          499
+        ],
+        "product": {
+          "numerator": 2000,
+          "denominator": 1993
+        }
+      },
+      {
+        "leaf": 1249,
+        "path": [
+          1249
+        ],
+        "product": {
+          "numerator": 1250,
+          "denominator": 1249
+        }
+      },
+      {
+        "leaf": 1279,
+        "path": [
+          5113,
+          2557,
+          1279
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5113
+        }
+      },
+      {
+        "leaf": 1999,
+        "path": [
+          1999
+        ],
+        "product": {
+          "numerator": 2000,
+          "denominator": 1999
+        }
+      },
+      {
+        "leaf": 4999,
+        "path": [
+          4999
+        ],
+        "product": {
+          "numerator": 5000,
+          "denominator": 4999
+        }
+      },
+      {
+        "leaf": 5119,
+        "path": [
+          5119
+        ],
+        "product": {
+          "numerator": 5120,
+          "denominator": 5119
+        }
+      },
+      {
+        "leaf": 8191,
+        "path": [
+          8191
+        ],
+        "product": {
+          "numerator": 8192,
+          "denominator": 8191
+        }
+      }
+    ],
+    "prefix_product": {
+      "numerator": 3777893186295716170956800000000000000000000000,
+      "denominator": 1887095681680447490205406796510515926066086781
+    },
+    "tail_sum": {
+      "numerator": 24029,
+      "denominator": 12800000
+    },
+    "tail_geometric_certificate": {
+      "terms": [
+        {
+          "t": 0,
+          "first_h": 14,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 4096
+          }
+        },
+        {
+          "t": 1,
+          "first_h": 11,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 2560
+          }
+        },
+        {
+          "t": 2,
+          "first_h": 9,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 3200
+          }
+        },
+        {
+          "t": 3,
+          "first_h": 7,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 4000
+          }
+        },
+        {
+          "t": 4,
+          "first_h": 5,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 5000
+          }
+        },
+        {
+          "t": 5,
+          "first_h": 2,
+          "sum_over_h": {
+            "numerator": 1,
+            "denominator": 3125
+          }
+        }
+      ],
+      "remaining_t_from": 6,
+      "remaining_sum": {
+        "numerator": 1,
+        "denominator": 6250
+      }
+    },
+    "global_upper": {
+      "numerator": 200721160557843332601037329447501683772643880092130973474954077729193984,
+      "denominator": 99794234266606587510502426472890926179200695610457621514797210693359375
+    }
+  },
+  "exact_root_correction_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "roots": [
+        3
+      ],
+      "leaves": [
+        3
+      ],
+      "F": {
+        "numerator": 4,
+        "denominator": 3
+      },
+      "internal_correction": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "roots": [
+        3,
+        13
+      ],
+      "leaves": [
+        3,
+        7
+      ],
+      "F": {
+        "numerator": 64,
+        "denominator": 39
+      },
+      "internal_correction": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "roots": [
+        13,
+        37,
+        109,
+        313
+      ],
+      "leaves": [
+        3,
+        7,
+        19,
+        79
+      ],
+      "F": {
+        "numerator": 32768000,
+        "denominator": 16410277
+      },
+      "internal_correction": {
+        "numerator": 20,
+        "denominator": 27
+      }
+    }
+  ],
+  "weight_count_controls_through": 100,
+  "smallest_weight_cube_controls": 2549,
+  "leaf_cube_bound_constant": {
+    "numerator": 81,
+    "denominator": 64
+  },
+  "source13_gap_already_implied_by_prior_global_followup": true,
+  "all_tail_ranges_accounted_for": true,
+  "original_h2_proved": false
+}

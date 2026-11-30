@@ -1,0 +1,621 @@
+{
+  "ok": true,
+  "scope": "Composite-allowed integer identities only; unexpanded partner packet retained",
+  "controls": [
+    {
+      "k": 4,
+      "a": 12,
+      "maximum_charge": 5,
+      "cumulative_charge": 8
+    },
+    {
+      "k": 8,
+      "a": 24,
+      "maximum_charge": 9,
+      "cumulative_charge": 16
+    },
+    {
+      "k": 12,
+      "a": 36,
+      "maximum_charge": 13,
+      "cumulative_charge": 24
+    },
+    {
+      "k": 16,
+      "a": 48,
+      "maximum_charge": 17,
+      "cumulative_charge": 32
+    },
+    {
+      "k": 20,
+      "a": 60,
+      "maximum_charge": 21,
+      "cumulative_charge": 40
+    },
+    {
+      "k": 24,
+      "a": 72,
+      "maximum_charge": 25,
+      "cumulative_charge": 48
+    },
+    {
+      "k": 28,
+      "a": 84,
+      "maximum_charge": 29,
+      "cumulative_charge": 56
+    },
+    {
+      "k": 32,
+      "a": 96,
+      "maximum_charge": 33,
+      "cumulative_charge": 64
+    },
+    {
+      "k": 36,
+      "a": 108,
+      "maximum_charge": 37,
+      "cumulative_charge": 72
+    },
+    {
+      "k": 40,
+      "a": 120,
+      "maximum_charge": 41,
+      "cumulative_charge": 80
+    },
+    {
+      "k": 44,
+      "a": 132,
+      "maximum_charge": 45,
+      "cumulative_charge": 88
+    },
+    {
+      "k": 48,
+      "a": 144,
+      "maximum_charge": 49,
+      "cumulative_charge": 96
+    },
+    {
+      "k": 52,
+      "a": 156,
+      "maximum_charge": 53,
+      "cumulative_charge": 104
+    },
+    {
+      "k": 56,
+      "a": 168,
+      "maximum_charge": 57,
+      "cumulative_charge": 112
+    },
+    {
+      "k": 60,
+      "a": 180,
+      "maximum_charge": 61,
+      "cumulative_charge": 120
+    },
+    {
+      "k": 64,
+      "a": 192,
+      "maximum_charge": 65,
+      "cumulative_charge": 128
+    },
+    {
+      "k": 68,
+      "a": 204,
+      "maximum_charge": 69,
+      "cumulative_charge": 136
+    },
+    {
+      "k": 72,
+      "a": 216,
+      "maximum_charge": 73,
+      "cumulative_charge": 144
+    },
+    {
+      "k": 76,
+      "a": 228,
+      "maximum_charge": 77,
+      "cumulative_charge": 152
+    },
+    {
+      "k": 80,
+      "a": 240,
+      "maximum_charge": 81,
+      "cumulative_charge": 160
+    },
+    {
+      "k": 84,
+      "a": 252,
+      "maximum_charge": 85,
+      "cumulative_charge": 168
+    },
+    {
+      "k": 88,
+      "a": 264,
+      "maximum_charge": 89,
+      "cumulative_charge": 176
+    },
+    {
+      "k": 92,
+      "a": 276,
+      "maximum_charge": 93,
+      "cumulative_charge": 184
+    },
+    {
+      "k": 96,
+      "a": 288,
+      "maximum_charge": 97,
+      "cumulative_charge": 192
+    },
+    {
+      "k": 100,
+      "a": 300,
+      "maximum_charge": 101,
+      "cumulative_charge": 200
+    },
+    {
+      "k": 104,
+      "a": 312,
+      "maximum_charge": 105,
+      "cumulative_charge": 208
+    },
+    {
+      "k": 108,
+      "a": 324,
+      "maximum_charge": 109,
+      "cumulative_charge": 216
+    },
+    {
+      "k": 112,
+      "a": 336,
+      "maximum_charge": 113,
+      "cumulative_charge": 224
+    },
+    {
+      "k": 116,
+      "a": 348,
+      "maximum_charge": 117,
+      "cumulative_charge": 232
+    },
+    {
+      "k": 120,
+      "a": 360,
+      "maximum_charge": 121,
+      "cumulative_charge": 240
+    },
+    {
+      "k": 124,
+      "a": 372,
+      "maximum_charge": 125,
+      "cumulative_charge": 248
+    },
+    {
+      "k": 128,
+      "a": 384,
+      "maximum_charge": 129,
+      "cumulative_charge": 256
+    },
+    {
+      "k": 132,
+      "a": 396,
+      "maximum_charge": 133,
+      "cumulative_charge": 264
+    },
+    {
+      "k": 136,
+      "a": 408,
+      "maximum_charge": 137,
+      "cumulative_charge": 272
+    },
+    {
+      "k": 140,
+      "a": 420,
+      "maximum_charge": 141,
+      "cumulative_charge": 280
+    },
+    {
+      "k": 144,
+      "a": 432,
+      "maximum_charge": 145,
+      "cumulative_charge": 288
+    },
+    {
+      "k": 148,
+      "a": 444,
+      "maximum_charge": 149,
+      "cumulative_charge": 296
+    },
+    {
+      "k": 152,
+      "a": 456,
+      "maximum_charge": 153,
+      "cumulative_charge": 304
+    },
+    {
+      "k": 156,
+      "a": 468,
+      "maximum_charge": 157,
+      "cumulative_charge": 312
+    },
+    {
+      "k": 160,
+      "a": 480,
+      "maximum_charge": 161,
+      "cumulative_charge": 320
+    },
+    {
+      "k": 164,
+      "a": 492,
+      "maximum_charge": 165,
+      "cumulative_charge": 328
+    },
+    {
+      "k": 168,
+      "a": 504,
+      "maximum_charge": 169,
+      "cumulative_charge": 336
+    },
+    {
+      "k": 172,
+      "a": 516,
+      "maximum_charge": 173,
+      "cumulative_charge": 344
+    },
+    {
+      "k": 176,
+      "a": 528,
+      "maximum_charge": 177,
+      "cumulative_charge": 352
+    },
+    {
+      "k": 180,
+      "a": 540,
+      "maximum_charge": 181,
+      "cumulative_charge": 360
+    },
+    {
+      "k": 184,
+      "a": 552,
+      "maximum_charge": 185,
+      "cumulative_charge": 368
+    },
+    {
+      "k": 188,
+      "a": 564,
+      "maximum_charge": 189,
+      "cumulative_charge": 376
+    },
+    {
+      "k": 192,
+      "a": 576,
+      "maximum_charge": 193,
+      "cumulative_charge": 384
+    },
+    {
+      "k": 196,
+      "a": 588,
+      "maximum_charge": 197,
+      "cumulative_charge": 392
+    },
+    {
+      "k": 200,
+      "a": 600,
+      "maximum_charge": 201,
+      "cumulative_charge": 400
+    },
+    {
+      "k": 204,
+      "a": 612,
+      "maximum_charge": 205,
+      "cumulative_charge": 408
+    },
+    {
+      "k": 208,
+      "a": 624,
+      "maximum_charge": 209,
+      "cumulative_charge": 416
+    },
+    {
+      "k": 212,
+      "a": 636,
+      "maximum_charge": 213,
+      "cumulative_charge": 424
+    },
+    {
+      "k": 216,
+      "a": 648,
+      "maximum_charge": 217,
+      "cumulative_charge": 432
+    },
+    {
+      "k": 220,
+      "a": 660,
+      "maximum_charge": 221,
+      "cumulative_charge": 440
+    },
+    {
+      "k": 224,
+      "a": 672,
+      "maximum_charge": 225,
+      "cumulative_charge": 448
+    },
+    {
+      "k": 228,
+      "a": 684,
+      "maximum_charge": 229,
+      "cumulative_charge": 456
+    },
+    {
+      "k": 232,
+      "a": 696,
+      "maximum_charge": 233,
+      "cumulative_charge": 464
+    },
+    {
+      "k": 236,
+      "a": 708,
+      "maximum_charge": 237,
+      "cumulative_charge": 472
+    },
+    {
+      "k": 240,
+      "a": 720,
+      "maximum_charge": 241,
+      "cumulative_charge": 480
+    },
+    {
+      "k": 244,
+      "a": 732,
+      "maximum_charge": 245,
+      "cumulative_charge": 488
+    },
+    {
+      "k": 248,
+      "a": 744,
+      "maximum_charge": 249,
+      "cumulative_charge": 496
+    },
+    {
+      "k": 252,
+      "a": 756,
+      "maximum_charge": 253,
+      "cumulative_charge": 504
+    },
+    {
+      "k": 256,
+      "a": 768,
+      "maximum_charge": 257,
+      "cumulative_charge": 512
+    },
+    {
+      "k": 260,
+      "a": 780,
+      "maximum_charge": 261,
+      "cumulative_charge": 520
+    },
+    {
+      "k": 264,
+      "a": 792,
+      "maximum_charge": 265,
+      "cumulative_charge": 528
+    },
+    {
+      "k": 268,
+      "a": 804,
+      "maximum_charge": 269,
+      "cumulative_charge": 536
+    },
+    {
+      "k": 272,
+      "a": 816,
+      "maximum_charge": 273,
+      "cumulative_charge": 544
+    },
+    {
+      "k": 276,
+      "a": 828,
+      "maximum_charge": 277,
+      "cumulative_charge": 552
+    },
+    {
+      "k": 280,
+      "a": 840,
+      "maximum_charge": 281,
+      "cumulative_charge": 560
+    },
+    {
+      "k": 284,
+      "a": 852,
+      "maximum_charge": 285,
+      "cumulative_charge": 568
+    },
+    {
+      "k": 288,
+      "a": 864,
+      "maximum_charge": 289,
+      "cumulative_charge": 576
+    },
+    {
+      "k": 292,
+      "a": 876,
+      "maximum_charge": 293,
+      "cumulative_charge": 584
+    },
+    {
+      "k": 296,
+      "a": 888,
+      "maximum_charge": 297,
+      "cumulative_charge": 592
+    },
+    {
+      "k": 300,
+      "a": 900,
+      "maximum_charge": 301,
+      "cumulative_charge": 600
+    },
+    {
+      "k": 304,
+      "a": 912,
+      "maximum_charge": 305,
+      "cumulative_charge": 608
+    },
+    {
+      "k": 308,
+      "a": 924,
+      "maximum_charge": 309,
+      "cumulative_charge": 616
+    },
+    {
+      "k": 312,
+      "a": 936,
+      "maximum_charge": 313,
+      "cumulative_charge": 624
+    },
+    {
+      "k": 316,
+      "a": 948,
+      "maximum_charge": 317,
+      "cumulative_charge": 632
+    },
+    {
+      "k": 320,
+      "a": 960,
+      "maximum_charge": 321,
+      "cumulative_charge": 640
+    },
+    {
+      "k": 324,
+      "a": 972,
+      "maximum_charge": 325,
+      "cumulative_charge": 648
+    },
+    {
+      "k": 328,
+      "a": 984,
+      "maximum_charge": 329,
+      "cumulative_charge": 656
+    },
+    {
+      "k": 332,
+      "a": 996,
+      "maximum_charge": 333,
+      "cumulative_charge": 664
+    },
+    {
+      "k": 336,
+      "a": 1008,
+      "maximum_charge": 337,
+      "cumulative_charge": 672
+    },
+    {
+      "k": 340,
+      "a": 1020,
+      "maximum_charge": 341,
+      "cumulative_charge": 680
+    },
+    {
+      "k": 344,
+      "a": 1032,
+      "maximum_charge": 345,
+      "cumulative_charge": 688
+    },
+    {
+      "k": 348,
+      "a": 1044,
+      "maximum_charge": 349,
+      "cumulative_charge": 696
+    },
+    {
+      "k": 352,
+      "a": 1056,
+      "maximum_charge": 353,
+      "cumulative_charge": 704
+    },
+    {
+      "k": 356,
+      "a": 1068,
+      "maximum_charge": 357,
+      "cumulative_charge": 712
+    },
+    {
+      "k": 360,
+      "a": 1080,
+      "maximum_charge": 361,
+      "cumulative_charge": 720
+    },
+    {
+      "k": 364,
+      "a": 1092,
+      "maximum_charge": 365,
+      "cumulative_charge": 728
+    },
+    {
+      "k": 368,
+      "a": 1104,
+      "maximum_charge": 369,
+      "cumulative_charge": 736
+    },
+    {
+      "k": 372,
+      "a": 1116,
+      "maximum_charge": 373,
+      "cumulative_charge": 744
+    },
+    {
+      "k": 376,
+      "a": 1128,
+      "maximum_charge": 377,
+      "cumulative_charge": 752
+    },
+    {
+      "k": 380,
+      "a": 1140,
+      "maximum_charge": 381,
+      "cumulative_charge": 760
+    },
+    {
+      "k": 384,
+      "a": 1152,
+      "maximum_charge": 385,
+      "cumulative_charge": 768
+    },
+    {
+      "k": 388,
+      "a": 1164,
+      "maximum_charge": 389,
+      "cumulative_charge": 776
+    },
+    {
+      "k": 392,
+      "a": 1176,
+      "maximum_charge": 393,
+      "cumulative_charge": 784
+    },
+    {
+      "k": 396,
+      "a": 1188,
+      "maximum_charge": 397,
+      "cumulative_charge": 792
+    },
+    {
+      "k": 400,
+      "a": 1200,
+      "maximum_charge": 401,
+      "cumulative_charge": 800
+    }
+  ],
+  "first_path": [
+    241,
+    121,
+    61,
+    31
+  ],
+  "first_source_packets": [
+    17,
+    241
+  ],
+  "first_path_composite_vertex": 121,
+  "prime_path_claimed": false,
+  "source_complete_prime_forest_claimed": false,
+  "total_forest_leaf_count_claimed": false,
+  "counterexample_to_exact_balance_compression_claimed": false
+}
