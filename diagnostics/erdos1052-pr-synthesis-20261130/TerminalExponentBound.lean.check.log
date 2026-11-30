@@ -1,0 +1,2 @@
+'Erdos1052TerminalExponent.terminal_exponent_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052TerminalExponent.terminal_parameter_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
