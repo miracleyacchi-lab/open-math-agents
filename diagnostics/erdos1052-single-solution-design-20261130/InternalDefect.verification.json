@@ -1,0 +1,42 @@
+{
+  "verified_at_utc": "2026-11-30T06:50:06.359405+00:00",
+  "source": "InternalDefect.lean",
+  "sha256": "aa9c27cf1e7658777480e74def98a89853c5e55e7175088f8452c396a4fa3d70",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "axioms": {
+    "Erdos1052InternalDefect.frontier_deficit_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052InternalDefect.frontier_deficit_strict_decrease": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052InternalDefect.frontier_deficit_ge_cofactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052InternalDefect.frontier_deficit_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052InternalDefect.binary_frontier_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_audit_passed": true,
+  "fresh_output": true,
+  "original_h2_proved": false,
+  "forest_formalized": false,
+  "binary_defect_monotonicity_claimed": false,
+  "scope": "Exact integer frontier identities and conditional target-deficit decrease only."
+}

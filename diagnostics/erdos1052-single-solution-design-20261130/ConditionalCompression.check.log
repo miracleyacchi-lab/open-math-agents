@@ -1,0 +1,7 @@
+'Erdos1052ConditionalCompression.half_lt_weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ConditionalCompression.weighted_budget_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ConditionalCompression.weighted_budget_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ConditionalCompression.conditional_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ConditionalCompression.conditional_compression_implies_absolute_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

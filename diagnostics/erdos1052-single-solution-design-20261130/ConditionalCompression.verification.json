@@ -1,0 +1,41 @@
+{
+  "verified_at_utc": "2026-11-30T06:47:27.125458+00:00",
+  "source": "ConditionalCompression.lean",
+  "sha256": "a1a11317b589ae1a74b3c05e911fb179e85890a6933865a8e4a626584db2c954",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "axioms": {
+    "Erdos1052ConditionalCompression.half_lt_weighted_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ConditionalCompression.weighted_budget_le_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ConditionalCompression.weighted_budget_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ConditionalCompression.conditional_leaf_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052ConditionalCompression.conditional_compression_implies_absolute_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_audit_passed": true,
+  "fresh_output": true,
+  "original_h2_proved": false,
+  "compression_estimate_proved": false,
+  "scope": "Elementary real inequality adapter; compression is an explicit hypothesis."
+}

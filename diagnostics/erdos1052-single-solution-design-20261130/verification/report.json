@@ -1,0 +1,272 @@
+{
+  "verified_at_utc": "2026-11-30T06:57:34.166463+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "reviewed_source_hashes": [
+    {
+      "file": "pr_snapshots/pr40_ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+      "git_blob_sha": "15b13a23d6462e8b2832a73c324077f7f45eb8dd"
+    },
+    {
+      "file": "pr_snapshots/pr40_erdos1052_even_even_bad_source_audit.py",
+      "git_blob_sha": "48e6c5a6f4ebf1237cebb3cc0ca3ba65d8129ae2"
+    },
+    {
+      "file": "pr_snapshots/pr41_ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+      "git_blob_sha": "dc2f8cb7cf654387798c534d4b75f32f7a87f28f"
+    },
+    {
+      "file": "pr_snapshots/pr41_ERDOS1052_H2_FERMAT_ROOT_RIGIDITY_20261129.md",
+      "git_blob_sha": "5f909eeee28f3156cf458644ec3ee50586e2a670"
+    },
+    {
+      "file": "pr_snapshots/pr41_erdos1052_fermat_root_lock_audit.py",
+      "git_blob_sha": "3262567b424a2d8e1a9be8d7ca296b6580501288"
+    },
+    {
+      "file": "pr_snapshots/pr42_ERDOS1052_GLOBAL_BUDGET_AND_LEAN_EXCLUSIONS_20261129.md",
+      "git_blob_sha": "cade5ce63ab3a21a99996c8fbd7f4431de3401d4"
+    },
+    {
+      "file": "pr_snapshots/pr42_erdos1052_global_budget_audit.py",
+      "git_blob_sha": "5ffc106fb51bb7efb09f26d33275f32973201b52"
+    },
+    {
+      "file": "pr_snapshots/pr43_ERDOS1052_SOURCE_PARTITION_AND_EXPLICIT_GAP_20261129.md",
+      "git_blob_sha": "ce327d370bed47123b663c3674e2927b37ba0f38"
+    },
+    {
+      "file": "pr_snapshots/pr43_erdos1052_fermat_exclusion_certificates.py",
+      "git_blob_sha": "3347391121c348771f1e5d4b249e0749e30fd396"
+    },
+    {
+      "file": "pr_snapshots/pr43_erdos1052_source_abundance_certificates.py",
+      "git_blob_sha": "88bcd2b7bcc8bc2a9b85c13a7821ad5669462178"
+    },
+    {
+      "file": "pr_snapshots/pr43_erdos1052_source_partition_gap_audit.py",
+      "git_blob_sha": "d79ce7d5510cd7549ff7f33a5fa4c008326733d6"
+    },
+    {
+      "file": "pr_snapshots/pr44_ERDOS1052_FIXED_E_LEAVES_ROOTS_AND_CHAIN_LIMIT_20261129.md",
+      "git_blob_sha": "aa83fcb475cdd0979ae3282038a471199b9ca2c1"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_conservative_gap_audit.py",
+      "git_blob_sha": "df17012a287f89254436917b86f80086100f8835"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_fixed_e_chain_audit.py",
+      "git_blob_sha": "2804784e3f821b2e944dca11ec026ca4105e72cf"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_fixed_e_forest_audit.py",
+      "git_blob_sha": "2800e43312092bbfe3c0a2f4c77d4ec4ee8a9334"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_leaf_count_free_tail_audit.py",
+      "git_blob_sha": "38a9007cce1c054f526c7dd87f16a340d64def99"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_one_leaf_classification_audit.py",
+      "git_blob_sha": "bce6b434d527aff65d8f7584b6e9397094c2d540"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_s_unit_leaf_tail_audit.py",
+      "git_blob_sha": "64e6808e59a383381af077649446eb29a688b61a"
+    },
+    {
+      "file": "pr_snapshots/pr44_erdos1052_zsigmondy_root_audit.py",
+      "git_blob_sha": "c665ca942a2afa69707e6011547823bb8ab5a6a5"
+    },
+    {
+      "file": "pr_snapshots/pr45_ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md",
+      "git_blob_sha": "399e6cb500e97fb3b47bd9a26db2d7fdebe317ba"
+    },
+    {
+      "file": "pr_snapshots/pr45_erdos1052_cunningham_root_audit.py",
+      "git_blob_sha": "0eeacb13ecd0d2cbc543e7f4f8556da7845ee5dd"
+    },
+    {
+      "file": "pr_snapshots/pr45_erdos1052_odd_order_root_audit.py",
+      "git_blob_sha": "1a2a9e564476e52bc423a0083966c1d452fde1d4"
+    },
+    {
+      "file": "pr_snapshots/pr45_erdos1052_pure_tree_root_audit.py",
+      "git_blob_sha": "d90abf724bcf3a7c41665aa901892e1d6de5fce9"
+    },
+    {
+      "file": "pr_snapshots/pr46_ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md",
+      "git_blob_sha": "90e28dcfe8c2c0c65b139154964184e9645287a2"
+    },
+    {
+      "file": "pr_snapshots/pr46_erdos1052_bounded_component_escape_audit.py",
+      "git_blob_sha": "2f166f79f14f00de03e8e4b5aabde320403f738c"
+    },
+    {
+      "file": "pr_snapshots/pr46_erdos1052_component_limit_audit.py",
+      "git_blob_sha": "12b83358425d4e639632ff7c5967db12dc335d01"
+    },
+    {
+      "file": "pr_snapshots/pr46_erdos1052_component_tail_concentration_audit.py",
+      "git_blob_sha": "475c45de41510d1b207d6139871d3f337c740639"
+    },
+    {
+      "file": "pr_snapshots/pr46_erdos1052_small_leaf_attachment_audit.py",
+      "git_blob_sha": "a2fbf1bdd079eb86822097dd7ac03bbc163fdbc2"
+    },
+    {
+      "file": "pr_snapshots/pr47_ERDOS1052_LIMIT_COMPONENTS_AND_MULTICHAIN_OBSTRUCTIONS_20261129.md",
+      "git_blob_sha": "9319e11bc6a3b28968c25b86ead7260e32495ddd"
+    },
+    {
+      "file": "pr_snapshots/pr47_erdos1052_aurifeuille_component_limits_audit.py",
+      "git_blob_sha": "81e8490cc3be6e17963a542a06aacb8cac9b879f"
+    },
+    {
+      "file": "pr_snapshots/pr47_erdos1052_fixed_cutoff_quantifier_audit.py",
+      "git_blob_sha": "02578b1de1317e0aae12b8622296284c0184f121"
+    },
+    {
+      "file": "pr_snapshots/pr47_erdos1052_multichain_structure_audit.py",
+      "git_blob_sha": "3830b9b7837ab1354254b79735a014084a6d4925"
+    },
+    {
+      "file": "pr_snapshots/pr47_erdos1052_two_chain_digit_sieve.py",
+      "git_blob_sha": "f37fb7f40904579d5b40180955577928a012953d"
+    },
+    {
+      "file": "pr_snapshots/pr48_ERDOS1052_LOCAL_DICHOTOMY_AND_CYCLOTOMIC_BUDGET_20261129.md",
+      "git_blob_sha": "7412d3fa8b28aebe2c34c1250d478c7ce57d8993"
+    },
+    {
+      "file": "pr_snapshots/pr48_erdos1052_aurifeuille_prime_power_budget_audit.py",
+      "git_blob_sha": "cef5f6f45514c3407af83f24b6f8257951345e79"
+    },
+    {
+      "file": "pr_snapshots/pr48_erdos1052_cyclotomic_packet_budget_audit.py",
+      "git_blob_sha": "60e011b8b8408c36c5d3d6c1a5febd0d0217fef4"
+    },
+    {
+      "file": "pr_snapshots/pr48_erdos1052_local_dichotomy_audit.py",
+      "git_blob_sha": "351fc4aa6597b3b22f18d2257e8b66633f841457"
+    },
+    {
+      "file": "pr_snapshots/pr49_ERDOS1052_FINITE_PRECISION_AND_ODD_SOURCE_BUDGET_20261129.md",
+      "git_blob_sha": "eecb93eb8742064f1ebc023be9ade8a90668f5bb"
+    },
+    {
+      "file": "pr_snapshots/pr49_erdos1052_finite_precision_bridge_audit.py",
+      "git_blob_sha": "1db71b884d2ed6f3ab14aa3e196d7ff68e15c5ba"
+    },
+    {
+      "file": "pr_snapshots/pr49_erdos1052_multichain_precision_audit.py",
+      "git_blob_sha": "b1574ae44809fe5d7ede57a17999721ea2999ed5"
+    },
+    {
+      "file": "pr_snapshots/pr49_erdos1052_odd_source_divisor_budget_audit.py",
+      "git_blob_sha": "a7125db489cd329bf0642cfa791840f1d2837767"
+    }
+  ],
+  "checks": [
+    {
+      "name": "ConditionalCompression",
+      "exit_code": 0,
+      "fresh_lean_output": true,
+      "axioms": {
+        "Erdos1052ConditionalCompression.half_lt_weighted_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052ConditionalCompression.weighted_budget_le_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052ConditionalCompression.weighted_budget_interval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052ConditionalCompression.conditional_leaf_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052ConditionalCompression.conditional_compression_implies_absolute_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "log": "verification/ConditionalCompression.log"
+    },
+    {
+      "name": "InternalDefect",
+      "exit_code": 0,
+      "fresh_lean_output": true,
+      "axioms": {
+        "Erdos1052InternalDefect.frontier_deficit_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052InternalDefect.frontier_deficit_strict_decrease": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052InternalDefect.frontier_deficit_ge_cofactor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052InternalDefect.frontier_deficit_zero_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052InternalDefect.binary_frontier_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "log": "verification/InternalDefect.log"
+    },
+    {
+      "name": "source_completeness",
+      "exit_code": 0,
+      "fresh_lean_output": false,
+      "axioms": {},
+      "log": "verification/source_completeness.log"
+    },
+    {
+      "name": "root_order",
+      "exit_code": 0,
+      "fresh_lean_output": false,
+      "axioms": {},
+      "log": "verification/root_order.log"
+    },
+    {
+      "name": "pr42_negative_control",
+      "exit_code": 0,
+      "fresh_lean_output": false,
+      "axioms": {},
+      "log": "verification/pr42_negative_control.log"
+    },
+    {
+      "name": "pr49_precision",
+      "exit_code": 0,
+      "fresh_lean_output": false,
+      "axioms": {},
+      "log": "verification/pr49_precision.log"
+    }
+  ],
+  "theorem_axiom_lists_checked": 10,
+  "original_h2_proved": false,
+  "compression_estimate_proved": false,
+  "forest_formalized": false,
+  "scope": "Conditional arithmetic closure, exact frontier algebra, and finite controls only."
+}

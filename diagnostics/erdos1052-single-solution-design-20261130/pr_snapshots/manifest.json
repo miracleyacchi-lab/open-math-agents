@@ -1,0 +1,289 @@
+[
+  {
+    "n": 40,
+    "path": "diagnostics/ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+    "sha": "15b13a23d6462e8b2832a73c324077f7f45eb8dd",
+    "head": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385",
+    "bytes": 5997
+  },
+  {
+    "n": 40,
+    "path": "diagnostics/erdos1052_even_even_bad_source_audit.py",
+    "sha": "48e6c5a6f4ebf1237cebb3cc0ca3ba65d8129ae2",
+    "head": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385",
+    "bytes": 3240
+  },
+  {
+    "n": 41,
+    "path": "diagnostics/ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+    "sha": "dc2f8cb7cf654387798c534d4b75f32f7a87f28f",
+    "head": "bfc2fd920f63853362ead196373519b4b420a758",
+    "bytes": 7392
+  },
+  {
+    "n": 41,
+    "path": "diagnostics/ERDOS1052_H2_FERMAT_ROOT_RIGIDITY_20261129.md",
+    "sha": "5f909eeee28f3156cf458644ec3ee50586e2a670",
+    "head": "bfc2fd920f63853362ead196373519b4b420a758",
+    "bytes": 10203
+  },
+  {
+    "n": 41,
+    "path": "diagnostics/erdos1052_fermat_root_lock_audit.py",
+    "sha": "3262567b424a2d8e1a9be8d7ca296b6580501288",
+    "head": "bfc2fd920f63853362ead196373519b4b420a758",
+    "bytes": 5844
+  },
+  {
+    "n": 42,
+    "path": "diagnostics/ERDOS1052_GLOBAL_BUDGET_AND_LEAN_EXCLUSIONS_20261129.md",
+    "sha": "cade5ce63ab3a21a99996c8fbd7f4431de3401d4",
+    "head": "543146cf50bb2dd9428bd44827482dff558fcbf0",
+    "bytes": 6812
+  },
+  {
+    "n": 42,
+    "path": "diagnostics/erdos1052_global_budget_audit.py",
+    "sha": "5ffc106fb51bb7efb09f26d33275f32973201b52",
+    "head": "543146cf50bb2dd9428bd44827482dff558fcbf0",
+    "bytes": 6241
+  },
+  {
+    "n": 43,
+    "path": "diagnostics/ERDOS1052_SOURCE_PARTITION_AND_EXPLICIT_GAP_20261129.md",
+    "sha": "ce327d370bed47123b663c3674e2927b37ba0f38",
+    "head": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "bytes": 13451
+  },
+  {
+    "n": 43,
+    "path": "diagnostics/erdos1052_fermat_exclusion_certificates.py",
+    "sha": "3347391121c348771f1e5d4b249e0749e30fd396",
+    "head": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "bytes": 9885
+  },
+  {
+    "n": 43,
+    "path": "diagnostics/erdos1052_source_abundance_certificates.py",
+    "sha": "88bcd2b7bcc8bc2a9b85c13a7821ad5669462178",
+    "head": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "bytes": 21133
+  },
+  {
+    "n": 43,
+    "path": "diagnostics/erdos1052_source_partition_gap_audit.py",
+    "sha": "d79ce7d5510cd7549ff7f33a5fa4c008326733d6",
+    "head": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "bytes": 11147
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/ERDOS1052_FIXED_E_LEAVES_ROOTS_AND_CHAIN_LIMIT_20261129.md",
+    "sha": "aa83fcb475cdd0979ae3282038a471199b9ca2c1",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 17890
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_conservative_gap_audit.py",
+    "sha": "df17012a287f89254436917b86f80086100f8835",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 5825
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_fixed_e_chain_audit.py",
+    "sha": "2804784e3f821b2e944dca11ec026ca4105e72cf",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 4377
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_fixed_e_forest_audit.py",
+    "sha": "2800e43312092bbfe3c0a2f4c77d4ec4ee8a9334",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 11967
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_leaf_count_free_tail_audit.py",
+    "sha": "38a9007cce1c054f526c7dd87f16a340d64def99",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 7748
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_one_leaf_classification_audit.py",
+    "sha": "bce6b434d527aff65d8f7584b6e9397094c2d540",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 2487
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_s_unit_leaf_tail_audit.py",
+    "sha": "64e6808e59a383381af077649446eb29a688b61a",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 6990
+  },
+  {
+    "n": 44,
+    "path": "diagnostics/erdos1052_zsigmondy_root_audit.py",
+    "sha": "c665ca942a2afa69707e6011547823bb8ab5a6a5",
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "bytes": 5730
+  },
+  {
+    "n": 45,
+    "path": "diagnostics/ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md",
+    "sha": "399e6cb500e97fb3b47bd9a26db2d7fdebe317ba",
+    "head": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "bytes": 17877
+  },
+  {
+    "n": 45,
+    "path": "diagnostics/erdos1052_cunningham_root_audit.py",
+    "sha": "0eeacb13ecd0d2cbc543e7f4f8556da7845ee5dd",
+    "head": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "bytes": 12359
+  },
+  {
+    "n": 45,
+    "path": "diagnostics/erdos1052_odd_order_root_audit.py",
+    "sha": "1a2a9e564476e52bc423a0083966c1d452fde1d4",
+    "head": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "bytes": 12170
+  },
+  {
+    "n": 45,
+    "path": "diagnostics/erdos1052_pure_tree_root_audit.py",
+    "sha": "d90abf724bcf3a7c41665aa901892e1d6de5fce9",
+    "head": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "bytes": 10141
+  },
+  {
+    "n": 46,
+    "path": "diagnostics/ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md",
+    "sha": "90e28dcfe8c2c0c65b139154964184e9645287a2",
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "bytes": 14357
+  },
+  {
+    "n": 46,
+    "path": "diagnostics/erdos1052_bounded_component_escape_audit.py",
+    "sha": "2f166f79f14f00de03e8e4b5aabde320403f738c",
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "bytes": 8978
+  },
+  {
+    "n": 46,
+    "path": "diagnostics/erdos1052_component_limit_audit.py",
+    "sha": "12b83358425d4e639632ff7c5967db12dc335d01",
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "bytes": 6619
+  },
+  {
+    "n": 46,
+    "path": "diagnostics/erdos1052_component_tail_concentration_audit.py",
+    "sha": "475c45de41510d1b207d6139871d3f337c740639",
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "bytes": 9982
+  },
+  {
+    "n": 46,
+    "path": "diagnostics/erdos1052_small_leaf_attachment_audit.py",
+    "sha": "a2fbf1bdd079eb86822097dd7ac03bbc163fdbc2",
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "bytes": 6270
+  },
+  {
+    "n": 47,
+    "path": "diagnostics/ERDOS1052_LIMIT_COMPONENTS_AND_MULTICHAIN_OBSTRUCTIONS_20261129.md",
+    "sha": "9319e11bc6a3b28968c25b86ead7260e32495ddd",
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "bytes": 16503
+  },
+  {
+    "n": 47,
+    "path": "diagnostics/erdos1052_aurifeuille_component_limits_audit.py",
+    "sha": "81e8490cc3be6e17963a542a06aacb8cac9b879f",
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "bytes": 10761
+  },
+  {
+    "n": 47,
+    "path": "diagnostics/erdos1052_fixed_cutoff_quantifier_audit.py",
+    "sha": "02578b1de1317e0aae12b8622296284c0184f121",
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "bytes": 8098
+  },
+  {
+    "n": 47,
+    "path": "diagnostics/erdos1052_multichain_structure_audit.py",
+    "sha": "3830b9b7837ab1354254b79735a014084a6d4925",
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "bytes": 8237
+  },
+  {
+    "n": 47,
+    "path": "diagnostics/erdos1052_two_chain_digit_sieve.py",
+    "sha": "f37fb7f40904579d5b40180955577928a012953d",
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "bytes": 8079
+  },
+  {
+    "n": 48,
+    "path": "diagnostics/ERDOS1052_LOCAL_DICHOTOMY_AND_CYCLOTOMIC_BUDGET_20261129.md",
+    "sha": "7412d3fa8b28aebe2c34c1250d478c7ce57d8993",
+    "head": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "bytes": 14086
+  },
+  {
+    "n": 48,
+    "path": "diagnostics/erdos1052_aurifeuille_prime_power_budget_audit.py",
+    "sha": "cef5f6f45514c3407af83f24b6f8257951345e79",
+    "head": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "bytes": 6924
+  },
+  {
+    "n": 48,
+    "path": "diagnostics/erdos1052_cyclotomic_packet_budget_audit.py",
+    "sha": "60e011b8b8408c36c5d3d6c1a5febd0d0217fef4",
+    "head": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "bytes": 6512
+  },
+  {
+    "n": 48,
+    "path": "diagnostics/erdos1052_local_dichotomy_audit.py",
+    "sha": "351fc4aa6597b3b22f18d2257e8b66633f841457",
+    "head": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "bytes": 4797
+  },
+  {
+    "n": 49,
+    "path": "diagnostics/ERDOS1052_FINITE_PRECISION_AND_ODD_SOURCE_BUDGET_20261129.md",
+    "sha": "eecb93eb8742064f1ebc023be9ade8a90668f5bb",
+    "head": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+    "bytes": 16144
+  },
+  {
+    "n": 49,
+    "path": "diagnostics/erdos1052_finite_precision_bridge_audit.py",
+    "sha": "1db71b884d2ed6f3ab14aa3e196d7ff68e15c5ba",
+    "head": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+    "bytes": 6154
+  },
+  {
+    "n": 49,
+    "path": "diagnostics/erdos1052_multichain_precision_audit.py",
+    "sha": "b1574ae44809fe5d7ede57a17999721ea2999ed5",
+    "head": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+    "bytes": 9370
+  },
+  {
+    "n": 49,
+    "path": "diagnostics/erdos1052_odd_source_divisor_budget_audit.py",
+    "sha": "a7125db489cd329bf0642cfa791840f1d2837767",
+    "head": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+    "bytes": 10029
+  }
+]

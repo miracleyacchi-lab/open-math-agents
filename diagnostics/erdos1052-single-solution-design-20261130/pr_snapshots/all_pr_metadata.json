@@ -1,0 +1,512 @@
+[
+  {
+    "n": 40,
+    "title": "Research (draft): classify even-even H2 3-parent sources and force dyadic root above 10M",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/40",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385",
+    "base": "706e00f64173764d21bbdccdd45115263d02a9b1",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-even-even-source.yml",
+        "sha": "2cec77bfd96254791745f6bddf4fceb0f0ab1307",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+        "sha": "15b13a23d6462e8b2832a73c324077f7f45eb8dd",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_even_even_bad_source_audit.py",
+        "sha": "48e6c5a6f4ebf1237cebb3cc0ca3ba65d8129ae2",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 41,
+    "title": "Research (draft): Fermat-root rigidity and uniform v5(2^a+1)≤2 in Erdős 1052 H2",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/41",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "bfc2fd920f63853362ead196373519b4b420a758",
+    "base": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-fermat-source-v5.yml",
+        "sha": "98b0d44d23b2e0fd49e77961ef5e63ea7e54c3eb",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_H2_EVEN_EVEN_SOURCE_DICHOTOMY_20261129.md",
+        "sha": "dc2f8cb7cf654387798c534d4b75f32f7a87f28f",
+        "status": "modified"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_H2_FERMAT_ROOT_RIGIDITY_20261129.md",
+        "sha": "5f909eeee28f3156cf458644ec3ee50586e2a670",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fermat_root_lock_audit.py",
+        "sha": "3262567b424a2d8e1a9be8d7ca296b6580501288",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 42,
+    "title": "Research (draft): reverse-engineer H2 exclusions and audit global forest valuation/abundancy tradeoff",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/42",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "543146cf50bb2dd9428bd44827482dff558fcbf0",
+    "base": "bfc2fd920f63853362ead196373519b4b420a758",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-global-forest-budget.yml",
+        "sha": "2b61a1756c8a9c78f851f139bc4dca87478d4dfc",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_GLOBAL_BUDGET_AND_LEAN_EXCLUSIONS_20261129.md",
+        "sha": "cade5ce63ab3a21a99996c8fbd7f4431de3401d4",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_global_budget_audit.py",
+        "sha": "5ffc106fb51bb7efb09f26d33275f32973201b52",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 43,
+    "title": "Research (draft): source valuation allocation and explicit exponent bounds",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/43",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "base": "543146cf50bb2dd9428bd44827482dff558fcbf0",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-source-partition-gap.yml",
+        "sha": "ba8224fa0e77bf18c0aad33078eb1be6ac696790",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_SOURCE_PARTITION_AND_EXPLICIT_GAP_20261129.md",
+        "sha": "ce327d370bed47123b663c3674e2927b37ba0f38",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fermat_exclusion_certificates.py",
+        "sha": "3347391121c348771f1e5d4b249e0749e30fd396",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fermat_exclusion_certificates_output.txt",
+        "sha": "fbfbdb83eaa89fdc489adf99b375669e5d01ea01",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_source_abundance_certificates.py",
+        "sha": "88bcd2b7bcc8bc2a9b85c13a7821ad5669462178",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_source_abundance_certificates_output.txt",
+        "sha": "8545443eb2388e281f5d18860add7a2ca84738e8",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_source_partition_gap_audit.py",
+        "sha": "d79ce7d5510cd7549ff7f33a5fa4c008326733d6",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_source_partition_gap_audit_output.txt",
+        "sha": "9829cc343c8217b63073890f819617d794608d29",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 44,
+    "title": "Research (draft): one-leaf classification and fixed-e forest limits",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/44",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "base": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-fixed-e-forest.yml",
+        "sha": "e8174ed011c69ef5713aa68d95ab344231007705",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_FIXED_E_LEAVES_ROOTS_AND_CHAIN_LIMIT_20261129.md",
+        "sha": "aa83fcb475cdd0979ae3282038a471199b9ca2c1",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_conservative_gap_audit.py",
+        "sha": "df17012a287f89254436917b86f80086100f8835",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_conservative_gap_audit_output.txt",
+        "sha": "49897acb4640d5bdef92def5651e8f941a5e52e2",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_e_chain_audit.py",
+        "sha": "2804784e3f821b2e944dca11ec026ca4105e72cf",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_e_chain_audit_output.txt",
+        "sha": "a94e2006158602260a393d159927364dcf0d6861",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_e_forest_audit.py",
+        "sha": "2800e43312092bbfe3c0a2f4c77d4ec4ee8a9334",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_e_forest_audit_output.txt",
+        "sha": "566b733bbb0294fbdb0d13d95b7681127d3ddc53",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_leaf_count_free_tail_audit.py",
+        "sha": "38a9007cce1c054f526c7dd87f16a340d64def99",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_leaf_count_free_tail_audit_output.txt",
+        "sha": "71e77dfd5cbcc48e518c7a280dab310edbb036a2",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_one_leaf_classification_audit.py",
+        "sha": "bce6b434d527aff65d8f7584b6e9397094c2d540",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_one_leaf_classification_audit_output.txt",
+        "sha": "25d20fe6ff1de502b7e5d62e2c48cc18f937a09b",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_s_unit_leaf_tail_audit.py",
+        "sha": "64e6808e59a383381af077649446eb29a688b61a",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_s_unit_leaf_tail_audit_output.txt",
+        "sha": "cae4b493498bcae0ac806e36eaaf16b4823c34c8",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_zsigmondy_root_audit.py",
+        "sha": "c665ca942a2afa69707e6011547823bb8ab5a6a5",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_zsigmondy_root_audit_output.txt",
+        "sha": "de58ab61f3a344296ead00f734e2311e63f2a0ca",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 45,
+    "title": "Research (draft): source-order bounds for pure dyadic components",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/45",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "base": "b50ababc5707d0394eeafda885de4be5095709c0",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-pure-dyadic-roots.yml",
+        "sha": "4b85e98cac639a70b72395cb748668a6c465811f",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md",
+        "sha": "399e6cb500e97fb3b47bd9a26db2d7fdebe317ba",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_cunningham_root_audit.py",
+        "sha": "0eeacb13ecd0d2cbc543e7f4f8556da7845ee5dd",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_cunningham_root_audit_output.txt",
+        "sha": "24d60b88286bb15e128ad29e81a4827b9a6118ab",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_odd_order_root_audit.py",
+        "sha": "1a2a9e564476e52bc423a0083966c1d452fde1d4",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_odd_order_root_audit_output.txt",
+        "sha": "55f0b808520be639f50caf97cf7a9233343a6eb9",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_pure_tree_root_audit.py",
+        "sha": "d90abf724bcf3a7c41665aa901892e1d6de5fce9",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_pure_tree_root_audit_output.txt",
+        "sha": "6010ca4e899b7aede6b62ad570f95001ec8faa8b",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 46,
+    "title": "Research (draft): component concentration and residual growth",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/46",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "base": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-component-concentration.yml",
+        "sha": "985f00da2d6b820692e2e61c0167c5d0f21309bc",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md",
+        "sha": "90e28dcfe8c2c0c65b139154964184e9645287a2",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_bounded_component_escape_audit.py",
+        "sha": "2f166f79f14f00de03e8e4b5aabde320403f738c",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_bounded_component_escape_audit_output.txt",
+        "sha": "7dbc496f89f3adcec352f894de257ce9abaaf58d",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_component_limit_audit.py",
+        "sha": "12b83358425d4e639632ff7c5967db12dc335d01",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_component_limit_audit_output.txt",
+        "sha": "86c29525a17ccb7071c31bc6fe9bea86ae752f8e",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_component_tail_concentration_audit.py",
+        "sha": "475c45de41510d1b207d6139871d3f337c740639",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_component_tail_concentration_audit_output.txt",
+        "sha": "7c8847b06b22d861197494b36fae1e6810919fc9",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_small_leaf_attachment_audit.py",
+        "sha": "a2fbf1bdd079eb86822097dd7ac03bbc163fdbc2",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_small_leaf_attachment_audit_output.txt",
+        "sha": "46faf6f0ae15ad72ba171a35fdbddc62e372f083",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 47,
+    "title": "Research (draft): source splitting and multichain obstructions",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/47",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "base": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-multichain-source-groups.yml",
+        "sha": "7588801604e9211d1c3b3d64f7de609e839cea2c",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_LIMIT_COMPONENTS_AND_MULTICHAIN_OBSTRUCTIONS_20261129.md",
+        "sha": "9319e11bc6a3b28968c25b86ead7260e32495ddd",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_aurifeuille_component_limits_audit.py",
+        "sha": "81e8490cc3be6e17963a542a06aacb8cac9b879f",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_aurifeuille_component_limits_audit_output.txt",
+        "sha": "80cd3bcb841878c7abbd63997a4969e1e2a1e3af",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_cutoff_quantifier_audit.py",
+        "sha": "02578b1de1317e0aae12b8622296284c0184f121",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_fixed_cutoff_quantifier_audit_output.txt",
+        "sha": "e40ade0da2764bd6284c4e539c8c7502ebeb3901",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_multichain_structure_audit.py",
+        "sha": "3830b9b7837ab1354254b79735a014084a6d4925",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_multichain_structure_audit_output.txt",
+        "sha": "b39b2bddbb0a7de559146c7206c0a759b0ebe743",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_two_chain_digit_sieve.py",
+        "sha": "f37fb7f40904579d5b40180955577928a012953d",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_two_chain_digit_sieve_output.txt",
+        "sha": "9f43e27677bc5ff800f5db6276c9f124f2161556",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 48,
+    "title": "Research (draft): cyclotomic budgets bound the odd exponent's prime counts",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/48",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "base": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-cyclotomic-budget.yml",
+        "sha": "c462325653f9c8dfb28d4087533284777323f7b6",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_LOCAL_DICHOTOMY_AND_CYCLOTOMIC_BUDGET_20261129.md",
+        "sha": "7412d3fa8b28aebe2c34c1250d478c7ce57d8993",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_aurifeuille_prime_power_budget_audit.py",
+        "sha": "cef5f6f45514c3407af83f24b6f8257951345e79",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_aurifeuille_prime_power_budget_audit_output.txt",
+        "sha": "bb966f9b61e82b50b5476d7685534d90e123c522",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_cyclotomic_packet_budget_audit.py",
+        "sha": "60e011b8b8408c36c5d3d6c1a5febd0d0217fef4",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_cyclotomic_packet_budget_audit_output.txt",
+        "sha": "6dc83ae40c5d8626c516da6384768c2a7f50f219",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_local_dichotomy_audit.py",
+        "sha": "351fc4aa6597b3b22f18d2257e8b66633f841457",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_local_dichotomy_audit_output.txt",
+        "sha": "f18d2a28f2c422be25f7beea57ea35feeeeb5b39",
+        "status": "added"
+      }
+    ]
+  },
+  {
+    "n": 49,
+    "title": "Research (draft): odd-source divisor budget and finite precision bridge",
+    "url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/49",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+    "base": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+    "files": [
+      {
+        "path": ".github/workflows/verify-erdos1052-finite-precision.yml",
+        "sha": "85a308a3ee1823379f495f0aafdfd8ecaecede82",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/ERDOS1052_FINITE_PRECISION_AND_ODD_SOURCE_BUDGET_20261129.md",
+        "sha": "eecb93eb8742064f1ebc023be9ade8a90668f5bb",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_finite_precision_bridge_audit.py",
+        "sha": "1db71b884d2ed6f3ab14aa3e196d7ff68e15c5ba",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_finite_precision_bridge_audit_output.txt",
+        "sha": "839a394c4a153501334965d0875f18fea9d801c7",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_multichain_precision_audit.py",
+        "sha": "b1574ae44809fe5d7ede57a17999721ea2999ed5",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_multichain_precision_audit_output.txt",
+        "sha": "39187f537d996d8d51c04ec9676f8c547ef88bf4",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_odd_source_divisor_budget_audit.py",
+        "sha": "a7125db489cd329bf0642cfa791840f1d2837767",
+        "status": "added"
+      },
+      {
+        "path": "diagnostics/erdos1052_odd_source_divisor_budget_audit_output.txt",
+        "sha": "916da3ba3051735374c35c93b2edf42fa05b2192",
+        "status": "added"
+      }
+    ]
+  }
+]
