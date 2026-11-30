@@ -1,0 +1,9 @@
+# Limitation of the marked-block approach even if all local seeds are proved
+
+For every integer a>=4 set b=a^2-a, c=(a-2)(a^2-2), r=a^2(a-2). Then 4<=a<=b<=c<=(a-1)(b-1)=r+1, and abc=r(a+b+c-2). In particular this is an infinite family of critical perfect formats (not claimed open relative to the other research methods).
+
+Suppose the axis of length n is split into blocks k_j with independent marked counts m_j, each 1<=k_j, m_j<=min(other two axes), and the necessary local dimension bound k_j(uv-r)<=m_j(u+v-2). With sum k_j=n and sum m_j<=r, the global perfect equality forces m_j/k_j=r/n for every nonempty block, since (uv-r)/(u+v-2)=r/n. Thus the reduced numerator of r/n must be <=min(u,v).
+
+For n=c, r/c=a^2/(a^2-2), whose reduced numerator >=a^2/2>a. For n=b, r/b=a(a-2)/(a-1), reduced numerator a(a-2)>a since a(a-2)=(a-1)^2-1. Neither axis admits such blocks. For n=a, r/a=a(a-2), and k_j>=2 would require m_j>=2a(a-2)>b. Only singleton blocks could be used, with m=a(a-2). Their one-slice marked tangent cannot be full: after the marked first/second variations the remaining quotient dimension is at least (b-m)(c-m), and the exterior r-m samples add at most r-m. But (b-m)(c-m)=a(a-2)(a^2-a-2) > a(a-2)(a-1)=r-m for a>=4. The same inequality applies to arbitrary marked factors: the spans of m first and m second vectors have dimensions at most m, so the residual quotient dimension is at least that large.
+
+Therefore even a complete proof of the arbitrary (k,m) local theorem with m<=min(u,v), plus arbitrary mixed-width gluing using disjoint point-label groups on one axis, does not by itself prove the original conjecture. Existing deficit-one/two or other constructions may cover this example; it is a limitation of this method, not a counterexample to Friedland. Need genuinely multidirectional or shared-label constructions for a full strategy.
