@@ -1,0 +1,1 @@
+'Erdos1052Research.even_seed_growth_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

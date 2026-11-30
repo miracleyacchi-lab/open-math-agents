@@ -1,0 +1,4 @@
+'Erdos1052TerminalMass.terminal_envelope_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052TerminalMass.finite_terminal_product_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052TerminalMass.nonterminal_mass_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052TerminalMass.even_nonterminal_mass_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

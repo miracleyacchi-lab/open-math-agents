@@ -1,0 +1,7 @@
+'Erdos1052SourceBudget.source_budget_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.source_budget_discrete_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.forced_five_abundance_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.exchange_parameter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.five_exponent_bound_of_cross_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.binary_budget_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SourceBudget.binary_mixed_leaf_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

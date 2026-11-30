@@ -1,0 +1,2 @@
+'Erdos1052Eleven.terminal_five_mass_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Eleven.even_seed_growth_eleven_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'Erdos1052Descendant.five_arithmetic_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.five_descendant_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.five_descendant_valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.two_arithmetic_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.two_descendant_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.two_descendant_valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.five_descendant_padicValNat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Descendant.two_descendant_padicValNat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

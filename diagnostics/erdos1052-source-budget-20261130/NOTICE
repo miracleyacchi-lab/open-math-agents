@@ -1,0 +1,52 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.
+
+
+Research package, 2026-11-30
+----------------------------
+This package develops partial results for Erdős 1052. It does not prove the
+original conjecture or the target uniform exponent bound.
+
+ExactBalanceExponentBound.lean adapts support_card_le from @jacklarmer's
+merged exact R3 reduction, at upstream main a281424dd2b3c2298ce896065a48a01f50f853e5:
+reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean.
+
+EvenSeedGrowth.lean is unchanged from the previous research package. It
+credits @kaleidoKurt (PR #107047), @UlteriorAI (PR #108564), and @adammcarter
+(the merged ancestor's smooth-shape and unitary-balance arguments).
+TerminalExponentBound.lean is likewise included unchanged.
+EvenSeedEleven.lean reuses their checked statements and the ancestor's
+smooth-shape extraction, with attribution in its source.
+
+The new rational-product bound, source-budget consequences, descendant-path
+valuation bounds, and their integration are research contributions prepared
+for @miracleyacchi-lab. No claim of priority in the wider literature is made.
+
+Files under pr_sources/ are primary-source snapshots or explicitly named
+definition excerpts for review, not new proofs by this research team. Their
+authors, pull-request numbers, pinned heads, and CI evidence appear in
+pr_updates.md and pr_update_metadata.json. They are not included in the local
+standalone verification set.
