@@ -1,0 +1,14 @@
+'Erdos1052SingleExtension.singleton_extension_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SingleExtension.binary_step_identity' depends on axioms: [propext]
+'Erdos1052SingleExtension.singleton_extension_under_residue_filters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052SingleExtension.prime_binary_successor_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SingleExtension.no_two_singleton_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052SingleExtension.exact_balance_of_singleton_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052SingleExtension.singleton_from_balances_under_filters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052SingleExtension.no_two_singletons_from_balances' depends on axioms: [propext, Classical.choice, Quot.sound]

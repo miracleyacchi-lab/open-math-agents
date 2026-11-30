@@ -1,0 +1,6 @@
+import UpstreamNeutralClassification
+
+#print axioms NeutralExtension.unconditional_unique_multiplier
+#print axioms NeutralExtension.no_three_multiplier
+#print axioms NeutralExtension.forced_pair
+

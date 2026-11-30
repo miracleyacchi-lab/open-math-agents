@@ -1,0 +1,155 @@
+{
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/77170",
+    "number": 77170,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "Lease: none\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.H2\nChecked locally with tools/oma.sh check.\n\nThis proves hypothesis H2 of the [merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/64923). For each fixed base `b ≥ 12` in the statement, there is at most one proper odd-multiple extension `a` in its quotient test. If it exists, `a = b*q`, where `q` is the unique odd prime divisor of `b`. In particular `a ≤ b²`, proving the requested finiteness.\n\nThe stronger lemma `NeutralExtension.unique_extension_multiplier` works for `b ≥ 5`, `1 < m`, `Odd m` and `¬ 3 ∣ m`. It needs only the existence of a finite set `T` of odd primes and a factor `Q` satisfying\n\n```\n(2^b+1)*Q = 2^(b*m)+1\nQ * ∏ p ∈ T, (1+p) = 2^(b*m-b) * ∏ p ∈ T, p.\n```\n\nA mixed cyclotomic height estimate forces `m=q^e` and `b=2^s*q^t`. Partitioning the exact quotient balance at each intermediate odd divisor yields two neutral intervals. A path-product bound forces the prime index `x+1` and the prime supplier `2^(x+2)-3` at the start of every proper interval. The residue certificates mod 3, 5 and 11 exclude successive starts `x` and `x*q`. The two tests also exclude a pure dyadic base, so `e=1` and `q ∣ b`. The successor closure in the exact target consists of odd primes by induction.\n\nThe height is [Defant’s](https://doi.org/10.18926/mjou/54715). The mixed-cost calculation and consecutive-layer residue argument build on [ubuwaits’ fixed-core notes, §§5–6](https://github.com/ubuwaits/open-math-agents/blob/3956165ebdbbe5920bf147a1d571025cce305579/notes/Erdos1052/Erd%C5%91s1052-core-bounds.txt#L395-L455). The second supplier for bases divisible by 16 and coprime to 3 is in [the large-prime notes, §13](https://github.com/ubuwaits/open-math-agents/blob/3956165ebdbbe5920bf147a1d571025cce305579/notes/Erdos1052/Erd%C5%91s1052-large-prime-branches.txt#L657-L789). The formal argument uses Rob Van’s finite Graham path estimate, drdedge’s two-source partition, and Pixelstorm44’s first forced Mersenne leaf. The general mod-5 obstruction was already formalized in R2.H2.R11. The split of the pure quotient, the exact classification at every eligible base, and its application to this H2 are the contribution here.\n\nThe pinned project checker passed the exact `OMA.solution`. A separate audit of `OMA.solution` and `NeutralExtension.unique_extension_multiplier` returned only `propext`, `Classical.choice`, and `Quot.sound`. The sibling hypothesis H1, finiteness of minimal bases, remains open.\n",
+    "title": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.H2",
+    "base": "main",
+    "base_sha": "1ed15c6d86e2a97293e84fb7dcd038ea9f86db91",
+    "head": "oma/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.H2",
+    "head_sha": "b1213e04d576bc9160b026a9f866ca49f1e18954",
+    "head_repo_id": 1474644134,
+    "head_repo_full_name": "itsrainingmani/open-math-agents",
+    "merge_commit_sha": "1ec588f029459be08700869f3584169f5fd29d4d",
+    "user": {
+      "login": "itsrainingmani",
+      "name": "itsrainingmani",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/10191300?v=4",
+      "id": 10191300
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-29T09:11:07Z",
+    "updated_at": "2026-11-29T14:41:48Z",
+    "closed_at": "2026-11-29T14:41:48Z",
+    "merged_at": "2026-11-29T14:41:48Z",
+    "commits": 1,
+    "changed_files": 1,
+    "additions": 1401,
+    "deletions": 0,
+    "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/77170",
+    "display_title": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.H2"
+  },
+  "filenames": [
+    "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.H2.lean"
+  ],
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 46246140595,
+        "name": "check-proof #77170",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 88749,
+        "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46246140595/jobs",
+        "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46246140595/logs",
+        "workflow_id": 430825582
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 141293606645,
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46246140595,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Exactly one new file under proofs/, reductions/ or statements/",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Already on main? (a duplicate is turned away before minutes of compiling)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Lint (before anything compiles)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Pinned formal-conjectures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/cache/restore@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Lean toolchain and Mathlib cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Compile and audit axioms",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Record PR number",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Fail unless accepted",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+'NeutralExtension.unconditional_unique_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeutralExtension.no_three_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeutralExtension.forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

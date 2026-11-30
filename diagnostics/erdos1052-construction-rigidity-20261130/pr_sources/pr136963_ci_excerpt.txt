@@ -1,0 +1,2 @@
+2026-11-30T04:30:48.1707568Z HEAD is now at 805b9e5d Merge ae7f104be4b6390858dfb589e27737c845700b94 into 30e4e4c3bca251a1d10e4d5b572aa5d8dcc4f994
+2026-11-30T04:32:33.2832977Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound

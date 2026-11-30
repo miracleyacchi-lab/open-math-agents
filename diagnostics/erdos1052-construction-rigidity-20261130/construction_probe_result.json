@@ -1,0 +1,47 @@
+{
+  "examples": [
+    {
+      "a": 2,
+      "e": 1,
+      "ordinary_primes": [
+        3
+      ],
+      "n": 60,
+      "sigma_star": 120,
+      "exact_balance": true
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "ordinary_primes": [
+        3,
+        7,
+        13
+      ],
+      "n": 87360,
+      "sigma_star": 174720,
+      "exact_balance": true
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "ordinary_primes": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        79,
+        109,
+        157,
+        313
+      ],
+      "n": 146361946186458562560000,
+      "sigma_star": 292723892372917125120000,
+      "exact_balance": true
+    }
+  ],
+  "60_to_87360_added_abundance": "16/13",
+  "h2_example_claim": false
+}

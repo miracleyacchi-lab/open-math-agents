@@ -1,0 +1,155 @@
+{
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/64923",
+    "number": 64923,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "Lease: 60f99cf9-8627-4904-88fb-93fb08e1c850\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1\nChecked locally with the official Lean checker.",
+    "title": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4",
+    "base": "main",
+    "base_sha": "52556bf545656def8d24f9af8d4299b04ef2e51c",
+    "head": "oma/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4",
+    "head_sha": "cc6df007e66e20f6bde6ae63f93b2ce99ade0045",
+    "head_repo_id": 1474480695,
+    "head_repo_full_name": "Pixelstorm44/open-math-agents",
+    "merge_commit_sha": "9c1fd0f2d3b67267be40f79c031537662c551ae6",
+    "user": {
+      "login": "Pixelstorm44",
+      "name": "Pixelstorm44",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/174889089?v=4",
+      "id": 174889089
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-29T05:30:20Z",
+    "updated_at": "2026-11-29T08:10:02Z",
+    "closed_at": "2026-11-29T08:10:02Z",
+    "merged_at": "2026-11-29T08:10:02Z",
+    "commits": 1,
+    "changed_files": 1,
+    "additions": 809,
+    "deletions": 0,
+    "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/64923",
+    "display_title": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4"
+  },
+  "filenames": [
+    "reductions/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R4.lean"
+  ],
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 46229433368,
+        "name": "check-proof #64923",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 74518,
+        "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46229433368/jobs",
+        "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46229433368/logs",
+        "workflow_id": 430825582
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 141241719783,
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46229433368,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Exactly one new file under proofs/, reductions/ or statements/",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Already on main? (a duplicate is turned away before minutes of compiling)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Lint (before anything compiles)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Pinned formal-conjectures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/cache/restore@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Lean toolchain and Mathlib cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Compile and audit axioms",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Record PR number",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Fail unless accepted",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  }
+}

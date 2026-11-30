@@ -1,0 +1,325 @@
+{
+  "verified_at_utc": "2026-11-30T05:21:24.027641+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "scope": "Partial structural results and existing-theorem reuse; H2 is not proved.",
+  "original_h2_proved": false,
+  "unbounded_family_constructed": false,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    {
+      "file": "Rigidity.lean",
+      "sha256": "b575758c4d95609b508945d78eff4749bb4d8ca92ee36f0c61b10ea142f57454",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052Rigidity.top_prime_not_dvd_successor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.odd_prime_abundance_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.source_support_flow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.support_mono_of_complete_source_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Rigidity.support_mono_of_seed_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 5,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "Rigidity.check.log"
+    },
+    {
+      "file": "RationalProductBound.lean",
+      "sha256": "581d060a8af589a96acdbbb2b4b0c2cb60d9e753e8a501c2eb2511f53abb2998",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052RationalProduct.component_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 1,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "RationalProductBound.check.log"
+    },
+    {
+      "file": "ExactBalanceExponentBound.lean",
+      "sha256": "e006f613c597f1a53c5cc47caf0838341dd44ee2d9fd7a0736c1aeb75410e51a",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052ExactExponent.five_exponent_le_binary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 1,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "ExactBalanceExponentBound.check.log"
+    },
+    {
+      "file": "NeutralBridge.lean",
+      "sha256": "d78db852b51d75b8bc59dcffc2fb91d9d9c8c55a2be27f85f6438bea918698c0",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052Construction.seed_dvd_of_odd_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.neutral_of_balance_of_seed_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.neutral_of_balance_of_odd_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 3,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "NeutralBridge.check.log"
+    },
+    {
+      "file": "UpstreamNeutralClassification.lean",
+      "sha256": "da667e271833df241aaf2ea5e1a87b19316db6a98cb7688ff23dae7d8194de1f",
+      "exit_code": 0,
+      "printed_axioms": {},
+      "expected_printed_axiom_checks": 0,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "UpstreamNeutralClassification.check.log"
+    },
+    {
+      "file": "UpstreamNeutralClassificationAudit.lean",
+      "sha256": "93ce152719798ff40db71744fff0e3e2ea78dfc48e53b840c472b8f50dd1940c",
+      "exit_code": 0,
+      "printed_axioms": {
+        "NeutralExtension.unconditional_unique_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralExtension.no_three_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralExtension.forced_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 3,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "UpstreamNeutralClassificationAudit.check.log"
+    },
+    {
+      "file": "OddExtensionObstructions.lean",
+      "sha256": "1692e273f8a4c17d357114a7a73566345b54d79d920721a6d87ebebc0b5bc8bd",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052Construction.odd_multiplier_classified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.odd_multiplier_not_three": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.forced_primes_of_odd_extension": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.base_even_of_odd_extension": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.no_composite_odd_extension": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.no_two_successive_odd_steps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.odd_extension_multiplier_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.no_odd_extension_of_three_dvd_base": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.no_odd_extension_of_power_two_base": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.no_odd_extension_of_two_odd_prime_divisors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 10,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "OddExtensionObstructions.check.log"
+    },
+    {
+      "file": "SinglePrimeExtension.lean",
+      "sha256": "bad31a12f25a1c31c9dca3ce5ce9ae68668226dc9d6073e2d69bf98094e35122",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052SingleExtension.singleton_extension_classification": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.binary_step_identity": [
+          "propext"
+        ],
+        "Erdos1052SingleExtension.singleton_extension_under_residue_filters": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.prime_binary_successor_exponent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.no_two_singleton_extensions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.exact_balance_of_singleton_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.singleton_from_balances_under_filters": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052SingleExtension.no_two_singletons_from_balances": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 8,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "SinglePrimeExtension.check.log"
+    },
+    {
+      "file": "FiveExtensionObstructions.lean",
+      "sha256": "c31fac219511d9cae397e00199cd74271f3d6bfe226401b6de7b93f3b0c38e74",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052FiveExtension.five_successor_twice_odd": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FiveExtension.nested_five_cross_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FiveExtension.fixed_binary_nested_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FiveExtension.fixed_binary_unique_of_five_source_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052FiveExtension.no_proper_odd_five_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 5,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "FiveExtensionObstructions.check.log"
+    },
+    {
+      "file": "GlobalFinitenessBound.lean",
+      "sha256": "3cfeb038929e27d4314b490dc2bbad746eb9e4646f581809ffcd3d9dca732c98",
+      "exit_code": 0,
+      "printed_axioms": {
+        "Erdos1052Construction.exact_balance_value_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.binary_exponent_le_of_support_card_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.exact_balance_value_le_of_binary_exponent_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos1052Construction.finite_values_of_binary_exponent_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "expected_printed_axiom_checks": 4,
+      "axiom_audit_passed": true,
+      "passed": true,
+      "log": "GlobalFinitenessBound.check.log"
+    }
+  ],
+  "total_printed_axiom_checks": 40,
+  "all_passed": true
+}

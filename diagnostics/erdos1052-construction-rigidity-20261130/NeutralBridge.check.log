@@ -1,0 +1,3 @@
+'Erdos1052Construction.seed_dvd_of_odd_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.neutral_of_balance_of_seed_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.neutral_of_balance_of_odd_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]

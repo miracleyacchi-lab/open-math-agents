@@ -1,0 +1,5 @@
+'Erdos1052Rigidity.top_prime_not_dvd_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Rigidity.odd_prime_abundance_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Rigidity.source_support_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Rigidity.support_mono_of_complete_source_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Rigidity.support_mono_of_seed_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

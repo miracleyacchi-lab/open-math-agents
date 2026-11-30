@@ -1,0 +1,23 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-R",
+    "/workspace/scratch/ad552cdbcb96/research_construct",
+    "-o",
+    "/workspace/scratch/ad552cdbcb96/research_construct/lean_deps/SinglePrimeExtension.olean",
+    "/workspace/scratch/ad552cdbcb96/research_construct/SinglePrimeExtension.lean"
+  ],
+  "exit_code": 0,
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "bad31a12f25a1c31c9dca3ce5ce9ae68668226dc9d6073e2d69bf98094e35122",
+  "sorryAx": false,
+  "checked_conclusions": [
+    "singleton_extension_classification",
+    "exact_balance_of_singleton_identity",
+    "singleton_from_balances_under_filters",
+    "no_two_singletons_from_balances"
+  ]
+}

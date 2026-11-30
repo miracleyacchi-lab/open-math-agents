@@ -1,0 +1,64 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.
+
+
+
+Research package: construction and rigidity, 2026-11-30
+------------------------------------------------------
+Partial results for the sole-repeated-5 branch of Erdős 1052, prepared for
+@miracleyacchi-lab. The original H2 and the full conjecture remain unproved.
+No priority claim is made in the mathematical literature.
+
+UpstreamNeutralClassification.lean preserves existing proof bodies by
+@itsrainingmani from PR #78561, head
+47d73c2b5ca4a8038009570f12bf823f0f3e97ba, including the classification from
+PR #77170. It includes the original cubic_chain and no_cubic_chain bodies
+by @Pixelstorm44 from PR #64923, head
+cc6df007e66e20f6bde6ae63f93b2ce99ade0045. Source-level credit comments are
+retained, including attribution to earlier contributors. The extraction
+changes imports and module packaging, not the retained proof bodies.
+
+RationalProductBound.lean and ExactBalanceExponentBound.lean are unchanged
+from the preceding research commit eec8956ac76d41942e585b491fe1f4497a63ec0c.
+ExactBalanceExponentBound adapts support_card_le from @jacklarmer's merged
+exact R3 reduction at upstream commit
+a281424dd2b3c2298ce896065a48a01f50f853e5:
+reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean.
+The literal H2 excerpt is credited to the same source in target_H2.txt.
+
+SinglePrimeExtension.lean credits the specialized Fermat exponent argument
+adapted from Mathlib's Nat.pow_of_pow_add_prime, by Moritz Firsching and
+Ralf Stephan, under Apache-2.0. The other partial proofs and mathematical
+notes integrate these credited sources with the research in this package.
+
+Files under pr_sources/ are review snapshots of other contributors' work,
+not new proofs by this research team. Exact authors, heads, source paths,
+and CI evidence are recorded in their JSON metadata and pr_review.md.
+The reproduction script checks the standalone research modules only;
+it does not claim to recompile every reviewed PR or the original H2.
+
+Primary mathematical papers are cited by author, title, and URL in the
+research notes. They are not redistributed as source files in this package.

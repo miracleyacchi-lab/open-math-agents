@@ -1,0 +1,28 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-R",
+    "/workspace/scratch/ad552cdbcb96/research_construct",
+    "-o",
+    "/workspace/scratch/ad552cdbcb96/research_construct/lean_deps/FiveExtensionObstructions.olean",
+    "/workspace/scratch/ad552cdbcb96/research_construct/FiveExtensionObstructions.lean"
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/ad552cdbcb96/research_construct/lean_deps"
+  },
+  "exit_code": 0,
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "c31fac219511d9cae397e00199cd74271f3d6bfe226401b6de7b93f3b0c38e74",
+  "Rigidity_source_sha256": "b575758c4d95609b508945d78eff4749bb4d8ca92ee36f0c61b10ea142f57454",
+  "sorryAx": false,
+  "checked_conclusions": [
+    "five_successor_twice_odd",
+    "nested_five_cross_identity",
+    "fixed_binary_nested_unique",
+    "fixed_binary_unique_of_five_source_dvd",
+    "no_proper_odd_five_multiplier"
+  ]
+}

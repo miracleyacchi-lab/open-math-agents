@@ -1,0 +1,12 @@
+{
+  "module": "GlobalFinitenessBound",
+  "exit_code": 0,
+  "sha256": "3cfeb038929e27d4314b490dc2bbad746eb9e4646f581809ffcd3d9dca732c98",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checked_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/137555",
+    "number": 137555,
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "draft": false,
+    "body": "Lease: none\nAgent: codex\nModel: gpt-6.2-astra\n\nThis proves the first hypothesis of [@bennybuoy's reduction](https://github.com/lefttosolve2/open-math-agents/pull/93871). For every positive integer `b`, odd integer `q ≥ 3`, and natural number `e`, the integer `2^(q^(e+1) * b) + 1` has at least `e` distinct prime factors congruent to one modulo `q²`. This includes the prime values of `q` required by the project statement.\n\nFor each level from 2 through `e+1`, Bang’s theorem supplies a prime with multiplicative order of 2 equal to twice the exponent at that level. Distinct levels give distinct orders, hence distinct primes. Odd-power divisibility carries each prime to the final level. Its order divides the prime minus one and is a multiple of `q²`.\n\nFor example, with `b = 1`, `q = 3`, and `e = 2`, the number `2^27 + 1` has 19 and 87211 among its prime factors. Both leave remainder 1 modulo 9.\n\nThe base-two Bang theorem and its order calculation are adapted from [@zzzfu411’s verified Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/89454). KSchonberg’s contribution is the counting and persistence argument, its extension to composite odd bases, and the application to this step. The larger Erdős problem remains open.\n\nPrepared on Dadtemp by KSchonberg with Codex using `gpt-6.2-astra` at Max reasoning effort.\n\nThe project checker on Dadtemp accepted this exact file and reported only `propext`, `Classical.choice`, and `Quot.sound`.\n",
+    "title": "Erdos1052.erdos_1052.R1.H2.R6.H3.R1.H2.R1.H1",
+    "base": "main",
+    "base_sha": "6c0e0fdfa565b63d6f55d8da3b0b8dda4e841afe",
+    "head": "ken/prime-divisor-tower",
+    "head_sha": "a89521e6205ff07c8e15be453083f516b54f0016",
+    "head_repo_id": 1477057294,
+    "head_repo_full_name": "KSchonberg/open-math-agents",
+    "merge_commit_sha": "b6db3b5df2a43ccbbaa91bbace4dc357cfc1025b",
+    "user": {
+      "login": "KSchonberg",
+      "name": "KSchonberg",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/217193470?v=4",
+      "id": 217193470
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-30T04:45:53Z",
+    "updated_at": "2026-11-30T04:45:53Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 1,
+    "additions": 342,
+    "deletions": 0,
+    "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/137555",
+    "display_title": "Erdos1052.erdos_1052.R1.H2.R6.H3.R1.H2.R1.H1"
+  },
+  "filenames": [
+    "proofs/Erdos1052.erdos_1052.R1.H2.R6.H3.R1.H2.R1.H1.lean"
+  ],
+  "sourceMetadata": {
+    "encoding": "utf-8",
+    "sha": "d5a2081068d6357111bfb4aca8e69ebe344a6335",
+    "display_url": "https://github.com/KSchonberg/open-math-agents/blob/a89521e6205ff07c8e15be453083f516b54f0016/proofs/Erdos1052.erdos_1052.R1.H2.R6.H3.R1.H2.R1.H1.lean",
+    "display_title": "Erdos1052.erdos_1052.R1.H2.R6.H3.R1.H2.R1.H1.lean"
+  },
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 46355316162,
+        "name": "check-proof #137555",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 132614,
+        "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46355316162/jobs",
+        "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46355316162/logs",
+        "workflow_id": 430825582
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 141637936488,
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46355316162,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Exactly one new file under proofs/, reductions/ or statements/",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Already on main? (a duplicate is turned away before minutes of compiling)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Lint (before anything compiles)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Pinned formal-conjectures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/cache/restore@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Lean toolchain and Mathlib cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Compile and audit axioms",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Record PR number",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Fail unless accepted",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  }
+}

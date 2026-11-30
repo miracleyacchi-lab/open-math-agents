@@ -1,0 +1,12 @@
+'Erdos1052Construction.odd_multiplier_classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.odd_multiplier_not_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.forced_primes_of_odd_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.base_even_of_odd_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.no_composite_odd_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.no_two_successive_odd_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.odd_extension_multiplier_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.no_odd_extension_of_three_dvd_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.no_odd_extension_of_power_two_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Construction.no_odd_extension_of_two_odd_prime_divisors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

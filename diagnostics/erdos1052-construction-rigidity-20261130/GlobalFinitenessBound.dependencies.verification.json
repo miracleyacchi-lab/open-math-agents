@@ -1,0 +1,22 @@
+[
+  {
+    "module": "RationalProductBound",
+    "exit_code": 0,
+    "sha256": "581d060a8af589a96acdbbb2b4b0c2cb60d9e753e8a501c2eb2511f53abb2998",
+    "source_unchanged": true,
+    "source_repository": "https://github.com/miracleyacchi-lab/open-math-agents",
+    "source_commit": "eec8956ac76d41942e585b491fe1f4497a63ec0c",
+    "source_path": "diagnostics/erdos1052-source-budget-20261130/RationalProductBound.lean",
+    "log_file": "RationalProductBound.check.log"
+  },
+  {
+    "module": "ExactBalanceExponentBound",
+    "exit_code": 0,
+    "sha256": "e006f613c597f1a53c5cc47caf0838341dd44ee2d9fd7a0736c1aeb75410e51a",
+    "source_unchanged": true,
+    "source_repository": "https://github.com/miracleyacchi-lab/open-math-agents",
+    "source_commit": "eec8956ac76d41942e585b491fe1f4497a63ec0c",
+    "source_path": "diagnostics/erdos1052-source-budget-20261130/ExactBalanceExponentBound.lean",
+    "log_file": "ExactBalanceExponentBound.check.log"
+  }
+]
