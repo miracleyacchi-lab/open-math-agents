@@ -636,3 +636,46 @@ d=2R−B>0。正整数 z に対して 2z/(z+1)>B/R、正整数 G が B と dz �
 - [公開コード](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-multiplier-variation-20261130/diagnostics/erdos1052-modular-scc-20261201/audit.py) 読戻しblob 02e09a3ee5d56f7267400203e51d9b3a595cea47 は実行版一致。入力は[既存公開commit 7785b50](https://github.com/miracleyacchi-lab/open-math-agents/blob/7785b505e07ae064c33a03d7256d3a69cb2311aa/diagnostics/erdos1052-critical-resolution-20261130/conditional_inputs.json) のblob a0d6cd4abce1d3e640511c68ce463cd2f63ecbaf と一致。
 - 添付 modular_scc_20261201.zip に全ソース、結果、証明全文、SHA256SUMS、旧未反映記録を同梱。実行 python audit.py conditional_inputs.json > result.json。コードSHA256 bca1983e24cfce228b4578ccd127f4a99209027c540f59f23670af388e2dbbe5、結果476d09c76a97ec255d61e3995266c1d0cfb3cd711da0086af7a1f2455f5746c5、Lean候補6c9683d014215606c95920fa5e44064f68804cdd20c69b3d04bb67ec3832a463。個別Lean・結果ファイルの公開は未確認。
 - 次の課題：完全二源条件から奇数hの頻度・D*の増大を抑える、またはL無界の排除。原H2の絶対a上界、L,D*の無条件上界、一般L5≥3は未証明。公式提出・beat/note・lease・担当変更なし。
+
+## 17. 手動研究：R2 還元の提出ブランチ公開と PR 作成権限による保留（2026-12-01 JST）
+
+ユーザーの「一旦還元PRとして提出」の指示に基づく。対象は従来どおり
+`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2`。
+終了時に最新版 blob `b9d77744d5aca465ab3cf460ba5b521991f2c0ac` と§14–16の自動研究を読み、既存内容をすべて保持して追記した。
+
+### 公開物と実際の提出状態
+
+- [提出用コミット 3fcc99e](https://github.com/miracleyacchi-lab/open-math-agents/commit/3fcc99e08f810e63d629b551344830161f348bc3)。
+- ブランチ：`reduction/erdos1052-h2-r2-forest-3fcc99e`。
+- reduction ID：`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2`。
+- 上流基点 `e0807e95447a30fddee935b1500e5408393f354c` に対し、`reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean` の新規1ファイルだけ。1,433行、64,805 bytes。公開コミットの親・差分・全本文を読戻し、一致を確認した。
+- SHA256：`5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da`。Git blob：`e11608fafc0a2ca9b2f6f919fd75d593e2645994`。
+- [準備済みPR本文](https://github.com/miracleyacchi-lab/open-math-agents/blob/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/PR_BODY.md)、[正確な検証・権限状態](https://github.com/miracleyacchi-lab/open-math-agents/blob/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/verification_status.json)。
+- **上流 PR は未作成**。GitHub integration の create_pull_request は HTTP 403 `Resource not accessible by integration` で拒否。該当 head の PR 一覧を読戻し、空であることを確認した。PR番号・URL・公式CI結果はまだない。
+- [手動作成用の比較画面](https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:open-math-agents:reduction/erdos1052-h2-r2-forest-3fcc99e?expand=1)。タイトルは上記 reduction ID と完全一致させ、準備済み本文を使用する。
+
+### 還元先と証明の範囲
+
+説明用に元H2の全前提を Ω(n) と書く。Leanでは省略せず両子命題に全前提を繰り返し、現上流の原型と空白を除いて照合した。`Odd e → e % 6 = 1` をそのまま保持するため、偶数eも対象に含む。
+
+P=(n.primeFactors.erase 2).erase 5、C(p)=((p+1).primeFactors.erase 2).erase 5、M(p)=2^((p+1).factorization 2)5^((p+1).factorization 5)。
+L=|{p∈P:C(p)=∅}|、K=|{p∈P:C(p)≠∅ ∧ M(p)≠2}|。葉と倍率2の分岐頂点はKに含めない。
+
+- **新 H1（未解決）**：∃L0, ∀n, Ω(n) → L(n)≤L0。
+- **新 H2（未解決）**：∀L0, ∃K0, ∀n, Ω(n) → L(n)≤L0 → K(n)≤K0。
+- ソースの `main` はL0、K0、Aを選んだ後にnを導入する。従って対象ごとの上界に量化を弱めず、元の一様なa上界へ接続する構成である。
+
+§10の形式化済み明示上界を、公式 single-file/theorem-only 形式へ移植した。N=2L0+K0、C(H)=H·2^H、D(x)=x^x、H(0)=2、H(i+1)=64(L0+1)D(C(H(i)))²、A=2C(H(N))²+4。通常素数条件と正確なbalanceから、実際のL,K上界を仮定してmax(a,e)≤Aを導く。Aはa,e,Pに先立って選ばれる。
+
+同一ファイルのcoreで、平方因子禁止、子の閉包・一意親・完全因数分解、critical集合の個数≤2L+K、有限Cunningham鎖、実際の逆数尾部・積尾部、両移動源の有理数ギャップを証明する。空critical区間からのforcingを追加仮定に残していない。nからの橋渡しは既存の `kernel_balance_one` と完全支持の同一性を使う。ESS、phase9、§14–16の紙上強化はこの提出の証明依存に用いない。既存上界の移植であり、新たに一般L/K上界を解決したという主張ではない。
+
+### 検証結果と残る作業
+
+- 上流基点の `python3 -I tools/lint.py <file> data/catalog.json`：成功、errors=[]。H1/H2本文はいずれも2,000文字以内。
+- 開発用core各モジュール：Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`、`autoImplicit=false`、`relaxedAutoImplicit=false` でコンパイル成功。領域・量化・式・依存について独立監査済み。
+- 正確なFormal Conjectures pin：`9097e2f90e66d2f6244209cb1c07f7120d17ec53`。実際の祖先1～3はビルド成功。しかし8,996行の第4祖先で、通常実行・`LEAN_NUM_THREADS=1`再実行ともLean exit137、Lake exit1。定理・型エラーは記録されていないが、強制終了の正確な原因は未確定。
+- **組み立てた提出ファイル全体の `tools/check.sh` は未実行であり、local accepted はない。新しいbridgeと最終mainは全体検証待ち。公式CIもPR未作成のため未開始。**
+- 失敗ログSHA256：第1回 `e3eaf4a3225dbcc10e9a0ff548038a3f40f05301f974f9b8ec6fc3cfcaf13221`、第2回 `a47c4a0f6e2c3ed6dbc8736444818c92f78e9a22722237bb10c10f8314db20c7`。
+- 資源対処として未使用ダウンロードarchiveと、内容のSHA256一致を確認したSDKファイルをtmpfsからext4へ移した。元の参照パスはsymlinkで保持し、実行ファイル・共有ライブラリ・数学ソース・証明オプション・既存祖先成果物・checkerの条件は変更していない。第2回終了後は実行中のコンパイルなし。再開用の状態・記録を保存した。
+- [公式投稿手順](https://github.com/lefttosolve2/open-math-agents/blob/e0807e95447a30fddee935b1500e5408393f354c/lib/join.ts) の SANDBOXED AGENTS / WITHOUT tools/oma.sh 経路では、環境の制約時にローカル検証を省略しGitHubで検証できる。ローカル合格をPR開設の一律必須条件とした当初の解釈は訂正する。`oma.sh submit` の成功ゲートを改変・偽装せず、文書の直接投稿経路を使用した。公式受理には完全なchecker成功が必要なまま。
+- 次の操作は、権限を持つ利用者による上流PR作成と、その後の公式CI確認。原H2、新H1、新H2は未証明。新しい正式受理やK件数増加を記録しない。lease/beat/note/担当変更なし。
