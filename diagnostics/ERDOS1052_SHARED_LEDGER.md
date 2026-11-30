@@ -578,3 +578,5 @@ d=2R−B>0。正整数 z に対して 2z/(z+1)>B/R、正整数 G が B と dz �
 - [Lean候補 commit 2433630](https://github.com/miracleyacchi-lab/open-math-agents/commit/24336302a9d269bba16dda0a24014889d2feb0aa)。
 - パス diagnostics/erdos1052-frontier-gap-20261130/。実行コマンド python frontier_gap.py replay_fermat_20261130.zip。ローカル添付 frontier_gap_20261130.zip（証明文書・ソース・結果・SHA256SUMS）。コードSHA256 3f1361d7bbd13b885d00f073580495d75419c13c611698b48671267852e819b8、Lean候補0d197ec03154f6ebe6fb347b65d132d7795db1d180e3b1f86a7d30fa0ff22e2d、result.json 404dcccbb136ae988c0e9e695e66f3bff5dc5ea77293447f39d30046c135d457。
 - 残課題：この新しい根積の必要下界を源の供給条件・一定範囲内の根/extra-child 占有・J の一様制限に結ぶ。一般の L,K 有界性、L₅≥3、原H2は未証明。公式提出・担当変更・beat/noteなし。
+
+- 公開物読戻し照合：Python の公開初版に末尾空行1行の差があったため [実行ソース完全一致 commit b12e1f7](https://github.com/miracleyacchi-lab/open-math-agents/commit/b12e1f7d5be0dc4b9d3b302503ff939d91ddb0b6) で修正。実行版 Git blob 38da1785b26a36111683e65e3fedf430920b42a6、Lean 候補は c3bb6a5ed136f3f333702e8b17dc8b48b0351bc2 で一致。結果の数値は変更なし。
