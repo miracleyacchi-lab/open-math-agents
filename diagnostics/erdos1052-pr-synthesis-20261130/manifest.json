@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 20432,
-    "sha256": "4758e9e286c42c5fddcd54b44826b94d495084502c0017413ede4908c8fb3286"
+    "bytes": 22504,
+    "sha256": "61abd88a52f045f39a8431ed398a216e52b0ef53819bbd157c5b26be27348c96"
   },
   {
     "path": "EvenSeedGrowth.lean",
@@ -36,8 +36,8 @@
   },
   {
     "path": "verification.json",
-    "bytes": 1457,
-    "sha256": "2836f39bc1e4a4721b7d4af174337afc429194d373cfdfe08e8e96c6d098eafc"
+    "bytes": 1942,
+    "sha256": "bc3fc0fe981d531420104d84aa06f368f89c4223d6f63137eb35c8cb15c2a7d6"
   },
   {
     "path": "EvenSeedGrowth.lean.check.log",
@@ -78,5 +78,20 @@
     "path": "background/erdos1052_leaf_bound_verify.py",
     "bytes": 8547,
     "sha256": "ad820b8149ca49e9bcb986b1415f3c0e13a678208ca2ed2bee81e4416334fb27"
+  },
+  {
+    "path": "terminal_probe.py",
+    "bytes": 4505,
+    "sha256": "01d2dd99dba73577bf436b2c25cdf75b87c8a18fcb46655aedf5e68e40d87747"
+  },
+  {
+    "path": "terminal_probe.md",
+    "bytes": 3901,
+    "sha256": "111c01bde61040d97de3160d8beb4b813c0f8d448c9a5734d703ae3b6acbcc68"
+  },
+  {
+    "path": "terminal_probe.check.json",
+    "bytes": 6840,
+    "sha256": "8064a9deaceae23da0d6d222a261627d6ee48ac7ca5a1de51fb80505f044e919"
   }
 ]

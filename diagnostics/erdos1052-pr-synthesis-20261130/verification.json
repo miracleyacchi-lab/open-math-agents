@@ -35,5 +35,16 @@
         "TerminalExponentBound.lean"
       ]
     }
-  ]
+  ],
+  "finite_terminal_probe": {
+    "file": "terminal_probe.py",
+    "range": "1 <= k <= 13",
+    "exit_code": 0,
+    "eligible_count": 0,
+    "all_positive_exponents_excluded_for_this_k_range": true,
+    "method": "Explicit proper divisors, complete n-1 Lucas certificates, exact orders; standard-library integer arithmetic",
+    "lean_checked": false,
+    "sha256": "01d2dd99dba73577bf436b2c25cdf75b87c8a18fcb46655aedf5e68e40d87747",
+    "output_file": "terminal_probe.check.json"
+  }
 }
