@@ -1,0 +1,1 @@
+INDEPENDENT_DETERMINISTIC_FIVE_PREFIX_ACCEPTED 15 rows 80157 prime exponent checks 8306 exact chain steps

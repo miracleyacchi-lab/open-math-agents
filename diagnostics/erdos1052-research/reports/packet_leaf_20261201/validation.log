@@ -1,0 +1,6 @@
+456 packet envelopes and integrality checks: PASS
+456 direct binomial reconstructions: PASS
+3 genuine exact balance controls, outside H2 range: PASS
+Second audit run byte comparison: PASS
+Lean/lake unavailable: no kernel execution or axiom audit
+GitHub Contents read: HTTP 429; proof write: internal error, publication unconfirmed

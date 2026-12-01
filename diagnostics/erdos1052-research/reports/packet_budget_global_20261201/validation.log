@@ -1,0 +1,4 @@
+EXACT_CERTIFICATE_ACCEPTED 68 126 123
+Two row enumerations agree; two unbounded DP methods agree.
+Two complete audit executions byte-identical. Bounded-count DP not independently implemented.
+GitHub latest ledger 429; publication not confirmed; no Lean toolchain.

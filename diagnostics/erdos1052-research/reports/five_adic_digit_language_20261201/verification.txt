@@ -1,0 +1,4 @@
+INDEPENDENT_FIVE_SOURCE_DIGIT_LANGUAGE_ACCEPTED
+coefficient_rows 81 finite_rows 48 prime_residue_checks 107918
+valuation_and_modular_checks 3663 fibonacci_identities 266
+all exact arithmetic; primality of Q and full exact balance not tested

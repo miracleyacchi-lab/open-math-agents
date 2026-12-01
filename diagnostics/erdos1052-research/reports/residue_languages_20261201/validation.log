@@ -1,0 +1,4 @@
+C++ classification: 52/435 accepted for each of the classes 1 and 3 (870 pair classifications total).
+Python independent Tarjan, exact trial division, closure, event and block counts: RESIDUE_LANGUAGE_AUDIT_ACCEPTED.
+Second Python run: REPLAY_BYTE_IDENTICAL.
+Lean/lake not found; no kernel execution or axiom audit.

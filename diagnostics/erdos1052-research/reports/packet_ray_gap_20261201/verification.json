@@ -1,0 +1,46 @@
+{
+  "lower": [
+    {
+      "a_min": 4099,
+      "b": 1,
+      "e_min_with_q_prime": 1777,
+      "e_min_without_q_prime": 1766,
+      "h_res_min": 4097
+    },
+    {
+      "a_min": 4101,
+      "b": 2,
+      "e_min_with_q_prime": 1774,
+      "e_min_without_q_prime": 1767,
+      "h_res_min": 4097
+    },
+    {
+      "a_min": 4103,
+      "b": 4,
+      "e_min_with_q_prime": 1772,
+      "e_min_without_q_prime": 1769,
+      "h_res_min": 4097
+    }
+  ],
+  "max_verified_integer": 1004679302,
+  "paired_thresholds": {
+    "binary": 22,
+    "five": 18
+  },
+  "residual_thresholds": {
+    "1": 19,
+    "2": 9,
+    "4": 7
+  },
+  "status": "INDEPENDENT_COMPLETE_TREE_CERTIFICATES_ACCEPTED",
+  "totals": {
+    "paired": {
+      "nodes": 2819,
+      "rows": 2047
+    },
+    "residual": {
+      "nodes": 11779,
+      "rows": 12288
+    }
+  }
+}

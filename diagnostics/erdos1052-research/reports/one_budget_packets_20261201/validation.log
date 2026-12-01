@@ -1,0 +1,4 @@
+python audit.py > result.json: exit 0
+python audit.py > result2.json: exit 0
+cmp result.json result2.json: exit 0
+Lean/lake: not available; kernel/axiom audits not executed.

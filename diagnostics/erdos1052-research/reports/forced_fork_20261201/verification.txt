@@ -1,0 +1,1 @@
+INDEPENDENT_FORCED_FORK_ACCEPTED 5 polynomial identities; 5120 rational regressions; 3 periodic certificates

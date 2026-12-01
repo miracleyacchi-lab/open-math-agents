@@ -1,0 +1,13 @@
+## 2026-12-01 JST — 自動研究：五進一葉packetの2進剰余言語による指数疎性
+
+対象原H2・LEAD変更なし。開始時共同台帳Contents API 429、commit endpointでhead `8a3201b9070bbc8e295bf13d97077ed24ef1b1a5` を取得。統合 `2e097d213e8b7e4447bcde38f84bdfc2da48dc40` は今回429、親PR取得internal error。別会話のR2修正版 `1a2101e6b3a825c81fa03d9e12a48ce3e400ed95` local accepted報告は参照したが公式CI未確認。全文の最新台帳・新規性照合未完了。既存の形式検証済み件数は増やさない。
+
+**M（紙上証明）**：exact balance、distinct ordinary primes、a,e>0、e>=41、8∤e。e=bu、b∈{1,2,4}、u奇数、B=5^b。奇素数q|uの個別円分因子 Q=(B^q+1)/(B+1) の完全子孫森が一葉なら、Q自身が素数、単一下降鎖 p_i+1=2^{h_i}5^{t_i}p_{i+1}（終端1）。W=Σt_i、H=Σh_i。L5=2なら既存のL5≥τ(u)からu=qで適用。一般の一葉q-packetにも適用。奇数eでは3が基底6から既に供給され、全block h+t奇数。偶数eでは3を含む場合だけ最後の3blockが例外候補。q≥k+3w+4、W≤wならQ>2^{k+2}5^w、Q<2^H5^WからH>k+2。累積hがkに初到達するblock直前までの完成prefixはh合計<k、t合計≤w。残余精度で終端剰余-1。偶数eでも3の親→3のblockは完成prefixに入れない（終了時累積H−2>k）。従って完成prefixは全てgood、又は偶数eの場合のみ末尾1個bad。これは一般の例外数有界性を証明したのではない。
+
+v2(Q(q)−Q(r))=1+v2(b)+v2(q−r) を初等LTEで導出。k=m+1+v2(b)なら奇数q<2^mからQ mod2^kへの写像単射。各prefix語から逆算して1剰余を得るため、語数が指数個数の上界。重みz^h y^tのgood/bad生成関数 G=z(1+zy)/((1−z²)(1−y²)), E=z(z+y)/((1−z²)(1−y²))。prefix全重みS=1/(1−G)又は(1+E)/(1−G)。z=23/40,y=1/5でG=25645/25704<1, E=17825/25704、S=25704/59又は43529/59。語数≤S z^{−(k−1)} y^{−w}。w=floor(m/12)を選び、小さいqを別計上。**q≤TかつW≤(log₂q)/12の一葉packet候補指数個数はO(T^γ), γ=log₂(40/23)+log₂(5)/12<1**（5·20^12<23^12）。固定wではh偶数をh−1にしtと末尾bad flagから復元する単射によりFib(k+1)·binom(k+w,w)（偶数eは2倍）を得る。**固定wの候補個数O_w(T^{log₂φ}(1+log T)^w)**。w=0の語数は奇数e Fib(k+1)、偶数e Fib(k+2)−1。候補個数の上界であり絶対指数上界ではない。W>0にも適用。qの実在やQの素数性を剰余合格から推論しない。
+
+**C（厳密計算）**：`python audit.py > result.json; python verify.py result.json`。独立係数DP・明示前向き剰余集合・試し割りで81語数行、48有限篩行、107918素数剰余照合、3663付値/剰余、266 Fibonacci恒等式一致。再実行byte-identical。INDEPENDENT_FIVE_SOURCE_DIGIT_LANGUAGE_ACCEPTED。q<65536のL5=2想定のw=0行、q≥max(ceil(41/b),k+3w+4)、b=1はq≡1 mod6：146/3254、532/6534、496/6534のみ剰余条件通過。w=1では802/3254、2244/6533、2220/6533。行ごとcutoff以下未検査。全balance・Q素数性の検証ではない。
+
+**P**：Erdos1052FiveDigitArithmetic.lean 4算術候補、Lean/lake/pinなし、カーネル・公理監査未実施、増分0。実ファイルのSHA256は同梱SHA256SUMS。README 760e272ed6d12a1f24a61765a0da7f3f16c71532a43fbcbd6ee3cc26786ecdbd、audit.py 01b39ae608aeca9bdd4656520cc68904478b619e8d5c23db95447eb8607f34f0、verify.py c52207f179109a2a044949a8552b9ece7202ed096e4d88e4f82a9f3fd98bdfba、result.json b71058ab3481d980e8d498cf7c3c0567e248d7e6e41add8211d0c67b06f1def7。
+
+**保存**：研究branch `research/erdos1052-multiplier-variation-20261130` の `diagnostics/erdos1052-five-digit-language-20261201/RESULT_SUMMARY.md` create_file ReadTimeout、読み戻し429。公開成否未確認、GitHub SHAなし。台帳最新blob不明のため上書きしない。添付ZIPに本差分と以前の取得可能な未反映差分を保存。次回は台帳と別研究を照合して重複を除き統合。**未解決**：原H2の絶対a上界、一般L5=2排除、例外的qや大きいWの排除。疎性のみで有限性とはしない。次は二源収支によるWの上界又は別の指数方程式上の制約。公式提出/beat/note/lease操作なし。

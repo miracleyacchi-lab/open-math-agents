@@ -1,0 +1,7 @@
+Executed: python audit.py --max-w 1024 --source both > both1024.json
+Executed: python residual.py --max-h 4096 > residual4096.json
+Executed twice: python verify.py both1024.json residual4096.json > verification.json (second output verification_repeat.json; cmp succeeded)
+INDEPENDENT_COMPLETE_TREE_CERTIFICATES_ACCEPTED
+LEAN_NOT_FOUND
+LAKE_NOT_FOUND
+GitHub common ledger fetch: HTTP 429; not updated. Latest branch/commit/parent PR verification unavailable.

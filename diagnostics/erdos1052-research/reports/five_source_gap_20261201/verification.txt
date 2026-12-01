@@ -1,0 +1,6 @@
+INDEPENDENT_FIVE_SOURCE_GAP_ARITHMETIC_ACCEPTED
+6000 models; 38981 cuts; 4612 conditional gap checks; 11 models with v5(F)>W
+3 exact unique-supply five-source forests; 20 bound rows
+INDEPENDENT_FULL_CHAIN_BUDGET_ACCEPTED 786432 compositions (including empty)
+EXACT_PACKET_EXPONENT_BOUND_CONTROLS_ACCEPTED 4096 inequalities; 484 large-B thresholds
+REPRODUCIBILITY_BYTE_IDENTICAL

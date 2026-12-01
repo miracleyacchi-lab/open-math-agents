@@ -1,0 +1,56 @@
+{
+  "source_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binary": {
+        "vertices": 0,
+        "checks": 1,
+        "D": 3000000000004
+      },
+      "five": {
+        "vertices": 1,
+        "checks": 2,
+        "D": 3000000000004
+      }
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binary": {
+        "vertices": 2,
+        "checks": 3,
+        "D": 3000000000005
+      },
+      "five": {
+        "vertices": 1,
+        "checks": 2,
+        "D": 3000000000004
+      }
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "X": 3,
+      "Y": 6,
+      "binary": {
+        "vertices": 7,
+        "checks": 8,
+        "D": 4000000000006
+      },
+      "five": {
+        "vertices": 3,
+        "checks": 4,
+        "D": 4000000000005
+      }
+    }
+  ],
+  "prefix_tail_checks": 6744,
+  "cap_cases": 512,
+  "constant_checks": 9216,
+  "status": "SOURCE_COUNT_ELEMENTARY_AUDIT_ACCEPTED"
+}
