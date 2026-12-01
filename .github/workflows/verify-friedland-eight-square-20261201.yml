@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Fast exact GF2 verification of all 25 formats
+        run: python3 diagnostics/friedland-eight-square-all-m-20261201/verify_finite_fast.py
       - name: Check 20 smaller widths with independent LSB GF2 elimination
         run: python3 diagnostics/friedland-eight-square-all-m-20261201/verify_finite_independent.py
       - name: Check five larger widths with independent reconstructed GF2 matrix
