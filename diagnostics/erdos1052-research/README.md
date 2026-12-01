@@ -102,3 +102,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明・検証記録](reports/gap_automaton_20261202/README.md)：任意Tのフィボナッチ上界、奇数e・一葉充電半因子のs=O(5^(αW)), α=log₂φ。W≤16の全候補排除からL2=3⇒X≥18。
 - [単独再現プログラム](reports/gap_automaton_20261202/reproduce.py)：二つの区間分割法で検証した最大gapと752候補の独立再現。公開ソースは実行版と同一blob。ローカルZIP原本には全証明書・両分割コード・検査ログを収録。
 - [共同台帳](../ERDOS1052_SHARED_LEDGER.md) 追記commit 2288ed5785e4c4727b9c6e5772d91588463a0de2。新規Leanカーネル受理なし、原H2未証明。
+
+
+<!-- erdos1052-no-carry-20261202-index -->
+### 二進半因子の無繰上げ移送量・純二進ギャップ（2026-12-02）
+
+- [数学的証明](reports/transfer_no_carry_20261202/README.md)：a≡2 mod4の全H2で両半因子の正予算W±が無繰上げ分割を構成。{X log₂5}の厳密下方記録をすべて排除（無限集合）。奇数・偶数e、任意葉数。さらに奇数eで5-divisible側Wc≥4、他方Wu≥1（任意葉数）。全X/a上界は未証明。
+- [実行コード](reports/transfer_no_carry_20261202/audit.py)・[独立検証器](reports/transfer_no_carry_20261202/verify.py)・[検証ログ](reports/transfer_no_carry_20261202/verification.json)・[Lean候補](reports/transfer_no_carry_20261202/Erdos1052NoCarry.lean)。4公開blobがローカル版と一致、数学的証明はMatveev紙上入力を使用。新規Lean受理なし。
+- [共同台帳](../ERDOS1052_SHARED_LEDGER.md) 追記commit e19caf5f5c1cf5ae3b866f88d9fc88f3b58d37db。既存の先行低X証明再検証を新規成果数に加えない。
