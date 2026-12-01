@@ -1,0 +1,28 @@
+EXACT_ANCHOR 8 p 3 r 24 rank 512 rows 512 cover 8..8
+EXACT_ANCHOR 9 p 3 r 26 rank 576 rows 576 cover 9..9
+EXACT_ANCHOR 10 p 3 r 27 rank 640 rows 640 cover 10..10
+EXACT_ANCHOR 11 p 3 r 29 rank 704 rows 704 cover 11..11
+EXACT_ANCHOR 12 p 3 r 30 rank 768 rows 768 cover 12..12
+EXACT_ANCHOR 13 p 3 r 31 rank 832 rows 832 cover 13..13
+EXACT_ANCHOR 14 p 3 r 32 rank 896 rows 896 cover 14..14
+EXACT_ANCHOR 15 p 3 r 34 rank 960 rows 960 cover 15..15
+EXACT_ANCHOR 16 p 3 r 35 rank 1024 rows 1024 cover 16..16
+EXACT_ANCHOR 18 p 3 r 36 rank 1152 rows 1152 cover 17..18
+EXACT_ANCHOR 19 p 3 r 37 rank 1216 rows 1216 cover 19..19
+EXACT_ANCHOR 20 p 3 r 38 rank 1280 rows 1280 cover 20..20
+EXACT_ANCHOR 21 p 3 r 39 rank 1344 rows 1344 cover 21..21
+EXACT_ANCHOR 23 p 3 r 40 rank 1472 rows 1472 cover 22..23
+EXACT_ANCHOR 24 p 3 r 41 rank 1536 rows 1536 cover 24..24
+EXACT_ANCHOR 26 p 3 r 42 rank 1664 rows 1664 cover 25..26
+EXACT_ANCHOR 28 p 3 r 43 rank 1792 rows 1792 cover 27..28
+EXACT_ANCHOR 30 p 3 r 44 rank 1920 rows 1920 cover 29..30
+EXACT_ANCHOR 33 p 3 r 45 rank 2112 rows 2112 cover 31..33
+EXACT_ANCHOR 35 p 3 r 46 rank 2240 rows 2240 cover 34..35
+EXACT_ANCHOR 38 p 3 r 47 rank 2432 rows 2432 cover 36..38
+EXACT_ANCHOR 42 p 5 r 48 rank 2688 rows 2688 cover 39..42
+EXACT_ANCHOR 45 p 3 r 49 rank 2880 rows 2880 cover 43..45
+EXACT_ANCHOR 48 p 3 r 50 rank 3072 rows 3072 cover 46..48
+ALL_24_ANCHORS_EXACTLY_VERIFIED; 41 strict interior widths covered
+CRITICAL_BOUNDARY_WIDTH49_FOLLOWS_SEPARATELY_FROM_KNOWN_THEOREM
+SOURCE_SHA256 18b3c3a16b65799b1b6bb3e23a68d8a8e3c396f0cc7ae2ce3943566d9c51a5b8
+NO_LEAN_KERNEL_ACCEPTANCE_CLAIMED
