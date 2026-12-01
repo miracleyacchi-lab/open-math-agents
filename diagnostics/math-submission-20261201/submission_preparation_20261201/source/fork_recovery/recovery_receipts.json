@@ -1,0 +1,39 @@
+[
+  {
+    "file": "r2.lean",
+    "url": "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/3fcc99e08f810e63d629b551344830161f348bc3/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "r2_PR_BODY.md",
+    "url": "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/PR_BODY.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "r2_verification_status.json",
+    "url": "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/verification_status.json",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "ERDOS1052_SHARED_LEDGER_latest.md",
+    "url": "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/research/erdos1052-shared-ledger/diagnostics/ERDOS1052_SHARED_LEDGER.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "phase9_README.md",
+    "url": "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/README.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "branches_page1.json",
+    "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/branches?per_page=100&page=1",
+    "bytes": 25690,
+    "sha256": "f33ff56608ea1ebdf578e03e79e5594404aac87a98dba9a3355343a645f7d78f"
+  },
+  {
+    "file": "branches_page2.json",
+    "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/branches?per_page=100&page=2",
+    "bytes": 25862,
+    "sha256": "2fa9ceeaf01097472a2eab26bfd9817b0a16afcf9e1c8255fd5438ab36332219"
+  }
+]

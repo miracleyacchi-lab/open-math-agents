@@ -1,0 +1,296 @@
+[
+  {
+    "path": "eight-33-grid-gf3/CI_JOB_141161748277.log",
+    "bytes": 149466,
+    "sha256": "c2ea82f984a2dbed4e21b674c369fff5330951a3d8a1bd850404df98f948934e",
+    "actual_output_excerpt": [
+      "2026-11-29T00:03:22.7248361Z 'SixSliceCertificate.GridEight33.square33' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-29T00:03:22.7250370Z ORIGINAL_GRID33_SPANS_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-15-grid-gf3/CI_JOB_141127466490.log",
+    "bytes": 138093,
+    "sha256": "c05c69c8b1adf55899f6f439bc4fdb7a3463719e70f5bbf5c0a451177d8ba235",
+    "actual_output_excerpt": [
+      "2026-11-28T21:51:13.8039322Z 'SixSliceCertificate.Grid15.square15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:51:13.8039754Z ORIGINAL_GRID15_SPANS_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-85-border-gf11/CI_JOB_141145408271.log",
+    "bytes": 14207,
+    "sha256": "c541352b29ce9e49f4684dde3107858ad29a7f1a42b9656f289284d942039809",
+    "actual_output_excerpt": [
+      "2026-11-28T22:50:13.1252542Z DIRECT_ORIGINAL_MATRIX (2408, 2423) 2408"
+    ]
+  },
+  {
+    "path": "seven-85-border-gf11/CI_JOB_141145408892.log",
+    "bytes": 21650,
+    "sha256": "a2f39390f0bd37ed2f9696d5febe29660be7424ed230e2073a0531af9c770b9e",
+    "actual_output_excerpt": [
+      "2026-11-28T22:51:14.0132650Z 'OMA.Border85Blocks.solve_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T22:51:14.0133746Z 'OMA.Border85Blocks.restore_arms' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:41:14.4215308Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  {
+    "path": "seven-85-border-grouped-matrix/CI_JOB_141159909296.log",
+    "bytes": 20487,
+    "sha256": "97e7b8416a7a59594e15acb15a09117bc9aba16d53014395eabeeed1d80804c4",
+    "actual_output_excerpt": [
+      "2026-11-28T23:47:47.1905181Z 'OMA.Border85Grouped.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:47:47.1906259Z 'OMA.Border85Grouped.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:47:47.1907195Z 'OMA.Border85Grouped.grouped_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:47:47.1907866Z 'OMA.Border85Grouped.original_surj_of_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:47:47.1940957Z BORDER85_GROUPED_MATRIX_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-85-grid-gf3/CI_JOB_141097892545.log",
+    "bytes": 148912,
+    "sha256": "0a2e81045fa5fa0c3dc993406c4fdd539da8ccc0a3094df58cf1566f07b4abbc",
+    "actual_output_excerpt": [
+      "2026-11-28T20:02:25.4057354Z 'SixSliceCertificate.Grid85.square85' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T20:02:25.4088446Z ORIGINAL_GRID85_SPANS_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-85-structured-success/CI_JOB_141115214165.log",
+    "bytes": 21393,
+    "sha256": "ae852b1cfee82619359fffc62d2634191254af9403bd06396077f92f50b8d689",
+    "actual_output_excerpt": [
+      "2026-11-28T20:58:00.9862280Z 'OMA.Border85Blocks.solve_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5521905Z 'OMA.Border85Blocks.solve_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5524064Z 'OMA.Border85Blocks.augmented_local_inverses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5524878Z 'OMA.Border85Blocks.residual_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5525683Z 'OMA.Border85Blocks.residual_matches' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5526792Z 'OMA.Border85Blocks.structured_quotient_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:03:18.5548959Z STRUCTURED_GF11_QUOTIENT_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-even-border-gf11-kernel/CI_JOB_141159671185.log",
+    "bytes": 16362,
+    "sha256": "d618f571c07a5f07ce1840bfd90600b38e5f19bcfa5bc51c45c4df9dc3018948",
+    "actual_output_excerpt": [
+      "2026-11-28T23:47:14.0100253Z GF11_PACKED_BORDER_EXACT width=28 rows=812 cols=829 products=659344",
+      "2026-11-28T23:53:13.8838033Z ##[error]Process completed with exit code 143."
+    ]
+  },
+  {
+    "path": "seven-even-border-gf11-kernel/CI_JOB_141159671431.log",
+    "bytes": 20739,
+    "sha256": "bcdabc42579d29875949c6b56d41897e85844149fed345285a1c216fea15a1b5",
+    "actual_output_excerpt": [
+      "2026-11-28T23:47:24.1346818Z GF11_PACKED_BORDER_EXACT width=10 rows=308 cols=329 products=94864",
+      "2026-11-29T00:07:11.4698920Z ##[error]Process completed with exit code 143."
+    ]
+  },
+  {
+    "path": "seven-even-square-radix/CI_JOB_141160240715.log",
+    "bytes": 17962,
+    "sha256": "101742428ea643eeb889e052e309167fd4c0c1c7a0c6bdc1e6dbbb8d6d4115c0",
+    "actual_output_excerpt": [
+      "2026-11-28T23:49:46.6190118Z RADIX_INVERSE_EXACT m=28 rows=5488 cols=5670",
+      "2026-11-28T23:55:39.3273444Z ##[error]Process completed with exit code 143."
+    ]
+  },
+  {
+    "path": "seven-even-square-radix/CI_JOB_141160241986.log",
+    "bytes": 32799,
+    "sha256": "8354ad5cb7b492ba04b34e52489616df43835e662b1a32aa97ebc1613762bc39",
+    "actual_output_excerpt": [
+      "2026-11-28T22:58:04.8683450Z RADIX_INVERSE_EXACT m=10 rows=700 cols=756",
+      "2026-11-28T22:58:45.5186462Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T22:58:45.5220016Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=10"
+    ]
+  },
+  {
+    "path": "seven-fifteen-border-exact-link/CI_JOB_141096458088.log",
+    "bytes": 34429,
+    "sha256": "4e8bfadc1f744fe540407d2eb4cbc95ea21f2123e504c17cf4517eb75cfd2b25",
+    "actual_output_excerpt": [
+      "2026-11-28T19:57:37.9660495Z 'OMA.SevenFifteenBorderKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9713942Z 'OMA.SevenFifteenBorderKernel.complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9714739Z 'OMA.SevenFifteenBorderReindex.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9715458Z 'OMA.SevenFifteenBorderReindex.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9716583Z 'OMA.SevenFifteenBorderReindex.surj_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9717310Z 'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9718342Z 'OMA.BorderLinearBridge.tangent_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9721509Z 'OMA.SevenFifteenBorderAxes.rowAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:57:37.9722450Z 'OMA.SevenFifteenBorderAxes.colAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:57:37.9723239Z 'OMA.SevenFifteenBorderAxes.row_axis_surjective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:57:37.9723911Z 'OMA.SevenFifteenBorderAxes.col_axis_injective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:57:37.9724631Z 'OMA.SevenFifteenBorderKernel.exact_border_seven_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:57:37.9725674Z SEVEN_FIFTEEN_EXACT_BORDER_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-fifteen-growth/CI_JOB_141127457681.log",
+    "bytes": 145841,
+    "sha256": "4bc47ece028002dfd3e16fec9ecdf760e2e7b0b698940011db8b37ae6321a761",
+    "actual_output_excerpt": [
+      "2026-11-28T21:58:07.2903263Z 'OMA.SevenFifteenBorderKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2924201Z 'OMA.SevenFifteenBorderKernel.complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2925159Z 'OMA.SevenFifteenBorderReindex.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2926045Z 'OMA.SevenFifteenBorderReindex.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2927045Z 'OMA.SevenFifteenBorderReindex.surj_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2927587Z 'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2928090Z 'OMA.BorderLinearBridge.tangent_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2928556Z 'OMA.SevenFifteenBorderAxes.rowAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T21:58:07.2928988Z 'OMA.SevenFifteenBorderAxes.colAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T21:58:07.2929451Z 'OMA.SevenFifteenBorderAxes.row_axis_surjective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T21:58:07.2929924Z 'OMA.SevenFifteenBorderAxes.col_axis_injective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T21:58:07.2930460Z 'OMA.SevenFifteenBorderKernel.exact_border_seven_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2931052Z 'SixSliceCertificate.Grid15.square15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2933229Z 'OMA.CrossAll.cross_all_of_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2935410Z 'OMA.CrossSmall.crossAll' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2936332Z '_private.OriginalSevenFifteenGrowthAudit.0.SixSliceTensor.original_border_seven_fifteen' depends on axioms: [propext,",
+      "2026-11-28T21:58:07.2938042Z 'SixSliceTensor.unconditional_seven_fifteen_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2938855Z 'SixSliceTensor.optimal_seven_fifteen_to_eighty_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T21:58:07.2947689Z ORIGINAL_PARENT_UNCONDITIONAL_GROW_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-nine-border-exact-link/CI_JOB_141080955020.log",
+    "bytes": 23258,
+    "sha256": "974263ed943962a85552d99de0cc7b7c5862dfc3575bcdfb5f8df28602d59610",
+    "actual_output_excerpt": [
+      "2026-11-28T18:54:42.2384849Z 'OMA.SevenNineBorderKernel.all_tangent_columns_match' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2385567Z 'OMA.SevenNineBorderKernel.first_ten_tangent_columns_match' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2386293Z 'OMA.SevenNineBorderKernel.inverse_all' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T18:54:42.2387009Z 'OMA.SevenNineBorderKernel.inverse_first_40' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2387672Z 'OMA.SevenNineBorderKernel.first_column_matches' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2388315Z 'OMA.SevenNineBorderKernel.inverse_column_0' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2388916Z 'OMA.SevenNineBorderKernel.inverse_column_1' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2389521Z 'OMA.SevenNineBorderKernel.inverse_column_2' depends on axioms: [propext]",
+      "2026-11-28T18:54:42.2391682Z 'OMA.SevenNineBorderKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2400750Z 'OMA.SevenNineBorderKernel.complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2401326Z 'OMA.SevenNineBorderReindex.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2401827Z 'OMA.SevenNineBorderReindex.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2402345Z 'OMA.SevenNineBorderReindex.surj_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2402918Z 'OMA.SevenNineBorderTypedEntry.typed_entry_matches_packed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2404500Z 'OMA.SevenNineBorderKernel.typed_complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2405087Z 'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2405605Z 'OMA.BorderLinearBridge.tangent_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2406216Z 'OMA.SevenNineBorderAxes.rowAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T18:54:42.2406613Z 'OMA.SevenNineBorderAxes.colAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T18:54:42.2407215Z 'OMA.SevenNineBorderAxes.row_axis_surjective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T18:54:42.2407916Z 'OMA.SevenNineBorderAxes.col_axis_injective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T18:54:42.2408855Z 'OMA.SevenNineBorderKernel.exact_border_seven_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T18:54:42.2420968Z EXACT_BORDER_SEVEN_NINE_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-nine-original-border-growth-audit/CI_JOB_141081101033.log",
+    "bytes": 165979,
+    "sha256": "730d6039c7a710d24655124ebd7e2b14e0fbaffc241106c0caaaf17255ee3b60",
+    "actual_output_excerpt": [
+      "2026-11-28T19:02:26.5815927Z 'OMA.SevenNineBorderKernel.all_tangent_columns_match' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5816340Z 'OMA.SevenNineBorderKernel.first_ten_tangent_columns_match' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5816763Z 'OMA.SevenNineBorderKernel.inverse_all' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:02:26.5817146Z 'OMA.SevenNineBorderKernel.inverse_first_40' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5817520Z 'OMA.SevenNineBorderKernel.first_column_matches' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5817987Z 'OMA.SevenNineBorderKernel.inverse_column_0' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5818488Z 'OMA.SevenNineBorderKernel.inverse_column_1' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5818977Z 'OMA.SevenNineBorderKernel.inverse_column_2' depends on axioms: [propext]",
+      "2026-11-28T19:02:26.5821783Z 'OMA.SevenNineBorderKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5850915Z 'OMA.SevenNineBorderKernel.complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5853005Z 'OMA.SevenNineBorderReindex.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5853483Z 'OMA.SevenNineBorderReindex.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5854002Z 'OMA.SevenNineBorderReindex.surj_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5856222Z 'OMA.SevenNineBorderTypedEntry.typed_entry_matches_packed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5857712Z 'OMA.SevenNineBorderKernel.typed_complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5859631Z 'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5860093Z 'OMA.BorderLinearBridge.tangent_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5862110Z 'OMA.SevenNineBorderAxes.rowAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:02:26.5862492Z 'OMA.SevenNineBorderAxes.colAxis' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:02:26.5862986Z 'OMA.SevenNineBorderAxes.row_axis_surjective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:02:26.5863498Z 'OMA.SevenNineBorderAxes.col_axis_injective' depends on axioms: [propext, Quot.sound]",
+      "2026-11-28T19:02:26.5864101Z 'OMA.SevenNineBorderKernel.exact_border_seven_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5864869Z '_private.OriginalSevenNineGrowthAudit.0.SixSliceTensor.original_border_seven_nine' depends on axioms: [propext,",
+      "2026-11-28T19:02:26.5865756Z 'SixSliceTensor.original_grow_seven_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T19:02:26.5866208Z ORIGINAL_PARENT_BORDER_AND_CONDITIONAL_GROW_KERNEL_ACCEPTED"
+    ]
+  },
+  {
+    "path": "seven-odd-full-kernel/CI_JOB_141096780082.log",
+    "bytes": 32635,
+    "sha256": "d1fe89ff2480ec05f6fb3d6c2f14184cb22f548e35b63cd2a99c722fe0bc89cf",
+    "actual_output_excerpt": [
+      "2026-11-28T20:33:46.7954378Z 'OMA.SevenOddFullKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T20:33:46.7981589Z 'OMA.SevenOddFullKernel.complex_full_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T20:33:46.7981885Z SEVEN_ODD_FULL_TANGENT_KERNEL_ACCEPTED m=11"
+    ]
+  },
+  {
+    "path": "seven-odd-full-kernel/CI_JOB_141096780364.log",
+    "bytes": 29860,
+    "sha256": "402bded6dd2074141aa2f9284e7c28b9b66e9d99b0d8e9038415acbf255d2c89",
+    "actual_output_excerpt": [
+      "2026-11-28T22:25:22.3994805Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  {
+    "path": "seven-square-radix-kernel/CI_JOB_141160109591.log",
+    "bytes": 19336,
+    "sha256": "91cf6ce020abd9c2a465d139f33bd42ce96a5970cca9e878cf1740427e08dbac",
+    "actual_output_excerpt": [
+      "2026-11-28T23:48:54.7158153Z RADIX_INVERSE_EXACT m=7 rows=343 cols=399",
+      "2026-11-28T23:49:10.1579564Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:49:10.1968718Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=7"
+    ]
+  },
+  {
+    "path": "seven-square-radix-kernel/CI_JOB_141160109781.log",
+    "bytes": 17457,
+    "sha256": "9b310944d046eeee77746dec71b22ca0dea7351f6ec3b9887403eec5425f3f6b",
+    "actual_output_excerpt": [
+      "2026-11-28T23:48:55.2665280Z RADIX_INVERSE_EXACT m=8 rows=448 cols=506",
+      "2026-11-28T23:49:16.6617737Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:49:16.7061946Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=8"
+    ]
+  },
+  {
+    "path": "seven-square-radix-kernel/CI_JOB_141160109839.log",
+    "bytes": 19930,
+    "sha256": "abc104ee5d16018795034941184d505845ea6d86083241272870014573ae16df",
+    "actual_output_excerpt": [
+      "2026-11-28T23:48:28.2005414Z RADIX_INVERSE_EXACT m=11 rows=847 cols=928",
+      "2026-11-28T23:49:28.6823045Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T23:49:29.3341732Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=11"
+    ]
+  },
+  {
+    "path": "seven-square-radix-success-13-15-17/CI_JOB_141145543661.log",
+    "bytes": 20826,
+    "sha256": "f85cc9d978b33074b6a2acc44edb289aa73d6f2ed269ae9fac70a53aa5923f0e",
+    "actual_output_excerpt": [
+      "2026-11-28T22:51:38.5950813Z RADIX_INVERSE_EXACT m=15 rows=1575 cols=1665",
+      "2026-11-28T22:55:08.0607761Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T22:55:08.0641963Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=15"
+    ]
+  },
+  {
+    "path": "seven-square-radix-success-13-15-17/CI_JOB_141145543808.log",
+    "bytes": 21228,
+    "sha256": "e57efe2f881fe793fe97ef6f37c69685c0de0b64257f7970333c9e80bf0c9878",
+    "actual_output_excerpt": [
+      "2026-11-28T22:52:06.2060003Z RADIX_INVERSE_EXACT m=17 rows=2023 cols=2132",
+      "2026-11-28T22:56:24.7303766Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T22:56:24.7342000Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=17"
+    ]
+  },
+  {
+    "path": "seven-square-radix-success-13-15-17/CI_JOB_141145543832.log",
+    "bytes": 20744,
+    "sha256": "32fdaefb4f83b571fe560c3a99b18190264e5d2858d502b5fdfadc0aa32ecb6d",
+    "actual_output_excerpt": [
+      "2026-11-28T22:52:13.0927671Z RADIX_INVERSE_EXACT m=13 rows=1183 cols=1287",
+      "2026-11-28T22:53:55.9186781Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-28T22:53:55.9213045Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=13"
+    ]
+  }
+]

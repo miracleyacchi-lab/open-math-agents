@@ -1,0 +1,69 @@
+{
+  "commit": "70f14c66658c1c6d14d7c5e5bacb99fc5d9459ab",
+  "files": [
+    {
+      "path": "diagnostics/DeficitOneCircuit.lean",
+      "git_blob": "b79ca649bbc7559def918c27485691461de38b26",
+      "bytes": 3185,
+      "sha256": "b0e89f5c7b625a67dd6ead3cf95fc5e202e616fdf22ff9b91d5c519e4c5a7c87",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/DeficitOnePerturbation.lean",
+      "git_blob": "21fb24e886f031ad7d123c37dd41fc19707f3517",
+      "bytes": 1626,
+      "sha256": "6eca75c937d86e3b67a0e8400ad3951e8c39dd1853214d6f2ce54426b535c63a",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+      "git_blob": "24c251ad22ba0912574c94d5f37773f36c2656a2",
+      "bytes": 8704,
+      "sha256": "559e99e56508a8dee2f683fade2989265c03db00852ca4eb59b90be5dbeb99ae",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_FULL_BAND.md",
+      "git_blob": "861d7dc37d25eaa59c8e963783e103dba1dfa69e",
+      "bytes": 8792,
+      "sha256": "390c9131dbfcab05276e4f399a48b43e8223ea4e140d2a65bd098c02a6a4e9c7",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "git_blob": "a5a5d3075f09be02133c92a43a390618e2b861ef",
+      "bytes": 8191,
+      "sha256": "e2701c1fe861d9b27e5bbaf8c169bcb44448724252f4943c31c6d5ddfeebe725",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/RectangularGridArms.lean",
+      "git_blob": "6bd5c0f7c2c2092fa6289f56fbd3fb3d1433a6e2",
+      "bytes": 10013,
+      "sha256": "1ee388ebcdbe5651299e06f251dddd23c53e4f9234ebe9d9d4d8a892ece6c15a",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/RectangularGridGlue.lean.in",
+      "git_blob": "cd40b9c8b6201b2fc927b441ab66815e84c35b63",
+      "bytes": 9641,
+      "sha256": "e51454091ea2aeebe0ceae2c932a612e5590c8c26da156686b06e4cdd037c2b3",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/verify_deficit_one_circuit.py",
+      "git_blob": "9c25c97b39be02c4b2742e9a7547d44cb20b7872",
+      "bytes": 3236,
+      "sha256": "ec47a3563083caee8fffd0e943ae43e3d5d6fe96696dda1244e55f707902e780",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/verify_rectangular_grid_extremes.py",
+      "git_blob": "428937e0cb934c6235608c12896d04a112e9bb3b",
+      "bytes": 2901,
+      "sha256": "b05ff70759f1d7e5aeb23d0774ec534d2170503a4220e724de8d5ef2e3ebfcf8",
+      "git_blob_matches": true
+    }
+  ],
+  "all_git_blobs_match": true
+}

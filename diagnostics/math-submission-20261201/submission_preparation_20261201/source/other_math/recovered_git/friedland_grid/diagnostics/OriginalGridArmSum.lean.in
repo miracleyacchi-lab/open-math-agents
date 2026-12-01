@@ -1,0 +1,203 @@
+-- Research suffix: append to a scratch copy of the byte-identical upstream
+-- R1.H2.R2 reduction. No change to the original private definitions.
+namespace SixSliceTensor.Grid
+
+private def ArmSpan {G W : Type} [Fintype G] {d : ℕ}
+    (p q : Fin d → ℂ) (b : G → Fin d → ℂ) (c : G → W → ℂ)
+    (a : G → Fin d → ℂ) (c' : G → W → ℂ) : Prop :=
+  ∀ T : Fin d → Fin d → W → ℂ,
+    ∃ u v : G → Fin d → ℂ, ∃ w : W → ℂ, ∀ i j k,
+      T i j k = (∑ l, u l i * (b l j * c l k)) +
+        (∑ l, a l i * (v l j * c' l k)) + p i * (q j * w k)
+
+private def extendLong {G₀ G₁ W₀ W₁ : Type}
+    (c₀ : G₀ → W₀ → ℂ) (c₁ : G₁ → W₁ → ℂ) :
+    (G₀ ⊕ G₁) → (W₀ ⊕ W₁) → ℂ
+  | .inl l, .inl k => c₀ l k
+  | .inr l, .inr k => c₁ l k
+  | _, _ => 0
+
+/-- This proves the actual three-factor formula, not an assumed block-diagonal matrix. -/
+private theorem armSpan_sum {G₀ G₁ W₀ W₁ : Type} [Fintype G₀] [Fintype G₁]
+    {d : ℕ} {p q : Fin d → ℂ}
+    {b₀ a₀ : G₀ → Fin d → ℂ} {c₀ e₀ : G₀ → W₀ → ℂ}
+    {b₁ a₁ : G₁ → Fin d → ℂ} {c₁ e₁ : G₁ → W₁ → ℂ}
+    (h₀ : ArmSpan p q b₀ c₀ a₀ e₀)
+    (h₁ : ArmSpan p q b₁ c₁ a₁ e₁) :
+    ArmSpan p q (Sum.elim b₀ b₁) (extendLong c₀ c₁)
+      (Sum.elim a₀ a₁) (extendLong e₀ e₁) := by
+  intro T
+  obtain ⟨u₀,v₀,w₀,h₀'⟩ := h₀ fun i j k => T i j (.inl k)
+  obtain ⟨u₁,v₁,w₁,h₁'⟩ := h₁ fun i j k => T i j (.inr k)
+  refine ⟨Sum.elim u₀ u₁, Sum.elim v₀ v₁, Sum.elim w₀ w₁, ?_⟩
+  intro i j k
+  cases k with
+  | inl k => simpa [Fintype.sum_sum_type, extendLong] using h₀' i j k
+  | inr k => simpa [Fintype.sum_sum_type, extendLong] using h₁' i j k
+
+private def repeatLong {G W : Type} {t : ℕ} (c : G → W → ℂ) :
+    (Fin t × G) → (Fin t × W) → ℂ :=
+  fun l k => if l.1 = k.1 then c l.2 k.2 else 0
+
+/-- The shared central variation has one independent coordinate in each
+long-axis block. All off-block arm terms vanish by their actual supports. -/
+private theorem armSpan_repeat {G W : Type} [Fintype G] {d : ℕ}
+    {p q : Fin d → ℂ} {b a : G → Fin d → ℂ} {c e : G → W → ℂ}
+    (h : ArmSpan p q b c a e) (t : ℕ) :
+    ArmSpan p q (fun l : Fin t × G => b l.2) (repeatLong c)
+      (fun l : Fin t × G => a l.2) (repeatLong e) := by
+  classical
+  intro T
+  choose u v w hw using fun z : Fin t => h (fun i j k => T i j (z,k))
+  refine ⟨fun l => u l.1 l.2, fun l => v l.1 l.2, fun k => w k.1 k.2, ?_⟩
+  intro i j k
+  obtain ⟨z,k⟩ := k
+  simpa [Fintype.sum_prod_type, repeatLong, mul_ite, Finset.sum_ite_eq'] using hw z i j k
+
+private theorem armSpan_reindex {G H W V : Type} [Fintype G] [Fintype H]
+    {d : ℕ} (eg : H ≃ G) (ew : V ≃ W)
+    {p q : Fin d → ℂ} {b a : G → Fin d → ℂ} {c e : G → W → ℂ}
+    (h : ArmSpan p q b c a e) :
+    ArmSpan p q (fun l => b (eg l)) (fun l k => c (eg l) (ew k))
+      (fun l => a (eg l)) (fun l k => e (eg l) (ew k)) := by
+  intro T
+  obtain ⟨u,v,w,hw⟩ := h (fun i j k => T i j (ew.symm k))
+  refine ⟨fun l => u (eg l), fun l => v (eg l), fun k => w (ew k), ?_⟩
+  intro i j k
+  have hh := hw i j (ew k)
+  simp only [Equiv.symm_apply_apply] at hh
+  rw [hh, ← eg.sum_comp (fun l => u l i * (b l j * c l (ew k))),
+    ← eg.sum_comp (fun l => a l i * (v l j * e l (ew k)))]
+
+/-- Exact bridge to the ORIGINAL private Grid.LocalSpan for s=1.
+Only the distinguished row/column intersection requires agreement. -/
+private theorem localSpan_of_arms {G W : Type} [Fintype G] [DecidableEq G]
+    {d : ℕ} (o : G) {p q : Fin d → ℂ}
+    {b a : G → Fin d → ℂ} {c e : G → W → ℂ}
+    (hp : a o = p) (hq : b o = q) (he : c o = e o)
+    (h : ArmSpan p q b c a e) :
+    ∃ x₀ : Parameters G W 1 d → ℂ,
+      LocalSpan (aval x₀) (bval x₀) (cval x₀) o o := by
+  let x₀ : Parameters G W 1 d → ℂ := fun z =>
+    z.2.elim (fun i => a z.1.2.1 i)
+      (Sum.elim (fun j => b z.1.1 j)
+        (fun k => if z.1.2.1 = o then c z.1.1 k else e z.1.2.1 k))
+  have hr (l : G) (k : W) : (if l = o then c o k else e l k) = e l k := by
+    by_cases hl : l = o
+    · subst l
+      simp [he]
+    · simp [hl]
+  refine ⟨x₀, ?_⟩
+  intro T
+  obtain ⟨u,v,w,hw⟩ := h T
+  refine ⟨fun l _ => u l, fun l _ => v l, fun _ => w, ?_⟩
+  intro i j k
+  simpa [aval,bval,cval,x₀,Fin.sum_univ_one,hp,hq,hr] using hw i j k
+
+/-- The cardinality change is a relabeling only. The last step is the original
+private spans_of_cell, so this theorem does not weaken the target. -/
+private theorem spans_of_arms {G W : Type} [Fintype G] [Fintype W]
+    {d : ℕ} (o : G) {p q : Fin d → ℂ}
+    {b a : G → Fin d → ℂ} {c e : G → W → ℂ}
+    (hp : a o = p) (hq : b o = q) (he : c o = e o)
+    (h : ArmSpan p q b c a e) :
+    SixSliceTensor.Spans (Fintype.card W) (Fintype.card G*d) (Fintype.card G*d)
+      (Fintype.card G * Fintype.card G) := by
+  classical
+  let g := Fintype.card G
+  let n := Fintype.card W
+  have hn : 0 < g := Fintype.card_pos_iff.mpr ⟨o⟩
+  haveI : NeZero g := ⟨Nat.ne_of_gt hn⟩
+  let eg₀ : Fin g ≃ G := Fintype.equivOfCardEq (by simp [g])
+  let eg : Fin g ≃ G := (Equiv.swap 0 (eg₀.symm o)).trans eg₀
+  let ew : Fin n ≃ W := Fintype.equivOfCardEq (by simp [n])
+  have hzero : eg 0 = o := by simp [eg]
+  have hp' : a (eg 0) = p := by rw [hzero,hp]
+  have hq' : b (eg 0) = q := by rw [hzero,hq]
+  have he' : (fun k => c (eg 0) (ew k)) = (fun k => e (eg 0) (ew k)) := by
+    rw [hzero,he]
+  obtain ⟨x,hx⟩ := localSpan_of_arms (0 : Fin g) hp' hq' he'
+    (armSpan_reindex eg ew h)
+  simpa [g,n,Nat.mul_one] using (spans_of_cell x hx)
+
+/-- Arbitrarily many disjoint increment blocks, with the original central
+point kept in the base. The base and increment must have the SAME p,q. -/
+theorem spans_of_base_and_increment {g h a₀ a₁ d : ℕ} [NeZero g]
+    {p q : Fin d → ℂ}
+    {b₀ x₀ : Fin g → Fin d → ℂ} {c₀ e₀ : Fin g → Fin a₀ → ℂ}
+    {b₁ x₁ : Fin h → Fin d → ℂ} {c₁ e₁ : Fin h → Fin a₁ → ℂ}
+    (hp : x₀ 0 = p) (hq : b₀ 0 = q) (he : c₀ 0 = e₀ 0)
+    (base : ArmSpan p q b₀ c₀ x₀ e₀)
+    (increment : ArmSpan p q b₁ c₁ x₁ e₁)
+    (t : ℕ) :
+    SixSliceTensor.Spans (a₀+t*a₁) ((g+t*h)*d) ((g+t*h)*d)
+      ((g+t*h)*(g+t*h)) := by
+  let G := Fin g ⊕ (Fin t × Fin h)
+  let W := Fin a₀ ⊕ (Fin t × Fin a₁)
+  let b : G → Fin d → ℂ := Sum.elim b₀ (fun l => b₁ l.2)
+  let a : G → Fin d → ℂ := Sum.elim x₀ (fun l => x₁ l.2)
+  let c : G → W → ℂ := extendLong c₀ (repeatLong c₁)
+  let e : G → W → ℂ := extendLong e₀ (repeatLong e₁)
+  have H : ArmSpan p q b c a e := armSpan_sum base (armSpan_repeat increment t)
+  let o : G := .inl 0
+  have H1 : a o = p := hp
+  have H2 : b o = q := hq
+  have H3 : c o = e o := by
+    funext k
+    cases k with
+    | inl k => exact congrFun he k
+    | inr k => rfl
+  simpa [G,W] using (spans_of_arms o H1 H2 H3 H)
+
+#print axioms armSpan_sum
+#print axioms armSpan_repeat
+#print axioms armSpan_reindex
+#print axioms localSpan_of_arms
+#print axioms spans_of_arms
+#print axioms spans_of_base_and_increment
+
+end SixSliceTensor.Grid
+
+namespace SixSliceCertificate
+
+/-- The certificate's full tangent is restricted to the actual U arms,
+V arms, and central W variations. Zero-factor points are permitted for
+this auxiliary certificate, not counted as grid rank-one terms. -/
+private theorem arms_of_covers {g a d r : ℕ}
+    (e : Fin g ⊕ (Fin g ⊕ Fin 1) ≃ Fin r)
+    {X : Fin r → Fin a → ℂ} {Y Z : Fin r → Fin d → ℂ}
+    (hY : ∀ l i, Y (e (.inl l)) i = 0)
+    (hZ : ∀ l j, Z (e (.inr (.inl l))) j = 0)
+    (hX : ∀ k, X (e (.inr (.inr 0))) k = 0)
+    (H : covers X Y Z) :
+    SixSliceTensor.Grid.ArmSpan
+      (Y (e (.inr (.inr 0)))) (Z (e (.inr (.inr 0))))
+      (fun l => Z (e (.inl l))) (fun l => X (e (.inl l)))
+      (fun l => Y (e (.inr (.inl l)))) (fun l => X (e (.inr (.inl l)))) := by
+  intro T
+  obtain ⟨u,v,w,hw⟩ := H fun k i j => T i j k
+  refine ⟨fun l => v (e (.inl l)), fun l => w (e (.inr (.inl l))),
+    u (e (.inr (.inr 0))), ?_⟩
+  intro i j k
+  rw [hw k i j, ← e.sum_comp]
+  simp only [Fintype.sum_sum_type, Fin.sum_univ_one, hY, hZ, hX,
+    zero_mul, mul_zero, zero_add, add_zero]
+  have hU : (∑ l : Fin g, X (e (.inl l)) k *
+      (v (e (.inl l)) i * Z (e (.inl l)) j)) =
+      ∑ l : Fin g, v (e (.inl l)) i *
+        (Z (e (.inl l)) j * X (e (.inl l)) k) := by
+    apply Finset.sum_congr rfl
+    intro l _
+    ring
+  have hV : (∑ l : Fin g, X (e (.inr (.inl l))) k *
+      (Y (e (.inr (.inl l))) i * w (e (.inr (.inl l))) j)) =
+      ∑ l : Fin g, Y (e (.inr (.inl l))) i *
+        (w (e (.inr (.inl l))) j * X (e (.inr (.inl l))) k) := by
+    apply Finset.sum_congr rfl
+    intro l _
+    ring
+  rw [hU,hV]
+  ring
+
+#print axioms arms_of_covers
+end SixSliceCertificate

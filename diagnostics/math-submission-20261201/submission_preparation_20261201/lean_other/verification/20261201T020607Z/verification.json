@@ -1,0 +1,30 @@
+{
+  "created_utc": "20261201T020607Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": false,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "UniformMarkPerturbation",
+      "source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
+      "exit_code": 0,
+      "elapsed_seconds": 10.639,
+      "log": "UniformMarkPerturbation.log",
+      "passed": true
+    },
+    {
+      "module": "UniformOddPairThree",
+      "source_sha256": "ae1061e02fbacd87fb10e393efcccb9898f94111bbe786033944e736650a9f20",
+      "exit_code": 1,
+      "elapsed_seconds": 4.7,
+      "log": "UniformOddPairThree.log",
+      "passed": false
+    }
+  ],
+  "axiom_audit": {}
+}

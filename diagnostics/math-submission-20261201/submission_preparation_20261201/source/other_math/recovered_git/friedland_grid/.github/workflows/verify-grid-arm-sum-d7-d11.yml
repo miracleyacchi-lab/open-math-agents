@@ -1,0 +1,133 @@
+# Verify the original private grid arm formula, two new exact families, and bounded witnesses.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-grid-arm-sum-d7-d11
+on:
+  push:
+    branches: ["research/friedland-grid-arm-sum-d7-d11-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-grid-arm-sum-d7-d11-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [general, d7, d11]
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/OriginalGridArmSum.lean.in
+            diagnostics/UniversalGridFirstAxisArithmetic.lean
+            diagnostics/PrimeGridCoverage.lean
+            diagnostics/certify_grid_d7_d11.mjs
+            diagnostics/GridD7Family.lean.in
+            diagnostics/GridD11Family.lean.in
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Verify actual finite tangent certificates and original grid formula
+        env:
+          CASE: ${{ matrix.case }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          mkdir -p "$OMA_FC/OMAReductions"
+          cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+          node diagnostics/certify_grid_d7_d11.mjs --emit-dir /tmp/grid-arm-cert
+          {
+            printf 'import Mathlib\n'
+            cat "$PARENT"
+            printf '\n'
+            sed '/^import Mathlib$/d' diagnostics/UniversalGridFirstAxisArithmetic.lean
+            printf '\n'
+            sed '/^import Mathlib$/d' diagnostics/PrimeGridCoverage.lean
+            printf '\n'
+            cat diagnostics/OriginalGridArmSum.lean.in
+            case "$CASE" in
+              d7) cat /tmp/grid-arm-cert/GridD7Base.lean.in /tmp/grid-arm-cert/GridD7Increment.lean.in diagnostics/GridD7Family.lean.in ;;
+              d11) cat /tmp/grid-arm-cert/GridD11Base.lean.in /tmp/grid-arm-cert/GridD11Increment.lean.in diagnostics/GridD11Family.lean.in ;;
+              general) ;;
+              *) exit 2 ;;
+            esac
+          } > "$OMA_FC/OriginalGridArmAudit.lean"
+          cd "$OMA_FC"
+          grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+          timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          timeout 4800 "$ELAN_HOME/bin/lake" env lean OriginalGridArmAudit.lean > /tmp/grid-arm.log 2>&1 || {
+            tail -200 /tmp/grid-arm.log
+            exit 1
+          }
+          cat /tmp/grid-arm.log
+          if grep -q 'sorryAx\|error:' /tmp/grid-arm.log; then exit 1; fi
+          python3 - "$CASE" <<'PY'
+          import re,sys
+          s=open('/tmp/grid-arm.log',encoding='utf-8').read()
+          expected=['first_axis_cases','odd_progression_balance','all_first_axes_from_prime_families','armSpan_sum','armSpan_repeat','armSpan_reindex','localSpan_of_arms','spans_of_arms','spans_of_base_and_increment','arms_of_covers']
+          if sys.argv[1]!='general':
+              d=sys.argv[1][1:]
+              expected+=['D'+d+'Base.full_tangent','D'+d+'Increment.full_tangent','D'+d+'Base.arms','D'+d+'Increment.arms','D'+d+'Family.family_bounded']
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for suffix in expected:
+              matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
+              valid=[x for x in matches if x[0].endswith(suffix)]
+              assert valid,('missing axiom check',suffix)
+              for name,axes in valid:
+                  assert set(x.strip() for x in axes.split(',') if x.strip())<=allowed,(name,axes)
+          print('GRID_ARM_ORIGINAL_KERNEL_ACCEPTED',sys.argv[1])
+          PY

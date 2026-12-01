@@ -1,0 +1,85 @@
+# Independent validation job for the Cross(7,2,7) finite tangent certificate.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-seven-fifteen-border-kernel
+on:
+  push:
+    branches: ["research/seven-fifteen-border-kernel-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-seven-fifteen-border-kernel
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/SevenFifteenBorderKernel.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Kernel-check the full 448x467 border matrix right inverse and complex surjectivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp diagnostics/SevenFifteenBorderKernel.lean "$OMA_FC/SevenFifteenBorderKernel.lean"
+          cd "$OMA_FC"
+          timeout 2700 "$ELAN_HOME/bin/lake" env lean SevenFifteenBorderKernel.lean > /tmp/probe.log 2>&1 || {
+            cat /tmp/probe.log
+            exit 1
+          }
+          cat /tmp/probe.log
+          if grep -q 'sorryAx\|error:' /tmp/probe.log; then exit 1; fi
+          grep -Fq "'OMA.SevenFifteenBorderKernel.complex_border_surjective' depends on axioms:" /tmp/probe.log || {
+            echo "Missing GF2 matrix column axiom report" >&2
+            exit 1
+          }
+          echo "SEVEN_FIFTEEN_BORDER_COMPLEX_SURJ_KERNEL_ACCEPTED"

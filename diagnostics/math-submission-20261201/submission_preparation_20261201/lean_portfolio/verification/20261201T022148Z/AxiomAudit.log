@@ -1,0 +1,2 @@
+'OMA.Oeis153330.five_eight_representable_of_ge' depends on axioms: [propext, Quot.sound]
+'OMA.Oeis153330.only_small_obstruction' depends on axioms: [propext, Quot.sound]

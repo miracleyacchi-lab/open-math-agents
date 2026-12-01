@@ -1,0 +1,21 @@
+{
+  "branch": "research/friedland-multi-relation-partition-20261130",
+  "commit": "e39c111876be753b13ff9a2b21328c1560373344",
+  "entries": [
+    {
+      "path": "diagnostics/FRIEDLAND_MULTI_RELATION_PARTITION.md",
+      "sha": "9c3940c4ee29e8a204ed867ea1435ec1201653bb",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/MultiRelationGlue.lean.in",
+      "sha": "9ee03fb4c0fba3c5681fee87d296412a756d11bd",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/verify_multi_relation_partition.py",
+      "sha": "08da0ba8f3577d8f926e640089e3f1da5950fc3e",
+      "type": "blob"
+    }
+  ]
+}

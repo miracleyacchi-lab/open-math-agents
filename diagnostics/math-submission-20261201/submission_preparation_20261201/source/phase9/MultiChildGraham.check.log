@@ -1,0 +1,8 @@
+'Erdos1052Phase6.MultiChildGraham.rho_split_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.unaryRho_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.unaryRho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.rho_le_at_multiplier_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.rho_le_unselected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.rho_lt_unselected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.branch_residual_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.MultiChildGraham.rho_split_finset' depends on axioms: [propext, Classical.choice, Quot.sound]

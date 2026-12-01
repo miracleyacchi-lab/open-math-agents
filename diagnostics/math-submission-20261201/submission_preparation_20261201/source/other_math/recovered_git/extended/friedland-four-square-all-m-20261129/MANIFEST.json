@@ -1,0 +1,13 @@
+{
+  "branch": "research/friedland-four-square-all-m-20261129",
+  "commit": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+  "files": [
+    {
+      "path": "diagnostics/FOUR_SQUARE_ALL_M.md",
+      "sha": "568236ddc5871aaffd525cd9874f4be781555c7d",
+      "type": "blob",
+      "bytes": 2751,
+      "sha256": "1f30464f7f4267ff7e7d063bd35237d1c58790d7fae1ca9d54d7c7dec7b99f16"
+    }
+  ]
+}

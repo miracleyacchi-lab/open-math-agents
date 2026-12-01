@@ -1,0 +1,202 @@
+{
+  "checked_utc": "2026-12-01T03:44:47.081271+00:00",
+  "scope": "Known worthwhile prior-result priority groups recovered and classified; not a complete audit of all 133 tensor branches or every historical log.",
+  "branch_heads_indexed": 209,
+  "tensor_branch_heads_indexed": 133,
+  "final_queue_recovery_record": "../source/other_math/recovered_git/final_queue/RECOVERY_SUMMARY.json",
+  "source_deduplication_record": "../source/other_math/recovered_git/final_queue/SOURCE_DEDUPLICATION.json",
+  "final_queue_head_count": 5,
+  "final_queue_file_count": 21,
+  "matching_prior_file_count": 8,
+  "new_content_file_count": 13,
+  "all_final_queue_sources_rechecked_against_manifest": true,
+  "source_hash_audit": [
+    {
+      "path": "source/other_math/recovered_git/final_queue/generic-square-tail/diagnostics/CrossAllStandalone.lean",
+      "sha256": "b4fe03002b785ab8543aa2d48740d59415c89d1685e07516b7c2af90b20e780a",
+      "git_blob": "45739648959200c9ac3a46d2312f0a8402a3d186"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/generic-square-tail/diagnostics/GENERIC_SQUARE_TAIL_STATUS.md",
+      "sha256": "c7d3ff548b049d58b042c98cdcda34bb897ea793d51f6277ecd0b477298c0ef4",
+      "git_blob": "339242316db13659c5994f907c0cb71fa1db74fb"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/generic-square-tail/diagnostics/GenericSquareTail.lean",
+      "sha256": "3dc02090287be59a8aaac2852e8f1a8fa967563af06f8b1a27b942b8dfb7f61e",
+      "git_blob": "f384f127978fc0cd2d16cf15b95ddd3c907b9dd1"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/generic-square-tail/diagnostics/SevenCriticalCeilingGeneral.lean",
+      "sha256": "139801d1ff1a0594f70097bb629d31a15126b3230a5c69c27a12103d6b941bbe",
+      "git_blob": "f51a6a91f98b1589f2e545cd6eab999d06abdd7f"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/uniform-modp-to-rank/diagnostics/IntegerMatrixModpToComplex.lean",
+      "sha256": "0d1dfd45881ab8bec85ee4896fb9c7d0f56cac1e27be428c7d420ae9aaecc90e",
+      "git_blob": "fa5eced6c4f68bc1a28ab5785da718d27006b122"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/uniform-modp-to-rank/diagnostics/ModpReindexSurj.lean",
+      "sha256": "8428d1c4f527ee5683500096b1100616eb9b789637da3de12f125398f6981c53",
+      "git_blob": "cb211428a05a4532427819c4be5745f70c0f88cf"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/uniform-modp-to-rank/diagnostics/UNIFORM_TANGENT_CERTIFICATE_STATUS.md",
+      "sha256": "05f9adf8eeae93b8c45a85381101715370b9968f7573e2222e6cb1ae3d08a3c9",
+      "git_blob": "238f7058dc43d619a02ddb9f218c0af253910931"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/uniform-modp-to-rank/diagnostics/UniformTangentCertificate.lean",
+      "sha256": "bbe645f25423dbd30d43b62180a4b5268e8cb544ba822320fb6ae6af0da09791",
+      "git_blob": "5cc9a8a878c2ca56b41fe0db7a69c21567fedba8"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/parametric-grid-d5/diagnostics/PARAMETRIC_GRID_GROWTH_D5.md",
+      "sha256": "554093c0e595242fa6ee8137bf98f72e18d29f7dfd121187bd8d7193db1aa554",
+      "git_blob": "684793160ee7541a6d7207d27def32c40d77829f"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/parametric-grid-d5/diagnostics/certify_parametric_grid_growth_d5.py",
+      "sha256": "def0aa2146504d62f352f0f2217a03294f9c6864ff1382edff949288ff7593a5",
+      "git_blob": "de2d11b36a261306f3b4f3ed905ae9583e51ccc7"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/oneaxis-rectangular-obstruction/diagnostics/ONE_AXIS_RECTANGULAR_OBSTRUCTION.md",
+      "sha256": "883d8b6cf4fa9264da569fe7694fbb4c261fbebd362df6638241d95afc33c65d",
+      "git_blob": "20cc0b9977eb8e450a68019a148d8686dee05080"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/oneaxis-rectangular-obstruction/diagnostics/OneAxisRectangularObstruction.lean",
+      "sha256": "a9c0e3e8e86f24892f7b95d17f23f496c2e80a21b7f9ef2e4f5a79d1f447eaf5",
+      "git_blob": "08c6efdb4f79726f2e816c078c8d2c413c8363ec"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/DeficitOneCircuit.lean",
+      "sha256": "b0e89f5c7b625a67dd6ead3cf95fc5e202e616fdf22ff9b91d5c519e4c5a7c87",
+      "git_blob": "b79ca649bbc7559def918c27485691461de38b26"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/DeficitOnePerturbation.lean",
+      "sha256": "6eca75c937d86e3b67a0e8400ad3951e8c39dd1853214d6f2ce54426b535c63a",
+      "git_blob": "21fb24e886f031ad7d123c37dd41fc19707f3517"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+      "sha256": "559e99e56508a8dee2f683fade2989265c03db00852ca4eb59b90be5dbeb99ae",
+      "git_blob": "24c251ad22ba0912574c94d5f37773f36c2656a2"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/FRIEDLAND_DEFICIT_ONE_FULL_BAND.md",
+      "sha256": "390c9131dbfcab05276e4f399a48b43e8223ea4e140d2a65bd098c02a6a4e9c7",
+      "git_blob": "861d7dc37d25eaa59c8e963783e103dba1dfa69e"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "sha256": "e2701c1fe861d9b27e5bbaf8c169bcb44448724252f4943c31c6d5ddfeebe725",
+      "git_blob": "a5a5d3075f09be02133c92a43a390618e2b861ef"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/RectangularGridArms.lean",
+      "sha256": "1ee388ebcdbe5651299e06f251dddd23c53e4f9234ebe9d9d4d8a892ece6c15a",
+      "git_blob": "6bd5c0f7c2c2092fa6289f56fbd3fb3d1433a6e2"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/RectangularGridGlue.lean.in",
+      "sha256": "e51454091ea2aeebe0ceae2c932a612e5590c8c26da156686b06e4cdd037c2b3",
+      "git_blob": "cd40b9c8b6201b2fc927b441ab66815e84c35b63"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/verify_deficit_one_circuit.py",
+      "sha256": "ec47a3563083caee8fffd0e943ae43e3d5d6fe96696dda1244e55f707902e780",
+      "git_blob": "9c25c97b39be02c4b2742e9a7547d44cb20b7872"
+    },
+    {
+      "path": "source/other_math/recovered_git/final_queue/deficit-one-full-band/diagnostics/verify_rectangular_grid_extremes.py",
+      "sha256": "b05ff70759f1d7e5aeb23d0774ec534d2170503a4220e724de8d5ef2e3ebfcf8",
+      "git_blob": "428937e0cb934c6235608c12896d04a112e9bb3b"
+    }
+  ],
+  "submission_entry_points": "../papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+  "units": [
+    {
+      "id": "F19",
+      "head": "1e9dbc0d6fb857743f24213628f5bc5c3a95b691",
+      "scope": "Conditional all-a square tail from adjacent seed/border pairs above an explicit threshold; infinitely many first axes still need inputs.",
+      "formal_status": "Combined Lean candidate unverified; no new acceptance claimed."
+    },
+    {
+      "id": "F20",
+      "head": "78a5f71e9f18266aa0066a083e34a56fe57c4b9b",
+      "scope": "Literal integer tangent modulo a prime with a supplied right inverse or surjectivity implies bounded-grid witness; generic-rank conclusion additionally assumes 3<=a<=b<=c and the exact ceiling.",
+      "formal_status": "Four combined bridge candidates unverified; underlying modular lift success does not establish these candidates."
+    },
+    {
+      "id": "F01-d5",
+      "head": "22ce7f793a228517cabe1653db5762737f782d98",
+      "scope": "a=7+5t,m=85+60t,r=(17+12t)^2, t>=0; exactly d=5 of F01.",
+      "disposition": "Preserve local finite gadget and explicit family; not an independent new family; full inductive Lean bridge unverified."
+    },
+    {
+      "id": "F21",
+      "head": "0c78b1496bcc116c65286d1b2b2a0d1053076027",
+      "scope": "Zero-padding 25 old 7x9x9 points and adding only 2 new points cannot span 7x9x10: projected dimension <=59<63.",
+      "formal_status": "Paper method obstruction; candidate Lean arithmetic only, actual tangent projection bridge unverified. Not a generic-rank counterexample."
+    },
+    {
+      "id": "F22",
+      "head": "70f14c66658c1c6d14d7c5e5bacb99fc5d9459ab",
+      "scope": "Deficit-one full Spans band at R=(a-1)(b-1), including positive widths below b.",
+      "disposition": "Entire stated Spans range is included in existing R3 via Full.ceil_le_iff_offset, Full.capacity_iff and LastSlicePositive.second_full. Rank conclusion also included. Preserve alternate perturbation method, not a new unresolved-rank closure.",
+      "formal_status": "Five scalar-algebra Lean candidates unbuilt; geometric theorem not formalized by that file."
+    }
+  ],
+  "known_result_bodies_left_unrecovered_in_reviewed_priority_queue": [],
+  "missing_auxiliary_evidence": [
+    {
+      "unit": "F22",
+      "item": "The paper reports 20/20 normal/derivative checks including p=3,q=20; corresponding code filename and raw log were not identified.",
+      "available_evidence": "Full paper, exact source tree and old verify_deficit_one_circuit.py are recovered. The old script checks a different star construction (12 parameter pairs, 1998 arithmetic cases, 5 tangent examples).",
+      "claim_policy": "Record as a historical paper assertion; no fresh replay or independent validation. All Spans conclusions are already included in current audited R3."
+    },
+    {
+      "unit": "F07",
+      "item": "Old 9-growth combined CI log read failed with 500/403.",
+      "available_evidence": "Current-main s9 proof, literal b9 Border, and original private conditional grow have separate source evidence.",
+      "claim_policy": "Do not infer success for the unavailable combined CI log."
+    }
+  ],
+  "unidentified_leads": [
+    {
+      "id": "F10",
+      "branch": "research/friedland-uniform-short-axis-increment-20261201",
+      "observed_head": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "commit_evidence": "../source/other_math/fork_main_git_commit.json",
+      "branch_evidence": "../source/other_math/all_fork_branches.json",
+      "actual_commit": "2026-11-28 existing CongruentNumber.Tunnell_even proof by another author",
+      "theorem_statement": null,
+      "source_filename": null,
+      "new_result_commit": null,
+      "verification_log": null,
+      "saved_manuscript": null,
+      "disposition": "Branch-name-only lead, not evidence of an uncommitted completed result; no identifiable missing source can currently be retrieved."
+    }
+  ],
+  "outstanding_work": [
+    "F07 s28, b10, b28, b85 finite kernel acceptance",
+    "F07 separate joint formal connection of private source units",
+    "Recovered full 7x9 strip integrated certificate audit and formalization",
+    "General geometric bridges in F01/F02 and other manuscripts",
+    "Combined candidate checks for F19/F20",
+    "Independent mathematical review and literature novelty; branch history and adoption credits outside selected groups"
+  ],
+  "counting_boundaries": {
+    "fresh_release": "6 packages / 20 proof modules / 73 distinct audited public names",
+    "historical_source_budget": "9 sources / 29 axiom outputs, historical only",
+    "historical_phase9": "66 recovered Lean sources, no new full-66 build",
+    "formal_pr_units": "Erdos1052 R2 and Friedland seven split each separately accepted by complete local checker; not added to 20/73",
+    "final_queue": "21 recovered files are not 21 new independent results and add no fresh-kernel counts"
+  },
+  "remote_writes_performed_by_this_agent": false,
+  "repository_checkout_or_source_changed_by_this_agent": false
+}

@@ -1,0 +1,1553 @@
+{
+  "status": "FRESH_LEAN_AND_EXACT_PHASE6_CONTROLS_ACCEPTED",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "parent_commit": "4e083ca04741753b332511a8abee0e0e41d2d3cf",
+  "fresh_local_olean_directory": ".verification-build",
+  "reused_preexisting_local_oleans": false,
+  "lean_source_sha256": {
+    "PureFiveChainObstruction.lean": "9858d2f67fc7577c4d971a62421a5e31f65ee6ccc0308ea244a8968704567fb3",
+    "CompletePureFiveObstruction.lean": "51f795ee7162a6226e045cad56a828b7f5e9aafe9adeb479468a057566e2f575",
+    "ExactBinaryForest.lean": "93d47c74ba9e7a9a476292e5629965852f265837a7e2af7248d1dc2d33855177",
+    "BinarySource.lean": "171ec9bd79b79de935569fa1e8e001094bc57755c30fcece68472ee93bc556a2",
+    "BinarySourceWitnesses.lean": "27bb2ebf377db90b4892626c99b823849d73322785425c2e5af3bf4eb5d6e211",
+    "CompleteQuotientPureObstruction.lean": "2b68c7a1fe442d725a5121517546a41b5682fff734d7b18412baa968182dd810",
+    "PureForestQuotientObstruction.lean": "123b8d35d23e67867e365ddd8e283b68c76fec2fa2b618552cce1969a49eef15",
+    "MultiChildGraham.lean": "f427134e8df1cd87190c19662d54dfe9c1dab845dd729e66dd8d0c9854f67b7f",
+    "SourceFiveCap.lean": "53d7cb414091c6fb07223c35bd43d73ef9b352c38db86669fb2d6d4fcbc40591",
+    "H2BinaryLeaves.lean": "0df46ceb2557c289ad98c709e7a06193abb1d16f0ba1d6877b592a2a2d8d8cf0",
+    "SmallExponentExclusion.lean": "21c2869e0674c2a03068d0ea0799bcc1ab45ea86b00ae1997a1b7f8ad26327f6",
+    "FiniteCunninghamSegments.lean": "acb3a08a004f78aaf1aeefd1b572fa24bca1a0e577b5c9d631f965e90fce7919",
+    "UniformAbundanceGap.lean": "c408ef3437bbcc512292734b0307748263f60a618de6ec4ba11c98d9878e18d1",
+    "FiveLeafResidual.lean": "df5817f1ddd892e3a7a502bceb7e66acdd2500b3eba290d37fdcbdd1a684be23",
+    "FourDivSource.lean": "a8acf29eb899d55c37c0310117fa61f0bd46bdce900313e66cd955cb50f21a76",
+    "OddSource.lean": "1a812d57bf2ab41afda3add9a6a78cc2f7d0df4f63486c933b1076cf0a85cfd3",
+    "ForestCore.lean": "6140ea87cc9194d6f53be60fdc4e1ab221b493034f42f92a70a0f05bb4f5271d",
+    "ForestCharges.lean": "e576681abd743d7d47d171ccfeb45de2164f27c1cad7baec3e8c6c7ee59264bc",
+    "MinusFork.lean": "19a1c566c677a9757c9a20d0cb129927064602e90102cb0e2803f351e3ffd8e0",
+    "SourceModEight.lean": "7104ed8961c105dc397b1e667cb561c1b17a9a93c8fafe4791fd28a5d53fb5bd",
+    "UnaryArithmetic.lean": "d25150d98b05b2d9680f019f632ff0119b361c3264104d59a818ccc12884e31f",
+    "UpstreamDivisorCount.lean": "63afb5de92f5ca41a49665c67f1acca03383aa83c6ef1683361eb75a9d82876a",
+    "UnitaryNormalization.lean": "353aa07ff7a5e68baeac157b66260ee72887908ff3943f5f4c65f3eddedb27a0",
+    "DoublingSignedSums.lean": "fde012f9a8bdc345edccedbcd7c40dfae1eaa1d910311b468c84640d2ad1004a",
+    "BalanceCore.lean": "a5869e9b04d710458448e33c68d96a515953009c8da10b1ce80cd2263481da74",
+    "ExactFiveForest.lean": "9e8c256f18387fd0c0631fae2f7a5027a74c8396881b76e54e665cd58acf456c",
+    "ExactBinaryForestAudit.lean": "839ff0ced6efc2e432def200cb3a79dcd510a2482535e2f67aec23417c5406ee",
+    "UpstreamDefinitions.lean": "58e360642ab2c36512ec19074820be40a45e6030b2ed19d35066b205733cd3f1",
+    "SmallBinaryLowerBound.lean": "8c7e3be49890f4c2076a85046ed8bfbaaf1fddba27b1e376784bf45078cb9f15",
+    "UnarySegmentLoss.lean": "df5d13751c8014b0ac6523c63c38cbf3bcc736c733576b91075d84e34e98f0bd",
+    "FiveDivisorCount.lean": "ccaa9198c62badc5c9f79d50d73fd9610263c763e651cc827f62b336f575990d",
+    "AurifeuilleSource.lean": "cc733640ec2952f523fa6aa37627b825f853b29b2c46e4347f4946e4db68f4ed",
+    "FiveSourceBound.lean": "b023054d65c7e83e45e36301b7779dfb2ce5847cbb79b0d6561f3ba7059b5507",
+    "MultiplierTwoSourceObstruction.lean": "52e3a636ccdfe138286c02843eb10263b32133fd6f83176e5031132db0da1e8a",
+    "CunninghamRayObstruction.lean": "6c0c5da7333fd6a4026a8f77a8396898f1c3e2c0747ae74cb52a3fd3c668818b",
+    "GrahamPenalties.lean": "eb2f43316aab52d010691e74ea238008ec0135ae556aa2ee65ea7699a7ceaf74",
+    "TwoLeafClassification.lean": "b3dc6975d68044c4e51aca583e31214655879ed737a19636c528a51c416b6d2c",
+    "CyclotomicPackets.lean": "505915e6d90ff0b76d70638b0e2c1fbef4438097b8d0ea15fb25e3996eb94627",
+    "ForestOddFourAudit.lean": "31e7a7b24066311b561b38f96d4460fe9a71eed866b4e3eefa87dbe5cfb5d79a",
+    "FourStepFork.lean": "5c175b4d633602d1c3a2c603af61d8d118fdfbbe98b58e8729a228c545ab855b"
+  },
+  "lean_checks": [
+    {
+      "file": "ForestCore.lean",
+      "exit_code": 0,
+      "seconds": 1.572
+    },
+    {
+      "file": "BinarySource.lean",
+      "exit_code": 0,
+      "seconds": 1.351
+    },
+    {
+      "file": "FourStepFork.lean",
+      "exit_code": 0,
+      "seconds": 1.151
+    },
+    {
+      "file": "MinusFork.lean",
+      "exit_code": 0,
+      "seconds": 1.746
+    },
+    {
+      "file": "UnaryArithmetic.lean",
+      "exit_code": 0,
+      "seconds": 2.092
+    },
+    {
+      "file": "SourceFiveCap.lean",
+      "exit_code": 0,
+      "seconds": 1.446
+    },
+    {
+      "file": "AurifeuilleSource.lean",
+      "exit_code": 0,
+      "seconds": 1.521
+    },
+    {
+      "file": "FiveSourceBound.lean",
+      "exit_code": 0,
+      "seconds": 1.3
+    },
+    {
+      "file": "BalanceCore.lean",
+      "exit_code": 0,
+      "seconds": 1.205
+    },
+    {
+      "file": "OddSource.lean",
+      "exit_code": 0,
+      "seconds": 2.371
+    },
+    {
+      "file": "SourceModEight.lean",
+      "exit_code": 0,
+      "seconds": 3.419
+    },
+    {
+      "file": "FourDivSource.lean",
+      "exit_code": 0,
+      "seconds": 4.037
+    },
+    {
+      "file": "TwoLeafClassification.lean",
+      "exit_code": 0,
+      "seconds": 1.527
+    },
+    {
+      "file": "BinarySourceWitnesses.lean",
+      "exit_code": 0,
+      "seconds": 1.807
+    },
+    {
+      "file": "PureFiveChainObstruction.lean",
+      "exit_code": 0,
+      "seconds": 1.771
+    },
+    {
+      "file": "CompletePureFiveObstruction.lean",
+      "exit_code": 0,
+      "seconds": 1.718
+    },
+    {
+      "file": "CompleteQuotientPureObstruction.lean",
+      "exit_code": 0,
+      "seconds": 2.856
+    },
+    {
+      "file": "CunninghamRayObstruction.lean",
+      "exit_code": 0,
+      "seconds": 1.855
+    },
+    {
+      "file": "CyclotomicPackets.lean",
+      "exit_code": 0,
+      "seconds": 3.809
+    },
+    {
+      "file": "DoublingSignedSums.lean",
+      "exit_code": 0,
+      "seconds": 1.265
+    },
+    {
+      "file": "ExactBinaryForest.lean",
+      "exit_code": 0,
+      "seconds": 1.675
+    },
+    {
+      "file": "ExactBinaryForestAudit.lean",
+      "exit_code": 0,
+      "seconds": 1.352
+    },
+    {
+      "file": "SmallExponentExclusion.lean",
+      "exit_code": 0,
+      "seconds": 1.656
+    },
+    {
+      "file": "H2BinaryLeaves.lean",
+      "exit_code": 0,
+      "seconds": 1.577
+    },
+    {
+      "file": "ExactFiveForest.lean",
+      "exit_code": 0,
+      "seconds": 1.651
+    },
+    {
+      "file": "FiniteCunninghamSegments.lean",
+      "exit_code": 0,
+      "seconds": 2.02
+    },
+    {
+      "file": "FiveDivisorCount.lean",
+      "exit_code": 0,
+      "seconds": 1.982
+    },
+    {
+      "file": "FiveLeafResidual.lean",
+      "exit_code": 0,
+      "seconds": 1.799
+    },
+    {
+      "file": "ForestCharges.lean",
+      "exit_code": 0,
+      "seconds": 1.138
+    },
+    {
+      "file": "ForestOddFourAudit.lean",
+      "exit_code": 0,
+      "seconds": 1.451
+    },
+    {
+      "file": "GrahamPenalties.lean",
+      "exit_code": 0,
+      "seconds": 1.435
+    },
+    {
+      "file": "MultiChildGraham.lean",
+      "exit_code": 0,
+      "seconds": 1.238
+    },
+    {
+      "file": "PureForestQuotientObstruction.lean",
+      "exit_code": 0,
+      "seconds": 1.501
+    },
+    {
+      "file": "MultiplierTwoSourceObstruction.lean",
+      "exit_code": 0,
+      "seconds": 1.455
+    },
+    {
+      "file": "UpstreamDefinitions.lean",
+      "exit_code": 0,
+      "seconds": 0.873
+    },
+    {
+      "file": "UnitaryNormalization.lean",
+      "exit_code": 0,
+      "seconds": 3.164
+    },
+    {
+      "file": "SmallBinaryLowerBound.lean",
+      "exit_code": 0,
+      "seconds": 1.533
+    },
+    {
+      "file": "UnarySegmentLoss.lean",
+      "exit_code": 0,
+      "seconds": 1.457
+    },
+    {
+      "file": "UniformAbundanceGap.lean",
+      "exit_code": 0,
+      "seconds": 3.145
+    },
+    {
+      "file": "UpstreamDivisorCount.lean",
+      "exit_code": 0,
+      "seconds": 2.193
+    }
+  ],
+  "axiom_reports": [
+    {
+      "theorem": "Erdos1052FourStepFork.p0_source",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.successor_identities",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.p0_as_double",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.all_four_odd",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.residues_mod_five",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.all_four_not_dvd_five",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.p4_factorization",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.p4_gt_three",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.three_dvd_p4",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.p4_not_prime",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.not_all_stages_prime",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.sixteen_pow_mod_fifteen",
+      "axioms": [
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.sixteen_pow_param",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.power_four_n_add_five",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.power_four_k_add_one",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.power_parameter",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052FourStepFork.power_four_step_obstruction",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FourStepFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_of_balance",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.residue_polynomials",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.residue_cofactors_gt_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.residue_nonprimes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.power_twenty_parameter",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.nonmultiple_five_cover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.fifth_power_factorization",
+      "axioms": [
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.fifth_power_factors_gt_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.fifth_power_q_factorization",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.fifth_power_q_nonprime",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.multiple_five_cover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_pow_formula",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_pow_odd",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_pow_gt_one",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_successor",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.q_pow_mod_five",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052MinusFork.minus_family_obstruction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MinusFork.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.no_unary_uncharged_half",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnaryArithmetic.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.not_125_dvd_source",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SourceFiveCap.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.five_source_exponent_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SourceFiveCap.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.large_four_m_two_impossible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "AurifeuilleSource.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.source_prime_mod_eight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SourceModEight.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.two_leaf_classification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "TwoLeafClassification.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.exists_two_leaf_source_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "BinarySourceWitnesses.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.PureFiveChain.no_pure_equation_of_exact_divisibility",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureFiveChainObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.PureFiveChain.no_pure_equation_of_factorization",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureFiveChainObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.exact_five_divisibility_of_equation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CompletePureFiveObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.exact_exponent_divisibility_of_equation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CompletePureFiveObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.no_pure_equation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CompletePureFiveObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.equation_of_complete_quotient",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CompleteQuotientPureObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.no_complete_quotient_pure_tail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CompleteQuotientPureObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.CunninghamRay.prime_dvd_later_ray_term",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CunninghamRayObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.CunninghamRay.later_ray_term_not_prime",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CunninghamRayObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.CunninghamRay.no_infinite_odd_prime_multiplier_two_ray",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CunninghamRayObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.cyclotomicPacket_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CyclotomicPackets.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.base_le_cyclotomicPacket",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "CyclotomicPackets.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.DoublingSignedSums.sum_range_lt_of_doubling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "DoublingSignedSums.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.DoublingSignedSums.signed_subsum_ne_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "DoublingSignedSums.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.DoublingSignedSums.signed_subsum_ne_zero_of_subset_range",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "DoublingSignedSums.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.binaryForest_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactBinaryForestAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.binarySource",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactBinaryForestAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.two_leaf_classification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactBinaryForestAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.cost_sum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SmallExponentExclusion.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.excludes_small_binary_exponents",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SmallExponentExclusion.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.three_le_binary_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "H2BinaryLeaves.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.H2_three_le_binary_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "H2BinaryLeaves.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.two_leaf_classification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "H2BinaryLeaves.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.exists_two_leaf_source_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "H2BinaryLeaves.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.fiveForest_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.two_le_five_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.disjoint_D2_D5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.D2_union_D5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.total_leaves_eq_binary_add_five",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.five_le_total_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.H2_five_le_total_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ExactFiveForest.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.FiniteCunningham.finite_multiplier_two_closed_form",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiniteCunninghamSegments.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.FiniteCunningham.finite_prime_segment_length_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiniteCunninghamSegments.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.FiniteCunningham.finite_prime_segment_endpoint_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiniteCunninghamSegments.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.odd_divisor_count_le_five_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.three_add_odd_part_divisor_count_le_total_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.prime_odd_part_of_five_leaves_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveLeafResidual.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.three_le_five_leaves_of_composite_odd_part",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveLeafResidual.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.six_le_total_leaves_of_composite_odd_part",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "FiveLeafResidual.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.sum_extra_children_add_card_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.extra_children_pairwise_disjoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.roots_disjoint_extraChildren",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.extraChildren_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.chargedVertices_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.cutVertices_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestCharges.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.sum_card_children_add_card_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.card_roots_le_card_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.children_card_le_one_of_card_leaves_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.eraseRoot_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.eraseRoot_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.exists_descendant_leaf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.roots_eq_of_common_descendant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Forest.NatForest.disjoint_descendantLeaves_of_distinct_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_roots_card_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.odd_exponent_eq_one_of_leaves_card_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.delete_single_binary_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.BinarySource.four_dvd_exponent_impossible_of_leaves_card_le_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "ForestOddFourAudit.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.defect_ge_multiplier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.unary_reset_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.unary_five_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.internal_reset_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.internal_five_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.general_branch_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.branch_penalty_gt_reciprocal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.GrahamPenalties.leaf_defect_negative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "GrahamPenalties.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.rho_split_selected",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.unaryRho_le_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.unaryRho_lt_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.rho_le_at_multiplier_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.rho_le_unselected_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.rho_lt_unselected_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.branch_residual_penalty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.MultiChildGraham.rho_split_finset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiChildGraham.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.pure_component_normal_form",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureForestQuotientObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.no_complete_quotient_pure_component",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureForestQuotientObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.actual_five_component_not_pure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureForestQuotientObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.actual_complete_quotient_not_pure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "PureForestQuotientObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.pure_component_of_all_internal_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiplierTwoSourceObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.actual_five_component_not_all_internal_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiplierTwoSourceObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.actual_complete_quotient_not_all_internal_two",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiplierTwoSourceObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase5.PureFiveChain.actual_complete_quotient_has_non_two_edge",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "MultiplierTwoSourceObstruction.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.UnitaryNormalization.two_dvd_of_repeated_five",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnitaryNormalization.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.UnitaryNormalization.exactData",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnitaryNormalization.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_three_le_binary_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnitaryNormalization.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_two_le_five_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnitaryNormalization.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_five_le_total_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnitaryNormalization.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase3.ExactData.fourteen_le_binary_exponent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SmallBinaryLowerBound.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.SmallBinaryLowerBound.upstream_H2_fourteen_le_binary_exponent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "SmallBinaryLowerBound.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UnarySegmentLoss.unary_defect_lt_reciprocal_drop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnarySegmentLoss.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_sum_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnarySegmentLoss.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnarySegmentLoss.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_product_defect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnarySegmentLoss.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_product_defect_lt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UnarySegmentLoss.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UniformAbundanceGap.numerator_lt_twice_denominator",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UniformAbundanceGap.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UniformAbundanceGap.uniform_positive_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UniformAbundanceGap.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase6.UniformAbundanceGap.uniform_positive_gap_of_div_lt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UniformAbundanceGap.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UpstreamDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.UnitaryDivisorCount.upstream_odd_part_divisor_count_le_five_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UpstreamDivisorCount.lean"
+    },
+    {
+      "theorem": "Erdos1052Phase4.UnitaryDivisorCount.upstream_H2_three_add_odd_part_divisor_count_le_total_leaves",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "UpstreamDivisorCount.lean"
+    }
+  ],
+  "axiom_report_count": 142,
+  "unique_audited_declarations": 140,
+  "new_unique_audited_declarations": 25,
+  "unchanged_parent_lean_files": 35,
+  "new_lean_files": [
+    "FiniteCunninghamSegments.lean",
+    "ForestCharges.lean",
+    "MultiChildGraham.lean",
+    "UnarySegmentLoss.lean",
+    "UniformAbundanceGap.lean"
+  ],
+  "exact_controls": [
+    {
+      "file": "segment_check.py",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"PASS\",\n  \"forests_including_empty\": 5914,\n  \"maximum_forest_vertices\": 7,\n  \"exceptional_subsets_checked\": 5317,\n  \"maximum_forest_vertices_for_all_exceptional_subsets\": 6,\n  \"multiplier_words\": 9331,\n  \"integer_segments_checked\": 37324,\n  \"multiplier_alphabet\": [\n    2,\n    4,\n    8,\n    10,\n    20,\n    40\n  ],\n  \"bottoms\": [\n    3,\n    7,\n    19,\n    31\n  ],\n  \"maximum_segment_edges\": 5,\n  \"verified_identities\": [\n    \"S = L+B-R_B-E_BB\",\n    \"S <= 2L-R and exceptional-step concentration\",\n    \"top = A*bottom-beta\",\n    \"Delta = sum(prefix*(M-2)) and 0 <= Delta < A\",\n    \"3*Delta >= 2*(4^k-1)\",\n    \"product(rho) = A*(bottom-1)/(top-1) > (bottom-1)/bottom\",\n    \"sum(loss) <= 1/(bottom-1)-1/(top-1) < 1/(bottom-1)\"\n  ],\n  \"local_prime_control\": [\n    7933,\n    3967,\n    31\n  ],\n  \"integer_only_source_control\": {\n    \"Q\": 521,\n    \"composite_child\": 261\n  },\n  \"scope\": {\n    \"finite_checks_are_sanity_controls_for_paper_proofs\": true,\n    \"arbitrary_integer_segments_are_not_claimed_prime\": true,\n    \"local_prime_control_is_not_claimed_ExactData\": true,\n    \"claims_K_bound_from_L\": false,\n    \"claims_actual_unbounded_family\": false,\n    \"claims_H2_solved\": false\n  }\n}"
+    },
+    {
+      "file": "multi_child_check.py",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"EXACT_MULTI_CHILD_CONSTANTS_AND_SCOPED_CONTROLS_ACCEPTED\",\n  \"thresholds\": [\n    {\n      \"cutoff\": 7,\n      \"individual_factor_count_bounds\": {\n        \"charged_vertices_at_most_B\": 3,\n        \"residual_branches_all_children_at_most_B\": 5,\n        \"residual_unary_reset_without_five\": 6,\n        \"residual_unary_with_five\": 4\n      },\n      \"available_ordinary_primes\": 2,\n      \"charged_count_using_distinct_primes\": 1,\n      \"additional_charged_count_if_3_is_charged\": 0\n    },\n    {\n      \"cutoff\": 10,\n      \"individual_factor_count_bounds\": {\n        \"charged_vertices_at_most_B\": 5,\n        \"residual_branches_all_children_at_most_B\": 7,\n        \"residual_unary_reset_without_five\": 9,\n        \"residual_unary_with_five\": 6\n      },\n      \"available_ordinary_primes\": 2,\n      \"charged_count_using_distinct_primes\": 1,\n      \"additional_charged_count_if_3_is_charged\": 0\n    },\n    {\n      \"cutoff\": 30,\n      \"individual_factor_count_bounds\": {\n        \"charged_vertices_at_most_B\": 15,\n        \"residual_branches_all_children_at_most_B\": 23,\n        \"residual_unary_reset_without_five\": 30,\n        \"residual_unary_with_five\": 19\n      },\n      \"available_ordinary_primes\": 8,\n      \"charged_count_using_distinct_primes\": 7,\n      \"additional_charged_count_if_3_is_charged\": 2\n    },\n    {\n      \"cutoff\": 100,\n      \"individual_factor_count_bounds\": {\n        \"charged_vertices_at_most_B\": 52,\n        \"residual_branches_all_children_at_most_B\": 78,\n        \"residual_unary_reset_without_five\": 105,\n        \"residual_unary_with_five\": 65\n      },\n      \"available_ordinary_primes\": 23,\n      \"charged_count_using_distinct_primes\": 19,\n      \"additional_charged_count_if_3_is_charged\": 9\n    },\n    {\n      \"cutoff\": 1000,\n      \"individual_factor_count_bounds\": {\n        \"charged_vertices_at_most_B\": 529,\n        \"residual_branches_all_children_at_most_B\": 794,\n        \"residual_unary_reset_without_five\": 1058,\n        \"residual_unary_with_five\": 661\n      },\n      \"available_ordinary_primes\": 166,\n      \"charged_count_using_distinct_primes\": 152,\n      \"additional_charged_count_if_3_is_charged\": 83\n    }\n  ],\n  \"prime_forest_roots\": [\n    41,\n    1301,\n    2147205121\n  ],\n  \"linear_defect_counterexample\": {\n    \"delta\": {\n      \"numerator\": 29,\n      \"denominator\": 65\n    },\n    \"claimed_sum\": {\n      \"numerator\": 10,\n      \"denominator\": 21\n    }\n  },\n  \"certificate\": \"multi_child_certificates.json\"\n}"
+    }
+  ],
+  "prior_phase3_to_phase5_searches_replayed": false,
+  "automatic_69_branch_replay_performed": false,
+  "explicit_bound_formula": {
+    "N": "2*L0+K0",
+    "C(H)": "H*2^H",
+    "D(x)": "x^x",
+    "U(H)": "64*(L0+1)*D(C(H))^2",
+    "H0": 2,
+    "H(i+1)": "U(H(i))",
+    "A(L0,K0)": "2*C(H(N))^2+4",
+    "conclusion": "max(a,e)<=A(L0,K0)",
+    "hypotheses": [
+      "ExactData a e P",
+      "a>=1",
+      "e>=1",
+      "L<=L0",
+      "K<=K0"
+    ]
+  },
+  "explicit_conditional_bound_paper_proved": true,
+  "explicit_conditional_bound_full_Lean_checked": false,
+  "uniform_rational_gap_Lean_checked": true,
+  "finite_prime_segment_bound_Lean_checked": true,
+  "generic_forest_charge_counts_Lean_checked": true,
+  "multi_child_local_split_Lean_checked": true,
+  "unary_local_loss_telescope_Lean_checked": true,
+  "global_log_budget_full_Lean_checked": false,
+  "bounded_L_implies_bounded_K_proved": false,
+  "leaf_divergence_excluded": false,
+  "absolute_H2_bound_proved": false,
+  "five_source_general_three_leaf_bound_proved": false,
+  "S_unit_theorem_Lean_checked": false,
+  "official_H2_checker_submission_performed": false
+}

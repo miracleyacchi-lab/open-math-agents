@@ -1,0 +1,47 @@
+[
+  {
+    "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+    "staged": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.lean",
+    "git_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+    "bytes": 26452,
+    "lines": 585,
+    "sha256": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+    "byte_identical": true
+  },
+  {
+    "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+    "staged": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean",
+    "git_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+    "bytes": 511904,
+    "lines": 8996,
+    "sha256": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b",
+    "byte_identical": true
+  },
+  {
+    "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+    "staged": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean",
+    "git_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+    "bytes": 237099,
+    "lines": 4334,
+    "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "byte_identical": true
+  },
+  {
+    "source": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+    "staged": "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1.lean",
+    "git_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+    "bytes": 94922,
+    "lines": 1779,
+    "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "byte_identical": true
+  },
+  {
+    "source": "reductions/Erdos1052.erdos_1052.R1.lean",
+    "staged": "OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
+    "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+    "bytes": 16852,
+    "lines": 323,
+    "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "byte_identical": true
+  }
+]

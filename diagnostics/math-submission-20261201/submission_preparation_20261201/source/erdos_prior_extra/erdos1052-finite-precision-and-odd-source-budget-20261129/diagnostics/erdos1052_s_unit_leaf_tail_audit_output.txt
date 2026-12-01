@@ -1,0 +1,111 @@
+{
+  "forest_controls": [
+    {
+      "roots": [
+        3
+      ],
+      "vertices": 1,
+      "leaves": [
+        3
+      ]
+    },
+    {
+      "roots": [
+        41
+      ],
+      "vertices": 3,
+      "leaves": [
+        3,
+        7
+      ]
+    },
+    {
+      "roots": [
+        307
+      ],
+      "vertices": 4,
+      "leaves": [
+        3,
+        7
+      ]
+    },
+    {
+      "roots": [
+        31,
+        73,
+        79,
+        199,
+        307,
+        1249,
+        8191
+      ],
+      "vertices": 12,
+      "leaves": [
+        3,
+        7,
+        19,
+        31,
+        79,
+        199,
+        1249,
+        8191
+      ]
+    }
+  ],
+  "tail_bounds": [
+    {
+      "X": 10,
+      "R": 3,
+      "J": 1,
+      "small_leaf_candidates": 3,
+      "sharp_bound": "1.7",
+      "coarse_bound": "2.85454545454545455"
+    },
+    {
+      "X": 100,
+      "R": 6,
+      "J": 2,
+      "small_leaf_candidates": 11,
+      "sharp_bound": "0.4125",
+      "coarse_bound": "0.637623762376237624"
+    },
+    {
+      "X": 1000,
+      "R": 9,
+      "J": 3,
+      "small_leaf_candidates": 23,
+      "sharp_bound": "0.0770625",
+      "coarse_bound": "0.111968031968031968"
+    },
+    {
+      "X": 10000,
+      "R": 13,
+      "J": 5,
+      "small_leaf_candidates": 41,
+      "sharp_bound": "0.01195453125",
+      "coarse_bound": "0.0207195200479952005"
+    },
+    {
+      "X": 1000000,
+      "R": 19,
+      "J": 8,
+      "small_leaf_candidates": 90,
+      "sharp_bound": "0.00023575822265625",
+      "coarse_bound": "0.000416559928000072000"
+    },
+    {
+      "X": 1000000000000,
+      "R": 39,
+      "J": 16,
+      "small_leaf_candidates": 352,
+      "sharp_bound": "8.10334175891351700E-10",
+      "coarse_bound": "1.46855359999986400E-9"
+    }
+  ],
+  "X_1000000_exact_coarse_bound": "5207004307/12500012500000",
+  "X_1000000_product_tail_less_than": "1.00042"
+}
+S_UNIT_LEAF_CUTOFFS_AND_GEOMETRIC_SUMS_ACCEPTED
+LEAF_CHAIN_PARTITIONS_AND_UNIFORM_TAIL_CONTROLS_ACCEPTED
+NO_MERSENNE_INFINITUDE_OR_FINITE_FIVE_BUDGET_ASSUMPTION
+FINITE_AUDIT_SUPPORTS_PROOF_NOT_GENERAL_H2

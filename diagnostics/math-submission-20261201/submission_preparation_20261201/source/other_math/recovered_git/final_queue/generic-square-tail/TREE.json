@@ -1,0 +1,18 @@
+[
+  {
+    "path": "diagnostics/CrossAllStandalone.lean",
+    "git_blob": "45739648959200c9ac3a46d2312f0a8402a3d186"
+  },
+  {
+    "path": "diagnostics/GENERIC_SQUARE_TAIL_STATUS.md",
+    "git_blob": "339242316db13659c5994f907c0cb71fa1db74fb"
+  },
+  {
+    "path": "diagnostics/GenericSquareTail.lean",
+    "git_blob": "f384f127978fc0cd2d16cf15b95ddd3c907b9dd1"
+  },
+  {
+    "path": "diagnostics/SevenCriticalCeilingGeneral.lean",
+    "git_blob": "f51a6a91f98b1589f2e545cd6eab999d06abdd7f"
+  }
+]

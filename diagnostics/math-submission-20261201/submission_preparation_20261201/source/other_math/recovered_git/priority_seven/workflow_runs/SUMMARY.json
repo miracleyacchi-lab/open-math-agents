@@ -1,0 +1,342 @@
+[
+  {
+    "workflow": "verify-seven-85-sparse-actual-match.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-85-structured-lean.yml",
+    "status": 200,
+    "count": 7,
+    "runs": [
+      {
+        "id": 46198606025,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "20a2908af48a53e5ccaec9f967ae4d6813a857d2",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46198606025",
+        "created_at": "2026-11-28T22:50:02Z"
+      },
+      {
+        "id": 46193691870,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "582aaf2639748f6ffae2be468a58e65b233b92e9",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193691870",
+        "created_at": "2026-11-28T21:51:20Z"
+      },
+      {
+        "id": 46193675218,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "8f0f756014f27efd0880b6433c069b63075bce42",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193675218",
+        "created_at": "2026-11-28T21:51:08Z"
+      },
+      {
+        "id": 46193026928,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "6117e9f5b12bc8144dcb5bc5129c19b6041a883b",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193026928",
+        "created_at": "2026-11-28T21:43:23Z"
+      },
+      {
+        "id": 46192955654,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "67001003aea961acac55cb6dfd3f90990ff17127",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46192955654",
+        "created_at": "2026-11-28T21:42:32Z"
+      },
+      {
+        "id": 46188982970,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "f0371e0ede8eb926a1086da9b5551ec9df1edc30",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188982970",
+        "created_at": "2026-11-28T20:56:25Z"
+      },
+      {
+        "id": 46188771169,
+        "name": "verify-seven-85-structured-lean",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "8a9b1edf28f164e97b7ccbcd350af7f2474b28fe",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188771169",
+        "created_at": "2026-11-28T20:53:55Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-85-grouped-matrix.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-85-border-gf11.yml",
+    "status": 200,
+    "count": 11,
+    "runs": [
+      {
+        "id": 46198605939,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "20a2908af48a53e5ccaec9f967ae4d6813a857d2",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46198605939",
+        "created_at": "2026-11-28T22:50:02Z"
+      },
+      {
+        "id": 46193691951,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "582aaf2639748f6ffae2be468a58e65b233b92e9",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193691951",
+        "created_at": "2026-11-28T21:51:20Z"
+      },
+      {
+        "id": 46193675205,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "8f0f756014f27efd0880b6433c069b63075bce42",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193675205",
+        "created_at": "2026-11-28T21:51:08Z"
+      },
+      {
+        "id": 46193026930,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "6117e9f5b12bc8144dcb5bc5129c19b6041a883b",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193026930",
+        "created_at": "2026-11-28T21:43:23Z"
+      },
+      {
+        "id": 46192955716,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "67001003aea961acac55cb6dfd3f90990ff17127",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46192955716",
+        "created_at": "2026-11-28T21:42:32Z"
+      },
+      {
+        "id": 46188982951,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "f0371e0ede8eb926a1086da9b5551ec9df1edc30",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188982951",
+        "created_at": "2026-11-28T20:56:25Z"
+      },
+      {
+        "id": 46188771170,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "8a9b1edf28f164e97b7ccbcd350af7f2474b28fe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188771170",
+        "created_at": "2026-11-28T20:53:55Z"
+      },
+      {
+        "id": 46188751099,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "d23cd7807b20d1e10f9b7bd976b0bfbc08f4fdf2",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188751099",
+        "created_at": "2026-11-28T20:53:40Z"
+      },
+      {
+        "id": 46188723662,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "a7cf0053304da99a587a9f77bb26477066f70419",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188723662",
+        "created_at": "2026-11-28T20:53:20Z"
+      },
+      {
+        "id": 46188670677,
+        "name": "verify-seven-85-border-gf11",
+        "head_branch": "research/seven-85-border-gf11-20261129",
+        "head_sha": "3b93647442687798e0d194958c320f6764088dfe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46188670677",
+        "created_at": "2026-11-28T20:52:42Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-even-border-gf11.yml",
+    "status": 200,
+    "count": 1,
+    "runs": [
+      {
+        "id": 46198956995,
+        "name": "verify-seven-even-border-gf11",
+        "head_branch": "research/seven-even-border-gf11-kernel-20261129",
+        "head_sha": "42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46198956995",
+        "created_at": "2026-11-28T22:54:18Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-even-square-radix.yml",
+    "status": 200,
+    "count": 1,
+    "runs": [
+      {
+        "id": 46199085711,
+        "name": "verify-seven-even-square-radix",
+        "head_branch": "research/seven-even-square-radix-20261129",
+        "head_sha": "c9fcd554cae957fda9ecafb3617f446e599bd2b6",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46199085711",
+        "created_at": "2026-11-28T22:55:56Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-even-10-28.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-square-radix.yml",
+    "status": 200,
+    "count": 4,
+    "runs": [
+      {
+        "id": 46203278306,
+        "name": "verify-seven-square-radix",
+        "head_branch": "research/seven-square-radix-kernel-20261129",
+        "head_sha": "ab373091567aa58c1ab9b9b32b453bcfe797545a",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203278306",
+        "created_at": "2026-11-28T23:47:28Z"
+      },
+      {
+        "id": 46203266010,
+        "name": "verify-seven-square-radix",
+        "head_branch": "research/seven-square-radix-kernel-20261129",
+        "head_sha": "ef12f7d6e13c7cf5d3bfe92e2c1f0089bdc57d67",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203266010",
+        "created_at": "2026-11-28T23:47:19Z"
+      },
+      {
+        "id": 46198651832,
+        "name": "verify-seven-square-radix",
+        "head_branch": "research/seven-square-radix-kernel-20261129",
+        "head_sha": "102c0709d4d58fab31dd8bb3bc448f39e64bf48a",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46198651832",
+        "created_at": "2026-11-28T22:50:33Z"
+      },
+      {
+        "id": 46193516722,
+        "name": "verify-seven-square-radix",
+        "head_branch": "research/seven-square-radix-kernel-20261129",
+        "head_sha": "e861668ea67a159a406ed1b63dbc1ec0bae8bd97",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46193516722",
+        "created_at": "2026-11-28T21:49:17Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-fifteen-border-exact-link.yml",
+    "status": 200,
+    "count": 1,
+    "runs": [
+      {
+        "id": 46182963429,
+        "name": "verify-seven-fifteen-border-exact-link",
+        "head_branch": "research/seven-fifteen-border-exact-link-20261129",
+        "head_sha": "c365d742d5888441062301342f5825aef7be0084",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46182963429",
+        "created_at": "2026-11-28T19:47:05Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-fifteen-border-kernel.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-nine-unconditional-growth.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-nine-typed-complex-surj.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-nine-original-border-growth.yml",
+    "status": 200,
+    "count": 1,
+    "runs": [
+      {
+        "id": 46178043449,
+        "name": "verify-seven-nine-original-border-growth",
+        "head_branch": "research/seven-nine-original-border-growth-audit-20261129",
+        "head_sha": "2a96569b104624e34f1ada2d5ea469ddc14b9b68",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46178043449",
+        "created_at": "2026-11-28T18:50:47Z"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-eleven-full-rank-gf2.yml",
+    "status": 200,
+    "count": 1,
+    "runs": [
+      {
+        "id": 46170730077,
+        "name": "verify-seven-eleven-full-rank-gf2",
+        "head_branch": "research/seven-eleven-direct-gf2-20261129",
+        "head_sha": "f24121d306a1a3ff305e632194f98349ec6f44d2",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46170730077",
+        "created_at": "2026-11-28T17:29:22Z"
+      }
+    ]
+  }
+]

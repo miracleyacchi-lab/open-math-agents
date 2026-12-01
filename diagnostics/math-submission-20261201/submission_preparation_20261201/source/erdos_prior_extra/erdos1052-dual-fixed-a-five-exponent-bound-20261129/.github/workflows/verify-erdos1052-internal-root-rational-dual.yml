@@ -1,0 +1,29 @@
+# Pure exact-rational dual audit; NOT an upper-bound proof of the original H2.
+name: verify-erdos1052-internal-root-rational-dual
+on:
+  push:
+    branches: ["research/erdos1052-exact-internal-root-dual-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-dual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 450 primes, 92 roots, and all 14 rational dual coordinates
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_exact_internal_root_dual_100k.py
+          echo ERDOS1052_92_ROOT_EXACT_RATIONAL_DUAL_VERIFIED
+      - name: Exact near-miss 47-prime forest and common exponent signatures
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_47prime_common_source_mock.py
+          echo ERDOS1052_EXACT_47_PRIME_SOURCE_MOCK_AUDIT_ACCEPTED
+      - name: Source exhaustion plus two valuations equivalence on 160 cases
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_two_valuation_budget_equivalence.py
+          echo ERDOS1052_TWO_VALUATION_BUDGET_CHARACTERIZATION_CHECKED

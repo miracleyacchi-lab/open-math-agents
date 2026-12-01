@@ -1,0 +1,16 @@
+{
+  "source_commit": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+  "source_git_blob_sha": "3daa13c43a0b4b80c9b2e288a93abd23ef3a9553",
+  "source_path": "source/other_math/recovered_git/portfolio/diagnostics/FiveEightCoinArithmetic.lean",
+  "source_sha256": "86147a714fc9ba7ee470efcd3e840ca79e32d1eaec4321c35b4a9945dea8f819",
+  "output_sha256": "9f32c9bccecb4084b263994a27d6da8d018799530da176f84e6ab34205e62fcd",
+  "source_unchanged": true,
+  "statement_changes": false,
+  "proof_changes": false,
+  "changes": [
+    "Replaced import Mathlib with Mathlib.Data.Int.NatAbs and Mathlib.Tactic.IntervalCases",
+    "Disabled autoImplicit and relaxedAutoImplicit",
+    "Updated documentation to state the exact verified scope; removed unformalized count-of-obstructions language"
+  ],
+  "scope": "Classical 5,8 coin representability and an elementary bound on nonrepresentable absolute values; no Collatz theorem or literature novelty claim."
+}

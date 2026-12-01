@@ -1,0 +1,21 @@
+{
+  "target": "Constant7a.two_le_irrationalityExponent",
+  "fork_commit": "e26f8e80166a62f3d5114428caa7eb35512531da",
+  "upstream_commit": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "equal": false,
+  "files": [
+    {
+      "path": "submission_preparation_20261201/source/other_math/recovered_git/dirichlet/proofs/Constant7a.two_le_irrationalityExponent.lean",
+      "bytes": 2140,
+      "lines": 49,
+      "sha256": "0b4f6e51065625c8a4441e65191d95dac5df11821d0d214f1ef0bd765c255ce8"
+    },
+    {
+      "path": "submission_preparation_20261201/source/other_math/upstream/proofs/Constant7a.two_le_irrationalityExponent.lean",
+      "bytes": 1275,
+      "lines": 20,
+      "sha256": "64e294c3c0c4c9e49d3b35d7bc99ff06b8e6f5e9329633a6b696e119718c8079"
+    }
+  ],
+  "disposition": "existing solved target; fork is inherited earlier 49-line shortening credited to GuillaumeBAUD-coder; current upstream has a different shorter 20-line proof; no new user result established"
+}

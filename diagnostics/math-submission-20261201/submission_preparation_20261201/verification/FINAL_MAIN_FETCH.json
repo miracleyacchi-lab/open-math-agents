@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-01T03:20:02.049041+00:00",
+  "finished_utc": "2026-12-01T03:20:14.931119+00:00",
+  "command": [
+    "git",
+    "fetch",
+    "--no-tags",
+    "--depth=1",
+    "--filter=blob:none",
+    "origin",
+    "refs/heads/main:refs/remotes/research-objects/final-main-20261201"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream",
+  "exit_code": 0,
+  "elapsed_seconds": 12.882,
+  "attempts": 1,
+  "checkout_changed": false,
+  "stdout": "FINAL_MAIN_FETCH.stdout",
+  "stderr": "FINAL_MAIN_FETCH.stderr",
+  "fetched_commit": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "working_checkout_HEAD_after_fetch": "31c30ca6899c6dd1a66b267570edeed880b662a1"
+}

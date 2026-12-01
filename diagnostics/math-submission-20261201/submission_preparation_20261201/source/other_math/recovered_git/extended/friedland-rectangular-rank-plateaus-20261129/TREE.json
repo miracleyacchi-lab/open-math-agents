@@ -1,0 +1,46 @@
+{
+  "branch": "research/friedland-rectangular-rank-plateaus-20261129",
+  "commit": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+  "entries": [
+    {
+      "path": "diagnostics/CRITICAL_RANK_PLATEAU_INVERSION.md",
+      "sha": "cae9b3a2461a8ce50ee440e203f725cc192ad8a0",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_COMPLETE_PROOF_FLOW.md",
+      "sha": "2084fdbcc448477aaf18e2df87ae86ded9a587a0",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FriedlandCriticalRankStaircase.lean",
+      "sha": "0be5f80f9bbbb3f4ee46a8a295cf44f07f59960c",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FriedlandPlateauInversion.lean",
+      "sha": "b6388c4fe5d5ba91ef1fe998f871852d17e1a7b8",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/RECTANGULAR_PLATEAU_REDUCTION.md",
+      "sha": "8df7a321490b5c6a5fe7f0464f5889113c7fb58a",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/TangentTruncationPlateau.lean",
+      "sha": "188b98b704b249bcf350594ec73903b006433b64",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/friedland_rank_plateaus.py",
+      "sha": "c458288cf388877019879f2113ec0bbfb7cbfddb",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/plateau_anchors_by_formula.py",
+      "sha": "1204f5249a037d58f8fc72cc7de0324ca097f637",
+      "type": "blob"
+    }
+  ]
+}

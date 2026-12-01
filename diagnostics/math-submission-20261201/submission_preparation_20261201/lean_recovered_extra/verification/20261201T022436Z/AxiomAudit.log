@@ -1,0 +1,5 @@
+'OMA.UniformOddGrid.cross_coordinate_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.odd_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.even_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.balanced_grid_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.candidate_for_every_first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]

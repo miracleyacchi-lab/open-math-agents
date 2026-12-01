@@ -1,0 +1,27 @@
+{
+  "branch": "research/friedland-rectangular-rank-plateaus-20261129",
+  "commit": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+  "files": [
+    {
+      "path": "diagnostics/CRITICAL_RANK_PLATEAU_INVERSION.md",
+      "sha": "cae9b3a2461a8ce50ee440e203f725cc192ad8a0",
+      "type": "blob",
+      "bytes": 2364,
+      "sha256": "d8757829b0a452641b388cf44c7edca3035a661c87e613e87015a0a59c2004a7"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_COMPLETE_PROOF_FLOW.md",
+      "sha": "2084fdbcc448477aaf18e2df87ae86ded9a587a0",
+      "type": "blob",
+      "bytes": 6428,
+      "sha256": "4b0731787a281d438e377aa6b6a488a1d748e2a841fd4fb40f946cf2a750fa3f"
+    },
+    {
+      "path": "diagnostics/RECTANGULAR_PLATEAU_REDUCTION.md",
+      "sha": "8df7a321490b5c6a5fe7f0464f5889113c7fb58a",
+      "type": "blob",
+      "bytes": 3037,
+      "sha256": "006bce2dca3cbfc4ece6a6bae5b2c9ca1c0b8430177a2f2c11005142e568a5b3"
+    }
+  ]
+}

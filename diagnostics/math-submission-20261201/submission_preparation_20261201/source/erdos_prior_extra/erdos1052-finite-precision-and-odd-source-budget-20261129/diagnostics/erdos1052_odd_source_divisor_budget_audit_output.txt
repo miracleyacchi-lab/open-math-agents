@@ -1,0 +1,9 @@
+Corrected factorization: 101 exact checks; k=1 gives 33 != 65.
+Cyclotomic packets: 500 exact checks (odd 3<=d<=1001); squarefree=404, nonsquarefree=96.
+Source residue lemma: 1232 primes with v2(ord_p(2))=1; positive-five consequence checked in 87 eligible cases.
+Actual prime forests: 49 complete pure trees with roots<=100000; 200 disjoint forest samples; max roots=4, max leaves=4.
+Branching check: 433 -> {7,31}, exact product=512/433 < 16/11.
+Higher prime-power source/leaf separation: 20 exact checks; divisor-vs-Omega inequality: 9330 exponent profiles.
+Conditional general-t forced-Mersenne-leaf obstruction: 250 exact normalized-packet checks (1<=t<=5, odd3<=d<=101).
+PASS: all exact finite audits completed.
+Uniform paper theorem under(E), odd a: every d|a,d>1 has K_d>=1; d(a)<=k+1 and Omega(a)<=k. No fixed-e finiteness claim is made.

@@ -1,0 +1,49 @@
+Erdos 1052 source-forest integration and proof-route audit
+Research date: 2026-11-30
+
+This package is released under Apache License 2.0; see LICENSE.
+
+The mathematical target and the definitions of properUnitaryDivisors and
+IsUnitaryPerfect originate from google-deepmind/formal-conjectures.
+UpstreamDefinitions.lean preserves the original 2025 Formal Conjectures
+Authors copyright and reproduces only those two definitions from commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53, blob
+8bf54d338ce698892379cac20cec50c8daa6f5c0.
+No unfinished conjecture or unfinished evenness theorem is imported.
+
+The unitary-divisor product helpers in UnitaryNormalization.lean are
+adapted from lefttosolve2/open-math-agents PR #138568, whose saved source
+is research_resolution/source_copies/pr138568.lean in the research
+workspace. Its exact finite-set arguments are recompiled in this package.
+
+FiveSourceBound.lean is the previously archived PR #50 source, retaining
+its own copyright, namespace, and provenance comments. Its prime-supply
+lemmas credit @jacklarmer and the original FiveSupport development.
+The source bound is credited in that file to research PR #41.
+
+FourStepFork.lean and MinusFork.lean are retained from parent commit
+1240573cecc64fea7897f0b0afe40b85d368b75e. The modulo-11 and cyclotomic
+ingredients of the minus-family obstruction credit research PR #48.
+The complete-source arithmetic and its prior independent audit are
+preserved in that parent commit.
+
+Graham's primary paper is cited as mathematical provenance, not included
+or reproduced: S. W. Graham, Unitary Perfect Numbers with Squarefree Odd
+Part, Fibonacci Quarterly 27 (1989), 317-322.
+The Aurifeuillean identity is cited to R. P. Brent, Computing Aurifeuillian
+Factors, equation (6). Only short polynomial identities and independent
+derivations are used.
+
+The root/branch correction and chain partition already appeared in the
+research lineage PR44 and PR49. The no-3 product exclusion and the
+parentless-3/source-13 exclusion are explicitly identified as rederivations
+of previous results. They are not claimed as novel H2 exclusions.
+
+The original absolute bound in H2 is not proved in this package.
+
+Phase4 additions: complete five-source divisor packets and actual leaf
+counts, conditional pure-chain order obstructions, explicit local Graham
+penalties, and exact full-tail forcing certificates. Parent Lean sources
+from commit2e097d213e8b7e4447bcde38f84bdfc2da48dc40 are unchanged.
+The pure-chain graph/equation bridge and small-prime certificates are
+mathematical proofs, not advertised as Lean-checked graph theorems.

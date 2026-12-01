@@ -1,0 +1,10 @@
+'Erdos1052Phase4.GrahamPenalties.defect_ge_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.unary_reset_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.unary_five_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.internal_reset_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.internal_five_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.general_branch_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.branch_penalty_gt_reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase4.GrahamPenalties.leaf_defect_negative' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+{
+  "commit": "78a5f71e9f18266aa0066a083e34a56fe57c4b9b",
+  "files": [
+    {
+      "path": "diagnostics/IntegerMatrixModpToComplex.lean",
+      "git_blob": "fa5eced6c4f68bc1a28ab5785da718d27006b122",
+      "bytes": 1685,
+      "sha256": "0d1dfd45881ab8bec85ee4896fb9c7d0f56cac1e27be428c7d420ae9aaecc90e",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/ModpReindexSurj.lean",
+      "git_blob": "cb211428a05a4532427819c4be5745f70c0f88cf",
+      "bytes": 1707,
+      "sha256": "8428d1c4f527ee5683500096b1100616eb9b789637da3de12f125398f6981c53",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/UNIFORM_TANGENT_CERTIFICATE_STATUS.md",
+      "git_blob": "238f7058dc43d619a02ddb9f218c0af253910931",
+      "bytes": 3269,
+      "sha256": "05f9adf8eeae93b8c45a85381101715370b9968f7573e2222e6cb1ae3d08a3c9",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/UniformTangentCertificate.lean",
+      "git_blob": "5cc9a8a878c2ca56b41fe0db7a69c21567fedba8",
+      "bytes": 6662,
+      "sha256": "bbe645f25423dbd30d43b62180a4b5268e8cb544ba822320fb6ae6af0da09791",
+      "git_blob_matches": true
+    }
+  ],
+  "all_git_blobs_match": true
+}

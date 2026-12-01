@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checker_replayed_in_temporary_directory": true,
+  "author_files_unchanged": true,
+  "checked_sha256": {
+    "SEGMENT_AUDIT.md": "a20761827ca47eb218ef4780022aa3f6df6e13df21c6028bddb96cc5aa238d75",
+    "segment_check.py": "b79b3b60b21580cf9480d756fea4eaf3b6f7c43c61fcd605d9efb85f7371c0fc",
+    "segment_check.json": "6558ffad10abd770d44a337570734aec1f3e312991125030789cc2127f647e3a"
+  },
+  "checker_exit_code": 0,
+  "stored_json_exact_match": true,
+  "counts": {
+    "forests_including_empty": 5914,
+    "exceptional_subsets_checked": 5317,
+    "integer_segments_checked": 37324,
+    "multiplier_words": 9331
+  },
+  "log": "segment_independent_check.log"
+}

@@ -1,0 +1,12 @@
+{
+  "commit": "e26f8e80166a62f3d5114428caa7eb35512531da",
+  "files": [
+    {
+      "path": "proofs/Constant7a.two_le_irrationalityExponent.lean",
+      "sha": "fbe6f89630327781caf6653467923e4062cd637a",
+      "type": "blob",
+      "bytes": 2140,
+      "sha256": "0b4f6e51065625c8a4441e65191d95dac5df11821d0d214f1ef0bd765c255ce8"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+k=2 inner=0 eps=1 arms=[(1, 3, 1), (2, 6, 1)]
+  ORIGINAL_LOCAL a=3 b=3 k=2 rank=18 cols=24
+  ORIGINAL_LOCAL a=4 b=3 k=2 rank=24 cols=31
+  ORIGINAL_LOCAL a=3 b=5 k=2 rank=30 cols=36
+  ORIGINAL_LOCAL a=4 b=4 k=2 rank=32 cols=38
+  ORIGINAL_LOCAL a=4 b=6 k=2 rank=48 cols=54
+k=3 inner=12 eps=1 arms=[(1, 8, 1), (2, 16, 1), (3, 24, 2)]
+  ORIGINAL_LOCAL a=4 b=4 k=3 rank=48 cols=56
+  ORIGINAL_LOCAL a=5 b=4 k=3 rank=60 cols=69
+  ORIGINAL_LOCAL a=4 b=7 k=3 rank=84 cols=92
+  ORIGINAL_LOCAL a=5 b=6 k=3 rank=90 cols=98
+  ORIGINAL_LOCAL a=5 b=7 k=3 rank=105 cols=114
+k=4 inner=40 eps=1 arms=[(1, 15, 1), (2, 30, 1), (3, 45, 1), (4, 60, 1)]
+  ORIGINAL_LOCAL a=5 b=5 k=4 rank=100 cols=110
+  ORIGINAL_LOCAL a=6 b=5 k=4 rank=120 cols=131
+  ORIGINAL_LOCAL a=5 b=9 k=4 rank=180 cols=190
+  ORIGINAL_LOCAL a=6 b=8 k=4 rank=192 cols=202
+  ORIGINAL_LOCAL a=7 b=9 k=4 rank=252 cols=264
+k=5 inner=90 eps=2 arms=[(1, 24, 1), (2, 48, 1), (3, 72, 1), (4, 96, 1), (5, 120, 2)]
+  ORIGINAL_LOCAL a=6 b=6 k=5 rank=180 cols=192
+  ORIGINAL_LOCAL a=7 b=6 k=5 rank=210 cols=223
+  ORIGINAL_LOCAL a=6 b=11 k=5 rank=330 cols=342
+  ORIGINAL_LOCAL a=7 b=10 k=5 rank=350 cols=362
+  ORIGINAL_LOCAL a=8 b=10 k=5 rank=400 cols=413
+k=6 inner=168 eps=2 arms=[(1, 35, 1), (2, 70, 1), (3, 105, 1), (4, 140, 1), (5, 175, 1), (6, 210, 1)]
+  ORIGINAL_LOCAL a=7 b=7 k=6 rank=294 cols=308
+  ORIGINAL_LOCAL a=8 b=7 k=6 rank=336 cols=351
+  ORIGINAL_LOCAL a=7 b=13 k=6 rank=546 cols=560
+  ORIGINAL_LOCAL a=8 b=12 k=6 rank=576 cols=590
+  ORIGINAL_LOCAL a=10 b=12 k=6 rank=720 cols=736
+k=7 inner=280 eps=2 arms=[(1, 48, 1), (2, 96, 1), (3, 144, 1), (4, 192, 1), (5, 240, 1), (6, 288, 1), (7, 336, 2)]
+k=8 inner=432 eps=2 arms=[(1, 63, 1), (2, 126, 1), (3, 189, 1), (4, 252, 1), (5, 315, 1), (6, 378, 1), (7, 441, 1), (8, 504, 1)]
+k=9 inner=630 eps=2 arms=[(1, 80, 1), (2, 160, 1), (3, 240, 1), (4, 320, 1), (5, 400, 1), (6, 480, 1), (7, 560, 1), (8, 640, 1), (9, 720, 2)]
+ALL_EXACT_GF101_CHECKS_PASSED
+GLOBAL_COMMON a=5 b=5 c=12 r=15 blocks=3 ranks=[100, 100, 100] attempt=1
+GLOBAL_COMMON a=5 b=13 c=36 r=45 blocks=9 ranks=[260, 260, 260, 260, 260, 260, 260, 260, 260] attempt=2
+GLOBAL_COMMON a=5 b=25 c=72 r=90 blocks=18 ranks=[500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500] attempt=2

@@ -1,0 +1,75 @@
+{
+  "commit": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/A153330_CONJECTURE3_REDUCTION.md",
+      "sha": "0c5856af33d899db1b2c0f7d6be19feb6542bb31",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FiveEightCoinArithmetic.lean",
+      "sha": "3daa13c43a0b4b80c9b2e288a93abd23ef3a9553",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/OPEN_PROBLEM_PORTFOLIO_20261129.md",
+      "sha": "8ca97140de3e2da5ae139796964da23e7bceb119",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/a153330_conjecture3_audit.py",
+      "sha": "9948517ce96f8c4bc586a219bd076e200d643fe1",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/erdos151_small_graph_exhaust.cpp",
+      "sha": "3fea3bfc8b8b58ed73e4a886e1b005e3d17f1da3",
+      "type": "blob"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "created_utc": "20261201T020829Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": false,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "UniformMarkPerturbation",
+      "source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
+      "exit_code": 0,
+      "elapsed_seconds": 6.238,
+      "log": "UniformMarkPerturbation.log",
+      "passed": true
+    },
+    {
+      "module": "UniformOddPairThree",
+      "source_sha256": "370e8002f0cd1c86705e26669ac4eb6983c8180cff5f612726b18b1f273b7d66",
+      "exit_code": 1,
+      "elapsed_seconds": 2.818,
+      "log": "UniformOddPairThree.log",
+      "passed": false
+    },
+    {
+      "module": "PrimeGridCoverage",
+      "source_sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
+      "exit_code": 0,
+      "elapsed_seconds": 1.703,
+      "log": "PrimeGridCoverage.log",
+      "passed": true
+    },
+    {
+      "module": "UniformGridBlockSurjectivity",
+      "source_sha256": "fb072403826c31925d273fe8a3296c0c96c1b16b2acd37002557ae7fbc5e57c8",
+      "exit_code": 1,
+      "elapsed_seconds": 0.886,
+      "log": "UniformGridBlockSurjectivity.log",
+      "passed": false
+    },
+    {
+      "module": "GridFamilyArithmetic",
+      "source_sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
+      "exit_code": 0,
+      "elapsed_seconds": 2.096,
+      "log": "GridFamilyArithmetic.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {}
+}

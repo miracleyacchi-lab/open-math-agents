@@ -1,0 +1,38 @@
+{
+  "source_commit": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+  "modules": [
+    {
+      "module": "UniformOddCrossCoordinate",
+      "source_path": "source/other_math/recovered_git/friedland_grid/diagnostics/UniformOddCrossCoordinate.lean",
+      "source_sha256": "e04536edb1091cb94edc1efaf3e69ed33b149d08713ec423686cbd9605a82bcd",
+      "source_git_blob_sha": "2e20a362cadefb2e867c45ab260f807a47f65488",
+      "output_sha256": "fb5768f6658bda1506fdd24f2f9a414a879c76d4c314030fd2bda84b3bb5ad27",
+      "source_unchanged": true,
+      "statement_changes": false,
+      "proof_changes": false,
+      "changes": [
+        "Replaced umbrella Mathlib with narrow imports",
+        "Disabled autoImplicit and relaxedAutoImplicit"
+      ]
+    },
+    {
+      "module": "UniversalGridFirstAxisArithmetic",
+      "source_path": "source/other_math/recovered_git/friedland_grid/diagnostics/UniversalGridFirstAxisArithmetic.lean",
+      "source_sha256": "5546c31a31dd9b7401f8e43f12ceb39c02ab0ffa2e4cb4d3f6b2a5f72a3ce13e",
+      "source_git_blob_sha": "9c8cb3045ce7f5c449b418337a0fee2fcc214a13",
+      "output_sha256": "85e4f1a049a1f839e87675515c13f08c7609fea622d612f30baddc9b0bdd5b62",
+      "source_unchanged": true,
+      "statement_changes": false,
+      "proof_changes": true,
+      "changes": [
+        "Replaced umbrella Mathlib with narrow imports",
+        "Disabled autoImplicit and relaxedAutoImplicit",
+        "Replaced a failing nonlinear-arithmetic step in the private ceiling lemma with strict multiplication monotonicity",
+        "Added the missing explicit lower bound on 2*(k+2)*(k+2) in the odd candidate positivity proof"
+      ],
+      "public_statement_changes": false
+    }
+  ],
+  "latest_verification": "verification/20261201T022436Z/verification.json",
+  "all_passed": true
+}

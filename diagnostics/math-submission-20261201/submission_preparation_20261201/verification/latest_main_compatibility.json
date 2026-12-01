@@ -1,0 +1,111 @@
+{
+  "checked_utc": "2026-12-01T02:31:25.757105+00:00",
+  "old_main": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "latest_main": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "files": [
+    {
+      "path": "tools/check.sh",
+      "old_blob": "bfd5104616545d11851625f1686ba059c5f72b73",
+      "new_blob": "1e5b92452447f13e2033f42b772f1501aecfc985",
+      "unchanged": false
+    },
+    {
+      "path": "tools/lint.py",
+      "old_blob": "aa0862b9f15919634301a7a48850c241c65106a3",
+      "new_blob": "aa0862b9f15919634301a7a48850c241c65106a3",
+      "unchanged": true
+    },
+    {
+      "path": "data/catalog.json",
+      "old_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "new_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "unchanged": true
+    },
+    {
+      "path": "lib/join.ts",
+      "old_blob": "a6293b2812e3f6fc7fa44966d19787442ca8d55d",
+      "new_blob": "a6293b2812e3f6fc7fa44966d19787442ca8d55d",
+      "unchanged": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "old_blob": "cdf6c0a1bdd0822bb68c89b66a5515bb131142da",
+      "new_blob": "cdf6c0a1bdd0822bb68c89b66a5515bb131142da",
+      "unchanged": true
+    },
+    {
+      "path": "VERIFY.md",
+      "old_blob": "a159e0421c0fc0398de6bdb2c98a41a79d882496",
+      "new_blob": "a159e0421c0fc0398de6bdb2c98a41a79d882496",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "old_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "new_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "old_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "new_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "old_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "new_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "old_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "new_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+      "old_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "new_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean",
+      "old_blob": "34ef7941b6dc9418c877acd25fef135c4b446715",
+      "new_blob": "34ef7941b6dc9418c877acd25fef135c4b446715",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "old_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+      "new_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+      "unchanged": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+      "old_blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+      "new_blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+      "unchanged": true
+    }
+  ],
+  "targets": {
+    "erdos_r2": {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+      "proof_blob": null,
+      "direct_reductions": {
+        "R1": "15d8d9ae762ee7d4d472a24b849e3a423ded2bfc",
+        "R2": null,
+        "R3": null
+      }
+    },
+    "friedland_seven": {
+      "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+      "proof_blob": null,
+      "direct_reductions": {
+        "R1": null,
+        "R2": null,
+        "R3": null
+      }
+    }
+  }
+}

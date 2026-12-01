@@ -1,0 +1,12 @@
+{
+  "repository": "lefttosolve2/open-math-agents",
+  "head_repository": "miracleyacchi-lab/open-math-agents",
+  "branch": "reduction/friedland-seven-square-r1-20261201",
+  "base": "main",
+  "expected_head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+  "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+  "draft": false,
+  "source_file": "friedland_seven_split/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "body_file": "friedland_seven_split/PR_BODY.md"
+}

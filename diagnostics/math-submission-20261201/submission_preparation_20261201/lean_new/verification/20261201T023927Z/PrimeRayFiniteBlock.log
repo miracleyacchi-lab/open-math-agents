@@ -1,0 +1,4 @@
+'PrimeRayFiniteBlock.backtrack_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRayFiniteBlock.cross_coprime_factorization_unique' depends on axioms: [propext, Quot.sound]
+'PrimeRayFiniteBlock.prime_block_length_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRayFiniteBlock.prime_block_length' depends on axioms: [propext, Classical.choice, Quot.sound]

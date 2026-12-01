@@ -1,0 +1,8 @@
+{
+  "project": "formal-conjectures",
+  "file": "lakefile.toml",
+  "added": "weakLeanArgs = [\"-j1\", \"-M7000\"]",
+  "sha256_before": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+  "sha256_after": "5bb4781b72cbeb7f8172e0ff8c97ec6e0f8ae7142e44ae1de6f47ab13ad8cd61",
+  "purpose": "Limit project module builds to one Lean worker and a 7000 MB Lean memory cap. No theorem source or dependency pin change. weakLeanArgs does not change Lake build trace."
+}

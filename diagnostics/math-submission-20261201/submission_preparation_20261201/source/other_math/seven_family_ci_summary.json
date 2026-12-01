@@ -1,0 +1,19 @@
+{
+  "head_sha": "52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9",
+  "run_id": 46203442290,
+  "job_id": 141160611457,
+  "log_sha256": "53743f56b025c853068f573b72714ef70b1e848ec4d789b4313b38ce0139ed3b",
+  "axiom_lines": [
+    "2026-11-28T23:59:54.8780031Z 'OMA.CrossAll.cross_all_of_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8786639Z 'OMA.CrossSmall.crossAll' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8842033Z 'OMA.GrowthFieldLift.complex_of_mod_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8842749Z 'OMA.GrowthFieldLift.even_midrange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8844695Z 'OMA.GrowthFieldLift.even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8846613Z 'OMA.GrowthFieldLift.odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8852125Z 'SixSliceTensor.seven_square_spans_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:59:54.8854253Z 'SixSliceTensor.seven_square_bounded_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "acceptance_marker": [
+    "2026-11-28T23:59:55.5358095Z CONDITIONAL_SEVEN_SQUARE_CLOSURE_KERNEL_ACCEPTED"
+  ]
+}

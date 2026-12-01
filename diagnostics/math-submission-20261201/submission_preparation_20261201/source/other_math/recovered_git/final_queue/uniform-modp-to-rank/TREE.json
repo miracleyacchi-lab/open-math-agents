@@ -1,0 +1,18 @@
+[
+  {
+    "path": "diagnostics/IntegerMatrixModpToComplex.lean",
+    "git_blob": "fa5eced6c4f68bc1a28ab5785da718d27006b122"
+  },
+  {
+    "path": "diagnostics/ModpReindexSurj.lean",
+    "git_blob": "cb211428a05a4532427819c4be5745f70c0f88cf"
+  },
+  {
+    "path": "diagnostics/UNIFORM_TANGENT_CERTIFICATE_STATUS.md",
+    "git_blob": "238f7058dc43d619a02ddb9f218c0af253910931"
+  },
+  {
+    "path": "diagnostics/UniformTangentCertificate.lean",
+    "git_blob": "5cc9a8a878c2ca56b41fe0db7a69c21567fedba8"
+  }
+]

@@ -1,0 +1,15 @@
+'Erdos1052Phase7.ExactForestCutoff.exists_marked_pure_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.ExactForestCutoff.empty_marked_interval_bounds_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.card_branches_add_roots_le_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.criticalVertices_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.noncritical_pure_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.empty_critical_interval_bounds_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.prime_prefix_eq_of_empty_critical_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

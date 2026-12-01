@@ -1,0 +1,78 @@
+{
+  "status": "EXACT_REVERSE_UNIQUENESS_SANITY_CHECKS_PASSED",
+  "scope": "Finite integer checks only; unrestricted theorem is a paper proof.",
+  "inverse_checks": [
+    {
+      "primes": [
+        2
+      ],
+      "max_denominator": 400,
+      "states": 40200,
+      "edges": 20100
+    },
+    {
+      "primes": [
+        2,
+        5
+      ],
+      "max_denominator": 400,
+      "states": 32160,
+      "edges": 19280
+    },
+    {
+      "primes": [
+        2,
+        3,
+        5
+      ],
+      "max_denominator": 400,
+      "states": 21438,
+      "edges": 15728
+    },
+    {
+      "primes": [
+        3,
+        7
+      ],
+      "max_denominator": 400,
+      "states": 45943,
+      "edges": 19627
+    }
+  ],
+  "denominator_normalization_example": {
+    "hypothetical_rational": "16053/520",
+    "original_denominator": 520,
+    "stripped_factor": 40,
+    "reduced_denominator": 13,
+    "states": [
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7,
+      1,
+      7
+    ],
+    "first_successor": 247,
+    "first_successor_factorization": [
+      13,
+      19
+    ],
+    "is_prime_ray_example": false
+  },
+  "script_sha256": "6c9fac3d9d7a18e9c3ac6647e505153adafcf391b7c9960820480703ca647a7d"
+}

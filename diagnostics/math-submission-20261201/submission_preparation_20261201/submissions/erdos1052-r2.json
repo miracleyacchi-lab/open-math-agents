@@ -1,0 +1,13 @@
+{
+  "repository": "lefttosolve2/open-math-agents",
+  "head_repository": "miracleyacchi-lab/open-math-agents",
+  "branch": "reduction/erdos1052-h2-r2-forest-3fcc99e",
+  "base": "main",
+  "expected_head_sha": "1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+  "title": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2",
+  "draft": false,
+  "source_file": "erdos1052_r2/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "body_file": "erdos1052_r2/PR_BODY.md",
+  "previous_public_head_sha": "3fcc99e08f810e63d629b551344830161f348bc3"
+}

@@ -1,0 +1,31 @@
+{
+  "branch": "research/friedland-four-square-all-m-20261129",
+  "commit": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+  "entries": [
+    {
+      "path": "diagnostics/CrossAllStandalone.lean",
+      "sha": "45739648959200c9ac3a46d2312f0a8402a3d186",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FOUR_SQUARE_ALL_M.md",
+      "sha": "568236ddc5871aaffd525cd9874f4be781555c7d",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FourSquareFamilyClosure.lean",
+      "sha": "d0a0a80b3bf8cc72b611538f4a424589e2f230d5",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/certify_four_square_all_seeds.py",
+      "sha": "212ebf0b0982fc925c1b3aa2c6a431fc80be3e7c",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/generate_four_square_lean.py",
+      "sha": "196db2c451163a15d15f9e08b95b3e739cb2f0f2",
+      "type": "blob"
+    }
+  ]
+}

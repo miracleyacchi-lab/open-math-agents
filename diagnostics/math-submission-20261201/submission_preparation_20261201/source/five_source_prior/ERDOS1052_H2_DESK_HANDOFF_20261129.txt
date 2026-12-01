@@ -1,0 +1,16 @@
+DONE: Auxiliary Lean-kernel proof for Erdős 1052 repeated-five H2 (NOT the H2 solution).
+Problem: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2
+
+THEOREM (proved): Suppose P is a finite set of distinct ordinary primes (excluding 2,5) and a,e are natural numbers with
+  (2^a+1)(5^e+1) * prod_{p in P}(p+1) = 2^(a+1)*5^e * prod_{p in P}p.
+Then v_5(2^a+1) <= 2, equivalently 125 does not divide 2^a+1. This auxiliary lemma is UNIFORM in all a,e and all finite supports. It does NOT prove any uniform upper bound on a and does NOT solve H2.
+
+PROOF: If 125 | 2^a+1 then a == 50 (mod 100), so a=50*u with u odd (periodic modular proof, Fin 100 kernel decide). Thus 2^50+1 | 2^a+1, and both 41 and 101 divide the source (verified by norm_num). Prime-source support closure forces 41,101 into P. Then distinct successor factors 42 and 102 are both divisible by 3, making 9 divide the left side; the right has 3 at most once because P is squarefree, contradiction.
+
+LEAN ARTIFACT: https://github.com/miracleyacchi-lab/open-math-agents/pull/50
+SOURCE: https://github.com/miracleyacchi-lab/open-math-agents/blob/proof/erdos1052-five-source-valuation-bound-20261129/diagnostics/Erdos1052FiveSourceBound.lean
+VERIFICATION: https://github.com/miracleyacchi-lab/open-math-agents/blob/proof/erdos1052-five-source-valuation-bound-20261129/diagnostics/erdos1052_five_source_bound_verification.json
+Recorded locally: Lean 4.33.1, Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. lake --wfail build Erdos1052FiveSourceBound returned code 0. Nine declarations checked using #print axioms; only propext, Classical.choice, Quot.sound. No sorry/new axioms/native_decide.
+LEAN SOURCE SHA256: 61fddefd691b508de3149b6b4edb0aec421432321dd224fac824576ba75e6cae
+
+The PR is on a contributor fork and is a DRAFT auxiliary artifact, not an accepted upstream proof. This note is for sharing reusable mathematics with H2 researchers; please keep the original H2 statement and open status unchanged.

@@ -1,0 +1,270 @@
+﻿2026-11-28T22:50:36.6029696Z Current runner version: '2.338.2'
+2026-11-28T22:50:36.6052049Z ##[group]Runner Image Provisioner
+2026-11-28T22:50:36.6052793Z Hosted Compute Agent
+2026-11-28T22:50:36.6053357Z Version: 20261111.635
+2026-11-28T22:50:36.6053897Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T22:50:36.6054864Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T22:50:36.6055449Z Worker ID: {741f0587-886c-4ef7-9411-b9be0699cdb8}
+2026-11-28T22:50:36.6056061Z Region: westus2
+2026-11-28T22:50:36.6056564Z Cloud: Azure
+2026-11-28T22:50:36.6057019Z ##[endgroup]
+2026-11-28T22:50:36.6058401Z ##[group]Operating System
+2026-11-28T22:50:36.6058993Z Ubuntu
+2026-11-28T22:50:36.6059462Z 26.04.1
+2026-11-28T22:50:36.6059922Z LTS
+2026-11-28T22:50:36.6060375Z ##[endgroup]
+2026-11-28T22:50:36.6060835Z ##[group]Runner Image
+2026-11-28T22:50:36.6061699Z Image: ubuntu-26.04
+2026-11-28T22:50:36.6062205Z Version: 20261122.9.1
+2026-11-28T22:50:36.6063302Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T22:50:36.6064642Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T22:50:36.6065496Z ##[endgroup]
+2026-11-28T22:50:36.6066426Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T22:50:36.6068332Z Contents: read
+2026-11-28T22:50:36.6068834Z Metadata: read
+2026-11-28T22:50:36.6069347Z ##[endgroup]
+2026-11-28T22:50:36.6071239Z Secret source: Actions
+2026-11-28T22:50:36.6072083Z Cache mode: write
+2026-11-28T22:50:36.6072840Z Prepare workflow directory
+2026-11-28T22:50:36.6416210Z Prepare all required actions
+2026-11-28T22:50:36.6472669Z Getting action download info
+2026-11-28T22:50:36.9432355Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T22:50:37.0843485Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-28T22:50:37.2984493Z Complete job name: check (13)
+2026-11-28T22:50:37.3702048Z ##[group]Run actions/checkout@v4
+2026-11-28T22:50:37.3702743Z with:
+2026-11-28T22:50:37.3703118Z   sparse-checkout: data
+diagnostics
+
+2026-11-28T22:50:37.3703645Z   repository: miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:37.3707173Z   token: ***
+2026-11-28T22:50:37.3707531Z   ssh-strict: true
+2026-11-28T22:50:37.3707891Z   ssh-user: git
+2026-11-28T22:50:37.3708257Z   persist-credentials: true
+2026-11-28T22:50:37.3708659Z   clean: true
+2026-11-28T22:50:37.3709033Z   sparse-checkout-cone-mode: true
+2026-11-28T22:50:37.3709464Z   fetch-depth: 1
+2026-11-28T22:50:37.3709819Z   fetch-tags: false
+2026-11-28T22:50:37.3710176Z   show-progress: true
+2026-11-28T22:50:37.3710539Z   lfs: false
+2026-11-28T22:50:37.3710885Z   submodules: false
+2026-11-28T22:50:37.3711246Z   set-safe-directory: true
+2026-11-28T22:50:37.3711658Z   allow-unsafe-pr-checkout: false
+2026-11-28T22:50:37.3712214Z env:
+2026-11-28T22:50:37.3712551Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T22:50:37.3712982Z   OMA_FC: /mnt/oma/fc
+2026-11-28T22:50:37.3713345Z ##[endgroup]
+2026-11-28T22:50:37.6329181Z Syncing repository: miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:37.6331891Z ##[group]Getting Git version info
+2026-11-28T22:50:37.6333093Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T22:50:37.6335068Z [command]/usr/bin/git version
+2026-11-28T22:50:37.6342062Z git version 2.56.1
+2026-11-28T22:50:37.6366316Z ##[endgroup]
+2026-11-28T22:50:37.6374908Z Temporarily overriding HOME='/home/runner/work/_temp/8e48428f-0e15-4225-b70f-2611c2f84f49' before making global git config changes
+2026-11-28T22:50:37.6377418Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:50:37.6379709Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:50:37.6435581Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T22:50:37.6439726Z ##[group]Initializing the repository
+2026-11-28T22:50:37.6444576Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:50:37.7047793Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T22:50:37.7049066Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T22:50:37.7054727Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T22:50:37.7067704Z hint: call:
+2026-11-28T22:50:37.7074821Z hint:
+2026-11-28T22:50:37.7081869Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T22:50:37.7083199Z hint:
+2026-11-28T22:50:37.7084722Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T22:50:37.7087151Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T22:50:37.7091996Z hint:
+2026-11-28T22:50:37.7092712Z hint: 	git branch -m <name>
+2026-11-28T22:50:37.7093939Z hint:
+2026-11-28T22:50:37.7095164Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T22:50:37.7112086Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-28T22:50:37.7115567Z [command]/usr/bin/git remote add origin https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:37.7156473Z ##[endgroup]
+2026-11-28T22:50:37.7157382Z ##[group]Disabling automatic garbage collection
+2026-11-28T22:50:37.7158197Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T22:50:37.7191921Z ##[endgroup]
+2026-11-28T22:50:37.7193312Z ##[group]Setting up auth
+2026-11-28T22:50:37.7200034Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:50:37.7233412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:50:37.9162480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:50:37.9194066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:50:37.9447798Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:50:37.9498676Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:50:37.9729442Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T22:50:37.9766981Z ##[endgroup]
+2026-11-28T22:50:37.9767699Z ##[group]Fetching the repository
+2026-11-28T22:50:37.9775814Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +102c0709d4d58fab31dd8bb3bc448f39e64bf48a:refs/remotes/origin/research/seven-square-radix-kernel-20261129
+2026-11-28T22:50:38.3244365Z From https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:38.3246574Z  * [new ref]         102c0709d4d58fab31dd8bb3bc448f39e64bf48a -> origin/research/seven-square-radix-kernel-20261129
+2026-11-28T22:50:38.3256455Z ##[endgroup]
+2026-11-28T22:50:38.3257509Z ##[group]Determining the checkout info
+2026-11-28T22:50:38.3258642Z ##[endgroup]
+2026-11-28T22:50:38.3259639Z ##[group]Setting up sparse checkout
+2026-11-28T22:50:38.3260837Z [command]/usr/bin/git sparse-checkout set data diagnostics
+2026-11-28T22:50:38.3301641Z ##[endgroup]
+2026-11-28T22:50:38.3303309Z ##[group]Checking out the ref
+2026-11-28T22:50:38.3307210Z [command]/usr/bin/git checkout --progress --force -B research/seven-square-radix-kernel-20261129 refs/remotes/origin/research/seven-square-radix-kernel-20261129
+2026-11-28T22:50:39.8936883Z Updating files:   3% (1/33)
+2026-11-28T22:50:39.8938051Z Updating files:   6% (2/33)
+2026-11-28T22:50:39.8938466Z Updating files:   9% (3/33)
+2026-11-28T22:50:39.8938947Z Updating files:  12% (4/33)
+2026-11-28T22:50:39.9040739Z Updating files:  15% (5/33)
+2026-11-28T22:50:39.9049833Z Updating files:  18% (6/33)
+2026-11-28T22:50:39.9452095Z Updating files:  21% (7/33)
+2026-11-28T22:50:39.9626823Z Updating files:  24% (8/33)
+2026-11-28T22:50:39.9644636Z Updating files:  27% (9/33)
+2026-11-28T22:50:39.9646961Z Updating files:  30% (10/33)
+2026-11-28T22:50:39.9647536Z Updating files:  33% (11/33)
+2026-11-28T22:50:39.9650456Z Updating files:  36% (12/33)
+2026-11-28T22:50:39.9679789Z Updating files:  39% (13/33)
+2026-11-28T22:50:39.9681730Z Updating files:  42% (14/33)
+2026-11-28T22:50:39.9689045Z Updating files:  45% (15/33)
+2026-11-28T22:50:39.9689717Z Updating files:  48% (16/33)
+2026-11-28T22:50:39.9690178Z Updating files:  51% (17/33)
+2026-11-28T22:50:39.9691989Z Updating files:  54% (18/33)
+2026-11-28T22:50:39.9696360Z Updating files:  57% (19/33)
+2026-11-28T22:50:39.9697020Z Updating files:  60% (20/33)
+2026-11-28T22:50:39.9698285Z Updating files:  63% (21/33)
+2026-11-28T22:50:39.9698868Z Updating files:  66% (22/33)
+2026-11-28T22:50:39.9699703Z Updating files:  69% (23/33)
+2026-11-28T22:50:39.9700619Z Updating files:  72% (24/33)
+2026-11-28T22:50:39.9701106Z Updating files:  75% (25/33)
+2026-11-28T22:50:39.9702068Z Updating files:  78% (26/33)
+2026-11-28T22:50:39.9702617Z Updating files:  81% (27/33)
+2026-11-28T22:50:39.9706545Z Updating files:  84% (28/33)
+2026-11-28T22:50:39.9706943Z Updating files:  87% (29/33)
+2026-11-28T22:50:39.9708487Z Updating files:  90% (30/33)
+2026-11-28T22:50:39.9709042Z Updating files:  93% (31/33)
+2026-11-28T22:50:39.9709423Z Updating files:  96% (32/33)
+2026-11-28T22:50:39.9709805Z Updating files: 100% (33/33)
+2026-11-28T22:50:39.9710144Z Updating files: 100% (33/33), done.
+2026-11-28T22:50:39.9775153Z Switched to a new branch 'research/seven-square-radix-kernel-20261129'
+2026-11-28T22:50:39.9779982Z branch 'research/seven-square-radix-kernel-20261129' set up to track 'origin/research/seven-square-radix-kernel-20261129'.
+2026-11-28T22:50:39.9790539Z ##[endgroup]
+2026-11-28T22:50:39.9831860Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T22:50:39.9855242Z 102c0709d4d58fab31dd8bb3bc448f39e64bf48a
+2026-11-28T22:50:40.0045237Z ##[group]Run set -euo pipefail
+2026-11-28T22:50:40.0045618Z [36;1mset -euo pipefail[0m
+2026-11-28T22:50:40.0045891Z [36;1msudo mkdir -p /mnt/oma[0m
+2026-11-28T22:50:40.0046173Z [36;1msudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-11-28T22:50:40.0046704Z [36;1mC=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')[0m
+2026-11-28T22:50:40.0047239Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T22:50:40.0047516Z [36;1mgit init -q "$OMA_FC"[0m
+2026-11-28T22:50:40.0048032Z [36;1mgit -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-11-28T22:50:40.0048492Z [36;1mgit -C "$OMA_FC" fetch -q --depth 1 origin "$C"[0m
+2026-11-28T22:50:40.0048824Z [36;1mgit -C "$OMA_FC" checkout -q FETCH_HEAD[0m
+2026-11-28T22:50:40.0083124Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T22:50:40.0083496Z env:
+2026-11-28T22:50:40.0083741Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T22:50:40.0083987Z   OMA_FC: /mnt/oma/fc
+2026-11-28T22:50:40.0084445Z ##[endgroup]
+2026-11-28T22:50:40.5747060Z ##[group]Run actions/cache/restore@v4
+2026-11-28T22:50:40.5747302Z with:
+2026-11-28T22:50:40.5747484Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-11-28T22:50:40.5747783Z   key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T22:50:40.5748078Z   enableCrossOsArchive: false
+2026-11-28T22:50:40.5748285Z   fail-on-cache-miss: false
+2026-11-28T22:50:40.5748474Z   lookup-only: false
+2026-11-28T22:50:40.5748655Z env:
+2026-11-28T22:50:40.5748813Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T22:50:40.5748996Z   OMA_FC: /mnt/oma/fc
+2026-11-28T22:50:40.5749168Z ##[endgroup]
+2026-11-28T22:50:40.6622157Z (node:2212) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T22:50:40.6623028Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T22:50:40.8958960Z Cache hit for: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T22:50:40.9036683Z (node:2212) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-28T22:50:42.1611793Z Received 16777216 of 3295179505 (0.5%), 16.0 MBs/sec
+2026-11-28T22:50:43.1777936Z Received 134217728 of 3295179505 (4.1%), 63.5 MBs/sec
+2026-11-28T22:50:44.1789359Z Received 230686720 of 3295179505 (7.0%), 72.9 MBs/sec
+2026-11-28T22:50:45.1790226Z Received 293601280 of 3295179505 (8.9%), 69.7 MBs/sec
+2026-11-28T22:50:46.1796787Z Received 390070272 of 3295179505 (11.8%), 74.1 MBs/sec
+2026-11-28T22:50:47.1805936Z Received 486539264 of 3295179505 (14.8%), 77.1 MBs/sec
+2026-11-28T22:50:48.1815090Z Received 624951296 of 3295179505 (19.0%), 84.9 MBs/sec
+2026-11-28T22:50:49.1859741Z Received 725614592 of 3295179505 (22.0%), 86.3 MBs/sec
+2026-11-28T22:50:50.1825130Z Received 805306368 of 3295179505 (24.4%), 85.1 MBs/sec
+2026-11-28T22:50:51.1834897Z Received 939524096 of 3295179505 (28.5%), 89.4 MBs/sec
+2026-11-28T22:50:52.1839858Z Received 1077936128 of 3295179505 (32.7%), 93.3 MBs/sec
+2026-11-28T22:50:53.1840887Z Received 1207959552 of 3295179505 (36.7%), 95.8 MBs/sec
+2026-11-28T22:50:54.1843976Z Received 1270874112 of 3295179505 (38.6%), 93.1 MBs/sec
+2026-11-28T22:50:55.1876439Z Received 1430257664 of 3295179505 (43.4%), 97.3 MBs/sec
+2026-11-28T22:50:56.1843992Z Received 1585446912 of 3295179505 (48.1%), 100.6 MBs/sec
+2026-11-28T22:50:57.1853797Z Received 1702887424 of 3295179505 (51.7%), 101.3 MBs/sec
+2026-11-28T22:50:58.1863103Z Received 1824522240 of 3295179505 (55.4%), 102.2 MBs/sec
+2026-11-28T22:50:59.1864857Z Received 1912602624 of 3295179505 (58.0%), 101.2 MBs/sec
+2026-11-28T22:51:00.1876249Z Received 2013265920 of 3295179505 (61.1%), 100.9 MBs/sec
+2026-11-28T22:51:01.1890439Z Received 2130706432 of 3295179505 (64.7%), 101.5 MBs/sec
+2026-11-28T22:51:02.1899015Z Received 2239758336 of 3295179505 (68.0%), 101.6 MBs/sec
+2026-11-28T22:51:03.1950478Z Received 2357198848 of 3295179505 (71.5%), 102.0 MBs/sec
+2026-11-28T22:51:04.1912111Z Received 2491416576 of 3295179505 (75.6%), 103.2 MBs/sec
+2026-11-28T22:51:05.1918179Z Received 2608857088 of 3295179505 (79.2%), 103.5 MBs/sec
+2026-11-28T22:51:06.1991509Z Received 2755657728 of 3295179505 (83.6%), 105.0 MBs/sec
+2026-11-28T22:51:07.1948273Z Received 2860515328 of 3295179505 (86.8%), 104.8 MBs/sec
+2026-11-28T22:51:08.1955240Z Received 2973761536 of 3295179505 (90.2%), 104.9 MBs/sec
+2026-11-28T22:51:09.1947109Z Received 3091202048 of 3295179505 (93.8%), 105.2 MBs/sec
+2026-11-28T22:51:10.1953617Z Received 3204448256 of 3295179505 (97.2%), 105.3 MBs/sec
+2026-11-28T22:51:11.0227096Z Received 3295179505 of 3295179505 (100.0%), 105.2 MBs/sec
+2026-11-28T22:51:11.0229723Z Cache Size: ~3143 MB (3295179505 B)
+2026-11-28T22:51:11.0264604Z [command]/usr/bin/tar -xf /home/runner/work/_temp/cc74f90e-88ed-4819-b307-051c73e29486/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-11-28T22:52:12.2473600Z Cache restored successfully
+2026-11-28T22:52:12.4081789Z Cache restored from key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T22:52:12.5359683Z ##[group]Run set -euo pipefail
+2026-11-28T22:52:12.5359979Z [36;1mset -euo pipefail[0m
+2026-11-28T22:52:12.5360191Z [36;1mif [ "$HIT" = true ]; then[0m
+2026-11-28T22:52:12.5360417Z [36;1m  echo "Restored pinned cache"[0m
+2026-11-28T22:52:12.5360646Z [36;1m  exit 0[0m
+2026-11-28T22:52:12.5360817Z [36;1mfi[0m
+2026-11-28T22:52:12.5361005Z [36;1mif [ ! -x "$ELAN_HOME/bin/lake" ]; then[0m
+2026-11-28T22:52:12.5361791Z [36;1m  curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh[0m
+2026-11-28T22:52:12.5362420Z [36;1m  sh /tmp/elan-init.sh -y --default-toolchain none[0m
+2026-11-28T22:52:12.5362865Z [36;1mfi[0m
+2026-11-28T22:52:12.5363028Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T22:52:12.5363229Z [36;1m"$ELAN_HOME/bin/lake" exe cache get[0m
+2026-11-28T22:52:12.5906297Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T22:52:12.5906602Z env:
+2026-11-28T22:52:12.5906819Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T22:52:12.5907076Z   OMA_FC: /mnt/oma/fc
+2026-11-28T22:52:12.5907255Z   HIT: true
+2026-11-28T22:52:12.5907425Z ##[endgroup]
+2026-11-28T22:52:12.6154435Z Restored pinned cache
+2026-11-28T22:52:12.6876518Z ##[group]Run set -euo pipefail
+2026-11-28T22:52:12.6876800Z [36;1mset -euo pipefail[0m
+2026-11-28T22:52:12.6877157Z [36;1mpython3 diagnostics/generate_seven_square_radix.py "$M" "$OMA_FC/SevenSquareRadix.lean"[0m
+2026-11-28T22:52:12.6877518Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T22:52:12.6877846Z [36;1mtimeout 9300 "$ELAN_HOME/bin/lake" env lean SevenSquareRadix.lean > /tmp/probe.log 2>&1 || {[0m
+2026-11-28T22:52:12.6878244Z [36;1m  tail -200 /tmp/probe.log[0m
+2026-11-28T22:52:12.6878495Z [36;1m  exit 1[0m
+2026-11-28T22:52:12.6878665Z [36;1m}[0m
+2026-11-28T22:52:12.6878841Z [36;1mtail -100 /tmp/probe.log[0m
+2026-11-28T22:52:12.6879126Z [36;1mif grep -q 'sorryAx\|error:' /tmp/probe.log; then exit 1; fi[0m
+2026-11-28T22:52:12.6879644Z [36;1mgrep -Fq "'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/probe.log[0m
+2026-11-28T22:52:12.6880123Z [36;1mecho "SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=$M"[0m
+2026-11-28T22:52:12.6911891Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T22:52:12.6912180Z env:
+2026-11-28T22:52:12.6912356Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T22:52:12.6912557Z   OMA_FC: /mnt/oma/fc
+2026-11-28T22:52:12.6912740Z   M: 13
+2026-11-28T22:52:12.6912896Z ##[endgroup]
+2026-11-28T22:52:13.0927671Z RADIX_INVERSE_EXACT m=13 rows=1183 cols=1287
+2026-11-28T22:52:13.1037909Z RADIX_LEAN_SOURCE_GENERATED /mnt/oma/fc/SevenSquareRadix.lean
+2026-11-28T22:53:55.9186781Z 'OMA.TangentRadixSquare.bounded_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T22:53:55.9213045Z SEVEN_SQUARE_RADIX_KERNEL_ACCEPTED m=13
+2026-11-28T22:53:55.9329082Z Post job cleanup.
+2026-11-28T22:53:56.0068643Z [command]/usr/bin/git version
+2026-11-28T22:53:56.0107548Z git version 2.56.1
+2026-11-28T22:53:56.0138608Z Temporarily overriding HOME='/home/runner/work/_temp/02b16636-2060-463d-8e54-e20af6873477' before making global git config changes
+2026-11-28T22:53:56.0139546Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:53:56.0143753Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:53:56.0181974Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:53:56.0214868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:53:56.0516326Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:53:56.0550535Z http.https://github.com/.extraheader
+2026-11-28T22:53:56.0559475Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T22:53:56.0585919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:53:56.0863394Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:53:56.0897459Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:53:56.1292728Z Cleaning up orphan processes
+2026-11-28T22:53:56.1801808Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,2 @@
+'Erdos1052Phase4.cyclotomicPacket_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase4.base_le_cyclotomicPacket' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+name: Erdos1052 cyclotomic budget arithmetic (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-cyclotomic-budget-and-local-dichotomy-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_LOCAL_DICHOTOMY_AND_CYCLOTOMIC_BUDGET_20261129.md
+      - diagnostics/erdos1052_local_dichotomy_audit.py
+      - diagnostics/erdos1052_cyclotomic_packet_budget_audit.py
+      - diagnostics/erdos1052_aurifeuille_prime_power_budget_audit.py
+      - .github/workflows/verify-erdos1052-cyclotomic-budget.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify finite cores and removal of moving positive budgets
+        run: python3 -I -X utf8 diagnostics/erdos1052_local_dichotomy_audit.py
+      - name: Verify cyclotomic budgets and pure trinomial certificates
+        run: python3 -I -X utf8 diagnostics/erdos1052_cyclotomic_packet_budget_audit.py
+      - name: Verify prime-power halves and composite source orders
+        run: python3 -I -X utf8 diagnostics/erdos1052_aurifeuille_prime_power_budget_audit.py

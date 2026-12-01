@@ -1,0 +1,7 @@
+'Erdos1052Phase3.ExactData.binary_normalized_source_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.five_normalized_source_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.subset_uniform_five_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.subset_uniform_two_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.subset_denominator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.bounded_subset_uniform_five_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.bounded_subset_uniform_two_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

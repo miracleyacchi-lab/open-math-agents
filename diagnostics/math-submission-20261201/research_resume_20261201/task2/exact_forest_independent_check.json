@@ -1,0 +1,97 @@
+{
+  "status": "INDEPENDENT_EXACT_FOREST_AUDIT_ACCEPTED",
+  "independent_algorithms": [
+    "trial division instead of sieve",
+    "smooth integers by factor stripping",
+    "geometric tail by u rather than v",
+    "full final-potential constraints",
+    "independent forced-structure reconstruction"
+  ],
+  "potential_count": 4784,
+  "unary_constraints_checked": 159189,
+  "exact_smooth_tail": [
+    271369,
+    4608000000
+  ],
+  "mandatory_leaves": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499
+  ],
+  "forced_unary_edges": [
+    [
+      13,
+      7,
+      2
+    ],
+    [
+      37,
+      19,
+      2
+    ],
+    [
+      61,
+      31,
+      2
+    ],
+    [
+      157,
+      79,
+      2
+    ],
+    [
+      397,
+      199,
+      2
+    ],
+    [
+      103,
+      13,
+      8
+    ],
+    [
+      73,
+      37,
+      2
+    ],
+    [
+      313,
+      157,
+      2
+    ]
+  ],
+  "multiple_parent_alternatives": {
+    "61": [
+      [
+        487,
+        8
+      ],
+      [
+        1951,
+        32
+      ],
+      [
+        3049,
+        50
+      ]
+    ]
+  },
+  "forced_vertex_count": 16,
+  "forced_2_budget": 38,
+  "a_lower_bound": 42,
+  "root_source_sha256": {
+    "EXACT_FOREST_POTENTIAL.md": "2684b162c8468a9a31f9dcbd1fcc7bbf2a7ce65b7ae875157eb2b3574ef01a94",
+    "exact_forest_potential.py": "a4f05504d68aee03bd40546a159bfeb32adc671eff5bf19e8047efcdba98c697",
+    "exact_forest_potential_certificate.json": "9aa314b8a8af26ebbf53dece19bde2f2180290b2f0b31304dfa85fb704430c04"
+  },
+  "limitations": [
+    "odd-e only",
+    "necessary alternatives, not existence",
+    "universal cap remains above two",
+    "no Lean kernel execution"
+  ]
+}

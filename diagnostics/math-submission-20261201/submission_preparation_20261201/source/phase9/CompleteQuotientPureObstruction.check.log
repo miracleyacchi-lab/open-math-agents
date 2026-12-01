@@ -1,0 +1,4 @@
+'Erdos1052Phase5.PureFiveChain.equation_of_complete_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase5.PureFiveChain.no_complete_quotient_pure_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

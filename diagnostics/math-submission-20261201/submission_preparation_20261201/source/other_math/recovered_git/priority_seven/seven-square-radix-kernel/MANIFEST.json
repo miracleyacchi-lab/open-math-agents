@@ -1,0 +1,175 @@
+{
+  "head": "ab373091567aa58c1ab9b9b32b453bcfe797545a",
+  "branch": "research/seven-square-radix-kernel-20261129",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-eleven-full-rank-gf2.yml",
+      "type": "blob",
+      "sha": "666ef089f55bdccd0fd44839b091ec4bde20b632",
+      "bytes": 436,
+      "sha256": "152eaebf59d0b7f4aab62166fca46118d484e27ef62f73201ddef0556bf9c116"
+    },
+    {
+      "path": ".github/workflows/verify-seven-even-10-28.yml",
+      "type": "blob",
+      "sha": "74fd441b4d47ce2987583009073fac1bc8e7b230",
+      "bytes": 3509,
+      "sha256": "8a21d68f26bcc916236e45c6e1981cce00491cb5310276fdf4489dccbce1a8b6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-fifteen-border-kernel.yml",
+      "type": "blob",
+      "sha": "ed99cf00aee7cc98dbf394c139c8afa9112d2c26",
+      "bytes": 3188,
+      "sha256": "f9a83d80fbf57b9ccde8c97af97e79a08223704bfb6cc0cbb6bc71d89eab1533"
+    },
+    {
+      "path": ".github/workflows/verify-seven-odd-13-15-17-gf2.yml",
+      "type": "blob",
+      "sha": "929a2bc8a9e3e534e8667622f2896912a6e6c2d5",
+      "bytes": 440,
+      "sha256": "249778971cc4e346fab28ae5f39cbe0e84ba36bb14b1e1ca7bc4642e98dcc493"
+    },
+    {
+      "path": ".github/workflows/verify-seven-odd-full-kernel.yml",
+      "type": "blob",
+      "sha": "42cd918f362f9497e01f48a9bda9932c56a17c6a",
+      "bytes": 3171,
+      "sha256": "743ea1f741ffeaf4c49d9ae013518322cb286b1ef0c2c1e62f1883674a78581e"
+    },
+    {
+      "path": ".github/workflows/verify-seven-square-radix.yml",
+      "type": "blob",
+      "sha": "5cfdbb11ac9fa4da16ea90b26b548fe258a7c9f5",
+      "bytes": 3039,
+      "sha256": "dae8f61a84f6a8791306bcc8f01331c793a465477ad713b7512a77f908e3f7b2"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/SEVEN_ELEVEN_DIRECT.md",
+      "type": "blob",
+      "sha": "6cec97d508137e565cd1f09a26bb467c9191a550",
+      "bytes": 1809,
+      "sha256": "7339afae07e519949845d003ea483a06c6add3c4615bb4544863ef9fb150daec"
+    },
+    {
+      "path": "diagnostics/SevenFifteenBorderKernel.lean",
+      "type": "blob",
+      "sha": "38fcda15478080f06fc8b1a94f38680244c11dda",
+      "bytes": 125588,
+      "sha256": "85d233b9791e58cdc917cc50d9e73d5d51260e0fed1411df8e708645191d5769"
+    },
+    {
+      "path": "diagnostics/SevenOddFullKernelTail.lean.in",
+      "type": "blob",
+      "sha": "9b7ad7c5aebae47f7c05641bcafd184a56fb7358",
+      "bytes": 7257,
+      "sha256": "b1607f070f7d328a75dc9599d33af8614d2b8795c2d7766c0f86b87cdefccb7d"
+    },
+    {
+      "path": "diagnostics/SevenSquareRadix.lean.in",
+      "type": "blob",
+      "sha": "269f2b80d116b860eec7c2568501a810ddab99e5",
+      "bytes": 21332,
+      "sha256": "f4e2d605803b5a43fce99efd49e8e06a82656c3967c9161e9999c0dc267a9cc4"
+    },
+    {
+      "path": "diagnostics/certify_seven_eleven_full_rank_gf2.py",
+      "type": "blob",
+      "sha": "812cf912f920a930d5ae38d86c32fa188ee94730",
+      "bytes": 2952,
+      "sha256": "cc608dd29c37ee336599fe35ac8aae19306744ecaaa6e1c62bcd2e47d42554ad"
+    },
+    {
+      "path": "diagnostics/certify_seven_even_10_28.py",
+      "type": "blob",
+      "sha": "51762f3739c94dc53ea47ab34492172c329b1e48",
+      "bytes": 2904,
+      "sha256": "d056d4ee088ab34d247889639dbf55bbb6b31d8d0af401806c2a7dedbd39fa12"
+    },
+    {
+      "path": "diagnostics/certify_seven_odd_13_15_17_gf2.py",
+      "type": "blob",
+      "sha": "c08b40778066af980217d89d8cf34d6bbd69f054",
+      "bytes": 4790,
+      "sha256": "5336555db6fb1d915cc971295b4f7150b5c339644cfca866c63cbd15f4a07c20"
+    },
+    {
+      "path": "diagnostics/generate_seven_odd_full_kernel.py",
+      "type": "blob",
+      "sha": "4376fea2c023bcc6a22c9a9dcddcc0d3ce6e5525",
+      "bytes": 4797,
+      "sha256": "c7eba0c83c4497c74371e40e8b04177566482102c58d85a0fd03b693d0b747f1"
+    },
+    {
+      "path": "diagnostics/generate_seven_square_radix.py",
+      "type": "blob",
+      "sha": "92c1e4968e17e136f5819f9fd6cdd5cc0119c54b",
+      "bytes": 4805,
+      "sha256": "22e88d0f64536765bd569971e0591adce3e3331ecb7c5bc3793e8dbd1df7e948"
+    }
+  ]
+}

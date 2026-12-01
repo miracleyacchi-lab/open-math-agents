@@ -1,0 +1,3 @@
+'OMA.GridPrimeReduction.first_axis_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridPrimeReduction.odd_progression_balance' depends on axioms: [propext]
+'OMA.GridPrimeReduction.all_first_axes_from_prime_families' depends on axioms: [propext, Classical.choice, Quot.sound]

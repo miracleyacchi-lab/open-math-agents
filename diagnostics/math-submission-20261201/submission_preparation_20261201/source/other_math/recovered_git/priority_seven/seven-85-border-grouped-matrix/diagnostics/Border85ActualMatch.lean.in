@@ -1,0 +1,157 @@
+
+namespace OMA.Border85Blocks
+
+open OMA.Border85Grouped
+abbrev GRow := OMA.Border85Grouped.Rows
+abbrev GCol := OMA.Border85Grouped.Cols
+
+private def nxInt (t i : Fin 7) : ℤ := if t=i then 1 else 0
+private def nyInt (t : Fin 7) : Axis → ℤ
+  | .inl j => if j=0 then 1 else (slopeY[t.val]?.getD 0 : ℤ)
+  | .inr j => (get newY t.val j.val : ℤ)
+private def nzInt (t : Fin 7) : Axis → ℤ
+  | .inl j => if j=0 then 1 else (slopeZ[t.val]?.getD 0 : ℤ)
+  | .inr j => (get newZ t.val j.val : ℤ)
+private def oxInt (t : Fin 289) (i : Fin 7) : ℤ := (get oldX t.val i.val : ℤ)
+private def oyInt (t : Fin 289) (j : Fin 85) : ℤ :=
+  if j.val/5=t.val/17 then (get oldY t.val (j.val%5) : ℤ) else 0
+private def ozInt (t : Fin 289) (k : Fin 85) : ℤ :=
+  if k.val/5=t.val%17 then (get oldZ t.val (k.val%5) : ℤ) else 0
+
+private def actualInt : Matrix OriginalRows OriginalCols ℤ :=
+  OMA.BorderLinearBridge.tangentInt nxInt nyInt nzInt oxInt oyInt ozInt
+private def actualGrouped : Matrix GRow GCol F :=
+  fun r c => (actualInt (decodeRow r) (decodeCol c) : F)
+private def proposedGrouped : Matrix GRow GCol F :=
+  groupedMatrix P0 P1 Q0 Q1 rowSlope H
+
+/-- Old variation columns only affect their own long-axis block.
+All off-block zeros follow from the support of the actual old factors. -/
+private theorem offOld (g h : Group) (r : LocalRow) (l : Fin 2) (j : LocalOld)
+    (hne : h ≠ g) : actualGrouped (.inl (g,r,l)) (.inl (h,j)) = 0 := by
+  have hv : h.val ≠ g.val := fun e => hne (Fin.ext e)
+  by_cases hg : g.val < 17
+  · by_cases hh : h.val < 17
+    · have h1 : (5*g.val+r.val%5)/5=g.val := by omega
+      have h2 : (17*(j.val%17)+h.val)%17=h.val := by omega
+      simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,ozInt,h1,h2,Ne.symm hv]
+    · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+  · by_cases hh : h.val < 17
+    · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+    · have h1 : (5*(g.val-17)+r.val%5)/5=g.val-17 := by omega
+      have h2 : (17*(h.val-17)+j.val%17)/17=h.val-17 := by omega
+      have h3 : g.val-17 ≠ h.val-17 := by omega
+      simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,oyInt,h1,h2,h3]
+
+/-- New long-axis variations are diagonal on each arm because the new
+short first-axis factors are coordinate vectors. -/
+private theorem offLong (g h : Group) (r j : LocalRow) (l : Fin 2)
+    (hne : ¬ (h=g ∧ j=r)) :
+    actualGrouped (.inl (g,r,l)) (.inr (.inr (h,j))) = 0 := by
+  by_cases hg : g.val < 17
+  · by_cases hh : h.val < 17
+    · by_cases hk : 5*h.val+j.val%5=5*g.val+r.val%5
+      · have ht : j.val/5 ≠ r.val/5 := by
+          intro e
+          apply hne
+          exact ⟨Fin.ext (by omega),Fin.ext (by omega)⟩
+        simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+          OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,nxInt,Fin.ext_iff,hk,ht]
+      · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+          OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,Fin.ext_iff,hk]
+    · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+  · by_cases hh : h.val < 17
+    · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+        OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+    · by_cases hk : 5*(h.val-17)+j.val%5=5*(g.val-17)+r.val%5
+      · have ht : j.val/5 ≠ r.val/5 := by
+          intro e
+          apply hne
+          exact ⟨Fin.ext (by omega),Fin.ext (by omega)⟩
+        simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+          OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,nxInt,Fin.ext_iff,hk,ht]
+      · simp [actualGrouped,actualInt,decodeRow,decodeCol,hg,hh,
+          OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk,Fin.ext_iff,hk]
+
+private theorem centerOld (i : Center) (h : Group) (j : LocalOld) :
+    actualGrouped (.inr i) (.inl (h,j)) = 0 := by
+  by_cases hh : h.val < 17 <;>
+    simp [actualGrouped,actualInt,decodeRow,decodeCol,hh,
+      OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+
+private theorem centerLong (i : Center) (h : Group) (j : LocalRow) :
+    actualGrouped (.inr i) (.inr (.inr (h,j))) = 0 := by
+  by_cases hh : h.val < 17 <;>
+    simp [actualGrouped,actualInt,decodeRow,decodeCol,hh,
+      OMA.BorderLinearBridge.tangentInt,OMA.BorderLinearBridge.jk]
+
+-- MATCH_CHECKS
+
+theorem actual_grouped_eq : actualGrouped = proposedGrouped := by
+  ext r c
+  rcases r with ⟨g,r,l⟩ | i
+  · rcases c with ⟨h,j⟩ | j | ⟨h,j⟩
+    · by_cases he : h=g
+      · subst h
+        exact oldMatch g r l j
+      · rw [offOld g h r l j he]
+        simp [proposedGrouped,groupedMatrix,he]
+    · exact newMatch g r l j
+    · by_cases he : h=g ∧ j=r
+      · have hh := he.1
+        have hj := he.2
+        subst h
+        subst j
+        exact longMatch g r l
+      · rw [offLong g h r j l he]
+        simp [proposedGrouped,groupedMatrix,he]
+  · rcases c with ⟨h,j⟩ | j | ⟨h,j⟩
+    · rw [centerOld i h j]
+      rfl
+    · exact centerMatch i j
+    · rw [centerLong i h j]
+      rfl
+
+/-- The exact original integer derivative, cast mod11, is the permuted
+grouped matrix. This checks the actual factors, not only a quotient rank. -/
+theorem original_matrix_eq :
+    actualInt.map (Int.castRingHom F) =
+      (fun r c => proposedGrouped (rowEquiv r) (colEquiv c)) := by
+  ext r c
+  rw [← actual_grouped_eq]
+  change (actualInt r c : F) =
+    (actualInt (decodeRow (encodeRow r)) (decodeCol (encodeCol c)) : F)
+  rw [row_left,col_left]
+
+/-- Once the concrete arm theorem is supplied, the literal original Border
+existence condition follows. The premise is discharged separately by the
+kernel-checked structured certificate. -/
+theorem exact_border_of_arms
+    (h : ∀ b0 b1 : Group → LocalRow → F, ∀ c : Center → F,
+      ∃ u : Group → LocalOld → F, ∃ z : New → F, ∃ w : Group → LocalRow → F,
+        (∀ g r, (∑ j, P0 g j r * u g j) + (∑ j, Q0 g j r * z j) + w g r = b0 g r) ∧
+        (∀ g r, (∑ j, P1 g j r * u g j) + (∑ j, Q1 g j r * z j) + rowSlope g r * w g r = b1 g r) ∧
+        H.mulVec z = c) :
+    OMA.BorderLinearBridge.Border 7 85 2 289 7 := by
+  have hs : Function.Surjective (actualInt.map (Int.castRingHom F)).mulVec := by
+    rw [original_matrix_eq]
+    exact original_surj_of_grouped proposedGrouped
+      (grouped_surjective P0 P1 Q0 Q1 rowSlope H h)
+  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  have hc := OMA.GrowthFieldLift.complex_of_mod_surj 11 actualInt hs
+  apply OMA.BorderLinearBridge.border_of_surj
+    (fun t i => (nxInt t i : ℂ)) (fun t j => (nyInt t j : ℂ))
+    (fun t k => (nzInt t k : ℂ)) (fun t i => (oxInt t i : ℂ))
+    (fun t j => (oyInt t j : ℂ)) (fun t k => (ozInt t k : ℂ))
+  rw [OMA.BorderLinearBridge.tangent_cast]
+  exact hc
+
+#print axioms actual_grouped_eq
+#print axioms original_matrix_eq
+#print axioms exact_border_of_arms
+end OMA.Border85Blocks

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "reductions/AlgebraicNormality.irrational_algebraic_normal_in_some_base.R1.lean",
+    "git_blob": "4885d16cd6cb6ce4d9f42c6276b85e0d96f3dd31",
+    "bytes": 5569,
+    "sha256": "083680d19feeb9f5fd2b62dd0d8b18e937260d657d3b2408e4f9b5273a98f423"
+  },
+  {
+    "path": "reductions/ClassNumberProblem.class_number_problem.R1.lean",
+    "git_blob": "efad54a7aeeeed16506db48953931de92f0a5489",
+    "bytes": 1476,
+    "sha256": "64e0d28bb04b4ea2099cecc6efd30099efd75632c89977c9ea9edc2fd40c2599"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.mul.lean",
+    "git_blob": "86f552158f1e7c1a62441226e5469703dcb1c7a3",
+    "bytes": 1000,
+    "sha256": "b867d7be1c312b3d51fdddd9ff3daf849c5b4a7171c2073ade95d4c851002cca"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.prime_pow.lean",
+    "git_blob": "5dca52e32eae07e099ae1d92984e8781a42c26f9",
+    "bytes": 1111,
+    "sha256": "a12264df6596904cd504467c20f4a24ea7a9ea675b6c3b119103fca8b77121a2"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.two_mul.lean",
+    "git_blob": "b57275a606679df0b065106fd3da51af0a851d28",
+    "bytes": 492,
+    "sha256": "bffbe39545c75a7e25b07b04eab4da397681a72f7618cd040c2dccc99b2f34af"
+  },
+  {
+    "path": "proofs/Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R2.H3.R3.H1.lean",
+    "git_blob": "c4edde7595b9576cb883a27ed7c3f95b4d5d23a4",
+    "bytes": 2990,
+    "sha256": "4ab393897adc55cd3ecfb48993522dd1c7a47a2d063759e2b4c59e6a2d0a21f2"
+  },
+  {
+    "path": "reductions/PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.lean",
+    "git_blob": "7af7a5d105aa6a3d146aca18eefa2cb8062f2afe",
+    "bytes": 4000,
+    "sha256": "88bf795c4d066730ad727528eaf3c0ba74c0f370364987ec952cfd5131378801"
+  }
+]

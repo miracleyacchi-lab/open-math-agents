@@ -1,0 +1,19 @@
+{
+  "reviewed_utc": "2026-12-01T03:12:00.761898+00:00",
+  "paper": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+  "paper_sha256": "bcd21d67d031e9597138b8e59bf0570a6f97b1ca19023ff7ec461e284d7678be",
+  "source_recovery": "source/erdos_prior_extra/RECOVERY_SUMMARY.json",
+  "source_budget_historical_audit": "verification/source_budget_historical_audit.json",
+  "source_budget_modules": 9,
+  "source_budget_axiom_reports": 29,
+  "all_source_budget_hashes_and_raw_logs_match": true,
+  "source_budget_fresh_kernel_run": false,
+  "e67_fresh_integer_certificate": "verification/e67_integer_certificate/verification.json",
+  "e67_lean_acceptance_claimed": false,
+  "M04_weight_definition": "H2+2*T2 over all binary-source forest vertices; not leaf-only and not binary digit weight",
+  "M04_lower_bound_proof": "2a<3W2+12; a>=24 implies a/2<W2, using c<=2 and binary source inequality",
+  "M04_lower_bound_lean_acceptance_claimed": false,
+  "odd_a_divisor_budget": "paper-only; all nontrivial divisors have positive five budget",
+  "deduplication": "16 historical heads overlap; pr_sources are external ancestor copies; do not add 9 modules/29 outputs to phase9 or fresh packages",
+  "local_links_valid": true
+}

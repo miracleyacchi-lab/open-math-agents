@@ -1,0 +1,9 @@
+'Erdos1052Phase7.FiniteThreshold.denominatorCap_le_power_two' depends on axioms: [propext]
+'Erdos1052Phase7.FiniteThreshold.source_denominator_large' depends on axioms: [propext, Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.source_error_le_gap_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.tail_error_lt_gap_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase7.FiniteThreshold.no_large_gap_with_small_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

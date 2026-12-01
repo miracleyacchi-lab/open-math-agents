@@ -1,0 +1,140 @@
+{
+  "label": "eight-33-grid-gf3",
+  "head": "7ea29342bc14a3eecb27613290cb524ea8874bf0",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-eight-33-grid-gf3.yml",
+      "type": "blob",
+      "sha": "9ab92e0f4ac1648a7424a3a0b2ffbb8db3c25613",
+      "bytes": 4295,
+      "sha256": "06542b9ab2e528d1f538347cc938eef9c4826038b56e0a47f0b89a1bfc61f9d5"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-grid-gf3.yml",
+      "type": "blob",
+      "sha": "b3feb2f24c58c83f489e5425e6e4c3f7c5b8ec57",
+      "bytes": 4121,
+      "sha256": "dd369d210b3ee99c99fefe5539a0ad7af0b7d80f56ee53783fee6b809e6a3873"
+    },
+    {
+      "path": ".github/workflows/verify-seven-nine-original-border-growth.yml",
+      "type": "blob",
+      "sha": "a3a1d7ad37a07baa153a31afb0d052018241df9a",
+      "bytes": 5211,
+      "sha256": "fdad181f141f8139ed8fc563a12e651894050968fdb4b7465aecdfca43ca5e80"
+    },
+    {
+      "path": ".github/workflows/verify-seven-nine-typed-complex-surj.yml",
+      "type": "blob",
+      "sha": "a74cdf5227e5a69c9deeb2cd534a825360b074be",
+      "bytes": 3138,
+      "sha256": "128405a9aaae2ab310c961a7a8ce4515b4dec21521d9f8e88b5b5aa276a26639"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/EightThirtyThreeGridAudit.lean.in",
+      "type": "blob",
+      "sha": "72a57b1912ed09fbfa9891c82e5b1a2d82e40db5",
+      "bytes": 5709,
+      "sha256": "a19e2eafa916ba858450dc13917fd6eb985fe07648d86b5deddb9fb831ccbc50"
+    },
+    {
+      "path": "diagnostics/SevenEightyFiveGridAudit.lean",
+      "type": "blob",
+      "sha": "a985bd480fa394d1b8ff27879322a46e5d324ad0",
+      "bytes": 31701,
+      "sha256": "9027d70a571e519df737d728bbd130d8d152a8f08c583df1991a6fd7f479d9f3"
+    },
+    {
+      "path": "diagnostics/SevenNineTypedComplexSurj.lean",
+      "type": "blob",
+      "sha": "18d0e04f5720f0b955c6634250d002f233a364e5",
+      "bytes": 78358,
+      "sha256": "25781152253faa655fa228af1a51ea8ffa72cb8ae1d36a5ab83448cd51e83ae9"
+    },
+    {
+      "path": "diagnostics/certify_eight_33_grid_gf3.py",
+      "type": "blob",
+      "sha": "dadcd46ab8de0c3cc29c041ee9826aca0354af1d",
+      "bytes": 2062,
+      "sha256": "ed2befeb9775511b771b19fe9c6d0654a2266da7b0062d4949a6fd653a54a0a9"
+    },
+    {
+      "path": "diagnostics/certify_seven_85_grid_gf3.py",
+      "type": "blob",
+      "sha": "a634733ef8656433bea0999f8dcb05eae516ecdb",
+      "bytes": 23310,
+      "sha256": "4970846a7bbea2859833fdaff2913fde0dbad22512ca90974d5a723c23640293"
+    },
+    {
+      "path": "diagnostics/eight_33_points.json",
+      "type": "blob",
+      "sha": "006d36068b5e5cef9ab513064a96f5d17c515b3f",
+      "bytes": 632,
+      "sha256": "f43c50aba89959ac92599ec2b3a0973bf6716c834745f07c2e490a2525ea67a0"
+    }
+  ]
+}

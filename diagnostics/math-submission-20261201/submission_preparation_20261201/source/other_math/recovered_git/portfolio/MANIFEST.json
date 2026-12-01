@@ -1,0 +1,40 @@
+{
+  "commit": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+  "files": [
+    {
+      "path": "diagnostics/A153330_CONJECTURE3_REDUCTION.md",
+      "sha": "0c5856af33d899db1b2c0f7d6be19feb6542bb31",
+      "type": "blob",
+      "bytes": 3242,
+      "sha256": "43638349afc4aad61e8f6ca14f5eb1c40d5f9e21dffcc74053fd34130e093f47"
+    },
+    {
+      "path": "diagnostics/FiveEightCoinArithmetic.lean",
+      "sha": "3daa13c43a0b4b80c9b2e288a93abd23ef3a9553",
+      "type": "blob",
+      "bytes": 1414,
+      "sha256": "86147a714fc9ba7ee470efcd3e840ca79e32d1eaec4321c35b4a9945dea8f819"
+    },
+    {
+      "path": "diagnostics/OPEN_PROBLEM_PORTFOLIO_20261129.md",
+      "sha": "8ca97140de3e2da5ae139796964da23e7bceb119",
+      "type": "blob",
+      "bytes": 7337,
+      "sha256": "0a453a3153c5a1e824bf0d74222a0d67a64117b37c75329c039d0332f5e8f3be"
+    },
+    {
+      "path": "diagnostics/a153330_conjecture3_audit.py",
+      "sha": "9948517ce96f8c4bc586a219bd076e200d643fe1",
+      "type": "blob",
+      "bytes": 3204,
+      "sha256": "7d5424acb1dc1bb6bbe8f6bb6e791f027fc95840e9114417b369e88e153ca8f5"
+    },
+    {
+      "path": "diagnostics/erdos151_small_graph_exhaust.cpp",
+      "sha": "3fea3bfc8b8b58ed73e4a886e1b005e3d17f1da3",
+      "type": "blob",
+      "bytes": 3647,
+      "sha256": "daa994700b19afe74a1b435b58d66dfd4d9c22a014c4e044da7ca9b1eae0a050"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:118:26: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:160:15: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:246:18: error: This simp argument is unused:
+  u₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, v, v₀, delta]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:246:21: error: This simp argument is unused:
+  v₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, v, u₀, delta]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:246:24: error: This simp argument is unused:
+  delta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, v, u₀, v₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.RectangularGridArms.armSpan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.base_centre' depends on axioms: [propext, Classical.choice, Quot.sound]

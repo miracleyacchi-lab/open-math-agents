@@ -1,0 +1,26 @@
+[
+  {
+    "path": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+    "lines": 58,
+    "bytes": 2402,
+    "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5"
+  },
+  {
+    "path": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+    "lines": 63,
+    "bytes": 2647,
+    "sha256": "93e0d7f48cf6cade05e5e7b0f1deb5df604fd31a25dabc2a75af9755299b525b"
+  },
+  {
+    "path": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+    "lines": 4291,
+    "bytes": 440726,
+    "sha256": "ef72d7e85dce4249f6ad14a3729af3f35a841638a2e0a9c7488afbaa8b2e0ce6"
+  },
+  {
+    "path": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean",
+    "lines": 782,
+    "bytes": 37854,
+    "sha256": "beb604cf5512f5e885450ddda49776ec3c9c42b76132189cd75c14d43eaf9772"
+  }
+]

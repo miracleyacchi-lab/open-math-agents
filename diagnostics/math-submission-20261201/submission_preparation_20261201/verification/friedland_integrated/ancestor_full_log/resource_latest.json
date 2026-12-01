@@ -1,0 +1,44 @@
+{
+  "observed_utc": "2026-12-01T03:35:21.634892+00:00",
+  "elapsed_seconds": 600.242,
+  "processes": [
+    {
+      "pid": 7,
+      "ppid": 2,
+      "comm": "timeout",
+      "state": "S",
+      "cpu_ticks": 0,
+      "start_ticks": 1461720,
+      "rss_kib": 872,
+      "peak_rss_kib": 872,
+      "cpu_seconds": 0.0,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 8,
+      "ppid": 7,
+      "comm": "lake",
+      "state": "S",
+      "cpu_ticks": 1730,
+      "start_ticks": 1461721,
+      "rss_kib": 264476,
+      "peak_rss_kib": 1018720,
+      "cpu_seconds": 17.3,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 59,
+      "ppid": 8,
+      "comm": "lean",
+      "state": "S",
+      "cpu_ticks": 52356,
+      "start_ticks": 1464563,
+      "rss_kib": 4638976,
+      "peak_rss_kib": 7111628,
+      "cpu_seconds": 523.56,
+      "interval_cpu_percent": 90.27847357645419
+    }
+  ],
+  "sum_rss_kib": 4904324,
+  "note": "Summed RSS can double-count pages shared across processes."
+}

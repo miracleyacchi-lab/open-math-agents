@@ -1,0 +1,14 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:119:15: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:236:33: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/RectangularGridArms.lean:249:38: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'OMA.RectangularGridArms.armSpan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularGridArms.base_centre' depends on axioms: [propext, Classical.choice, Quot.sound]

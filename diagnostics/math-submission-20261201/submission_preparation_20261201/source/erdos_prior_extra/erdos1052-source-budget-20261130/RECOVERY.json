@@ -1,0 +1,557 @@
+{
+  "branch": "research/erdos1052-source-budget-20261130",
+  "commit": "eec8956ac76d41942e585b491fe1f4497a63ec0c",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "bytes": 4744,
+      "git_blob": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "bytes": 1883,
+      "git_blob": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "bytes": 37341,
+      "git_blob": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "bytes": 9146,
+      "git_blob": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "bytes": 3345,
+      "git_blob": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "bytes": 1332,
+      "git_blob": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 2257,
+      "git_blob": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "bytes": 1296,
+      "git_blob": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "bytes": 3388,
+      "git_blob": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_FOUR_LEAF_EXCLUSION_20261130.md",
+      "bytes": 9107,
+      "git_blob": "720a3b6329c4a1878be8adc42252fe4bd40e6ca8",
+      "sha256": "1eabe416b6ab71d3e1ab20cc82b8c757fcb9c72b11d1fdbf95625dafc3ae5654"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_GENERAL_SMOOTH_RAY_20261130.md",
+      "bytes": 7407,
+      "git_blob": "ae3ef1f55bc98eee50cbbffafe605006a6384f74",
+      "sha256": "6836a1ab0f6aba059fbfbc9e2130af76b80f0a4f32068486ef4904d62de45189"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_GLOBAL_41_EXCLUSION_20261130.md",
+      "bytes": 3965,
+      "git_blob": "56db9189f25ad0aeab1b52ba8ef4cbd125965168",
+      "sha256": "43e20a6de8b69aa5b9dff467ee73fa42822f23c60773c892971d37df0c86ef4d"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_MIXED_RAY_20261130.md",
+      "bytes": 5673,
+      "git_blob": "25a3de4f6548bfead0ba9a085033fc3dd852aceb",
+      "sha256": "805c35aef1dd0f0ffac17db32800323cdc9843f333abc46fe22fc2a6cc1beec1"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_SINGLE_RAY_IRRATIONALITY_20261130.md",
+      "bytes": 6600,
+      "git_blob": "e3a430cb9a530e70e5944897f4ed5133ffd7c29e",
+      "sha256": "02ba25733bd559f27af895bf1abda3532624ac5b9430a91cd41097fb3a076712"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/EvenSeedGrowth.lean",
+      "bytes": 11335,
+      "git_blob": "54895c805c5b3dcdef209541cd229ba6a4d8e54f",
+      "sha256": "f8bcd7d80baf9d7d7ccbca91edddcfe8c2629f1d446f23f6bad6d04126ff95c6"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/EvenSeedGrowth.lean.check.log",
+      "bytes": 109,
+      "git_blob": "ad5031dba4835c902863bdd85d7168a4f29c6d7b",
+      "sha256": "142d16858a88e7db9a0975682df1d9086af81c62e35422036a73a35a80b584c8"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/EvenSeedGrowthAdapter.lean",
+      "bytes": 1379,
+      "git_blob": "d17bcf2ab3ae81cbd5358a4de1879811ccc79b73",
+      "sha256": "d30db5e21393970a7e96481a6d037f372ba08469d4f6b416b69e42b465d822de"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/LICENSE",
+      "bytes": 11359,
+      "git_blob": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "already_in_phase9": "source/phase9/LICENSE"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/NOTICE",
+      "bytes": 1416,
+      "git_blob": "1957f90916ead34c9065a8c556113aff5d46dc65",
+      "sha256": "fc82344b228fc730a1cf58fce6f032ae3e5556c391457dd7eb0b4d70c453db94"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/README.md",
+      "bytes": 22504,
+      "git_blob": "272359ca06c9cb0d4b1f699c480da87f5db46d84",
+      "sha256": "61abd88a52f045f39a8431ed398a216e52b0ef53819bbd157c5b26be27348c96"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/TerminalExponentBound.lean",
+      "bytes": 3263,
+      "git_blob": "77cbd226d7dde68b8f1f55f87477c57d399a8c96",
+      "sha256": "05756da10b59305e4a5be6ae3176e2eb548c62fd11d01321904e9bd07deb9e47"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/TerminalExponentBound.lean.check.log",
+      "bytes": 236,
+      "git_blob": "930f0be24d33d6929b602d7583aed0da624b3597",
+      "sha256": "7b2736dd21fbfd3e3f53dd4724a9d1746846cef1a55f37f40f67a233f497b11c"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/background/erdos1052_general_ray_proof.md",
+      "bytes": 11972,
+      "git_blob": "7b7d908e8a1b32185156241a43e1fce446c39a6a",
+      "sha256": "0ce761d9d2c73e2739d1367ded8352ba2b7247f9985efda06d883685c8d6885f"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/background/erdos1052_leaf_bound_proof.md",
+      "bytes": 14906,
+      "git_blob": "aae1b2f4b9cd7f2a730a79001c4a4bbba8ca346b",
+      "sha256": "de4b66af0dab0a9777878cf3c997e0038af4e696d4e9707f2adf160d08097928"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/background/erdos1052_leaf_bound_result.txt",
+      "bytes": 1743,
+      "git_blob": "8d99a578ad37cbf0e061b107213902a0278de679",
+      "sha256": "b8bf4b7b5da7dc01bde528e901cde53e8a02ee256e0f9abf86e9cab184c8b409"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/background/erdos1052_leaf_bound_verify.py",
+      "bytes": 8547,
+      "git_blob": "f1af43156ebec7765621e124f814d093e77fd24f",
+      "sha256": "ad820b8149ca49e9bcb986b1415f3c0e13a678208ca2ed2bee81e4416334fb27"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/leaf_audit.md",
+      "bytes": 12620,
+      "git_blob": "cb34d8c141266084ed5c90917b4615fdb6a65cb9",
+      "sha256": "a1a382b7cee932c40e4f09eb7182466e0c26c4855c99c293ad329a2728064beb"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/manifest.json",
+      "bytes": 2823,
+      "git_blob": "d6e9016ba5e3319fbaf402ce3aceb8e740eb7c50",
+      "sha256": "e7a3e9c32aee0b81dfb942dc15d8e4bd1eb13c3094e5c234cb8192a4fde5625f"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/pr_review.md",
+      "bytes": 10306,
+      "git_blob": "f29440dea864f80e3439d0c712e08d243020e8ac",
+      "sha256": "20e052fa10d938e98090209d9f2c7da517856f3f4ecc6f55766c801424034503"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/rays_research.md",
+      "bytes": 10904,
+      "git_blob": "2a2ec97c4abca20469e98d6f5cf20eb23cb409ad",
+      "sha256": "527d7a5dc1610d904891db8e0f32ee737e5bb49d4e719872c3ff07cb70022902"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/terminal_probe.check.json",
+      "bytes": 6840,
+      "git_blob": "d2341a9ef70a15710b1c350fe2248991909e2196",
+      "sha256": "8064a9deaceae23da0d6d222a261627d6ee48ac7ca5a1de51fb80505f044e919"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/terminal_probe.md",
+      "bytes": 3901,
+      "git_blob": "97e66fa08f0e476c5f97f19ddac51903ce892410",
+      "sha256": "111c01bde61040d97de3160d8beb4b813c0f8d448c9a5734d703ae3b6acbcc68"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/terminal_probe.py",
+      "bytes": 4505,
+      "git_blob": "4d63991b2ffc45b4198623e49ddb61b128001232",
+      "sha256": "01d2dd99dba73577bf436b2c25cdf75b87c8a18fcb46655aedf5e68e40d87747"
+    },
+    {
+      "path": "diagnostics/erdos1052-pr-synthesis-20261130/verification.json",
+      "bytes": 1942,
+      "git_blob": "dc69ad908d31843b1d456deab3b673cf596cada0",
+      "sha256": "bc3fc0fe981d531420104d84aa06f368f89c4223d6f63137eb35c8cb15c2a7d6"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/DescendantValuationBound.check.log",
+      "bytes": 874,
+      "git_blob": "f53868b295944da7eaaea0589d7809e32e553e0e",
+      "sha256": "3e93be20a67c055ab61f10eac4e2c9d654be1c7aa948614c1277da1b3b43b1ac"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/DescendantValuationBound.lean",
+      "bytes": 13941,
+      "git_blob": "a0f87ee98b185995ffa262cbb4c8abb820bdff8b",
+      "sha256": "fa928e18589049d262e6c57fcd905e1a4b1de75044541a87e4f1fb081c0fd2fe"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/EvenSeedEleven.check.log",
+      "bytes": 217,
+      "git_blob": "d36f9880da9d3bbab53ad018d73beac7fab573bb",
+      "sha256": "8afd177abb639064dd6da2e9c898c2f899eb8e16c1893bada51b891da66a0c8a"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/EvenSeedEleven.lean",
+      "bytes": 6371,
+      "git_blob": "21f7e149eb0afcc872cbd19db260974d36bfb1f8",
+      "sha256": "65b9637c74e753a655baddfee9c556f6e8f573d231e08490f8540a652e74c18d"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/EvenSeedGrowth.check.log",
+      "bytes": 109,
+      "git_blob": "ad5031dba4835c902863bdd85d7168a4f29c6d7b",
+      "sha256": "142d16858a88e7db9a0975682df1d9086af81c62e35422036a73a35a80b584c8"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/EvenSeedGrowth.lean",
+      "bytes": 11335,
+      "git_blob": "54895c805c5b3dcdef209541cd229ba6a4d8e54f",
+      "sha256": "f8bcd7d80baf9d7d7ccbca91edddcfe8c2629f1d446f23f6bad6d04126ff95c6"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/ExactBalanceExponentBound.check.log",
+      "bytes": 108,
+      "git_blob": "23dcf1c34a15919bc3e0f13da09e4c9f69475ceb",
+      "sha256": "7704c7a9f93e71b2c5e6ff578092633a46a525428d3389ae96097058fb6b4b1c"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/ExactBalanceExponentBound.lean",
+      "bytes": 5091,
+      "git_blob": "3ffd39db070d5c5545777f27f2773f8af8f4b40f",
+      "sha256": "e006f613c597f1a53c5cc47caf0838341dd44ee2d9fd7a0736c1aeb75410e51a"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/FiveSourceExponentBound.check.log",
+      "bytes": 343,
+      "git_blob": "c17fefd1b1779f92a322add8221f67dc693c460b",
+      "sha256": "10446c61449f427e0da76e414105e430df93d69bd207761015abe98da06af905"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/FiveSourceExponentBound.lean",
+      "bytes": 3833,
+      "git_blob": "14e4af13a0fdac979aa3326d815ae686968046db",
+      "sha256": "80258bf59fa6b9163e7b4899f66d7ab4e823ae21a70457a3e608c4a0cc6c0ebf"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/LICENSE",
+      "bytes": 11359,
+      "git_blob": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "already_in_phase9": "source/phase9/LICENSE"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/NOTICE",
+      "bytes": 2800,
+      "git_blob": "9e6e3111d22a9a825fd3a91f3103d70bc7538749",
+      "sha256": "744ca2dcb5fd33e179b904d7f8694fb14fae9f9d30cf42c2f0baa4461943731b"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/README.md",
+      "bytes": 16441,
+      "git_blob": "81465bb422f16579146d13c9da20fb22ae376b70",
+      "sha256": "981c9902c06adf18cf5e025b87a0bcee477fdd2e36909ffffb836e11281228ab"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/RationalProductBound.check.log",
+      "bytes": 102,
+      "git_blob": "4cf12f37575e858c4d0ae60eb0b6f44171fe8d65",
+      "sha256": "b6df79971e4553545fd1b5a93f25a0d71e47a412c92e20fbfbd84e01799fc81a"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/RationalProductBound.lean",
+      "bytes": 9077,
+      "git_blob": "e072c913dfb204383e5b34aa1b18ac4f5c599c65",
+      "sha256": "581d060a8af589a96acdbbb2b4b0c2cb60d9e753e8a501c2eb2511f53abb2998"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/SourceBudgetExchange.check.log",
+      "bytes": 774,
+      "git_blob": "08504287823bd7ff1b88d2b1b8ab4a69b5b0235d",
+      "sha256": "da4c8dfcd8e1fce8e07dbc271255df28141404ead5a6e64f9e6ba629f992fdd4"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/SourceBudgetExchange.lean",
+      "bytes": 5170,
+      "git_blob": "cf33c386cc8cc1e621175bad54d5f21792018aa0",
+      "sha256": "63f2c6a84b6c2bbb65fdea2222bc8372efb9abd6185fc2edeb6b0698ec21718b"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/TerminalExponentBound.check.log",
+      "bytes": 236,
+      "git_blob": "930f0be24d33d6929b602d7583aed0da624b3597",
+      "sha256": "7b2736dd21fbfd3e3f53dd4724a9d1746846cef1a55f37f40f67a233f497b11c"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/TerminalExponentBound.lean",
+      "bytes": 3263,
+      "git_blob": "77cbd226d7dde68b8f1f55f87477c57d399a8c96",
+      "sha256": "05756da10b59305e4a5be6ae3176e2eb548c62fd11d01321904e9bd07deb9e47"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/TerminalMassGrowth.check.log",
+      "bytes": 441,
+      "git_blob": "81f19a9d02cacbcc9eaff66754acb098fc9a1890",
+      "sha256": "0da65d74e2a8bd9f99a896089cf312ac7982225149668f3fe61ea1e7b217bfef"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/TerminalMassGrowth.lean",
+      "bytes": 4812,
+      "git_blob": "b9d9545d8d5d9fc447ad43668f49ec241444728a",
+      "sha256": "850d085b82c55d9691c30d37164e6e1359dd59514b291bb1d4df97feee9f3ca4"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/branching_budget.md",
+      "bytes": 8724,
+      "git_blob": "2a2830a9f3508b73c52ad8cf29664c51ca35d5b6",
+      "sha256": "8ee3ab93c526b7b10471794cbd5c3819fe6cbebd7da6ae34ddead0dc7ce27e66"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/descendant_budget.md",
+      "bytes": 7113,
+      "git_blob": "f19850d49e723f28807fbd3ed3aca04e46f14d95",
+      "sha256": "2eed3dabd30f2e8f427701bdb0c0a51c6097e45305b8993410ae6e0dbdb347d0"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/manifest.json",
+      "bytes": 9005,
+      "git_blob": "ecc76095514361e37e6db4c9579c42275df24231",
+      "sha256": "644c86106e0468687f53bf0ffc5ba3cfdff86b461ece93f1e79a1d273fb38277"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/multiple_rays.md",
+      "bytes": 14497,
+      "git_blob": "9f57cc1971b90dcf21cfff18ad9798ab785a22bd",
+      "sha256": "7dc72bc3426adb2e4df4e7a9ffe4055854724a383d23293fa7f63802ac128ae4",
+      "already_in_phase9": "source/phase9/prior_notes/multiple_rays.md"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr127234_definitions.lean",
+      "bytes": 3610,
+      "git_blob": "28bb3329d20dbaef0373531d4a8e6217c4f5407e",
+      "sha256": "12910f74cc21c0bad0b2733692027a5f9c90e1dd3c97333a82b59302d8a2864c"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr127584_definitions.lean",
+      "bytes": 3692,
+      "git_blob": "d3793c383ec3d7edd7408961852fa38aeb51e738",
+      "sha256": "1df3b53d3c257b5740a42edb67ffce3b9db06697d256896d12c02081b4a33edd"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr128019_definitions.lean",
+      "bytes": 3352,
+      "git_blob": "25eefc7f5f251b794a2c3df1dabbf0898a3b0da4",
+      "sha256": "30ab24874f5c8c4ed96af5e6a14d6e2c93c4bd136b7cda13aa3e1539ee254f45"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr128474.lean",
+      "bytes": 8853,
+      "git_blob": "f1cbe0585d07a9f203fcfaab5d143b2e40c19ba3",
+      "sha256": "64342e89d9afc5468c14abd88383e0d34f3cd8ee769388c0905afcfa7dd3e682"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr128701_definitions.lean",
+      "bytes": 2639,
+      "git_blob": "edf73717b449842bc51b677e64c9e70d57a0d489",
+      "sha256": "b5015bb8c430dd6304d7c570b714b2d0170328231da9da3511506493358a87df"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr128716.lean",
+      "bytes": 7731,
+      "git_blob": "b051d57d2da48e1fd7665f5bf5ffb425e3be036f",
+      "sha256": "4bacc08fb21fdcd1dd6cc11e89fed979be662271fb4c4177755af85252f4323f"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr128716_CI_excerpt.txt",
+      "bytes": 584,
+      "git_blob": "8d7bccf6dc8114477e9b51709114a4039aa3de88",
+      "sha256": "70137536bf3b28ca76adeac3066fa9f814884ab734f8291ad9b5f750d4b9290b"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr130159_definitions.lean",
+      "bytes": 3283,
+      "git_blob": "accda147ddfe238a9e75ed51c9e433dd3dd5e204",
+      "sha256": "5b53a8e60a0ab501a0d6acac197c32b0e47698a31425b0cd90927283dbfe5f70"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr131372.lean",
+      "bytes": 14433,
+      "git_blob": "24810fbfc860cd72dcbdcdf9e6a32db102f5ffca",
+      "sha256": "527bf953a520692dead661dd5e20048ab5b19812ac3a83f5e3da59e200a03606"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr131372_CI_excerpt.txt",
+      "bytes": 584,
+      "git_blob": "f076cfb99b3b238b60c8fc82b99023c1e871f4d8",
+      "sha256": "53851309988c0521b2c85e77161a4bb44a958eaffa72bfbede70678269081883"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr131534_full.lean",
+      "bytes": 104303,
+      "git_blob": "82858915ca569315e803df0ead955c0511b5f917",
+      "sha256": "65f48c13c2f4ee75a02ff54bd116c0d412963d290c41bd3b2f3bdd4b48cac8a3"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr131586_definitions.lean",
+      "bytes": 3589,
+      "git_blob": "18bc2a592e29711c4938411cc05ccf3aa638c8cf",
+      "sha256": "af227c0d1e5dee7bc88497b1decb58df040da8c14d285ca8527a4e839ce6c62c"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr132769_definitions.lean",
+      "bytes": 3321,
+      "git_blob": "606c7af63127b9e35433dab1b116ecea635f40fb",
+      "sha256": "fc19bbb2353ac9da3de8404099c949d792b7ce9c51ad5a7e22151c7a87df210e"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr133868.lean",
+      "bytes": 16595,
+      "git_blob": "4ee15b2cb7060ef2f5b28475eb359d60ee0ecc32",
+      "sha256": "e882f6645d6b08148acf2c068d8559ab02f2243848ea7d5cdf7d607646eaeb89"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr134740.lean",
+      "bytes": 16210,
+      "git_blob": "e115305d6930b04a2d354119fda93ef1e138a39c",
+      "sha256": "8718e332c69875a31c6771ffc79155f427fc0a22e0ab9e39435bdd7dd4e64263"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr135393.lean",
+      "bytes": 7392,
+      "git_blob": "9eb72222816affc1361f948666a980d3a97bce60",
+      "sha256": "d57661b390162f4e8dcfd735fa57cef0d9ec8cb4956f8a279292983a4fd8e690"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr135393_CI_excerpt.txt",
+      "bytes": 584,
+      "git_blob": "f2fb8953580b0c3761c5b783eb4f5947869f5ed9",
+      "sha256": "f87a8020ee4d346acc9ec04c7cc99189e555bf95835d222ee31ca5fe154eba7e"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr135729_definitions.lean",
+      "bytes": 3495,
+      "git_blob": "952576d45028c5bb3f3e4453b2b2242a59564f1f",
+      "sha256": "94c4a1aeca93847fb8988c3ca2ab388232832a19d9c43f8ea8b23f708b2a48f2"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/pr93420.lean",
+      "bytes": 2463,
+      "git_blob": "7b52a1a0173fe8f160e9a98ca8e81d9a40a6b75e",
+      "sha256": "12308694cda5eb9f7c70343d210113a6f3692e27f041424aa388aa8edcb41e2d"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/upstream_R3_H2_R1.lean",
+      "bytes": 14161,
+      "git_blob": "f98e400f26b5ed436409092b69e3c5b5bada1182",
+      "sha256": "8661a540a5285a20de1f44aa8fea66d6180108bc42cf4bfd73dcf4c73a8f0dad"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_sources/upstream_R3_current.lean",
+      "bytes": 26453,
+      "git_blob": "a77959deb900d43fd863d50d8d7e69e0caca8fef",
+      "sha256": "ecb8cf33568e011ca1c57b5893df6721e5fa2da4cd4ce63e67af685329b17ad2"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_update_metadata.json",
+      "bytes": 9505,
+      "git_blob": "f13dadcce744354d3279d7ce3b2f7261b3a5a36b",
+      "sha256": "2a64e438614a4e762fd7f17bcba12fd65d7858a9f7a1f448b9ee7781e654da35"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/pr_updates.md",
+      "bytes": 12201,
+      "git_blob": "4ea50686d668091aa3ffa2a5763763e1bd316211",
+      "sha256": "82ae90e3b3da51911c3087b8ea5d5ab334c6034fdc92b82d30a3f8791950a4b6"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/source_budget_audit.md",
+      "bytes": 7630,
+      "git_blob": "ccc96fc44e09172715def6e3ff8bc251988afa4c",
+      "sha256": "17af47c1a6150486911b24cdba8a112f4e575345c4fedec68939775d3d261b65"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/verification.json",
+      "bytes": 7539,
+      "git_blob": "22c19b731a07f4a2cd321cabe47cfc1cedef7e3a",
+      "sha256": "b52c7b14e8e31f4a2ef22af08b53ecb4ad4262db1269c11242099ffd85d48577"
+    },
+    {
+      "path": "diagnostics/erdos1052-source-budget-20261130/verify.py",
+      "bytes": 4251,
+      "git_blob": "95a3f0596ee81bc1362c1ed45f6a2dd4f8a94774",
+      "sha256": "54f864ff2306fdfea9bade2873372d2909bb741b912b08429c1409f150b4c1e2"
+    },
+    {
+      "path": "diagnostics/erdos1052_general_ray_audit.py",
+      "bytes": 4473,
+      "git_blob": "b5637db98d6f73c83f81358b91d652c3008f8d52",
+      "sha256": "6a59723048ce0d54e52c474bd071731f6b92c22cdd16b2e7994445b2d724a4b8"
+    },
+    {
+      "path": "diagnostics/erdos1052_global_41_verify.py",
+      "bytes": 2543,
+      "git_blob": "534163a6af52cebc0dd025e890aec7a701c8fd73",
+      "sha256": "61e58b9c562d4d030be3d423c5674ca4910f0b97e990a77bbb6f417529023878"
+    },
+    {
+      "path": "diagnostics/erdos1052_leaf_bound_verify.py",
+      "bytes": 8547,
+      "git_blob": "f1af43156ebec7765621e124f814d093e77fd24f",
+      "sha256": "ad820b8149ca49e9bcb986b1415f3c0e13a678208ca2ed2bee81e4416334fb27"
+    },
+    {
+      "path": "diagnostics/erdos1052_mixed_ray_audit.py",
+      "bytes": 4066,
+      "git_blob": "6c01b5b3f5b9aa1f6a2898d2d82ecb6e647c0cac",
+      "sha256": "433eb8f7099e83bf09e76fd44f6e59658e9fa838cd22ec956a24f7e9b013eaaa"
+    },
+    {
+      "path": "diagnostics/erdos1052_single_ray_bound.py",
+      "bytes": 4229,
+      "git_blob": "9dc1dd6ba9b8074f2941be14db3df90db65d7d76",
+      "sha256": "f749b37c44bdd5f2bf5d32ddc6643d80eec7650fc5cc7606acc14e36130aec26"
+    },
+    {
+      "path": "diagnostics/erdos1052_unbounded_five_prefix.py",
+      "bytes": 3711,
+      "git_blob": "e2623d1928322f0bc539d3c73fb240ed5cefac81",
+      "sha256": "0af57b8b70647c2ef41595a6c46261ff268b1ecb53b770991b73d18f6b0a98f6"
+    }
+  ],
+  "source_git_blobs_verified": true,
+  "fresh_kernel_acceptance_claimed": false
+}

@@ -1,0 +1,17 @@
+/workspace/scratch/8ae63d7eac75/erdos1052_triangular_boundary_20261130/UnarySegmentLoss.lean:101:19: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/8ae63d7eac75/erdos1052_triangular_boundary_20261130/UnarySegmentLoss.lean:101:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Erdos1052Phase6.UnarySegmentLoss.unary_defect_lt_reciprocal_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase6.UnarySegmentLoss.unary_segment_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.UnarySegmentLoss.unary_segment_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase6.UnarySegmentLoss.unary_segment_product_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase6.UnarySegmentLoss.unary_segment_product_defect_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

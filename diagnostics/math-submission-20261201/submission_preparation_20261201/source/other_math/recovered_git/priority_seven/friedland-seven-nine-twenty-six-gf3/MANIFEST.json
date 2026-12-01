@@ -1,0 +1,98 @@
+{
+  "head": "b6d4c432e18d777080b7022f620f5a4ad817651e",
+  "branch": "research/friedland-seven-nine-twenty-six-gf3-20261129",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-nine-twenty-six-gf3.yml",
+      "type": "blob",
+      "sha": "5ee265775cbf8ddec9f555602ce07b68f45b359b",
+      "bytes": 439,
+      "sha256": "d476d3f75734cecbce7138672d8b9c6e078b0872da835ea172d0433770ed0744"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/SEVEN_NINE_TWENTY_SIX_GF3.md",
+      "type": "blob",
+      "sha": "17ea7791f0dbd9b7f54d150e43026eb957f99202",
+      "bytes": 1879,
+      "sha256": "341a46303c8947bbd52b10c58780ff35f177f05c14ac23e8ac4e443f379969c7"
+    },
+    {
+      "path": "diagnostics/certify_seven_nine_twenty_six_gf3.py",
+      "type": "blob",
+      "sha": "f3174763e1b94d4f1a6369d21d4205669ef68582",
+      "bytes": 3178,
+      "sha256": "e8fad916908670e12f9b74555c131d949365e3041d74ba9cfbdd36456102b1c5"
+    },
+    {
+      "path": "diagnostics/seven_nine_twenty_six_gf3_factors.json",
+      "type": "blob",
+      "sha": "1e580cf3ffbe1c6a9eedcff642424dd3fa7dc360",
+      "bytes": 1058,
+      "sha256": "832668e702d737c4601b9db1a9af82aa5fe1795976dc99381e7fdc0fff8adea1"
+    }
+  ]
+}

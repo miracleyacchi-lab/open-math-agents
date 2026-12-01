@@ -1,0 +1,20 @@
+{
+  "attempted": true,
+  "operation": "github.create_tree",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "base_tree": "a2d7885c9dcb6203d019a07a5fb3a31fe0434215",
+  "file_count": 37,
+  "result": "MCP internal error -32603",
+  "commit_created": false,
+  "branch_created": false,
+  "tree_creation_outcome": "unknown; no tree SHA returned",
+  "upstream_pr_attempted_this_turn": false,
+  "prior_upstream_error": "403 Resource not accessible by integration",
+  "create_tree_attempts": 2,
+  "retry_same_deterministic_tree": "MCP internal error -32603",
+  "expected_tree_sha": "326bd8c3000b6af94bf7a1a3175d24bc32c475e9",
+  "readback": "MCP internal error; independent public GET returned HTTP 500",
+  "local_patch": "release/initial_publication_attempt/VERIFIED_RESULTS.patch",
+  "patch_apply_check_exit": 0,
+  "path_note": "Moved without byte changes after later results were added; this patch represents only the first failed 37-file publication attempt, not the final complete snapshot."
+}

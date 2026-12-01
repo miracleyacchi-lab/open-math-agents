@@ -1,0 +1,24 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:78:65: error: unsolved goals
+I : Type u_1
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+d : ℂ
+hd : d * (↑(Fintype.card I) - 1) = 1
+F : I → ℂ
+j : I
+s : ℂ := ∑ l, F l
+hs : ∑ i, (s - F i) = (↑(Fintype.card I) - 1) * s
+hdiag : ∑ i, (if i = j then 1 else 0) * (s - F i) = s - F j
+⊢ ∑ x, d * (s - F x) - ∑ x, (if x = j then 1 else 0) * (s - F x) =
+    d * (∑ x, s - ∑ x, F x) - ∑ i, (if i = j then 1 else 0) * (s - F i)
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:79:50: error: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.CombinedArmCircuits.arm_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CombinedArmCircuits.complement_reconstruction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CombinedArmCircuits.arm_saving_count' depends on axioms: [propext, Quot.sound]
+'OMA.CombinedArmCircuits.capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

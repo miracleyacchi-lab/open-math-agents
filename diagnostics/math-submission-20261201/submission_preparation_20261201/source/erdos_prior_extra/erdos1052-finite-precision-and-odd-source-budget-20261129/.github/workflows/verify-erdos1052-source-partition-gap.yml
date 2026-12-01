@@ -1,0 +1,28 @@
+name: Erdos1052 source partition and exact certificates (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-source-partition-explicit-gap-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_SOURCE_PARTITION_AND_EXPLICIT_GAP_20261129.md
+      - diagnostics/erdos1052_source_partition_gap_audit.py
+      - diagnostics/erdos1052_source_abundance_certificates.py
+      - diagnostics/erdos1052_fermat_exclusion_certificates.py
+      - .github/workflows/verify-erdos1052-source-partition-gap.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source partition, branch minima, and explicit gap bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_source_partition_gap_audit.py
+      - name: Verify source abundance certificates with exact prime proofs
+        run: python3 -I -X utf8 diagnostics/erdos1052_source_abundance_certificates.py
+      - name: Recheck all 29 upstream Fermat exclusion certificates
+        run: python3 -I -X utf8 diagnostics/erdos1052_fermat_exclusion_certificates.py
+

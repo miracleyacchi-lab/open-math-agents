@@ -1,0 +1,30 @@
+{
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/r2_integrated/verdict.json"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream",
+  "source_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "checker_sha256": "899ddfd8ce4dd3e9b88d333981258d875dd1fd571cf383164e01fd097291178d",
+  "upstream_head": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin",
+    "LEAN_NUM_THREADS": "1",
+    "OMA_FC": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures"
+  },
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000"
+  ],
+  "started_utc": "2026-12-01T01:58:52.078226+00:00",
+  "status": "completed",
+  "exit_code": 2,
+  "elapsed_seconds": 1202.258,
+  "maxrss_kib": 5729648,
+  "finished_utc": "2026-12-01T02:18:54.337533+00:00",
+  "source_sha256_after": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "checker_sha256_after": "899ddfd8ce4dd3e9b88d333981258d875dd1fd571cf383164e01fd097291178d"
+}

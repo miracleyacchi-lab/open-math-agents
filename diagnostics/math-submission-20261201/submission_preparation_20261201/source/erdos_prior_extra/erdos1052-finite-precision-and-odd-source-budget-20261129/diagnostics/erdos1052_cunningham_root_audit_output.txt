@@ -1,0 +1,52 @@
+ERDOS1052: source-root / Cunningham exact audit
+All assertions are integer checks. No Artin or Mersenne infinitude assumption is used.
+Source controls: a=1..24, 49 prime-factor occurrences verified;
+  10 occurrences satisfy the t>=2 strengthened divisibility.
+Cunningham controls: all 167 odd prime seeds <=1000 checked;
+  largest observed run length is 2 STEPS (a finite statistic).
+Length convention control: 3,5 has 2 TERMS but 1 STEP.
+  p=3 has p-1=2, yet 3 does not divide 3-1: a TERMS formulation needs correction.
+Reset/increment identity: 192 odd-prime/input-exponent pairs verified.
+  Prime chain 7 -> 13 -> 103 -> 823 has exponents 1,3,3 and v2(q-1)=1,2,1,1.
+Mersenne-seed finite controls (not an upper bound on possible lengths):
+  r=2: [3, 5]; next=9, composite
+  r=3: [7, 13]; next=25, composite
+  r=5: [31, 61]; next=121, composite
+  r=7: [127]; next=253, composite
+  r=13: [8191, 16381]; next=32761, composite
+  r=17: [131071]; next=262141, composite
+  r=19: [524287, 1048573]; next=2097145, composite
+Necessary lower bounds for UNBRANCHED pure-2 source components (t>=2):
+  Lmin=t+1; A=product of primitive-root primes p with p-1<=Lmin;
+  D=lcm(p-1); q0>=2*A+1; g>=2^(Lmin+1)*A+1.
+  If the terminal run starts at a Mersenne leaf, D divides r-1.
+  The lower-bound integers below are NOT asserted to be prime.
+  t= 2; Lmin= 3; primes=[3]; A=3; D=2; g>=49
+  t= 3; Lmin= 4; primes=[3, 5]; A=15; D=4; g>=481
+  t= 4; Lmin= 5; primes=[3, 5]; A=15; D=4; g>=961
+  t= 5; Lmin= 6; primes=[3, 5]; A=15; D=4; g>=1921
+  t=10; Lmin=11; primes=[3, 5, 11]; A=165; D=20; g>=675841
+  t=20; Lmin=21; primes=[3, 5, 11, 13, 19]; A=40755; D=180; g>=170938859521
+  t=24; Lmin=25; primes=[3, 5, 11, 13, 19]; A=40755; D=180; g>=2735021752321
+  t=33; Lmin=34; primes=[3, 5, 11, 13, 19, 29]; A=1181895; D=1260; g>=40609602978447361
+  t=35; Lmin=36; primes=[3, 5, 11, 13, 19, 29, 37]; A=43730115; D=1260; g>=6010221240810209281
+  t=51; Lmin=52; primes=[3, 5, 11, 13, 19, 29, 37, 53]; A=2317696095; D=16380; g>=20875950539600107394826241
+  Thus t>=20 forces q0>=81511 and g>=170938859521 in the unary case;
+  a Mersenne-start run also forces r=1 mod 180 and r>=181.
+Branch boundary control: 433 | 2^36+1 and ord_433(2)=72;
+  433+1=2*7*31, 7+1=2^3, 31+1=2^5. This pure-2 tree branches.
+  v2(433-1)=4 does not arise from a terminal unary Cunningham run.
+Odd-divisor transfer control: 31 -> 61, with 61 | 2^30+1,
+  ord_61(2)=60=4*15 and 15 | 2^(5-1)-1.
+Both local configurations above are NOT asserted to satisfy the full balance (E).
+Uniform mass bounds for the UNBRANCHED pure-2, all-u=1 class U:
+  Exact F(T)=2^(r+L)/(2^L*(2^r-2)+1): 8 actual prime chains checked.
+  For t>=20: F(U)<(2^180-1)/(2^180-2)=1+1/(2^180-2)<1+10^(-54).
+  Certified exact integer comparison: 2^180-2 > 10^54.
+  Representative r=1+180*j product controls passed; NO primality is asserted for these r or leaves.
+  General-t geometric/product controls: 20 cases passed.
+  For t>=2: L>=t+1 and L<r give r>=t+2, hence F(U)<1/(1-2^(-t)).
+  Therefore F(U)->1 as t->infinity, independently of e or the number of components.
+  These bounds apply only to the specified unbranched class, not to all pure-2 trees.
+PASS: all exact finite controls passed.
+No contradiction for all H2 solutions, and no global finiteness theorem, is claimed.

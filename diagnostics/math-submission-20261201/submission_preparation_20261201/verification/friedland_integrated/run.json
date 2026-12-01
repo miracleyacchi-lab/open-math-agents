@@ -1,0 +1,41 @@
+{
+  "source_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000",
+    "-DElab.async=false",
+    "--profile"
+  ],
+  "mode": "normal complete official checker; no batch lint flags",
+  "source_preparation": "Only the original diagnostic #print axioms main was removed before submission; mathematical content unchanged.",
+  "attempt": "02_warm",
+  "precondition": "Exact second ancestor compiled successfully without source or resource changes; initial failed attempt retained.",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/friedland_integrated/attempt_02_warm/verdict.json"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream",
+  "started_utc": "2026-12-01T03:35:52.121089+00:00",
+  "status": "completed",
+  "sampling_interval_seconds": 10.0,
+  "clock_ticks_per_second": 100,
+  "exit_code": 0,
+  "elapsed_seconds": 95.759,
+  "finished_utc": "2026-12-01T03:37:27.880595+00:00",
+  "maxrss_kib": 6379592,
+  "total_child_user_cpu_seconds": 27.174432,
+  "total_child_system_cpu_seconds": 27.571004,
+  "resource_sample_count": 10,
+  "sampled_peak_sum_rss_kib": 7263064,
+  "sampled_sum_rss_note": "May double-count pages shared by concurrent processes.",
+  "source_sha256_after": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256_after": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "resource_option_scope": "project_weak_lean_args apply to Lake-built ancestor modules. The final direct Lean invocation was exactly the unchanged official checker command."
+}

@@ -1,0 +1,20 @@
+{
+  "branch": "research/friedland-seven-nine-rectangular-strip-20261129",
+  "commit": "992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b",
+  "files": [
+    {
+      "path": "diagnostics/SEVEN_NINE_RECTANGULAR_STRIP.md",
+      "sha": "a3f8a98b346fe0373b424e8300ceee282c21876e",
+      "type": "blob",
+      "bytes": 2853,
+      "sha256": "9e3560d1fc6615de65077473b6efdb27db29b59ee1d4a0d61eb690a79e2f0f3b"
+    },
+    {
+      "path": "diagnostics/seven_nine_rectangular_strip_factors.json",
+      "sha": "c6dd0f7877d94fb52c64ddea311ef6303efce9a9",
+      "type": "blob",
+      "bytes": 2293,
+      "sha256": "b4f3bf09780c96add3544177f0b966ea85a8b9e2d120c220ee169889f5643c35"
+    }
+  ]
+}

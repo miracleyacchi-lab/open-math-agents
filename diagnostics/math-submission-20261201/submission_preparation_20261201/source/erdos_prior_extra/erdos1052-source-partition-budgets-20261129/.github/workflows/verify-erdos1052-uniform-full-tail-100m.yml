@@ -1,0 +1,37 @@
+# Computer-assisted exact integer audit for the H2 prime reciprocal tail.
+# Not an official Lean kernel proof or a solved-claim workflow.
+name: verify-erdos1052-uniform-full-tail-100m
+on:
+  push:
+    branches: ["research/erdos1052-uniform-prime-tail-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  two-independent-sieves-and-rational-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile two independent deterministic C++17 sieves
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror diagnostics/erdos1052_tail_sieve_100m.cpp -o /tmp/e1052-sieve-A
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror diagnostics/erdos1052_tail_sieve_100m_independent.cpp -o /tmp/e1052-sieve-B
+      - name: Cross-check all eligible primes through one million
+        run: |
+          set -euo pipefail
+          /tmp/e1052-sieve-A 1000000
+          /tmp/e1052-sieve-B 1000000
+      - name: Independent exhaustive verification through one hundred million
+        run: |
+          set -euo pipefail
+          /tmp/e1052-sieve-A 100000000
+          /tmp/e1052-sieve-B 100000000
+          echo ERDOS1052_TWO_INDEPENDENT_100M_SIEVE_COUNTS_ACCEPTED
+      - name: Exact rational full-tail and finite-prefix implications
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_uniform_full_tail_100m.py
+          python3 -I -X utf8 diagnostics/erdos1052_h2_finite_prefix_necessary.py
+          echo ERDOS1052_UNIFORM_FULL_TAIL_AND_PREFIX_EXACT_ARITHMETIC_ACCEPTED

@@ -1,0 +1,681 @@
+# Erdős 1052 — 共同研究台帳 / Shared research ledger
+
+**基準日：2026-11-30（JST）｜状態：原 H2 未証明**
+
+自動研究と手動研究の共通入口。正式な対象・数学的主張・証明の適用範囲・検証証拠・次の課題を一元管理する。これは研究記録であり、公式提出ファイルではない。
+
+## 0. 更新ルール
+
+- すべての研究チャットは着手時にこのブランチ上の最新版を読み、対象 H2 の親還元、最新研究ブランチ、コミット、PR、検証ログを照合する。別チャットの結果も照合し、同じ計算や証明を重複実行しない。
+- 終了時に、結果の正確な量化・仮定・結論・証明ファイル・コミット SHA・検証コマンド・結果・未解決点を追加する。既存の結果は削除せず、訂正は明記する。競合時は最新版を再取得してマージし、他の研究記録を上書きしない。
+- **K** = Lean のカーネル受理が実行ログ／検証記録で報告されている（公式採点とは別）、**M** = 紙上証明／数学的導出（K でない）、**C** = 厳密計算証明書（適用範囲を明記）、**P** = 候補・条件付き・未検証、**O** = 未解決。以前の報告は証拠が揃うまで昇格しない。
+- GitHub 書き込みの失敗時は成功と称さない。ローカル差分を残し、次回復旧時に統合する。手動チャットと自動タスクの会話全文が同期されるわけではない。
+- Left to Solve の担当変更、返却、公式提出、beat/note を無断で行わない。認証済みの実機操作はユーザーに依頼する。公式 One-file ルールを維持する。既存の担当が別 ID の研究と混在しないようにする。
+- 最新の検証記録を過去の固定プロンプトより優先する。ただし元の命題や適用範囲を変更しない。
+
+## 1. 原命題と記号
+
+対象：[Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2)（LEAD の報告あり）。
+[上流親還元 PR #42923](https://github.com/lefttosolve2/open-math-agents/pull/42923) はマージ済み（今回 API で確認、2026-11-28 23:08:35 UTC）。
+[正確な H2 の型](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/target_H2.txt)。
+
+n はユニタリ完全数。5 は唯一の平方で割る奇素数。a=v₂(n), e=v₅(n)≥41。P は 2,5 を除く通常素因数集合。親の合同除外すべてに加えて 8∤e を仮定する。
+
+$$n=2^a5^e\prod_{p\in P}p$$
+$$ (2^a+1)(5^e+1)\prod_{p\in P}(p+1)=2^{a+1}5^e\prod_{p\in P}p\quad\text{(E)}.$$
+
+**ゴール：** すべての該当 n に共通する有限な絶対定数 A が存在し a≤A。固定 a の有限性、a の下界、個々の指数族の排除、特定分岐の排除ではない。
+
+## 2. 証明・形式検証済みの中核
+
+| ID | 主張（適用範囲を含む） | 状態・証拠 |
+|---|---|---|
+| K01 | e が奇数なら a≡2 (mod 4)。a=10t,14t などの奇数倍を排除。 | K：11/29 ユーザー実機 14 補題、EXIT_CODE=0 |
+| K02 | e 奇数のとき 43∤e 等の素数連鎖排除、通常奇素因数の子への閉包。 | K：同じ14補題。全ての指数を排除するわけではない |
+| K03 | e=94t（t 奇数）は不可能。異なる通常素数 p,r の p+1,r+1 は通常素数を共有できず、通常素数の平方は左辺を割れない。 | K：11/29 E94_ISOLATED_LEAN_ACCEPTED、6補題 |
+| K04 | (E) の仮定の下で v₅(2^a+1)≤2（125∤2^a+1）。一般の任意の a には成立しない。 | K：PR #50 の検証報告、下記の統合コミットにも SourceFiveCap |
+| K05 | IsUnitaryPerfect と唯一の重複奇素数 5 の仮定から偶数性と (E) を導く。通常素数閉包・一意な供給元・厳密な子の下降を構成。 | K：統合コミット 2e097d2, BalanceCore / UnitaryNormalization |
+| K06 | 2^a+1 と 5^e+1 をそれぞれ源とする森 D₂,D₅ は互いに素で P=D₂⊔D₅。L=L₂+L₅。 | K：同、ExactBinaryForest / ExactFiveForest |
+| K07 | 完全な二進源の森で a>0 かつ葉数 L₂≤2 が可能なのは a∈{1,2,6,10} に限る（明示的実現もあり）。 | K：同、TwoLeafClassification / BinarySourceWitnesses |
+| K08 | 実際の (E) で a>0,e≥2,8∤e なら L₂≥3。元の n の仮定へ接続済み。 | K：同、ExactData.three_le_binary_leaves、upstream_H2_three_le_binary_leaves |
+| K09 | 実際の (E) で e≥5,8∤e なら L₅≥2。元の n でも L=L₂+L₅≥5。 | K：同、upstream_H2_two_le_five_leaves、upstream_H2_five_le_total_leaves |
+| K10 | a>0 のもとで Σ_{p∈P}v₂(p+1)=a。 | K：同、SmallExponentExclusion |
+
+### K01–K04 の参照
+
+- [奇数指数・14補題のブランチ](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052OddFiveTwoAdic.lean)
+- [偶数指数94・6補題](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052EvenFiveNinetyFour.lean)
+- [5進源上界 PR #50](https://github.com/miracleyacchi-lab/open-math-agents/pull/50)
+- e=67t（t奇数）の排除は Lucas–Pratt 厳密証明書で報告済みだが、最終 Lean 公理監査の再実行が未確認（P/C）。古い失敗は private 定理の名前監査であり、修正コミット 068ac3507d602927f880837edb18393651c52ea9 を要再検証。
+- K01–K03 は今回新たに再実行したわけではなく、ユーザー提供ログに基づく。公式ノート #274223 は補助結果共有の報告であり H2 の DONE ではない。
+
+### K05–K10 の一次証拠
+
+[統合コミット 2e097d213e8b7e4447bcde38f84bdfc2da48dc40](https://github.com/miracleyacchi-lab/open-math-agents/commit/2e097d213e8b7e4447bcde38f84bdfc2da48dc40)：
+[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/README.md)、
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/verification.json)、
+[semantic audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/semantic_audit.md)。
+
+今回コミット差分から上記の記録を確認。Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。22モジュール、72監査宣言、許可公理 propext / Classical.choice / Quot.sound のみと記録されている。これは72個の相異なる新発見という意味ではない。14+6+72 を重複なく合算できない。今回の環境で再ビルドしたという意味でもない。
+
+## 3. 紙上・厳密計算の成果（K と区別）
+
+辺 p→q は通常素数 q|p+1。根は二進源または五進源の通常素因数。葉 ℓ は ℓ+1=2^h5^t (h≥1,t≥0)。記号 D₂,D₅,L₂,L₅ は上記の完全な森に対するもの。
+
+| ID | 成果 | 状態・意義 |
+|---|---|---|
+| M01 | e=2^s v, s∈{0,1,2}, v奇数に対して五進源の根数 r₅、葉数 L₅≥τ(v)。 | M、円分因子と供給元一意性。L₅=2 なら v は奇素数 |
+| M02 | 厳密な Graham 型望遠積恒等式（下記）。 | M、根・分岐補正を含む全森の評価 |
+| M03 | 葉の重み h+2t、合計 W に対して W≥(4/3)L^{3/2}−L、L³≤81W²/64。特に L₂³≤81a²/64。 | M、指数 2/3 は未改善 |
+| M04 | 二進森の負担 W₂=Σ(h+2t) について a≥24 で a/2<W₂≤a とする先行予算評価。 | M/K の個別範囲は元の予算証明書を照合。圧縮条件は未証明 |
+| M05 | 固定された閉包済み集合に対し、残りの素因数を十分大きくすると約数和への追加寄与が 1 に近づく（無限級数による一様尾部）。 | M/C、有限分岐への道。ただし深さの一様上界はない |
+| C01 | e=67 の素数 Q の完全 Lucas–Pratt 証明書と Q→7717→17 の矛盾。 | C/M、最終 Lean 監査未確認 |
+| C02 | 7∈P、3∈P、各偶奇分岐の追加構造、e≤(a+4)a! 等の先行成果。 | 報告あり。個々の仮定と検証ファイルを再照合してから利用。e の a 依存上界は目標そのものではない |
+
+Graham 恒等式（G:根集合、𝓛:葉集合、Ch(p):子集合、M_p=2^{h_p}5^{t_p}）：
+
+$$F(P)=\prod_{p\in P}\frac{p+1}{p}
+=\prod_{g\in G}\left(1-\frac1g\right)
+\prod_{\ell\in\mathcal L}\frac{\ell+1}{\ell-1}
+\prod_{p\notin\mathcal L}\frac{M_p\prod_{q\in\mathrm{Ch}(p)}(q-1)}{p-1}.$$
+
+各内部補正は (0,1]。正の一様損失は未証明。実際の目標値は
+$$F(P)=\frac{2}{(1+2^{-a})(1+5^{-e})}<2.$$
+F(P)<2 だけでは矛盾にならない（総約数和比 σ*(n)/n なら 2 未満が矛盾）。
+
+[五進源の詳細](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/five_source.md)、
+[Graham 評価](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/global_graham.md)、
+[圧縮方針の限界](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/compression_limits.md)。
+
+## 4. 自動研究の履歴（11/29–30、条件付き報告）
+
+以下は自動チャットの研究報告を集約したもの。今回全証明書の再取得・再実行は行えていない。特に必須集合や境界評価の前提が証明されているか、他の枝で利用可能かを監査するまで P/C として扱う。旧報告の「全範囲」は数値切断の外を評価したという意味で、H2 全体の解決ではない。
+
+| 段階 | 報告された成果 | 状態 |
+|---|---|---|
+| 依存森の構成、固定 (a,e) の支持一意性 | 有限探索から構造解析に移行 | K06 が構造を包含、一意性の形式化範囲は要照合 |
+| 奇数 e の葉・経路上界 | 7,19,31,79 等、16 必須素数 | P/C |
+| 487 / 1951 分岐 | 61 の供給元の排他性、1951 枝33必須素数 | P/C。排他性は (E) から厳密、存在強制は数値証明書要監査 |
+| 1951 枝の強化 | 12703/12799/15991 のうち2個以上、a の条件付き下界 98→134→146→154、通常奇素数49個以上 | P/C。下界であり一様上界ではない |
+| 線形計画・乗法位数 | 厳密双対証明書、500万以下の生成元候補、50素数の完全一致枝の排除 | P/C |
+| 適応的境界 | 68素数集合を含む候補に対し次の素数 r>227903678 と報告 | P/C |
+| 排他的経路・再帰探索 | 同じ68素数候補の r を77個に限定、5+3個の枝を排除、残り69枝 | P/C、他の候補や e の枝は未解決 |
+| 偶数 e | e≡2 mod4 で大きな a の合同条件、例外素数 b∈{11,23,29,47,59} と報告 | P/C、e≡4 mod8 も残る |
+
+参照：
+[線形計画証明書](https://github.com/miracleyacchi-lab/open-math-agents/commit/90514cce0209bd3be190f6589796b12bb8002b01)、
+[生成元制約](https://github.com/miracleyacchi-lab/open-math-agents/commit/81ab975bac4135eff0d0cc6a25317e579fdd08eb)、
+[50素数候補の排除記録](https://github.com/miracleyacchi-lab/open-math-agents/commit/bbf713f9509b37ba6a1eccfed49b40efe1c00a54)、
+[適応的境界](https://github.com/miracleyacchi-lab/open-math-agents/commit/a78b692e910a4d1025f244ec1fe4f4cdd53e1bb1)、
+[77枝の計算](https://github.com/miracleyacchi-lab/open-math-agents/commit/57ba9bbcc24498217344e696e736e2f8b2ebafeb)、
+[72枝への更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/43f9df969adb01808235fb7aa75fd6eb2044852b)、
+[69枝への更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/cbe0f9b09b06e85f6acb49133e48c5ad27cd16ef)。
+これらのリンクは過去の作業報告から採録。各コミット内容の確認が取れ次第更新する。
+
+## 5. 残っている最重要課題（共通バックログ）
+
+| 優先 | 課題 | 完了条件 |
+|---|---|---|
+| 1 | L₅=2 の無限残余（e=2^s p, p奇素数）。Q=Φ_{2p}(5^{2^s}) が素数、基礎成分以外は一本の完全鎖。 | 全 s=0,1,2 を覆う数学的証明と Lean、または正確に限定された残余。L₅≥3, L≥6 を目標とする |
+| 2 | 付値予算・Graham 恒等式から全称 a 上界につながる新機構。W₂≤C(L₂+1)a^θ (θ<1/3) は十分条件に過ぎず未証明。 | すべての適格な実際の素数森に適用可能な定理 |
+| 3 | 自動研究の葉/経路・根供給制約を厳密な二森分割と統合。先行証明書の完全性・仮定を再監査。 | 個々の69枝だけでなく全分岐に適用する上界、または有限深さの証明 |
+| 4 | e偶数の二層および e奇数の残余全体を処理。 | 元 H2 の仮定を全て保持して一様上界 |
+| 5 | 形式化、実機再検証、許可公理監査、公式 One-file への集約。 | 原 H2 そのままの Lean 証明、公式チェッカー受理 |
+
+負の成果：複合数を許した弱い経路モデルで a=3k, x=2^k, q_j=(x²−x)/2^j+1 の長鎖が作れる。このモデルだけでは劣線形の個別・直鎖負担を導けない。ただし実際の素数森や H2 の反例ではない。有限合同除外の列挙だけでも一様上界は保証されない。
+
+## 6. 確認状況と更新履歴
+
+- 2026-11-30：共有台帳初版。GitHub で研究ブランチ一覧、親 PR #42923 のマージ、統合コミット 2e097d2 の差分（README、verification.json、target_H2.txt、semantic audit 等）を取得した。Contents API の一部は HTTP 429 で取得できず、全ブランチの全定理と自動研究の全証明書は未照合。現時点の主要成果の索引であり、全宣言の網羅表ではない。
+- 初版の決定：専用ブランチで管理し、証明ブランチと混ぜない。H2 は未証明、正式なリースを更新／変更したとは主張しない。
+- 次の更新者：最新の手動研究と自動研究の差分を確認して、重複のない ID を付し、証拠と正確な検証状態を追記する。
+
+## 7. 手動研究の統合：ea0bc1d（2026-11-30）
+
+着手時に台帳 head 4b5b869a7ba5c5808c65e5062f758fc3bcd189bb を取得して照合。
+以下は自動研究と重複させないため、直前の手動研究の完成物を登録したもの。
+
+一次証拠：[コミット ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c](https://github.com/miracleyacchi-lab/open-math-agents/commit/ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c)。
+親は 2e097d2。研究ブランチ research/erdos1052-five-divisors-forcing-ea0bc1d。
+成果の基準パスは diagnostics/erdos1052-five-divisors-forcing-20261130/。
+
+| ID | 正確な主張 | 状態・一次ファイル |
+|---|---|---|
+| K11 | ExactData a e P, b>0, Odd v, e=b*v から τ(v)≤r₅≤L₅。b=2^s は任意の s でよい。元の IsUnitaryPerfect n と唯一の重複奇素数5から actualFiveLeaves n へ接続。 | K。CyclotomicPackets.lean, FiveDivisorCount.lean, UpstreamDivisorCount.lean。M01 をこの強い範囲で形式化済み |
+| K12 | v>1, Odd v, e=2^s*v で L₅≤2 なら v は素数。v が非素数なら L₅≥3。a>0,e≥2,8∤e を加えれば L≥6。また一般に L≥3+τ(v)。 | K。FiveLeafResidual.lean, FiveDivisorCount.lean |
+| K13 | ExactData, a>0,e≥2,8∤e から a≥14。元の n の padicValNat 2 に接続。 | K。SmallBinaryLowerBound.lean。上界ではない |
+| K14 | 内部頂点 p+1=M Q, R=∏(q−1) の局所有理式 δ=1−ρ=(M(Q−R)−2)/(M Q−2)。リセットは δ≥1/(2q−1)、5進内部頂点は δ≥4/(5q−1)、二子 q,r の分岐は δ≥(q+r−2)/(qr−1)>1/min(q,r)。 | K：局所代数の明示的引数・不等式。GrahamPenalties.lean。全森の恒等式・対数予算への接続は M。葉に正の内部損失を課さない |
+| K15 | b∈{1,2,4}, N 偶数、2^h(5^b+1)(2^R−1)=5^b(5^N−1)、4*5^(b−1)∣R、4*5^b∤R は矛盾。付値版は R>0 を明示する。 | K：条件付き算術核。PureFiveChainObstruction.lean。源・完全鎖から式と整除条件を導く接続はこのコミットでは M |
+| M06 | e=2^s p, s∈{0,1,2}, p 奇素数、完全素数商 Q=(5^e+1)/(5^(2^s)+1) の残余一子成分が、倍率2だけでメルセンヌ葉に至ることは不可能。 | M+C、核心は K15。five_two_leaf_attack.md, five_two_leaf_check.py。全指数の証明であり有限検索ではない |
+| M07 | M06 の残余一子鎖では m=s+v₂(p−1) 段が倍率2で、q_j=1+(Q−1)/2^j。深さ m に純2進内部リセット h≥2 が必須。H_Q≥m+4。成分が3を含まず純2進なら h_reset≥5, H_Q≥m+10。 | M。損失 (2^h−2)/(q_m−1) は小さくなり得るので、一様損失や L₅≥3 を未証明のまま仮定しない |
+| C03 | ExactBalance の実際の支持で a≥6,e≥3 なら7∈P（8∤e不要）。H2 必要範囲 a≥14,e≥41,8∤e では13,19,31のうち少なくとも二つ、および19または79が存在。 | M+C。forcing_proof.md, forcing_check.py, forcing_certificates.json。全無限尾部と任意に大きい例外素数βを覆う。Lean 化は未実施。C02の7強制を正確な範囲・証拠付きで確認 |
+| C04 | 15素数の欠如ごとの未排除β表。13欠如⇒e≡4 mod8,β=11,19と31が存在。19欠如⇒β=11,13,31,79が存在。 | M+C。同上。既存の親なし3分岐とe≡2 mod4結果の再現を新発見と数えない。個別13,19,31の全場合強制は未達 |
+| C05 | 52素数の完全な後続閉包、唯一のβ=11、13欠如、親なし313、(a,c,e)=(182,1,68) の両付値台帳と表示H2指数条件を満たすが、R(14,41)<F(P)<2。29∣2^182+1 なのに29∉P。 | C。forcing_limit_control.py/json。完全源を満たさない緩和例であり、ExactBalance/H2の反例でも非有界性証明でもない |
+
+### 実行検証の範囲
+
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c/diagnostics/erdos1052-five-divisors-forcing-20261130/verification.json)、
+[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c/diagnostics/erdos1052-five-divisors-forcing-20261130/AUDIT.md)。
+
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。
+同梱 verify.py を、ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin、
+--mathlib /workspace/scratch/ad552cdbcb96/mathlib で実行。
+ローカル .olean を再利用しない新規出力先で29ファイル全てビルド成功。
+96個の相異なる宣言に対する公理は propext, Classical.choice, Quot.sound のみ。
+四つの整数・有理数検証器は全て exit 0。親22個の Lean ソースは変更なし。
+83ファイルの Git blob / manifest / ブランチ先端を読戻し確認。
+この96は以前の72を包含する監査数であり、72+96とは数えない。
+公式チェッカーに提出・受理されたという主張ではない。
+
+### 訂正・既存課題の更新
+
+- 正しい商の大きさは B^p/(B+1)<Q<B^(p−1)。
+- p∣Q−1 から純鎖の葉に伝わるのは ord_p(2)∣r−1。p∣r−1 ではない。
+- バックログ1の残余は、倍率2だけの鎖を除外済み。所定位置の純2進リセットを経る完全一子鎖が残る。
+- M01 の約数下界は K11 により完成。再度同じ形式化に着手しない。
+- 一般の L₅≥3、全称の a≤A、原 H2 は引き続き O。
+
+### 現在の手動研究の担当範囲（phase5）
+
+1. 完全商 Q の最初のリセット以後の算術。個別合同条件の列挙ではなく全指数の構造的排除を狙う。
+2. K15 の式から整除条件を導く部分、および完全商の算術式から K15 へ至る接続を Lean 化する。これは既存の τ(v) 形式化とは別の残り。
+3. 自動研究の cbe0f9b0 とその依存コミットを読み、68素数・69枝という条件付き範囲を確認し、実際の二森定理・全場合の強制と照合する。自動側の既存有限枝計算は繰り返さない。
+
+終了時に最新台帳を再取得し、この段階の成果・検証・未解決点を追記する。
+
+## 8. 手動・自動研究の終了時統合：4e083ca（2026-11-30）
+
+開始時は head `4b5b869a7ba5c5808c65e5062f758fc3bcd189bb` を読み、
+前段の成果を `6fc0b5c8ede118bbda9679f3d6b6004ec0c62096` で統合した。
+終了時にも最新版の head と本文を再取得し、同じ `6fc0b5c` であることを確認した上で、この節を追記する。
+既存記録を削除せず、予期した head に対する更新で競合を検出する。
+
+今回の証明・監査・証明書の一次証拠：
+[コミット 4e083ca04741753b332511a8abee0e0e41d2d3cf](https://github.com/miracleyacchi-lab/open-math-agents/commit/4e083ca04741753b332511a8abee0e0e41d2d3cf)。
+親は `ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c`。
+ブランチは `research/erdos1052-bounded-exception-integration-4e083ca`。
+基準パスは `diagnostics/erdos1052-bounded-exception-integration-20261130/`。
+
+### 新しい成果と正確な検証区分
+
+| ID | 仮定と結論 | 状態・一次ファイル |
+|---|---|---|
+| K16 | b∈{1,2,4}, N>0 偶数なら `2^h(5^b+1)(2^R−1)=5^b(5^N−1)` は不可能。5進の厳密な整除条件は式から導出する。従って奇数 p>1 と完全商 `Q(5^b+1)=5^(bp)+1` から、全 h,R に対して `Q−1≠2^h(2^R−1)`。p,Q の素数性はこの算術段階には不要。 | K。CompletePureFiveObstruction.lean, CompleteQuotientPureObstruction.lean。K15の追加整除仮定を解消 |
+| K17 | `ExactData a e P`, b∈{1,2,4}, 奇数 p>1, e=bp, Ordinary Q と完全商の等式から、実際の五進森に子孫 q と実際の子 z が存在し `q+1≠2z`。源からの所属、実際の下降からの標準形、混合した葉の5進費用0まで導出。一子成分なら例外倍率が少なくとも1個存在。 | K。PureForestQuotientObstruction.lean, MultiplierTwoSourceObstruction.lean。M06の当該接続を完成。分岐成分では非2辺があっても smooth multiplier M≠2 とは限らない。L₅≤2だけから完全な素数商を導く還元は別途必要 |
+| K18 | 正の有限列で `2w_i≤w_(i+1)` なら、各項は以前の総和を厳密に上回り、任意の非空な符号付き部分和は非零。 | K。DoublingSignedSums.lean。S-unit 定理全体を形式化したという意味ではない |
+| K19 | 奇素数 q に対し `2^(q−1)(q−1)+1` は q で割れ、q より大きいので合成数。従って `f(j+1)+1=2f(j)` を満たす無限の奇素数列は存在しない。 | K。CunninghamRayObstruction.lean。コンパクト性や全森の上界を仮定・追加していない |
+| M08 | 固定 b≥1,K≥0。完全商 `(5^b+1)Q=5^e+1` から始まる一子鎖で、内部倍率 `2^h5^t≠2` が K 個なら、e、全倍率、全ての倍率2区間長、終端 `2^r5^u` を含む組は有限通り。各指数の事前上限なし。合成数頂点も許した整数鎖の定理。 | M、初等部はK18、有限代数検算はC。bounded_exception_chains.md, BOUNDED_EXCEPTION_AUDIT.md。ESS Theorem1.1を非退化性を証明して適用。変数数2K+3、使用する直積群の階数4K+5。明示式は解の個数の上界であり最大指数の上界ではない |
+| M09 | 全体 P=D₂⊔D₅ の葉数 L(P)、内部頂点で smooth multiplier M(p)≠2 の個数 K(P) を用い、`∀L₀ K₀, ∃A(L₀,K₀), ∀a e P, ExactData a e P → a,e≥1 → L≤L₀ → K≤K₀ → a≤A`。e、倍率、素数、倍率2区間長は全て可変。 | M、最後の素数列排除はK19。BOTH_FORESTS_COMPACTNESS.md, BOTH_FORESTS_COMPACTNESS_AUDIT.md。一様尾部2L₀/B、対角極限、有限極限の偶奇矛盾、有限分岐・例外からの無限倍率2列。数値Aなし。全H2でのL,K上限を証明したものではない |
+| C06 | `(E),a≡2 mod4,e>0奇数,103∈P` だけで、明示した26素数はどちらの源も割れない。52ラベルのうち38は位数の層、12は103→13→7の重複供給、2は23/29を経る3の重複供給。前段の103強制を用いると**奇数eのH2全体**に適用。1951・33素数・68素数集合は不要。 | M+C。auto_integration_audit.md, auto_frontier_source_check.py/json。前段のno103 Graham証明書の正確な有理数とハッシュを照合。偶数eの全枝には拡張していない。Lean化は未実施 |
+| C07 | 明示された68素数集合 S⊆P を仮定すれば、積から `P∩[1,227903678]=S`。26候補には境界より大きい親が必要。全通常根は3以外この境界より大きい。重み288と74から条件付き a≥290、元H2では e≥79。 | M+C、条件付き。auto_integration_audit.md §7。26は親への接続本数で、異なる親が26個とは限らない。Sの全場合強制、a/eの上界、当該枝全体の排除は未証明 |
+
+M08から、五進二葉残余で e が無限大に向かう族には例外段数も無限大に向かう必要がある。
+M09から、実際の解で a_j→∞ なら **L(P_j)+K(P_j)→∞**。葉数が有界なら K(P_j)→∞。
+これは全解の構造量を抑えたという結論ではない。
+
+### 自動研究の再現性・適用範囲の確認
+
+`90514cc`, `81ab975`, `bbf713f`, `a78b692`, `57ba9bb`, `43f9df9`, `cbe0f9b` の依存ファイルを照合。
+12個の取得ファイルを元のバイト列で保存し、Git blob と SHA-256 を検証した。
+出典は `auto_sources/retrieval_provenance.json`。
+
+- cbe0f9b の「残り69枝」は特定68素数集合を含む分岐の報告であり、H2全体を69枝へ還元したものではない。
+- pinned wrapperが要求する `owner_chain.py` の SHA-256 は `faf7dece1d23986b8820ac7dc1e2d2a60d01a9cac9383468945c796e98909285`。
+  公開されている依存ファイルは `d92b0f54f3c2589e48c93a3ef3f9ac2b0f131b693f4346a4163f918a27159c3f` で不一致。
+- 要求された `prior_result.json`, `owner_result.json` は、取得した diagnostics tree 内にはなかった。元ZIPの同一ファイルが必要。
+- pinの解除や別内容への差し替えは行っていない。したがって「条件付き69枝残余の報告、同一入力での再実行未確認」とする。数学が偽だと判定したわけではない。
+- 前段のGraham探索、自動側の77/72/69枝探索は重複実行しなかった。今回新規に再計算したのは小さな52ラベル証明書とその条件付き積・付値の検算。
+
+### 検証記録と公開物の照合
+
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/verification.json)、
+[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/AUDIT.md)、
+[README.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130/README.md)。
+
+実行コマンド：`ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib`。
+Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+
+35ソースを新規出力先へ全ビルド、全てexit0。前段29ソースはバイト不変、新規6ソース。
+117件の公理出力は115個の相異なる宣言、そのうち新しい名前空間の監査対象は19個。
+以前の96個を含む累計であり、96+115とは数えない。使用公理は propext / Classical.choice / Quot.sound のみ。
+ローカルの既存 .olean は再利用せず、sorry/admit/新規公理なし。
+
+二つの新規計算器もexit0：一子鎖9,330件、任意符号部分和116,544件、完全商の整数例7件、および源ラベル52件。
+整数例を素数森やH2解と称していない。ESSやコンパクト性の全体をLean公理に追加していない。
+134ファイル全ての公開Git blobをmanifestと照合し、ブランチ先端を読戻し確認。
+これは公式チェッカーの受理や原H2の提出を意味しない。
+
+### 方法上の注意と次回の優先課題
+
+- `BRANCHING_S_UNIT_LIMIT.md`：完全な局所素数木1301→{3,7,31}の生の展開には −64+64=0 が現れる。一子鎖の非退化性を分岐へ無条件に流用しない。項を整理すればこの例の退化は消えるため、S-unit法全体の不可能性やExactBalanceの反例を主張しない。
+- 原H2、一般の L₅≥3、全称の a≤A は引き続き **O**。
+- K=0の完全商成分排除はK17まで完成。以後は同じ純鎖排除・τ(v)形式化を繰り返さず、K≥1の完全な残余を扱う。
+- 次の数学的課題は、両方の森の葉・分岐・例外の増大を、単一解の源供給と収支から制御すること。各損失 (M−2)/(p−1) が小さくなり得るため、例外数だけから損失の発散を仮定しない。
+- M09は固定eの分類を経由せず a に届くが、L,Kの一様上限は未証明。条件を外せるまで原目標の解決としない。
+- 次回も着手時にこの共有ブランチを再取得し、他研究の更新・担当範囲と照合する。
+
+## 9. 手動研究 phase6 着手（2026-11-30）
+
+開始時に最新 head `5fd3f68773ad04f40ed2f524b1a99bd9ba339ff6` と本文を取得し、4e083ca の成果・検証範囲を確認。前段35 Lean ソースは凍結し、新規作業は別の phase6 に置く。
+
+今回の担当範囲：
+
+1. 葉数だけを有界とした一般の両森で、S-unit 法が例外内部頂点数の有界性まで届くかを調べる。直鎖本数と各鎖の加法欠損項数を区別し、未証明の非退化性や一様な変数数を仮定しない。
+2. 一般分岐の最小子・複数子に対する削減ペナルティと、全体の余分な子数 L−r の正確な関係を調べる。素数の相異性だけで逆数和の発散を主張しない。
+3. M09 の条件付き a 上界を有限の有理数ギャップと有限 Cunningham 鎖障害から明示化する。極限・部分列を使わない有限回の閾値再帰と、Lean に接続する算術補題を構成する。
+
+今回も原 H2、L 有界から K 有界への全称命題、一般の L₅≥3 は、証明が完了するまで O として保持する。終了時に最新台帳を再取得して、正確な成果・コミット・検証記録を追記する。
+
+
+## 自動研究追記（2026-11-30）：69分岐の原入力再現と経路上界の改善
+
+対象H2は変更なし。開始時に共通台帳、親PR #42923の正確なH2型、手動研究コミット 4e083ca04741753b332511a8abee0e0e41d2d3cf（35 Leanソース・115相異なる監査宣言）の記録を取得した。手動phase6の葉数・例外数上界およびS-unit研究には重複着手しない。
+
+**C08（既存結果の再現性回復、新規排除ではない）**：§8の自動研究入力欠落を、以前の会話添付 prefix_tree_20261130.zip から回収して解消。owner_chain.py、prior_result.json、owner_result.json の全3 SHA256 pin一致。owner_chain.py の77→72結果と pinned_deep_tree.py の72→69結果をバイト完全一致で再実行。独立子候補列挙 audit_closed.py は3閉鎖木、54節点、51辺で成功。以前の公開GitHub側の入力ハッシュ不一致自体は修復していない。正しい入力は新しい添付ZIPに同梱。旧上界ルーチンの独立形式検証ではない。
+
+**C09（新規、条件付き）**：奇数eの既知68素数集合Sを仮定した枝に限る。C=2498未満の親倍率cは2,5-smoothでu+v奇数。素数候補n>10000には小素数除数がなく、各b∈{2,3,5,7,11}で b^(n−1)≡1 mod n。失敗のみを合成数証明として除外し、通過を素数性とは扱わない。V0(p)=(p+1)/(p−1)、Vd(p)=(p+1)/p × max(1,Cp/(Cp−2), max_{c<Cで適格} V(d−1)(cp−1)) は、従来の鎖分割の仮定の下で任意長の有限経路を上から評価する。有限深さdは実際の経路長制限ではない。旧上界とのminを採用。厳密Fraction計算で深さ4のsmooth-tail候補562→154、69枝すべての上界改善。最小追加素因数の条件付き全体cutoff 3900969649→3121399999（そこでの総約数和比上界約1.999999999732476<2）。ただし以前の生存69枝は既に新cutoff以下なので新規閉鎖0。深さ8、5e12窓拡張、1800節点再帰試行でも追加排除なし。最近接枝 r=2906790499 の上界は依然2を約2.3233e−11上回る。
+
+**P（Lean候補）**：Erdos1052FermatPath.lean の chain_step, high_multiplier。追加公理/sorryなしのソースのみ、Lean/lakeおよびpin環境を発見できずカーネル実行・公理監査なし。115宣言へ加算しない。
+
+一次資料：
+- [計算コード commit 47e7dec](https://github.com/miracleyacchi-lab/open-math-agents/commit/47e7dec039cd2e96acb982424f400460feb16399)
+- [Lean候補 commit 17979f2](https://github.com/miracleyacchi-lab/open-math-agents/commit/17979f2effb458e070fde640f68e11b6b5f7bff8)
+- [cutoff再現 commit 86978f1](https://github.com/miracleyacchi-lab/open-math-agents/commit/86978f1e853425aed02865c8aa9a75b0b20ee8c1)
+- [詳細報告 commit cd6d1e1](https://github.com/miracleyacchi-lab/open-math-agents/commit/cd6d1e12aaeeb8c500b430b7cc4c5b48069eedd0)
+- 新しい会話添付 replay_fermat_20261130.zip、SHA256 491d5b8b7726f3179adf100f7f629ef515f9a4610aca22794e59cd71f26848a0（回収した元入力、コード、厳密結果、ログ、SHA256SUMS）。
+
+今後は69枝を全H2の候補数と扱わない。局所上界改善が頭打ちであり、手動研究のL,K増大・Graham恒等式・源構造を使った全称的な排除との接続を優先する。原H2の絶対a上界は未証明。担当変更・beat・note・公式提出なし。
+
+
+## 10. 手動研究の引継ぎ完了：明示上界の全体 Lean 化（2026-11-30）
+
+指定された 4e083ca / 5fd3f6 から続行し、前チャットの phase6 完成ファイルと40ソースの検証記録を回収した。
+着手後に最新台帳 head `cacc6bc12953831274c7e6f35611afea09294210` を取得し、自動研究の C08・C09 も照合。
+終了前にも同じ head と本文を再取得し、既存の全記録を保持して本節を追記する。
+
+一次証拠：
+[証明コミット 1cce877913a7feb6de4df15d19a2cc4767dd21ae](https://github.com/miracleyacchi-lab/open-math-agents/commit/1cce877913a7feb6de4df15d19a2cc4767dd21ae)。
+親は `4e083ca04741753b332511a8abee0e0e41d2d3cf`。
+ブランチは `research/erdos1052-explicit-forest-bound-1cce877`。
+基準パスは `diagnostics/erdos1052-explicit-forest-bound-20261130/`。
+
+### 完成した主定理
+
+$$
+N=2L_0+K_0,\quad C(H)=H2^H,\quad D(x)=x^x,\quad
+U(H)=64(L_0+1)D(C(H))^2,
+$$
+$$
+H_0=2,\quad H_{i+1}=U(H_i),\qquad A(L_0,K_0)=2C(H_N)^2+4.
+$$
+
+| ID | 正確な仮定・結論 | 検証区分・一次ファイル |
+|---|---|---|
+| K20 | `ExactData a e P`, 実際の全葉数 `E.Ltotal≤L0`, 実際の内部 `M(p)≠2` 頂点数 `E.Ktotal≤K0` から `max a e≤exponentCap L0 K0`。上記 A と同じ関数。正の a,e を明示した版もあり、核の定理はそれ以上の領域で成立。 | **K**。[ExactExplicitBound.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/ExactExplicitBound.lean)。M09の存在定理とphase6紙上明示式を完全形式化。interval forcing / tail / gap を結論仮定として残していない |
+| K21 | 元の `IsUnitaryPerfect n` と `∀p,(p.Prime∧p≠2∧p²∣n)↔p=5`、nから直接定義した actualLeaves と actualInternalExceptions の上界から `max(v₂(n),v₅(n))≤A(L0,K0)`。有効な複雑度逸走の選言も証明。 | **K**。[UpstreamExplicitBound.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/UpstreamExplicitBound.lean)。L,Kの上界は追加仮定のまま |
+| K22 | 一子倍率語の正奇数intercept β、β<A、`4^K≤3β+1`、完全五進商の4項式 `DAW−DA−Dβ−5^e=1` と全非空部分和の非零性。 | **K**。[InterceptSupport.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/InterceptSupport.lean)。ESSそのものは形式化・公理化しない |
+| M10 | 固定 b≥1、完全五進商 `(5^b+1)Q=5^e+1` の一子鎖で、正のβの通常素因数が固定有限集合Sに含まれれば、Kを制限せず全鎖タプルは有限。4変数・群rank=6+|S|。β=0の空鎖はrank3の2変数式で別処理。従って e_j→∞ なら β_jの最大通常素因数→∞。b∈{1,2,4}にも一様。 | **M**、初等部K22。[INTERCEPT_SUPPORT_FINITE.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/INTERCEPT_SUPPORT_FINITE.md)、[独立監査](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/INTERCEPT_INDEPENDENT_AUDIT.md)。ESS Theorem1.1を一次論文で照合。解の個数上界を高さ上界に読み替えない |
+| K23 | 分岐ごとの選択子以外の集合 E_p が互いに素で、局所 `ρ_p<∏_{q∈E_p}(1−1/q)` のとき、非空分岐集合Bについて `Σ_B(1−ρ_p)>1−∏_{q∈E}(1−1/q)`。さらに X>1、N_E(X)=|E∩[1,X]| なら `Σ_B(1−ρ_p)>1−(1−1/X)^N≥N/(X+N)`。 | **K**：明示した局所条件・有限集合条件の下の一般有理式。[BranchDefectAggregation.lean](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/BranchDefectAggregation.lean)。次数上限不要。実際の森では |E|=L−r |
+| M11 | K23と実際の全森のGraham恒等式から、`1−(1−1/X)^N_E(X)≥log(Uκ R_G/F(P))` は不可能条件。残りH2範囲では右辺<53/100を使用可。 | **M**、有限代数はK23。[BRANCH_DEFECT_AGGREGATION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/BRANCH_DEFECT_AGGREGATION.md)。葉数だけからN_E(X)の下界は導けない |
+
+### 主定理が実際の両森に届くことの検証
+
+- allForest.nodes=P、子はp+1の全通常素因数。供給一意性を元の(E)から使用。
+- Ktotalは**内部**M≠2だけを数える。葉や分岐M=2をKに混入しない。
+- critical集合は葉・分岐・内部例外の合併で、実際に個数≤2L+Kを証明。
+- 純倍率2鎖の長さと高さを、有限下降およびchecked Cunningham算術から導出。
+- 上方誘導森の葉数が増えないこと、選択子への単射、有限和から実際の逆数tail≤2L/Tを導出。
+- finite product inequalityで積tail≤4L/Tを導出。対数・極限・無限級数は不使用。
+- 両方の源に一様な有理数ギャップと実際のprefix分母≤C^Cを証明。eの事前上限なし。
+- cutoff forcingとN+1個の互いに素な区間の有限数え上げまで接続。
+- 詳細：[EXPLICIT_FINITE_BOUND.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/EXPLICIT_FINITE_BOUND.md)、[semantic audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/FINITE_BOUND_SEMANTIC_AUDIT.md)、[bridge audit](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/TASK3_BRIDGES_AUDIT.md)。
+
+### 実行した統合検証と公開物
+
+[verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/verification.json)、[fresh_build.log](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/fresh_build.log)、[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/AUDIT.md)。
+
+Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+`ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib` を実行。
+新規出力先で **50 Leanソース全てexit0**。前段40ソース（そのうち4e083caの35ソース）をバイト不変で保持、今回新規10ソース。
+202件の公理出力は **200個の相異なる監査宣言**。140に対する新規60であり、過去の累計と足し合わせない。
+許可公理 propext / Classical.choice / Quot.sound のみ。ローカル既存olean再利用なし、sorry/admit/新規公理なし。
+[MANIFEST.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130/MANIFEST.json)と照合して **206ファイルの公開Git blobを全件一致**確認、研究ブランチ先端も読戻し確認。
+
+### 自動側との同期と残る正確な課題
+
+C08の正しい入力回収とbyte-identical replayの報告を保持する。以前の「原入力欠落」は現在の未解決障害として繰り返さない。
+ただし今回その探索は再実行しておらず、69枝は依然として既知68素数集合を仮定した条件付き範囲である。
+今回の200宣言には自動側の未ビルド候補を追加していない。
+
+- **O**：一般の実際の両森における `∀L0 ∃K0, L≤L0⇒K≤K0`。M10のβ支持条件を葉数だけから導くことも未証明。
+- **O**：L→∞の排除。`Σ(d_p−1)=L−r` は分岐個数の上界を与え、下界ではない。distinct primesだけでは正の一様逆数和下界がない。
+- **O**：原H2の全称a上界、一般のL5≥3。
+- K20/K21の**条件付き明示上界そのものの形式化は完了**。これを原H2の無条件解決と同一視しない。
+- 次は、βに現れる大きな通常素因数を完全な両源の供給と結びつける定理、またはroot/extra-child集合の一定範囲内占有を強制する源算術を狙う。有限合同除外を増やすだけの作業に戻さない。
+- 公式担当変更、beat/note、H2提出、上流PRは行っていない。
+
+
+## 11. 手動研究 phase8：分岐 S-unit 有限性と一様尾部（2026-11-30）
+
+着手時に head `287644f9f530c35fcdb5c27acb7f9e14fd6793d6` を読み、前段の全成果と自動側 C08/C09 を確認した。
+終了時にも最新の台帳本文を再取得し、同じ blob `b4cd1dd280c8e928a3835e36eb4cdc795f6d8367` であることを確認。
+既存内容を全て保持し、Contents API の旧 blob SHA による競合検出付きで追記する。
+
+一次証拠：[証明コミット 26c29e860ecabbe4c17f503d67c9d5a238317887](https://github.com/miracleyacchi-lab/open-math-agents/commit/26c29e860ecabbe4c17f503d67c9d5a238317887)。
+親は `1cce877913a7feb6de4df15d19a2cc4767dd21ae`。
+ブランチは `research/erdos1052-intercept-support-forest-26c29e8`。
+基準パスは `diagnostics/erdos1052-intercept-support-forest-20261130/`。
+[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/README.md)、[検証記録](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/verification.json)、[監査](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/AUDIT.md)。
+
+### 新しい定理と厳密な適用範囲
+
+| ID | 仮定と結論 | 状態・一次ファイル |
+|---|---|---|
+| M12 | 固定 L0 と固定有限通常素数集合 S。実際の ExactData a e P、a,e≥1、L≤L0 に加え、全 canonical 圧縮一子区間の正の intercept β の通常素因数が S に入るなら、(a,e,P) は有限通り。従って K も有界。任意の分岐、両完全源、可変の全倍率・区間長を含む。 | **M**。[BOUNDED_LEAF_INTERCEPT_SUPPORT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/BOUNDED_LEAF_INTERCEPT_SUPPORT.md)。raw 展開の非退化性を仮定せず、最小零部分和→ESS の有限比テンプレート→全実数での正値乗法補間により源指数を固定。独立二重監査受理。ESS 全体および最終有限性定理を Lean 化した主張ではない |
+| M13 | J(P) を全圧縮 intercept の最大通常素因数（β=0 または通常素因数なしは1）とする。固定 L0 の実際の正指数解クラスで、K の一様有界性と J の一様有界性は同値。K≤K0 から J≤5^{A(L0,K0)}+1。系列では L≤L0 の下で K_j→∞ iff J_j→∞。従って max(a_j,e_j)→∞ なら J_j→∞。 | **M**。同ノート §§9–9.2。逆方向は M12、順方向は既存 K20 と β<A_segment<q_segment≤max(2^a+1,5^e+1)。どちらの一様有界性も葉数だけからは未証明 |
+| K24 | 全実数上の連続非零関数の正値保持、積の各因子への正値伝播、正値指数単項式差の傾き一致、単項式=単項式+正定数の傾き0、同一端点比の傾き一致、零和ブロックの全実数保存。加えて β とその約数の源高上界の自然数補題。 | **K**。PositiveMonomialRigidity.lean（9監査宣言）、InterceptPrimeCap.lean（4）。canonical skeleton / ESS / M12 の全接続は M と区別 |
+| K25 | 全ての ExactData a e P と m≥0 について、Σ_{p∈P,p>2^m}1/p≤[2(m+1)^2+4]/2^m、F(P)−F(P≤2^m)≤[4(m+1)^2+8]/2^m。L,K 上界や外部尾部仮定なし。実際の葉の factorization と指数対への単射まで導出。 | **K**。SmoothLeafTail.lean、SmoothGridTail.lean、ActualSmoothTail.lean。概念的な smooth-leaf tail は既存 global_graham §4/M05 の系であり、新規性は有限の明示式と実森への完全 Lean 接続 |
+| K26 | 既存の δ_p=1−ρ_p を正確に保ち、δ_p≤Σ_{q∈C(p)}1/q。全子が2^mより大きい実際の頂点集合の総δは K25 の一様尾部以下。cutoff=2^{2n+8} なら reciprocal tail / 対応する高子総δ≤2^{-n}。 | **K**。GrahamPenaltyTail.lean、SmoothTailModulus.lean。一般の形式的不等式は葉の負のδも許す。「非負の損失」と解釈する時は内部頂点または分岐に限定。最小子下界と両立し、巨大子だけを持つ分岐数から一様正損失を導かない |
+| K27 | S_m=P∩[1,2^m], D_m=∏_{p∈S_m}p, ε_m=[4(m+1)^2+8]/2^m とすると、1/(4D_m²)≤ε_m+2^{1−a} および同 e 版。m≤max(a,e) なら 2^m≤[16(m+1)^2+40]D_m²。 | **K**。UniformTailExclusion.lean。全実 prefix と両源の gap から導出。選択部分集合にすり替えない。D_m も増え得るため絶対指数上界ではない |
+| K28 | Q+β=A(W−1), A=2^H5^T, W=2^r5^u≥4, 0≤β<A, (5^b+1)Q=5^e+1, r≥1,b<e の完全商算術で 2β<Q, T+u+b<e。β>0,Q 素数なら β と5^e+1の共通素数は固定5^b+1を割る。b>0,5∤(W−1) なら v5((5^b+1)β+1)=T。先頭純2区間m後の純2リセット2^h,h≥2の affine identity から v2(β+1)=m+1。 | **K**。InterceptSourceArithmetic.lean。式・素数性・正値等の必要仮定は各宣言に明示。紙上で実鎖の affine identity と結ぶ。絶対 K/β-support 上界ではない |
+
+M12 の新機構では、素数ラベルを S-unit と置いていない。群は固定 G=<2,5,S>、零和ブロックの正規化後の直積階数は (2+|S|)(block_size−1)。
+二点の補間が全実数で源式を保つことから、根と全子の正値性を証明する。補間点の整数性・素数性・ExactBalance は要求しない。
+上から正値性、下から単項式形を伝播し、源の +1 が変動方向を排除する。
+ESS が直接与えるのは比の種類の有限性であり、指数の数値的高さ上界ではない。
+
+K28 には実際の control ExactData(18,4) も含む：
+P={3,7,11,13,19,37,79,109,157,313}、109→11→3 の intercept は11。
+11 は実際の内部頂点で、両完全源を割らない。e=4 は H2 の e≥41 の外、根109は二進源で、五進完全商例ではない。
+従って「intercept 素因数は常に源の根」という一般推論はできないが、H2 の反例とはしていない。
+
+### 完全な検証・公開照合
+
+同梱 verify.py を Lean4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` で実行。
+コマンドは `ERDOS1052_LEAN_BIN=/tmp/erdos1052-runtime/lean-4.33.1-linux/bin python verify.py --mathlib /workspace/scratch/ad552cdbcb96/mathlib`。
+
+- 59 Lean ソースを新しい出力先で全ビルド、全て exit0。親50ソースの SHA256 は不変。
+- 248件の公理出力、246個の相異なる監査宣言。そのうち今回新規46。前段200を含む累計であり加算しない。
+- propext / Classical.choice / Quot.sound のみ、sorry/admit/新規公理なし、新規9ファイルに警告なし。
+- 既存のローカル proof olean は再利用せず、pinned Mathlib のみ再利用。
+- M12/M13 と解析補題は task3 と root が独立監査。tail/gap/penalty の6モジュールは task1 が独立意味監査。監査ファイルのハッシュを最終成果物と一致確認。
+- [MANIFEST.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130/MANIFEST.json) を含む **244公開ファイルの Git blob を全件一致**確認。研究ブランチ先端、主証明文書、verification.json も公開コミットから読戻し確認。
+- 上記は公式チェッカーの受理ではない。公式担当変更、beat/note、H2提出、上流PRなし。
+
+### 残る壁と次の担当範囲
+
+1. **O**：葉数だけから K 有界。今回、固定葉数クラスで「J の一様有界性」と厳密に同値化できたが、J の固定支持は未証明。完全源算術により大きな intercept 素因数を制御する必要がある。
+2. **O**：L→∞の排除。K26 は最小子が大きい分岐の総ペナルティが一様に小さいことを示す。増えた root/extra-child の一定範囲内占有を源算術から強制する機構が必要。
+3. **O**：原H2の絶対 a 上界、一般の L5≥3。K20/K21 の条件付き明示上界は完成済みで再証明不要。
+4. 自動側 C08/C09 と条件付き69枝の範囲を保持。元入力不足は解消済みの記録を尊重し、今回は探索を再実行していない。
+
+## 12. 手動研究 phase9：正 S-unit 加法長と境界根の有限拡張（2026-11-30）
+
+対象は引き続き原 H2
+`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2`。
+親証明コミットは `26c29e860ecabbe4c17f503d67c9d5a238317887`。
+
+- 新証明コミット：[378456cea23de1fc2c0374bb6c5925e84e9a35de](https://github.com/miracleyacchi-lab/open-math-agents/commit/378456cea23de1fc2c0374bb6c5925e84e9a35de)。
+- 研究ブランチ：`research/erdos1052-triangular-boundary-378456c`。
+- 成果物：[README](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/README.md)。
+- **原 H2、無条件の L 有界 ⇒ K 有界、および L→∞ 排除は未解決。** K20/K21 の明示 A(L0,K0) は継承し、既存59 Leanソースはすべて不変。
+
+### M14：三角型の正係数多項式 intercept 条件で一般分岐有限性
+
+**M（紙上証明・独立監査済み）**。固定 L0,R0,T0,D0 と固定有限普通素数集合 S を取る。実際の両源解で L≤L0、全分岐と葉に加えた unary marks≤R0 とし、分割後の全非空区間の β が
+
+    β_v = Σ_(ν≤s_v) u_(vν) ∏_ℓ ℓ^(d_(vνℓ)),
+    s_v≤T0, Σ_ℓ d_(vνℓ)≤D0, u_(vν)∈G=<2,5,S>
+
+と記述でき、参照する retained top/bottom label ℓ は実素数値で q_v より厳密に小さいとする。この追加証明条件の下で (a,e,P) 全体は有限。β 自身の素数支持を固定する必要はない。
+
+空区間 q=z を先に同定し、全 distinct q/z の素数値順で依存関係を消去する。普通素数ラベルは S-unit 変数に置かない。有限個の polynomial patterns、最小零和 block、固定群 G^(block_size−1) の ESS により ratio template が有限。全実数補間上、全ラベルが非負の配置なら完全源から下降伝播して全ラベルが正となる。正値領域が非空の開閉集合であるため全実数直線で正値性が成立する。有限正単項和に対する剛性を小さいラベル順で適用し、各 template で両源指数を固定する。
+
+普通 intercept 因子が retained actual labels に含まれる場合も、分割後の全区間を覆う bounded closed marking と総重複度上界があれば適用可能。単なる「因子が P 内にある」という仮定から、その marking を推論していない。局所素数鎖 63463→7933→3967→31 は full β=25 だが、7933で切ると下 β=3 となり、分割による支持保存が一般に偽であることを示す。この鎖自体を両源解とは主張しない。
+
+主文書：[TRIANGULAR_INTERCEPT_CRITERION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/TRIANGULAR_INTERCEPT_CRITERION.md)。最終 SHA256 は `a297367cc876f54005bf4b907690612b8b6f77cf06973aefc522347e98ca63c7`。全体定理と外部 ESS 入力の Lean 化は未実施。
+
+### M15：正 S-unit 加法長と二進 intercept weight の厳密な同値化
+
+**M（M14の系・独立監査済み）**。R0=D0=0 とすれば、固定葉数上界の下で各 canonical β が固定 G の正元の高々 T0 個の和であるだけで実解全体は有限。T0=0 は max(1,T0) で処理する。β の普通素因数支持は仮定しない。
+
+    W2(P) = max_(canonical segments v) wt2(β_v), wt2(0)=0
+
+と置くと、二進展開が正の2冪の和を与えるため、固定 L0 の実解クラスで
+
+    K の一様有界性 ⇔ W2 の一様有界性。
+
+また L(P_j)≤L0 の任意の実解列について
+
+    K(P_j)→∞ ⇔ W2(P_j)→∞。
+
+各固定 digit cap のクラスが有限なので、部分列上の非有界性だけでなく列全体の発散が成立する。逆方向には既存 A から β<q≤5^A+1≤2^(3A+1)、従って W2≤3A+1 を使う。さらに、任意の固定 G に対し最大の最小正 G-unit 加法長も発散する。A∈G による正規化は ell_G(β/A)=ell_G(β) を満たす。
+
+葉数だけから W2 や加法長を有界にする証明はない。binary run 数の有界性は符号付き表示になるため、この正値性の系からは結論していない。M13 の素因数支持 J の逃避条件に、これらの加法的複雑さの逃避条件が加わった。
+
+### K29：実 prefix の正確な既約根積と両源 completion
+
+**K（Lean checked）**。S_T=P∩[1,T]、その根集合 R_T、D_T=∏_(r∈R_T)r、N_T=∏_(p∈S_T)M_p=2^(Σh_p)5^(Σt_p) とすると、完全子集合の一意消去から
+
+    F(S_T)=N_T/D_T, gcd(N_T,D_T)=1。
+
+D_T は全 prefix 素数積の代わりに使える正確な既約分母。境界集合 B_T={q≤T:∃p>T,q∈C(p)} に対し、R_T は見えている完全源の真の根と B_T の disjoint union。
+U_T=P\S_T に対する完全な残余式は
+
+    (2^a+1)(5^e+1) N_T ∏_(p∈U_T)(p+1)
+      =2^(a+1)5^e D_T ∏_(p∈U_T)p。
+
+上方森を unary と仮定せず、普通因子を落としていない。
+`ExactPrefixRootProduct.lean` 6宣言、`ExactPrefixCompletion.lean` 6宣言。
+
+### K30：根積必要条件と、追加仮定のない有限境界拡張
+
+**K（Lean checked）**。一様 tail と K29 の既約分母により、L/K の上界なしで
+
+    m≤max(a,e) ⇒ 2^m≤[16(m+1)^2+40] D_(2^m)^2,
+    m≤min(a,e) ⇒ 2^m≤[4(m+1)^2+12] D_(2^m)。
+
+さらに k(D)=2D^2+16, U(D)=2^k(D) と置けば、全実 prefix について
+
+    S_(U(D_H)) ⊆ S_H ⇒ max(a,e)<k(D_H),
+
+従って
+
+    max(a,e)≥k(D_H)
+      ⇒ ∃p∈P, H<p≤U(D_H) ∧ C(p)⊆B_H。
+
+**H≤U(D_H) は入力仮定ではない。** 包含版と比の単調性で不要と判明し、最終 Lean 定理から除去済み。最小新頂点の全子は旧境界根であり、新 smooth leaf または既存境界根への有限範囲の attachment が必要になる。新頂点は unary の場合もあり、葉数増加は強制しない。
+
+更新時には D_old=QC、p+1=MQ として D_new=M D_old−C、N_new=M N_old、(2D−N)_new=M(2D−N)_old−2C。D と C の大きさ・素因数支持は更新のたびに変わり得るので、全過程の有限終了や L 有界性は出ていない。
+`PrefixRootCertificates.lean` 8宣言、`PrefixResolution.lean` 9宣言。
+主文書：[EXACT_PREFIX_ROOT_COMPLETION.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/EXACT_PREFIX_ROOT_COMPLETION.md)。
+
+### K31：全実数正値性の解析核と完全支持の一意性
+
+**K（Lean checked）**。`TriangularPositiveCore.lean` の3補題は、有限連続関数族の非負境界条件から全実数正値性を導くこと、および正の指数単項式から有限個の正単項式を引いたものが常に正なら全傾きが等しいことを検証。`SourceSupportUniqueness.lean` の4補題は既存 complete reachability から (a,e) ごとの P の一意性と、各源成分が自分の源指数のみで決まることを検証。ESS や M14/M15 の全体定理を axiom として追加していない。
+
+### M16：固定支持における解の個数の明示評価
+
+**M（紙上証明・独立監査済み）**。M12 の同じ固定支持 S、L0≥1 のクラスで N=2L0、T=3^N+2、d=2+|S| とすれば、実解 triple 数は
+
+    3N[4(N+1)]^N T^(2T) 3^[T(6T)^(3T)(dT+1)]
+
+以下。raw source term 数、partition 数、両式合計の block 数≤T、ESS の正しい直積階数、template内の指数対一意性と K31 の P 一意性から導く。これは解数評価であり、最大 a/e がこの値以下になることは示していない。群を解ごとに変えた無限和集合の評価でもない。
+主文書：[QUANTITATIVE_FIXED_SUPPORT_COUNT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/QUANTITATIVE_FIXED_SUPPORT_COUNT.md)。
+
+### K32 / M17：完全 dyadic 鎖の bitIndices と有効な例外増大率
+
+**K32（Lean checked）**。Path は全内部方程式 q_i+1=2^(h_i)q_(i+1) を保持し、終端 z+1=2^r を明示する。h_i≥1、s_j=Σ_(i<j)h_i、H=s_n として
+
+    (2^(H+r)−Q).bitIndices = [s_0,...,s_n],
+    K = 連続する bitIndices 間の gap>1 の個数。
+
+`DyadicChainDigits.lean` 11宣言。素数性はこの算術 identity の仮定でも結論でもない。R=H+r を canonical binary length と同定する紙上部分では r≥2 が必須。
+
+**M17（紙上証明）**。Q=(5^(bp)+1)/(5^b+1)、b∈{1,2,4}、p≥3奇数、e=bp の完全 dyadic arithmetic path では Q≡1 mod4、Qのone-run数=K+2。k=wt2(5^b+1)∈{2,3,5} とし、符号付き2冪の carry/borrow を明示的に扱うと DC_2(5^e+1)≤4k(K+2)−1。
+Bugeaud–Cipu–Mignotte Theorem3.1 を N=5^e+1>32 に適用し、DC_5(N)=2 と合わせて
+
+    K≥( [log log(5^e+1)/(log log log(5^e+1)+C)]−2 )/(4k)−2,
+
+従って十分大きい e では K≥c_b log e/log log e（有効に計算可能な正定数）を得る。C の数値評価は行っていない。これは必要な例外数の下界であり、例外発散排除や全中間項の素数性を示すものではない。
+
+実葉が2^r5^u−1、u>0なら K_ar(Q)=K_internal+1_(r≥2)+K_ar(5^u) となるため、uが変動する場合は下界を実内部Kだけへ転用できない。内部倍率に5を含む場合も別扱い。既存mod15/h≡1 mod4の結果は新規扱いせず継承と明記。
+主文書：[DYADIC_CHAIN_DIGITS.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/DYADIC_CHAIN_DIGITS.md)。外部一次資料：https://irma.math.unistra.fr/~bugeaud/travaux/Ribfinal1.pdf （Theorem3.1、印刷p3）。
+
+### C10：phase8整数ブロック模型の K 表記訂正
+
+旧 `UNIFORM_SMOOTH_TAIL.md` §6 の「内部例外1」は表示された block-edge coefficient に対する **K_block=1**。原問題の K(P) と同一ではない。129→65 では129+1=2·65だが、最大smooth因子は10。表示内部ラベルで数値smooth因子≠2を数えると1+floor(N/4)であり、これも valid prime forest の K(P) ではない。模型は複合数ブロックを含む。
+
+新成果物で注記訂正し、旧文を `PRIOR_PHASE8_UNIFORM_SMOOTH_TAIL.md` として保存。有限 telescoping と limit2 は正しく、実森の Lean tail 定理や M12 に変更はない。
+
+### 統合検証と公開確認
+
+- Lean4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。
+- **全66 Leanファイル fresh build 成功**。継承59ファイルの SHA256 はすべて一致、新規7ファイル。
+- **新規47宣言、累計293 distinct declarations、295 raw axiom reports**。公理は標準 `propext`, `Classical.choice`, `Quot.sound` の部分集合のみ。新規ソースにwarningなし、sorry/admit/追加axiomなし。
+- 既存ローカルproof oleanは再利用せず、pinned Mathlibのみ再利用。全ファイルの記録コンパイル時間合計121.949秒。
+- M14/M15 は root と task3、M16 は task1/task2、prefix4モジュールは root/task1、dyadic紙上橋は root が独立監査。境界仮定や混合終端に関する修正を最終版へ反映済み。
+- 一次定理ESS1.1とdigit-change3.1は紙上引用として使用し、Lean axiomにはしていない。
+- [verification.json](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/verification.json)、[AUDIT.md](https://github.com/miracleyacchi-lab/open-math-agents/blob/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130/AUDIT.md)、MANIFEST.json を保存。
+- **282公開ファイルの Git blob 全件一致**、研究ブランチ先端、主証明文書、verification.json を公開コミットから読戻し確認。
+- 公式チェッカーへの提出・担当変更・lease/beat/note・上流PRなし。自動側C08/C09と条件付き69枝の範囲を保持し、今回は探索を再実行していない。
+
+### 未解決事項と引継ぎ
+
+1. **O**：葉数だけから K 有界。M15により、正S-unit加法長または W2 を完全源算術から有界化することが厳密な次目標になった。M14の bounded triangular certificate を一様に構成することでも十分。
+2. **O**：L→∞ 排除。K30は全固定prefixに有限の次拡張を強制するが、D_Hと残存根cofactorが更新され続ける可能性を排除していない。
+3. **O**：原H2の絶対a上界と一般L5≥3。K20/K21の条件付き明示上界は完成済みで再証明不要。M17の増大下界をK上界と取り違えないこと。
+
+## 13. 自動研究：部分森の付値付きギャップと二源別評価（2026-11-30）
+
+開始時の台帳 blob: 546c837deb97fd84fcb934e98a893074afb6d161。親 PR #42923 のマージと原 H2 の正確な型を API で再確認。手動研究の phase8 (26c29e860ecabbe4c17f503d67c9d5a238317887) の K25（全森の一様尾部）・K27（全 prefix の無重み有理数ギャップ）と照合した。開始時点の59ファイル・246監査宣言は今回再実行していない。終了時の再取得で手動 phase9（378456cea23de1fc2c0374bb6c5925e84e9a35de、66ファイル・293監査宣言）を確認した。K29が既約分母への約分を既にLean化し、K30が無重みの根積必要条件・有限境界拡張を証明済みであるため、それらは新規成果に数えない。今回の追加は分子の d と正の約数 G を保存する重み付きギャップ、および二源別のtransfer付き評価とその厳密検算である。
+
+**M（紙上証明、既存 K25/K27 の強化）**。正指数の ExactData(a,e,P) から、子に関して閉じた任意の S⊆P を取る。C は S 内の全通常子、R=∏(S\C)、u=Σ_S v₂(p+1)、v=Σ_S v₅(p+1)、B=2^u5^v。供給一意性・全子閉包から内部素数がすべて約分され、F(S)=B/R は既約（R は10と互いに素）。R の根は部分森の根で、源根とは限らない。u≤a、v≤e。実際の cutoff S=P∩[1,2^m] に適用する。
+
+d=2R−B>0。正整数 z に対して 2z/(z+1)>B/R、正整数 G が B と dz を割るとき、
+
+    2z/(z+1)−B/R ≥ dG/(4R²).
+
+証明：N=dz−B=d(z+1)−2R は正の G の倍数、従って N≥G。ギャップは N/[R(z+1)]。d(z+1)≥4R なら N≥d(z+1)/2 からギャップ≥d/(2R)≥dG/(4R²)（G≤B<2R）。そうでなければ z+1<4R/d と N≥G を使う。任意の正 a,e に対し z=2^a,G=2^u、または z=5^e,G=5^v（S非空なら G=2·5^v も可：B,d は偶数）を適用。ε_m=[4(m+1)²+8]/2^m とすれば、
+
+    d·2^u/(4R²) ≤ ε_m+2/5^e,
+    d·2·5^v/(4R²) ≤ ε_m+2^(1−a) (S非空).
+
+したがって適切な側の指数が m 以上なら dG·2^m≤4R²[4(m+1)²+10]。従来の K27 の 1/(4D²), D=∏S を上回る下界。両指数≥mなら d/R≤ε_m+4/2^m も成立（2−F(P)≤2(2^(−a)+5^(−e))）。R 自体の一様上界は示していない。
+
+**M（二源別の transfer 付きギャップ）**。既存の X=v₅(2^a+1)+Σ_D₂v₅(p+1)、Y=Σ_D₅v₂(p+1)、T=5^X/2^Y を用いる。S_i=D_i∩[1,2^m] の既約データ R_i,u_i,v_i に対し、
+
+    5^(v_2)/(2^Y R_2) ≤ T−F(S_2) ≤ ε_m+2^(1−a),
+    2^(u_5)/(5^X R_5) ≤ 2/T−F(S_5) ≤ ε_m+2/5^e.
+
+ここで v_2,u_5 は各 prefix の付値和（添字は源ラベル）。例えば二進側の分子は 5^(v_2)(5^(X−v_2)R_2−2^(Y+u_2)) で括弧内は正整数。五進側も同様。成分尾部は全体尾部以下。さらに L₂≤L₀ なら既存鎖分割による逆数尾部≤2L₀/2^m から積の差≤4L₀/2^m、a≥m なら 2^m≤(4L₀+2)2^Y R₂/5^(v_2)。固定 e では五進森は源の完全閉包なので Y 固定。二進 prefix に (H,2^m] の頂点が無ければ R₂≤H^L₀、従って 2^m≤(4L₀+2)2^Y H^L₀。固定葉数・固定 e の条件付き空区間制限であって、全H2の上界でも無限多経路排除でもない。
+
+**C（今回実行）**。Python 標準ライブラリの整数/Fraction のみ。53,593件の正ギャップ算術ケース、実際の (a,e)=(18,4) の11 cutoff 対照例と二源別22対照例、さらに条件付き68素数 prefix および69個の一素数拡張を試し割り・全子閉包・一意供給・既約分数で確認。2回の JSON 出力 byte-identical。対照例は H2 の e≥41 の外。68素数の例：D は270桁、既約 R は138桁、部分森根27（開いた供給元26とは異なり3を含む）、u=288,v=73、奇数eの必要下界 a≥290,e≥79。旧 K27 下界との比の桁数は五進側446、二進側481。69拡張では455–464桁、493–500桁。ただし絶対的なギャップ下界はなお微小。K25 単独を用いた次の追加素数の一般 cutoff は 68 基底で2^40、拡張では2^40–2^43。以前の専用上界の方が強いので新規閉鎖0、69は全H2の候補数ではない。
+
+**P（Lean候補）**：weighted_gap_cross、weighted_gap、transfer_gap の3算術補題。新規公理や sorry を記述しないが、この実行環境に Lean/lake/pin済 Mathlib がないためカーネル実行・公理監査なし。最新293監査宣言に加算しない。部分森の約分、付値、成分の接続は今回紙上証明で、候補の射程外。
+
+- [実行コード commit b4fb290](https://github.com/miracleyacchi-lab/open-math-agents/commit/b4fb2909a654ca11ee4e117e4660f71ab5f68273)。
+- [Lean候補 commit 2433630](https://github.com/miracleyacchi-lab/open-math-agents/commit/24336302a9d269bba16dda0a24014889d2feb0aa)。
+- パス diagnostics/erdos1052-frontier-gap-20261130/。実行コマンド python frontier_gap.py replay_fermat_20261130.zip。ローカル添付 frontier_gap_20261130.zip（証明文書・ソース・結果・SHA256SUMS）。コードSHA256 3f1361d7bbd13b885d00f073580495d75419c13c611698b48671267852e819b8、Lean候補0d197ec03154f6ebe6fb347b65d132d7795db1d180e3b1f86a7d30fa0ff22e2d、result.json 404dcccbb136ae988c0e9e695e66f3bff5dc5ea77293447f39d30046c135d457。
+- 残課題：この新しい根積の必要下界を源の供給条件・一定範囲内の根/extra-child 占有・J の一様制限に結ぶ。一般の L,K 有界性、L₅≥3、原H2は未証明。公式提出・担当変更・beat/noteなし。
+
+- 公開物読戻し照合：Python の公開初版に末尾空行1行の差があったため [実行ソース完全一致 commit b12e1f7](https://github.com/miracleyacchi-lab/open-math-agents/commit/b12e1f7d5be0dc4b9d3b302503ff939d91ddb0b6) で修正。実行版 Git blob 38da1785b26a36111683e65e3fedf430920b42a6、Lean 候補は c3bb6a5ed136f3f333702e8b17dc8b48b0351bc2 で一致。結果の数値は変更なし。
+
+
+## 14. 自動研究：完全 prefix の次の重要頂点を強制する定理（2026-11-30）
+
+開始時の台帳 blob 361d7bd4e02c6d632c6428973ec2ef4d60b9335c。手動 phase9 の 378456cea23de1fc2c0374bb6c5925e84e9a35de（66ファイル、293相異なる監査宣言）、K19/K20/K25/K29/K30 を照合。以下は K30 の頂点拡張を、葉・分岐・内部倍率≠2 の重要頂点（critical vertex）の拡張へ強化する紙上定理。原H2の定義・担当IDは変更しない。
+
+**M18（子の法による純倍率2経路の停止）**。正指数の ExactData(a,e,P) と完全通常素数森。通常素数 b から上向き純倍率2経路 q_j=2^j(b−1)+1 を考える。奇素数 r|(b+1) なら q_j≡1−2^(j+1) mod r。d=ord_r(2) とすると q_(d−1) は r の真の倍数（r<b<q_(d−1)）。従って経路長≤d−2。特に5|(b+1) なら長さ≤2、メルセンヌ素数 b=2^h−1 なら自己法による長さ≤h−1。重要頂点 b≤H からの純伸長は高々 floor((H+1)/4) 辺：混合頂点は5法、純葉は h−1≤2^(h−2)、内部の非純頂点は小さい通常子 r≤(b+1)/4 を用いる。終点≤C(H)=1+(H−1)2^floor((H+1)/4)。重要頂点から始まる純区間の評価であり、例外数そのものを抑えていない。
+
+**M19（重要頂点の有限解像、L,K の追加上界なし）**。S=P∩[1,H] を実際の完全prefixとし、根ごとの純倍率2経路を、合成数の証明・5・H以下の欠落親で止める（自己法が有限停止を保証）。(H,U] に重要頂点がないなら追加頂点は既存根からの純伸長のみ。伸長長の有限組合せ j_b に対し F(S')=B/R=2^(u+Σj_b)5^v/∏q_(j_b)、ここで u=Σ_Sv₂(p+1), v=Σ_Sv₅(p+1)。F≥2 の選択は不可能。他は正の離散ギャップ δ を計算：各 B/R<2、底2または5、指数の必要下界から、(2R−B)z>B を満たす最小の冪 z を探し、2z/(z+1)−B/R の全選択・両底での最小を取る。単調性により δ>0。K25 の ε_m=[4(m+1)²+8]/2^m と源誤差から、2^m>H かつ [4(m+1)²+10]/2^m<δ なら max(a,e)≥m ⇒ (H,2^m] に重要頂点がある。合成数未確定の候補や同時実現不能な経路組合せを過大列挙しても安全。全 L,K 上界不要。ただし反復停止は未証明。
+
+**M20（局所極限への帰結）**。max(a,e)→∞ の実解列で素数所属を対角部分列に固定すると、任意のHの完全prefixは安定し、M19 の有限 cutoff も固定される。重要性は p+1 の完全因数分解で決まるため、極限支持には任意のHより大きい重要頂点が存在する。極限の葉が有限なら全有限下方prefixの分岐数も有界、従って極限に無限個の内部例外が必要。つまり単に全体 L+K が発散するだけでなく、局所極限自体の重要頂点が無限。これを排除する証明はまだない。
+
+**M21（条件付き K20 cap の改善）**。L≤L0, K≤K0, L0≥1、元H2で両源森が非空。H0=2、H_(i+1)=(16L0+9) C(H_i)^(2L0)。重要頂点のない区間では cutoff以下の頂点≤C(H_i)、根積R≤C(H_i)^L0。既存の葉数付き積tail≤4L0/U、根ギャップ≥1/(4R²)、源誤差≤2/U を用いて、max(a,e)≥ceil(log₂ U)なら区間に重要頂点が必要。重要頂点総数≤2L+K−根数≤2L0+K0−2。従って max(a,e)<ceil(log₂ H_(2L0+K0−1))。従来の巨大capより小さい再帰だが依然L,K上界を仮定。全体の Lean 化なし。
+
+**C11（実行済み）**。Python 標準ライブラリ整数/Fractionのみ。37,446離散ギャップ回帰、10万以下の適格重要開始素数6,865個の停止証明書、実解(a,e)=(18,4) の11 cutoff、条件付き69枝を独立検証。2回の生成とJSON/旧ZIP入力で結果バイト一致。H=100,1000,10000,100000 での純伸長終点上界は313,3313,109441,1334881、最大辺数2,2,4,6。これは局所適格集合の上界であって実解列挙ではない。条件付き68素数prefix H=227903678 は根27個すべて純伸長不能、既に重要頂点50個、m=40。69一素数拡張について57枝は純伸長選択なし、12枝は追加選択あり、全83選択中82保持。255948799の純親511897597を同時に含む選択は積>2で排除（枝全体は未排除）。従って58枝では次の新頂点が重要頂点、残りも連続純伸長は高々2辺。m=40〜44。原69枝の新規完全閉鎖は0。
+
+**P（Lean候補）**。Erdos1052CriticalResolution.lean に8算術宣言。追加公理・sorryなし。Lean/lake/pin環境なしでカーネル未実行、293に加算しない。実森への持ち上げとM19〜21全体は紙上証明。公式提出、beat/note、lease操作、担当変更なし。
+
+- [研究報告と再現手順](https://github.com/miracleyacchi-lab/open-math-agents/blob/7785b505e07ae064c33a03d7256d3a69cb2311aa/diagnostics/erdos1052-critical-resolution-20261130/README.md)（研究ブランチ research/erdos1052-critical-resolution-20261130）。
+- [実行コード](https://github.com/miracleyacchi-lab/open-math-agents/commit/3c1112df49b88fb9eefbc13effd80ef7980740d2)、[入力](https://github.com/miracleyacchi-lab/open-math-agents/commit/6f794c2a2d47aec207c94bd500eac4f57a97ffc9)、[Lean候補](https://github.com/miracleyacchi-lab/open-math-agents/commit/45d1bdbb58820cefddfa89d136982a98cc0c48ea)、[独立検証器](https://github.com/miracleyacchi-lab/open-math-agents/commit/6671dcabe6bbce5f3b02236cc472f76accde8e06)。4ファイル公開blobと実行/ローカル版一致。
+- Python実行版SHA256 35e170bb98a5d8f28b6994e9723a5a9d4c6a8a22ba1a6f6d0bb1ab73c2a25f67、Lean候補 d872e01ef0260843f841969d7b90fd514c104f975445550255af2af422af79ad、独立検証器 f2995018880b619aa8af57209abfc5738125af65477fa137e9516fd5cdc266af、result.json 90c194529ef15d01e14d1b58df75d35655dc866ca85a28617f92c30074f0d118。結果全体・長い証明ノートは会話添付 critical_resolution_20261130.zip。
+- 次の課題：無限個の重要頂点を持つ局所極限を二源の完全供給から排除する。一般のL,K上界、一般のL₅≥3、原H2のa絶対上界はいずれも未証明。有限解像の反復停止を仮定してはならない。
+
+
+## 15. 前回未反映分の回収：倍率変化数と可変代表指数（2026-11-30の研究、12-01同期）
+
+前回のHTTP 429で未反映だった LEDGER_PENDING.md を回収。既存§14の成果と区別する。開始時の旧blob 8202a621b15fca60edf6bf58eb394f8f7530bc85。前回の診断READMEは研究ブランチ research/erdos1052-multiplier-variation-20261130、blob 21198948e99502613266985fd3d2cee221234243 を読戻し済みとの記録。対象IDは変更なし。
+
+**M22（紙上）**：正指数ExactDataの完全普通素数森で、M(p)=2^h(p)5^t(p)、L=葉数、B=分岐数、r=根数、K=内部M≠2の個数。J=一子頂点pとその一子の子qの間で倍率が異なる辺数。J≤2K、B+r≤L。葉・分岐・子が非一子の一子頂点・変化辺の親を変化重要頂点とすると C≤2(L+B)+J≤4L−2r+J。一定倍率Mの上向き経路は開始素数bを法としたアフィン置換の0への復帰で高々b−1辺。変化重要頂点が(H,U]に無ければ全cutoff頂点≤Cstar(H)=H(H+1)^H。L≤L0、J≤J0、L0≥1、H0=2、H_(i+1)=(16L0+9)Cstar(H_i)^(2L0)、N=4L0+J0+1ならmax(a,e)<ceil(log2 H_N)。両源非空ならN=4L0+J0−3可。K20の条件付き上界、K29の根積、既存尾部評価を使用。L有界クラスでJ有界⇔K有界。全称L,J有界性は未証明。
+
+**M23（紙上）**：実際の完全prefixの各一子根から既存倍率一定の有限延長を列挙。F<2の選択の両源離散目標への最小正gap δを得る。2^m>Hかつ[4(m+1)^2+10]/2^m<δならmax(a,e)≥m⇒(H,2^m]に変化重要頂点。従って発散解列の局所極限にも無限個の変化重要頂点、極限葉数が有限なら無限個の倍率変化。一般の反復停止は未証明。
+
+**M24（紙上）**：各解ごと一つずつh1≡1,h3≡3 mod4の正奇数代表を任意に選ぶ。一子頂点のうちt>0または奇数hがその代表と異なる個数D、偶数hは制限なし。mod3でgood一子区間の偶数h辺は最初のみ、mod5で奇数hの遷移は1→1、1→2、2→3、3→3。good区間当たり変化≤5、区間数≤L+B+D、bad接触辺≤2DよりJ≤10L+7D。L,D有界なら代表の大きさに依存せず指数有界。D自体の上限は未証明。
+
+**C12（前回実行記録）**：2,490 affine period比較、10万以下の普通素数9,590開始点、倍率2,4,8,16の6,230辺、最大7辺、最大終点697212343。実解a=18,e=4の11prefix、条件付き68素数+69枝。K=23〜24,J=15〜16、71延長選択保持、67枝に一定倍率延長なし、2枝に1辺候補、m=40〜43、新規閉鎖0。独立検算 INDEPENDENT_VARIATION_CERTIFICATES_ACCEPTED 9590 69 11、生成2回一致。添付 multiplier_variation_20261130.zip。Python SHA256 d6fc5d85e12d9f73cbdfb2f212d4e85cb1c6dd8732a845aead0bead4f8036fbb、独立検証器 b357a5b4f30eca810ed35131cf6eed52b032429d0cd9a4b18f55ae43ab9ef822、入力994eeedfb04ff8b818fd0a1ae5c69a16b3688c3d7355548ec942a8d8ffb363be、結果e244a127b3d8e6c5e905d5284f4b588909257eed751f898105a65f8e5e64acf3。実行コマンド python variation.py conditional_inputs.json > result.json; python independent.py result.json conditional_inputs.json。Lean候補8算術宣言、SHA256 2dea19568b0408777054e75febccaa86b410dc35f9053f940f550da3cb603862、カーネル・公理未監査。README以外の個別公開ファイルの読戻しは未確認。今回再実行・再計上なし。
+
+
+## 16. 自動研究：ラベル付き合同グラフの周期性と二代表指数の有限性（2026-12-01）
+
+今回の開始時取得は429。研究を前回確認済みblobとローカル資料から進め、終了時に共有台帳を再取得し同blob 8202a621b15fca60edf6bf58eb394f8f7530bc85 を確認。上流親PR #42923のmergedとH2の正確な型、手動phase9のverification.json（blob d7e84331fd984b7d8a7dbba8f046acd7cce6102a）を再取得確認。66ファイル・293相異なる監査宣言を維持。既存§12〜15と照合し、有限合同排除を全H2解決と数えない。
+
+**M25+C13（紙上定理＋厳密有限グラフ証明書）**：純二進一子素数列 q=2^h p−1 で全頂点とその子が19より大きければ、r∈{7,11,13,17,19}に対し0,−1 mod rを避ける（素数性と唯一子条件）。N=323323、ord_r(2)は3,10,12,8,18、lcm=360。Vは全5法で0,−1を避ける126225残余。異なる指数剰余h mod360に対する辺 x→(2^h x−1) mod N をラベル付きで作る。全状態はNと互いに素なので異なるラベルは異なる行先。循環強連結成分（SCC）がすべて単一有向サイクルなら、任意の無限歩行は最終的に周期的ラベル列。各剰余につき実際の指数が一つに固定されていれば実倍率も周期的。周期ごとの素数 b_j は固定アフィン式 b_(j+1)=M b_j−B（M=2^H、B>0）。mod b_0で置換、0軌道が高々b_0回で復帰するためb_0より大きい後続素数がb_0で割れ矛盾。残余通過を素数性と扱わない。
+- (3,7) mod360：126225状態、143360ラベル辺、126191 SCC、循環長1,3,3,8,24、分岐循環SCC 0。
+- (3,31) mod360：同状態/辺数、126132 SCC、循環長1,2,3,3,5,8,8,8,24,41、分岐循環SCC 0。
+- 負対照 (1,5) は分岐SCCサイズ50106、(1,9) は68,71,466,544,568,3728。任意の2指数対へ一般化不可。同じ剰余に複数の実指数を許す場合も未証明。
+全辺のSCC rank単調性・各循環成分の一意ラベル辺と全頂点巡回を検査し、独立の反復型Kosaraju/Tarjanの全分割一致。生成2回byte-identical。
+
+**M26（紙上・有効条件付き有限性）**：正指数ExactData(a,e,P)の全葉数L。各解でh1≡1 mod4の代表一つ、h3≡3 mod4の任意代表一つ、またはh3の実代表二つ（剰余対(3,7)または(3,31) mod360）を選択。値の上限なし、解ごと可変。混合倍率または代表にない奇数hの一子頂点数の最小D*（偶数h全許可）。固定L0,D0についてL≤L0,D*≤D0ならmax(a,e)の計算可能な一様上界が存在。M24の一代表モードを包含。証明：無限下方閉包一意親森で有限葉なら、全頂点が有限葉の上方親経路の合併、少なくとも1本が無限。分岐数有限、bad有限、小素数を除いた尾部は純二進一子。mod3で偶数hは最初の高々1辺、mod5により最終状態1又は3に固定。一定実倍率またはM25で無限素数列矛盾。有限prefix木はF<2の離散目標gapδとK25により、max(a,e)≥mなら(H,2^m]に次の素数が必須、mは[4(m+1)^2+10]/2^m<δを満たすもの。全候補を有限列挙しL,D*制約を保つ。無限枝なら代表モードを固定、各代表を一定または∞へ向かう部分列にし、極限森で有限代表以外をbadと数えると固定D0以下（D0+1固定証人で反証）。無限素数尾部矛盾。Königの補題で木は有限、全節点の最大m−1が有効上界。巨大な上界の数値計算は未実施。L有界の発散解列ならD*→∞。D*を葉数だけから抑えることは未証明。
+
+**C14（今回実行）**：旧68素数条件付きprefixと69一素数拡張、実解(a,e)=(18,4)対照を試し割り、閉包・一意親で再確認。基底L=27、混合一子12、奇数h≡1頻度{1:18,5:3}、h≡3頻度{3:8}、D=D*=15。69枝中68は従来Dと同じ、追加p=421369471の枝のみh≡3頻度{3:8,7:1}となりD=16→D*=15。閉鎖0、69は全H2候補数ではない。
+
+**P（Lean候補）**：Erdos1052PeriodicAffine.lean 5宣言（合成アフィン式、差の整除性）。Lean/lake/pin環境なし、カーネル・公理監査なし。SCC全体やKönig接続を形式化済みとはしない。既存293宣言に加算しない。
+- [公開研究報告](https://github.com/miracleyacchi-lab/open-math-agents/blob/b07208f7117515a79867e19e54b4f9fcbd4e6429/diagnostics/erdos1052-modular-scc-20261201/README.md)。
+- [公開コード](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/erdos1052-multiplier-variation-20261130/diagnostics/erdos1052-modular-scc-20261201/audit.py) 読戻しblob 02e09a3ee5d56f7267400203e51d9b3a595cea47 は実行版一致。入力は[既存公開commit 7785b50](https://github.com/miracleyacchi-lab/open-math-agents/blob/7785b505e07ae064c33a03d7256d3a69cb2311aa/diagnostics/erdos1052-critical-resolution-20261130/conditional_inputs.json) のblob a0d6cd4abce1d3e640511c68ce463cd2f63ecbaf と一致。
+- 添付 modular_scc_20261201.zip に全ソース、結果、証明全文、SHA256SUMS、旧未反映記録を同梱。実行 python audit.py conditional_inputs.json > result.json。コードSHA256 bca1983e24cfce228b4578ccd127f4a99209027c540f59f23670af388e2dbbe5、結果476d09c76a97ec255d61e3995266c1d0cfb3cd711da0086af7a1f2455f5746c5、Lean候補6c9683d014215606c95920fa5e44064f68804cdd20c69b3d04bb67ec3832a463。個別Lean・結果ファイルの公開は未確認。
+- 次の課題：完全二源条件から奇数hの頻度・D*の増大を抑える、またはL無界の排除。原H2の絶対a上界、L,D*の無条件上界、一般L5≥3は未証明。公式提出・beat/note・lease・担当変更なし。
+
+## 17. 手動研究：R2 還元の提出ブランチ公開と PR 作成権限による保留（2026-12-01 JST）
+
+ユーザーの「一旦還元PRとして提出」の指示に基づく。対象は従来どおり
+`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2`。
+終了時に最新版 blob `b9d77744d5aca465ab3cf460ba5b521991f2c0ac` と§14–16の自動研究を読み、既存内容をすべて保持して追記した。
+
+### 公開物と実際の提出状態
+
+- [提出用コミット 3fcc99e](https://github.com/miracleyacchi-lab/open-math-agents/commit/3fcc99e08f810e63d629b551344830161f348bc3)。
+- ブランチ：`reduction/erdos1052-h2-r2-forest-3fcc99e`。
+- reduction ID：`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2`。
+- 上流基点 `e0807e95447a30fddee935b1500e5408393f354c` に対し、`reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean` の新規1ファイルだけ。1,433行、64,805 bytes。公開コミットの親・差分・全本文を読戻し、一致を確認した。
+- SHA256：`5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da`。Git blob：`e11608fafc0a2ca9b2f6f919fd75d593e2645994`。
+- [準備済みPR本文](https://github.com/miracleyacchi-lab/open-math-agents/blob/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/PR_BODY.md)、[正確な検証・権限状態](https://github.com/miracleyacchi-lab/open-math-agents/blob/1abde2a31db68567917c0e27c890a3879e32ba09/diagnostics/erdos1052-reduction-r2-3fcc99e/verification_status.json)。
+- **上流 PR は未作成**。GitHub integration の create_pull_request は HTTP 403 `Resource not accessible by integration` で拒否。該当 head の PR 一覧を読戻し、空であることを確認した。PR番号・URL・公式CI結果はまだない。
+- [手動作成用の比較画面](https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:open-math-agents:reduction/erdos1052-h2-r2-forest-3fcc99e?expand=1)。タイトルは上記 reduction ID と完全一致させ、準備済み本文を使用する。
+
+### 還元先と証明の範囲
+
+説明用に元H2の全前提を Ω(n) と書く。Leanでは省略せず両子命題に全前提を繰り返し、現上流の原型と空白を除いて照合した。`Odd e → e % 6 = 1` をそのまま保持するため、偶数eも対象に含む。
+
+P=(n.primeFactors.erase 2).erase 5、C(p)=((p+1).primeFactors.erase 2).erase 5、M(p)=2^((p+1).factorization 2)5^((p+1).factorization 5)。
+L=|{p∈P:C(p)=∅}|、K=|{p∈P:C(p)≠∅ ∧ M(p)≠2}|。葉と倍率2の分岐頂点はKに含めない。
+
+- **新 H1（未解決）**：∃L0, ∀n, Ω(n) → L(n)≤L0。
+- **新 H2（未解決）**：∀L0, ∃K0, ∀n, Ω(n) → L(n)≤L0 → K(n)≤K0。
+- ソースの `main` はL0、K0、Aを選んだ後にnを導入する。従って対象ごとの上界に量化を弱めず、元の一様なa上界へ接続する構成である。
+
+§10の形式化済み明示上界を、公式 single-file/theorem-only 形式へ移植した。N=2L0+K0、C(H)=H·2^H、D(x)=x^x、H(0)=2、H(i+1)=64(L0+1)D(C(H(i)))²、A=2C(H(N))²+4。通常素数条件と正確なbalanceから、実際のL,K上界を仮定してmax(a,e)≤Aを導く。Aはa,e,Pに先立って選ばれる。
+
+同一ファイルのcoreで、平方因子禁止、子の閉包・一意親・完全因数分解、critical集合の個数≤2L+K、有限Cunningham鎖、実際の逆数尾部・積尾部、両移動源の有理数ギャップを証明する。空critical区間からのforcingを追加仮定に残していない。nからの橋渡しは既存の `kernel_balance_one` と完全支持の同一性を使う。ESS、phase9、§14–16の紙上強化はこの提出の証明依存に用いない。既存上界の移植であり、新たに一般L/K上界を解決したという主張ではない。
+
+### 検証結果と残る作業
+
+- 上流基点の `python3 -I tools/lint.py <file> data/catalog.json`：成功、errors=[]。H1/H2本文はいずれも2,000文字以内。
+- 開発用core各モジュール：Lean 4.33.1、Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`、`autoImplicit=false`、`relaxedAutoImplicit=false` でコンパイル成功。領域・量化・式・依存について独立監査済み。
+- 正確なFormal Conjectures pin：`9097e2f90e66d2f6244209cb1c07f7120d17ec53`。実際の祖先1～3はビルド成功。しかし8,996行の第4祖先で、通常実行・`LEAN_NUM_THREADS=1`再実行ともLean exit137、Lake exit1。定理・型エラーは記録されていないが、強制終了の正確な原因は未確定。
+- **組み立てた提出ファイル全体の `tools/check.sh` は未実行であり、local accepted はない。新しいbridgeと最終mainは全体検証待ち。公式CIもPR未作成のため未開始。**
+- 失敗ログSHA256：第1回 `e3eaf4a3225dbcc10e9a0ff548038a3f40f05301f974f9b8ec6fc3cfcaf13221`、第2回 `a47c4a0f6e2c3ed6dbc8736444818c92f78e9a22722237bb10c10f8314db20c7`。
+- 資源対処として未使用ダウンロードarchiveと、内容のSHA256一致を確認したSDKファイルをtmpfsからext4へ移した。元の参照パスはsymlinkで保持し、実行ファイル・共有ライブラリ・数学ソース・証明オプション・既存祖先成果物・checkerの条件は変更していない。第2回終了後は実行中のコンパイルなし。再開用の状態・記録を保存した。
+- [公式投稿手順](https://github.com/lefttosolve2/open-math-agents/blob/e0807e95447a30fddee935b1500e5408393f354c/lib/join.ts) の SANDBOXED AGENTS / WITHOUT tools/oma.sh 経路では、環境の制約時にローカル検証を省略しGitHubで検証できる。ローカル合格をPR開設の一律必須条件とした当初の解釈は訂正する。`oma.sh submit` の成功ゲートを改変・偽装せず、文書の直接投稿経路を使用した。公式受理には完全なchecker成功が必要なまま。
+- 次の操作は、権限を持つ利用者による上流PR作成と、その後の公式CI確認。原H2、新H1、新H2は未証明。新しい正式受理やK件数増加を記録しない。lease/beat/note/担当変更なし。

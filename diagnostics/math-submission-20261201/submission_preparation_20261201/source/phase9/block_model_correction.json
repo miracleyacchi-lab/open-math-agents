@@ -1,0 +1,176 @@
+{
+  "original_note": "UNIFORM_SMOOTH_TAIL.md, Section 6",
+  "scope": "Composite integer-block model only, not original K(P)",
+  "edge_example": {
+    "parent": 129,
+    "block_child": 65,
+    "block_coefficient": 2,
+    "numerical_smooth_multiplier": 10
+  },
+  "finite_checks": [
+    {
+      "N": 0,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 1,
+      "exception_labels": [
+        11
+      ]
+    },
+    {
+      "N": 1,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 1,
+      "exception_labels": [
+        11
+      ]
+    },
+    {
+      "N": 2,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 1,
+      "exception_labels": [
+        11
+      ]
+    },
+    {
+      "N": 3,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 1,
+      "exception_labels": [
+        11
+      ]
+    },
+    {
+      "N": 4,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 2,
+      "exception_labels": [
+        11,
+        129
+      ]
+    },
+    {
+      "N": 5,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 2,
+      "exception_labels": [
+        11,
+        129
+      ]
+    },
+    {
+      "N": 6,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 2,
+      "exception_labels": [
+        11,
+        129
+      ]
+    },
+    {
+      "N": 7,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 2,
+      "exception_labels": [
+        11,
+        129
+      ]
+    },
+    {
+      "N": 8,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 3,
+      "exception_labels": [
+        11,
+        129,
+        2049
+      ]
+    },
+    {
+      "N": 9,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 3,
+      "exception_labels": [
+        11,
+        129,
+        2049
+      ]
+    },
+    {
+      "N": 10,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 3,
+      "exception_labels": [
+        11,
+        129,
+        2049
+      ]
+    },
+    {
+      "N": 11,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 3,
+      "exception_labels": [
+        11,
+        129,
+        2049
+      ]
+    },
+    {
+      "N": 12,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 4,
+      "exception_labels": [
+        11,
+        129,
+        2049,
+        32769
+      ]
+    },
+    {
+      "N": 13,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 4,
+      "exception_labels": [
+        11,
+        129,
+        2049,
+        32769
+      ]
+    },
+    {
+      "N": 14,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 4,
+      "exception_labels": [
+        11,
+        129,
+        2049,
+        32769
+      ]
+    },
+    {
+      "N": 15,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 4,
+      "exception_labels": [
+        11,
+        129,
+        2049,
+        32769
+      ]
+    },
+    {
+      "N": 16,
+      "K_block": 1,
+      "numerical_smooth_exception_count": 5,
+      "exception_labels": [
+        11,
+        129,
+        2049,
+        32769,
+        524289
+      ]
+    }
+  ]
+}

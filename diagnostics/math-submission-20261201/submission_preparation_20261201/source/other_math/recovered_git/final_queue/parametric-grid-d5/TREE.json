@@ -1,0 +1,10 @@
+[
+  {
+    "path": "diagnostics/PARAMETRIC_GRID_GROWTH_D5.md",
+    "git_blob": "684793160ee7541a6d7207d27def32c40d77829f"
+  },
+  {
+    "path": "diagnostics/certify_parametric_grid_growth_d5.py",
+    "git_blob": "de2d11b36a261306f3b4f3ed905ae9583e51ccc7"
+  }
+]

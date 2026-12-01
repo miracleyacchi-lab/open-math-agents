@@ -1,0 +1,194 @@
+private def bitZ (b : Bool) : ZMod 2 :=
+  if b then 1 else 0
+
+private theorem bitZ_bne (a b : Bool) :
+    bitZ (a != b) = bitZ a + bitZ b := by
+  cases a <;> cases b <;> decide
+
+private theorem testBit_xor_bitZ (x y i : ℕ) :
+    bitZ ((Nat.xor x y).testBit i) =
+      bitZ (x.testBit i) + bitZ (y.testBit i) := by
+  change bitZ ((x ^^^ y).testBit i) = _
+  rw [Nat.testBit_xor]
+  exact bitZ_bne _ _
+
+/-- The bit at every position of any XOR fold over arbitrary natural
+numbers equals the corresponding sum modulo two. -/
+theorem xor_foldl_sum (xs : List ℕ) (f : ℕ → ℕ) (acc i : ℕ) :
+    bitZ ((xs.foldl (fun s j => Nat.xor s (f j)) acc).testBit i) =
+      bitZ (acc.testBit i) +
+        (xs.map (fun j => bitZ ((f j).testBit i))).sum := by
+  induction xs generalizing acc with
+  | nil =>
+      simp
+  | cons x xs ih =>
+      simp only [List.foldl_cons, List.map_cons, List.sum_cons]
+      rw [ih, testBit_xor_bitZ]
+      ring
+
+
+
+
+
+theorem list_range_sum_fin (n : ℕ) (f : ℕ → ZMod 2) :
+    ((List.range n).map f).sum = ∑ i : Fin n, f i.val := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [List.range_succ, List.map_append, List.sum_append]
+      simp only [List.map_singleton, List.sum_singleton]
+      rw [Fin.sum_univ_castSucc]
+      simpa only [Fin.val_castSucc, Fin.val_last, ih]
+
+
+
+
+private def bitIf (b : Bool) : ZMod 2 := if b then 1 else 0
+
+/-- A selection-mask XOR of arbitrary binary columns has the same bits as
+a matrix-vector multiplication over GF(2). -/
+theorem filtered_xor_sum (n mask i : ℕ) (column : ℕ → ℕ) :
+    bitZ (((List.range n).foldl
+      (fun acc c => if mask.testBit c then Nat.xor acc (column c) else acc) 0).testBit i) =
+      ∑ c : Fin n, bitZ ((column c.val).testBit i) * bitZ (mask.testBit c.val) := by
+  let g : ℕ → ℕ := fun c => if mask.testBit c then column c else 0
+  have heq : (fun (acc c : ℕ) =>
+      if mask.testBit c then Nat.xor acc (column c) else acc) =
+      (fun acc c => Nat.xor acc (g c)) := by
+    funext acc c
+    cases h : mask.testBit c <;> simp [g, h]
+  calc
+    bitZ (((List.range n).foldl
+      (fun acc c => if mask.testBit c then Nat.xor acc (column c) else acc) 0).testBit i)
+      = bitZ (((List.range n).foldl
+        (fun acc c => Nat.xor acc (g c)) 0).testBit i) := by rw [heq]
+    _ = ((List.range n).map (fun c => bitZ ((g c).testBit i))).sum := by
+      simpa [bitZ] using xor_foldl_sum (List.range n) g 0 i
+    _ = ∑ c : Fin n, bitZ ((g c.val).testBit i) :=
+      list_range_sum_fin n (fun c => bitZ ((g c).testBit i))
+    _ = ∑ c : Fin n, bitZ ((column c.val).testBit i) *
+        bitZ (mask.testBit c.val) := by
+      apply Finset.sum_congr rfl
+      intro c _
+      cases h : mask.testBit c.val <;> simp [g, h, bitZ]
+
+
+private def actualA : Matrix (Fin ROW_COUNT) (Fin COL_COUNT) (ZMod 2) :=
+  fun r c => if entry r.val c.val then 1 else 0
+
+private def proposedB : Matrix (Fin COL_COUNT) (Fin ROW_COUNT) (ZMod 2) :=
+  fun c r => if (inv[r.val]?.getD 0).testBit c.val then 1 else 0
+
+private theorem bitZ_onehot (r q : Fin ROW_COUNT) :
+    bitZ ((2 ^ q.val).testBit r.val) = if r = q then 1 else 0 := by
+  by_cases h : r = q
+  · subst q
+    simp [bitZ]
+  · have hne : q.val ≠ r.val := by
+      intro hv
+      exact h (Fin.ext hv.symm)
+    simp [bitZ, h, Nat.testBit_two_pow_of_ne hne]
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+/-- The whole proposed full tangent right inverse is correct over GF(2), as an
+ordinary Lean Matrix identity, with factors and packed data verified by
+the Lean kernel. -/
+theorem all_mod2_matrix : actualA * proposedB = 1 := by
+  classical
+  ext r q
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  change (∑ c : Fin COL_COUNT,
+    (if entry r.val c.val then (1 : ZMod 2) else 0) *
+    (if (inv[q.val]?.getD 0).testBit c.val then (1 : ZMod 2) else 0)) =
+      (if r = q then 1 else 0)
+  calc
+    _ = ∑ c : Fin COL_COUNT,
+        bitZ ((cols[c.val]?.getD 0).testBit r.val) *
+        bitZ ((inv[q.val]?.getD 0).testBit c.val) := by
+      apply Finset.sum_congr rfl
+      intro c _
+      rw [all_tangent_columns_match c r]
+      rfl
+    _ = bitZ ((action (inv[q.val]?.getD 0)).testBit r.val) := by
+      exact (filtered_xor_sum COL_COUNT (inv[q.val]?.getD 0) r.val
+        (fun c => cols[c]?.getD 0)).symm
+    _ = bitZ ((2 ^ q.val).testBit r.val) := by
+      rw [inverse_all q]
+    _ = _ := bitZ_onehot r q
+
+#print axioms OMA.SevenOddFullKernel.all_mod2_matrix
+
+
+/-! The standard exact prime-field-to-complex surjectivity transfer. -/
+
+
+theorem complex_surjective_of_mod_prime_right_inverse
+    (p : ℕ) [Fact (Nat.Prime p)]
+    {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J]
+    (A : Matrix I J ℤ) (B : Matrix J I ℤ)
+    (h : A.map (Int.castRingHom (ZMod p)) *
+      B.map (Int.castRingHom (ZMod p)) = 1) :
+    Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec := by
+  let C := A * B
+  have hc : ((C.det : ℤ) : ZMod p) = 1 := by
+    change (Int.castRingHom (ZMod p)) C.det = 1
+    rw [RingHom.map_det, RingHom.mapMatrix_apply,
+      show C = A * B from rfl, Matrix.map_mul, h, Matrix.det_one]
+  have hn : C.det ≠ 0 := by
+    intro hz
+    rw [hz, Int.cast_zero] at hc
+    exact zero_ne_one hc
+  have hu : IsUnit (C.map (Int.castRingHom ℂ)).det := by
+    apply isUnit_iff_ne_zero.mpr
+    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    change (C.det : ℂ) ≠ 0
+    exact_mod_cast hn
+  have onto : Function.Surjective
+      (C.map (Int.castRingHom ℂ)).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr hu)
+  intro target
+  obtain ⟨v, hv⟩ := onto target
+  refine ⟨(B.map (Int.castRingHom ℂ)).mulVec v, ?_⟩
+  rw [Matrix.mulVec_mulVec, ← Matrix.map_mul]
+  exact hv
+
+
+
+
+/-- The actual full tangent tangent matrix with integral 0/1 entries. -/
+private def tangentInt : Matrix (Fin ROW_COUNT) (Fin COL_COUNT) ℤ :=
+  fun r c => if entry r.val c.val then 1 else 0
+
+/-- The integral 0/1 lift of the checked COL_COUNT×ROW_COUNT GF(2) right inverse. -/
+private def inverseInt : Matrix (Fin COL_COUNT) (Fin ROW_COUNT) ℤ :=
+  fun c r => if (inv[r.val]?.getD 0).testBit c.val then 1 else 0
+
+private theorem tangentInt_cast :
+    tangentInt.map (Int.castRingHom (ZMod 2)) = actualA := by
+  ext r c
+  change ((if entry r.val c.val then (1 : ℤ) else 0 : ℤ) : ZMod 2) =
+    if entry r.val c.val then 1 else 0
+  cases h : entry r.val c.val <;> simp [h]
+
+private theorem inverseInt_cast :
+    inverseInt.map (Int.castRingHom (ZMod 2)) = proposedB := by
+  ext c r
+  change ((if (inv[r.val]?.getD 0).testBit c.val then (1 : ℤ) else 0 : ℤ) : ZMod 2) =
+    if (inv[r.val]?.getD 0).testBit c.val then 1 else 0
+  cases h : (inv[r.val]?.getD 0).testBit c.val <;> simp [h]
+
+/-- The kernel-checked concrete GF(2) full tangent matrix therefore has a
+full-row-rank integer lift over ℂ. -/
+theorem complex_full_surjective :
+    Function.Surjective
+      (tangentInt.map (Int.castRingHom ℂ)).mulVec := by
+  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  apply complex_surjective_of_mod_prime_right_inverse 2 tangentInt inverseInt
+  simpa only [tangentInt_cast, inverseInt_cast] using all_mod2_matrix
+
+#print axioms OMA.SevenOddFullKernel.complex_full_surjective
+
+
+end OMA.SevenOddFullKernel

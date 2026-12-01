@@ -1,0 +1,12 @@
+{
+  "base": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "source_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+  "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "patch": "submission.patch",
+  "patch_sha256": "36b36e62d0c6ad427fc2c17ed1af9a14e5464323e31db5e7b66db790bdbb23f7",
+  "patch_bytes": 66634,
+  "patch_apply_check_passed": true,
+  "submitted_file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "original_source_preserved_at": "../../source/fork_recovery/r2.lean",
+  "repair_record": "LOCAL_COMMIT.json"
+}

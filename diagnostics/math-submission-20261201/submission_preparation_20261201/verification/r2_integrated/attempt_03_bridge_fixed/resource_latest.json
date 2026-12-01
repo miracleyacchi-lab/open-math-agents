@@ -1,0 +1,68 @@
+{
+  "observed_utc": "2026-12-01T03:11:10.520572+00:00",
+  "elapsed_seconds": 160.089,
+  "processes": [
+    {
+      "pid": 5,
+      "ppid": 2,
+      "comm": "bash",
+      "state": "S",
+      "cpu_ticks": 1,
+      "start_ticks": 1360625,
+      "rss_kib": 3164,
+      "peak_rss_kib": 4708,
+      "cpu_seconds": 0.01,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 87,
+      "ppid": 5,
+      "comm": "bash",
+      "state": "S",
+      "cpu_ticks": 0,
+      "start_ticks": 1363148,
+      "rss_kib": 2040,
+      "peak_rss_kib": 2040,
+      "cpu_seconds": 0.0,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 88,
+      "ppid": 87,
+      "comm": "timeout",
+      "state": "S",
+      "cpu_ticks": 0,
+      "start_ticks": 1363148,
+      "rss_kib": 868,
+      "peak_rss_kib": 868,
+      "cpu_seconds": 0.0,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 89,
+      "ppid": 88,
+      "comm": "lake",
+      "state": "S",
+      "cpu_ticks": 71,
+      "start_ticks": 1363149,
+      "rss_kib": 80340,
+      "peak_rss_kib": 838028,
+      "cpu_seconds": 0.71,
+      "interval_cpu_percent": 0.0
+    },
+    {
+      "pid": 137,
+      "ppid": 89,
+      "comm": "lean",
+      "state": "S",
+      "cpu_ticks": 9843,
+      "start_ticks": 1363245,
+      "rss_kib": 4561468,
+      "peak_rss_kib": 5848536,
+      "cpu_seconds": 98.43,
+      "interval_cpu_percent": 46.08864573028552
+    }
+  ],
+  "sum_rss_kib": 4647880,
+  "note": "Summed RSS can double-count pages shared across processes."
+}

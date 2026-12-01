@@ -1,0 +1,35 @@
+{
+  "sha": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+  "node_id": "C_kwDOV-1AZdoAKDM3ODQ1NmNlYTIzZGUxZmMyYzAzNzRiYjZjNTkyNWU4NGU5YTM1ZGU",
+  "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/378456cea23de1fc2c0374bb6c5925e84e9a35de",
+  "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/378456cea23de1fc2c0374bb6c5925e84e9a35de",
+  "author": {
+    "name": "miracleyacchi-lab",
+    "email": "335390011+miracleyacchi-lab@users.noreply.github.com",
+    "date": "2026-11-30T13:19:30Z"
+  },
+  "committer": {
+    "name": "miracleyacchi-lab",
+    "email": "335390011+miracleyacchi-lab@users.noreply.github.com",
+    "date": "2026-11-30T13:19:30Z"
+  },
+  "tree": {
+    "sha": "4eb81a26ec829b5b2642dc67587cf88c645bfaee",
+    "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/trees/4eb81a26ec829b5b2642dc67587cf88c645bfaee"
+  },
+  "message": "research(erdos1052): positive intercept sums and exact boundary-root certificates\n\nAdd the triangular positive-polynomial finiteness criterion, bounded binary-intercept weight equivalence, reduced prefix-root denominators and finite forced extensions. Record exact dyadic chain bits and effective reset growth. Freshly verify 66 Lean files with 59 inherited sources unchanged and 47 new audited declarations. Correct the weakened integer-block model's K_block terminology. Original H2 remains open.",
+  "parents": [
+    {
+      "sha": "26c29e860ecabbe4c17f503d67c9d5a238317887",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/26c29e860ecabbe4c17f503d67c9d5a238317887",
+      "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/26c29e860ecabbe4c17f503d67c9d5a238317887"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

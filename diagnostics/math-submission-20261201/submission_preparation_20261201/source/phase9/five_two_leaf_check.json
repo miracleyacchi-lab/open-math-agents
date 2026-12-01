@@ -1,0 +1,1119 @@
+{
+  "status": "pass",
+  "scope": "all-exponent pure-u=1 obstruction plus explicitly finite arithmetic controls",
+  "order_certificates": [
+    {
+      "base": 5,
+      "modulus": 9,
+      "exact_order": 6,
+      "prime_factors_of_order": [
+        2,
+        3
+      ],
+      "proper_divisor_power_residues": {
+        "2": 8,
+        "3": 7
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 7,
+      "exact_order": 3,
+      "prime_factors_of_order": [
+        3
+      ],
+      "proper_divisor_power_residues": {
+        "3": 2
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 7,
+      "exact_order": 6,
+      "prime_factors_of_order": [
+        2,
+        3
+      ],
+      "proper_divisor_power_residues": {
+        "2": 6,
+        "3": 4
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 31,
+      "exact_order": 5,
+      "prime_factors_of_order": [
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "5": 2
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 31,
+      "exact_order": 3,
+      "prime_factors_of_order": [
+        3
+      ],
+      "proper_divisor_power_residues": {
+        "3": 5
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 151,
+      "exact_order": 15,
+      "prime_factors_of_order": [
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "3": 32,
+        "5": 8
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 151,
+      "exact_order": 75,
+      "prime_factors_of_order": [
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "3": 118,
+        "5": 59
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 101,
+      "exact_order": 100,
+      "prime_factors_of_order": [
+        2,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 100,
+        "5": 95
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 101,
+      "exact_order": 25,
+      "prime_factors_of_order": [
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "5": 95
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 331,
+      "exact_order": 30,
+      "prime_factors_of_order": [
+        2,
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 330,
+        "3": 31,
+        "5": 64
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 331,
+      "exact_order": 165,
+      "prime_factors_of_order": [
+        3,
+        5,
+        11
+      ],
+      "proper_divisor_power_residues": {
+        "3": 299,
+        "5": 323,
+        "11": 74
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 23,
+      "exact_order": 11,
+      "prime_factors_of_order": [
+        11
+      ],
+      "proper_divisor_power_residues": {
+        "11": 2
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 23,
+      "exact_order": 22,
+      "prime_factors_of_order": [
+        2,
+        11
+      ],
+      "proper_divisor_power_residues": {
+        "2": 22,
+        "11": 2
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 13751,
+      "exact_order": 1375,
+      "prime_factors_of_order": [
+        5,
+        11
+      ],
+      "proper_divisor_power_residues": {
+        "5": 1823,
+        "11": 10830
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 13751,
+      "exact_order": 6875,
+      "prime_factors_of_order": [
+        5,
+        11
+      ],
+      "proper_divisor_power_residues": {
+        "5": 3153,
+        "11": 11223
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 1801,
+      "exact_order": 25,
+      "prime_factors_of_order": [
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "5": 32
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 1801,
+      "exact_order": 900,
+      "prime_factors_of_order": [
+        2,
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 1800,
+        "3": 1727,
+        "5": 350
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 22501,
+      "exact_order": 22500,
+      "prime_factors_of_order": [
+        2,
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 22500,
+        "3": 1132,
+        "5": 21021
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 5,
+      "modulus": 22501,
+      "exact_order": 5625,
+      "prime_factors_of_order": [
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "3": 21368,
+        "5": 21604
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 5,
+      "exact_order": 4,
+      "prime_factors_of_order": [
+        2
+      ],
+      "proper_divisor_power_residues": {
+        "2": 4
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 25,
+      "exact_order": 20,
+      "prime_factors_of_order": [
+        2,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 24,
+        "5": 16
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 125,
+      "exact_order": 100,
+      "prime_factors_of_order": [
+        2,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 124,
+        "5": 76
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 625,
+      "exact_order": 500,
+      "prime_factors_of_order": [
+        2,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 624,
+        "5": 376
+      },
+      "full_power_residue": 1
+    },
+    {
+      "base": 2,
+      "modulus": 3125,
+      "exact_order": 2500,
+      "prime_factors_of_order": [
+        2,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 3124,
+        "5": 1876
+      },
+      "full_power_residue": 1
+    }
+  ],
+  "cycles": [
+    {
+      "b": 1,
+      "denominator": 6,
+      "initial_R_multiple": 4,
+      "forbidden_R_multiple": 20,
+      "final_R_multiple": 20,
+      "final_N_multiple": 6,
+      "trace": [
+        {
+          "rule": "special 3-adic denominator step",
+          "details": "2|R gives 3|(2^R-1); 3|6 gives 9|(5^N-1); ord_9(5)=6",
+          "R_multiple": 4,
+          "N_multiple": 6
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 31,
+          "R_multiple": 20,
+          "N_multiple": 6
+        }
+      ],
+      "contradiction": "5^(b+1)|(2^R-1), whereas (E_b) forces exact 5-valuation b"
+    },
+    {
+      "b": 2,
+      "denominator": 26,
+      "initial_R_multiple": 20,
+      "forbidden_R_multiple": 100,
+      "final_R_multiple": 300,
+      "final_N_multiple": 150,
+      "trace": [
+        {
+          "rule": "R_to_N",
+          "prime": 31,
+          "R_multiple": 20,
+          "N_multiple": 6
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 7,
+          "R_multiple": 60,
+          "N_multiple": 6
+        },
+        {
+          "rule": "R_to_N",
+          "prime": 151,
+          "R_multiple": 60,
+          "N_multiple": 150
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 101,
+          "R_multiple": 300,
+          "N_multiple": 150
+        }
+      ],
+      "contradiction": "5^(b+1)|(2^R-1), whereas (E_b) forces exact 5-valuation b"
+    },
+    {
+      "b": 4,
+      "denominator": 626,
+      "initial_R_multiple": 500,
+      "forbidden_R_multiple": 2500,
+      "final_R_multiple": 247500,
+      "final_N_multiple": 247500,
+      "trace": [
+        {
+          "rule": "R_to_N",
+          "prime": 31,
+          "R_multiple": 500,
+          "N_multiple": 6
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 7,
+          "R_multiple": 1500,
+          "N_multiple": 6
+        },
+        {
+          "rule": "R_to_N",
+          "prime": 331,
+          "R_multiple": 1500,
+          "N_multiple": 330
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 23,
+          "R_multiple": 16500,
+          "N_multiple": 330
+        },
+        {
+          "rule": "R_to_N",
+          "prime": 13751,
+          "R_multiple": 16500,
+          "N_multiple": 41250
+        },
+        {
+          "rule": "R_to_N",
+          "prime": 1801,
+          "R_multiple": 16500,
+          "N_multiple": 247500
+        },
+        {
+          "rule": "N_to_R",
+          "prime": 22501,
+          "R_multiple": 247500,
+          "N_multiple": 247500
+        }
+      ],
+      "contradiction": "5^(b+1)|(2^R-1), whereas (E_b) forces exact 5-valuation b"
+    }
+  ],
+  "transport_counterexample": {
+    "chain": [
+      61,
+      31
+    ],
+    "prime_p": 3,
+    "leaf_exponent_r": 5,
+    "order_certificate": {
+      "base": 5,
+      "modulus": 61,
+      "exact_order": 30,
+      "prime_factors_of_order": [
+        2,
+        3,
+        5
+      ],
+      "proper_divisor_power_residues": {
+        "2": 60,
+        "3": 13,
+        "5": 9
+      },
+      "full_power_residue": 1
+    },
+    "whole_quotient": false,
+    "ExactBalance": false,
+    "source_example_e": 15,
+    "source_has_collision": true
+  },
+  "size_control": {
+    "b": 2,
+    "p": 3,
+    "Q": 601,
+    "B_power_p_minus_1": 625
+  },
+  "finite_prefix_controls": [
+    {
+      "b": 1,
+      "p": 3,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 5,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 7,
+      "prefix_length": 1,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 1,
+      "p": 11,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 13,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 17,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 19,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 23,
+      "prefix_length": 1,
+      "first_reset_v2": 7
+    },
+    {
+      "b": 1,
+      "p": 29,
+      "prefix_length": 2,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 1,
+      "p": 31,
+      "prefix_length": 1,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 37,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 41,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 43,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 47,
+      "prefix_length": 1,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 53,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 59,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 61,
+      "prefix_length": 2,
+      "first_reset_v2": 7
+    },
+    {
+      "b": 1,
+      "p": 67,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 71,
+      "prefix_length": 1,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 1,
+      "p": 73,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 79,
+      "prefix_length": 1,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 83,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 89,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 97,
+      "prefix_length": 5,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 101,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 103,
+      "prefix_length": 1,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 1,
+      "p": 107,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 109,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 113,
+      "prefix_length": 4,
+      "first_reset_v2": 6
+    },
+    {
+      "b": 1,
+      "p": 127,
+      "prefix_length": 1,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 1,
+      "p": 131,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 137,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 139,
+      "prefix_length": 1,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 149,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 1,
+      "p": 151,
+      "prefix_length": 1,
+      "first_reset_v2": 8
+    },
+    {
+      "b": 2,
+      "p": 3,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 5,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 7,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 11,
+      "prefix_length": 2,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 2,
+      "p": 13,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 17,
+      "prefix_length": 5,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 19,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 23,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 29,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 31,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 37,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 41,
+      "prefix_length": 4,
+      "first_reset_v2": 5
+    },
+    {
+      "b": 2,
+      "p": 43,
+      "prefix_length": 2,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 2,
+      "p": 47,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 53,
+      "prefix_length": 3,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 2,
+      "p": 59,
+      "prefix_length": 2,
+      "first_reset_v2": 6
+    },
+    {
+      "b": 2,
+      "p": 61,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 67,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 71,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 73,
+      "prefix_length": 4,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 79,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 83,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 89,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 97,
+      "prefix_length": 6,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 101,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 103,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 107,
+      "prefix_length": 2,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 2,
+      "p": 109,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 113,
+      "prefix_length": 5,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 127,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 2,
+      "p": 131,
+      "prefix_length": 2,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 137,
+      "prefix_length": 4,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 2,
+      "p": 139,
+      "prefix_length": 2,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 2,
+      "p": 149,
+      "prefix_length": 3,
+      "first_reset_v2": 6
+    },
+    {
+      "b": 2,
+      "p": 151,
+      "prefix_length": 2,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 3,
+      "prefix_length": 3,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 5,
+      "prefix_length": 4,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 7,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 11,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 13,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 17,
+      "prefix_length": 6,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 19,
+      "prefix_length": 3,
+      "first_reset_v2": 5
+    },
+    {
+      "b": 4,
+      "p": 23,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 29,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 31,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 37,
+      "prefix_length": 4,
+      "first_reset_v2": 14
+    },
+    {
+      "b": 4,
+      "p": 41,
+      "prefix_length": 5,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 43,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 47,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 53,
+      "prefix_length": 4,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 59,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 61,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 67,
+      "prefix_length": 3,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 71,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 73,
+      "prefix_length": 5,
+      "first_reset_v2": 6
+    },
+    {
+      "b": 4,
+      "p": 79,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 83,
+      "prefix_length": 3,
+      "first_reset_v2": 5
+    },
+    {
+      "b": 4,
+      "p": 89,
+      "prefix_length": 5,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 97,
+      "prefix_length": 7,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 101,
+      "prefix_length": 4,
+      "first_reset_v2": 5
+    },
+    {
+      "b": 4,
+      "p": 103,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 107,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 109,
+      "prefix_length": 4,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 113,
+      "prefix_length": 6,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 127,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    },
+    {
+      "b": 4,
+      "p": 131,
+      "prefix_length": 3,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 137,
+      "prefix_length": 5,
+      "first_reset_v2": 4
+    },
+    {
+      "b": 4,
+      "p": 139,
+      "prefix_length": 3,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 149,
+      "prefix_length": 4,
+      "first_reset_v2": 3
+    },
+    {
+      "b": 4,
+      "p": 151,
+      "prefix_length": 3,
+      "first_reset_v2": 2
+    }
+  ],
+  "finite_prefix_control_count": 105,
+  "remaining_case": "a full prime unary Q-component with at least one internal pure reset",
+  "claims_L5_ge_3": false,
+  "claims_absolute_a_bound": false
+}

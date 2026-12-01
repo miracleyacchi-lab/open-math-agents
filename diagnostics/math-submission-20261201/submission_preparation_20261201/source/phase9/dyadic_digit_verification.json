@@ -1,0 +1,40 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_file": "DyadicChainDigits.lean",
+  "lean_exit_code": 0,
+  "axiom_reports": 11,
+  "no_sorryAx": true,
+  "no_errors_or_warnings": true,
+  "finite_regression_checks": {
+    "odd_integer_path_checks": 2047,
+    "single_power_carry_or_borrow_checks": 20481,
+    "full_quotient_exact_checks": 45,
+    "mixed_terminal_additivity_checks": 224
+  },
+  "formalized": [
+    "Every internal successor equation retained by Path",
+    "Affine identity and strict intercept bound",
+    "Strictly increasing cumulative exponent list",
+    "Exact Nat.bitIndices of binary defect",
+    "Exception count equals nonconsecutive bit-index gaps"
+  ],
+  "paper_only": [
+    "Canonical binary length R, using terminal exponent r>=2",
+    "Zero-bit and zero-run formulas for Q",
+    "Carry and borrow bound for signed powers of two",
+    "Effective digit-change theorem and reset lower bound",
+    "Mixed terminal arithmetic-tail additivity"
+  ],
+  "not_claimed": [
+    "Primality of the deterministic arithmetic path",
+    "Source disjointness from binary structure alone",
+    "A bound on K from bounded leaves",
+    "Exclusion of all complete quotient prime chains"
+  ],
+  "sha256": {
+    "DyadicChainDigits.lean": "3af093801583266da7018149fffc94334f7d8c2ff1c9e47bd50c361c4387c646",
+    "DYADIC_CHAIN_DIGITS.md": "16090d9986856883ab318023ce375dfd8190828ac4aba9543c2de94156384623",
+    "verify_dyadic_digits.py": "7934b0a47211b399d264c9a42211a788708b137baca9596f53d84e4879484310",
+    "DyadicChainDigits.check.log": "b6d3ae2678baf2c6b4b86a8b4b08786df4db3c3575a3dafeb981378be02b0a41"
+  }
+}

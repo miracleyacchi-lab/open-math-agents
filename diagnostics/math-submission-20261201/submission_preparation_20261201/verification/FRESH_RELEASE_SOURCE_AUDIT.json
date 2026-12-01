@@ -1,0 +1,332 @@
+{
+  "checked_utc": "2026-12-01T03:03:50.891967+00:00",
+  "kind": "accepted-record and current-source integrity check; no recompilation",
+  "all_passed": true,
+  "package_count": 6,
+  "proof_modules": 20,
+  "individually_audited_public_declarations": 73,
+  "distinct_audited_fully_qualified_names": 73,
+  "duplicate_audited_names": {},
+  "all_current_source_hashes_match_accepted_records": true,
+  "audit_driver_excluded_from_proof_module_count": true,
+  "additional_audit_driver_source_hashes_checked": 1,
+  "R2_integrated_check_counted": false,
+  "historical_phase9_counted": false,
+  "official_CI_acceptance_claimed": false,
+  "extended_original_source_preservation": [
+    {
+      "module": "RectangularGridArms",
+      "original_source_sha256_matches": true,
+      "prepared_source_sha256_matches": true
+    },
+    {
+      "module": "CombinedArmCircuits",
+      "original_source_sha256_matches": true,
+      "prepared_source_sha256_matches": true
+    },
+    {
+      "module": "DeficitTwoVandermonde",
+      "original_source_sha256_matches": true,
+      "prepared_source_sha256_matches": true
+    },
+    {
+      "module": "MixedPencilElementary",
+      "original_source_sha256_matches": true,
+      "prepared_source_sha256_matches": true
+    }
+  ],
+  "packages": [
+    {
+      "unit": "prime_ray",
+      "record": "lean_new/verification/20261201T023927Z/verification.json",
+      "record_sha256": "9d7d182f63ba600b4e77a4a6bbb7d1cbe1fd090b50a904f4a87d7622ad3b187a",
+      "all_passed": true,
+      "proof_modules": 7,
+      "audited_public_declarations": 32,
+      "sources": [
+        {
+          "path": "lean_new/PrimeRayFiniteBlock.lean",
+          "sha256": "9d2b21ad822d56a649a7db02adbcf24bcd87e4a4485c995db842555cc732bf4a",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/EndpointRemainderBounds.lean",
+          "sha256": "21422936580e7c5b64d03dd7ca400566f326a3053b312a31cbb2df8de56cc6c8",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/EndpointGcdBlock.lean",
+          "sha256": "e19e36fed3cbbc450757ed19f004b4192d0237ea59054282aba10b169d67be93",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/FiniteMonotoneBlocks.lean",
+          "sha256": "a124426718b65df84fbd83ec076eaac20c535c9b57f1de29f3005d562d862884",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/ExplicitEndpointBound.lean",
+          "sha256": "fc5ff5659f266aa30814efd1abed8a7b38a21aea6482cf4ee2f556cf8902427d",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/PrimeRayIrrationalLimit.lean",
+          "sha256": "79fcc1bf92e20e06f9a999e445c41dc0b523618d82a34c73f5e2eb6a021d868f",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_new/PrimeRayEulerProduct.lean",
+          "sha256": "c94f0158f7c47656d9c8d1c4e74441b13dcc591754c10aa8be5235fc0a140f91",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "EndpointGcdBlock.gcd_eq_of_gcd_eq_multiple",
+        "EndpointGcdBlock.saturated_factor_dvd",
+        "EndpointGcdBlock.stable_gcd_block_length",
+        "EndpointRemainderBounds.endpoint_coefficient_bound",
+        "EndpointRemainderBounds.endpoint_integer_bounds",
+        "EndpointRemainderBounds.endpoint_natural_bounds",
+        "EndpointRemainderBounds.prefix_remainder_bounds",
+        "EndpointRemainderBounds.previous_remainder_bounds",
+        "EndpointRemainderBounds.remainder_multiplier_bound",
+        "ExplicitEndpointBound.bounded_remainder_global_bound",
+        "ExplicitEndpointBound.explicit_endpoint_bound",
+        "ExplicitEndpointBound.no_infinite_bounded_remainders",
+        "FiniteMonotoneBlocks.base_le_cap",
+        "FiniteMonotoneBlocks.cap_step_le",
+        "FiniteMonotoneBlocks.interval_growth",
+        "FiniteMonotoneBlocks.last_le_cap",
+        "FiniteMonotoneBlocks.prefix_mono",
+        "PrimeRayEulerProduct.exists_positive_irrational_product_limit",
+        "PrimeRayEulerProduct.partialProduct_eq_normalized",
+        "PrimeRayEulerProduct.positive_ordered_product_limit",
+        "PrimeRayFiniteBlock.backtrack_collision",
+        "PrimeRayFiniteBlock.coprime_of_smooth_free",
+        "PrimeRayFiniteBlock.cross_coprime_factorization_unique",
+        "PrimeRayFiniteBlock.finite_state_length",
+        "PrimeRayFiniteBlock.initial_lt",
+        "PrimeRayFiniteBlock.no_collision",
+        "PrimeRayFiniteBlock.prime_block_length",
+        "PrimeRayFiniteBlock.prime_block_length_of_coprime",
+        "PrimeRayIrrationalLimit.exists_irrational_limit",
+        "PrimeRayIrrationalLimit.irrational_of_tendsto",
+        "PrimeRayIrrationalLimit.limit_interval_bounds",
+        "PrimeRayIrrationalLimit.normalized_interval_monotonicity"
+      ]
+    },
+    {
+      "unit": "friedland_aux",
+      "record": "lean_other/verification/20261201T020925Z/verification.json",
+      "record_sha256": "be3973db169e30636f0014be07b26e137b38b99fa2946d2daa0561cdb8f35d70",
+      "all_passed": true,
+      "proof_modules": 5,
+      "audited_public_declarations": 10,
+      "sources": [
+        {
+          "path": "lean_other/UniformMarkPerturbation.lean",
+          "sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_other/UniformOddPairThree.lean",
+          "sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_other/PrimeGridCoverage.lean",
+          "sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_other/UniformGridBlockSurjectivity.lean",
+          "sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_other/GridFamilyArithmetic.lean",
+          "sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "OMA.GridParameters.surjective_base_with_repeated_blocks",
+        "OMA.GridPrimeReduction.all_first_axes_from_prime_families",
+        "OMA.GridPrimeReduction.first_axis_cases",
+        "OMA.GridPrimeReduction.odd_progression_balance",
+        "OMA.RecoveredGridArithmetic.balanced_grid_ceiling",
+        "OMA.RecoveredGridArithmetic.d11_exact_ceiling",
+        "OMA.RecoveredGridArithmetic.d7_exact_ceiling",
+        "OMA.UniformMarkPerturbation.nonzero_specialization",
+        "OMA.UniformOddGrid.pairThree_complex_surj",
+        "OMA.UniformOddGrid.pairThree_right_inverse"
+      ]
+    },
+    {
+      "unit": "five_source",
+      "record": "verification/five_source_recheck/20261201T021851Z/verification.json",
+      "record_sha256": "b1e91b18607a49f3ec6d73b145493bbb8604fe874c245c0034cd69e78c685eeb",
+      "all_passed": true,
+      "proof_modules": 1,
+      "audited_public_declarations": 9,
+      "sources": [
+        {
+          "path": "source/five_source_prior/Erdos1052FiveSourceBound.lean",
+          "sha256": "61fddefd691b508de3149b6b4edb0aec421432321dd224fac824576ba75e6cae",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "source/five_source_prior/Erdos1052FiveSourceBoundAudit.lean",
+          "sha256": "69faa536d0b385a82e8176efab90f85e0691dba231a68f85cd21e2a8b7320aec",
+          "matches_accepted_record": true,
+          "proof_module": false,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "Erdos1052FiveSourceBound.exists_odd_mul_fifty_of_125_dvd",
+        "Erdos1052FiveSourceBound.forty_one_and_one_hundred_one_dvd_of_125_dvd",
+        "Erdos1052FiveSourceBound.not_dvd_125_of_balance",
+        "Erdos1052FiveSourceBound.source_41_101_collision",
+        "Erdos1052FiveSourceBound.source_factorization_five_le_two",
+        "Erdos1052FiveSourceBound.source_padicValNat_five_le_two",
+        "Erdos1052FiveSourceBound.two_pow_fifty_add_one_dvd_of_125_dvd",
+        "Erdos1052FiveSourceBound.two_pow_mod_125",
+        "Erdos1052FiveSourceBound.unitary_balance_source_bound"
+      ]
+    },
+    {
+      "unit": "coin",
+      "record": "lean_portfolio/verification/20261201T022148Z/verification.json",
+      "record_sha256": "1e082b832489455a4d849271dd52b3e991fc235ecc0232bce9d8343aa18e8fbb",
+      "all_passed": true,
+      "proof_modules": 1,
+      "audited_public_declarations": 2,
+      "sources": [
+        {
+          "path": "lean_portfolio/FiveEightCoinArithmetic.lean",
+          "sha256": "9f32c9bccecb4084b263994a27d6da8d018799530da176f84e6ab34205e62fcd",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "OMA.Oeis153330.five_eight_representable_of_ge",
+        "OMA.Oeis153330.only_small_obstruction"
+      ]
+    },
+    {
+      "unit": "grid_extra",
+      "record": "lean_recovered_extra/verification/20261201T022436Z/verification.json",
+      "record_sha256": "f253210d77e3317a570d0f3652dea34ae1f141b3d5207e76f38d4db830356b48",
+      "all_passed": true,
+      "proof_modules": 2,
+      "audited_public_declarations": 5,
+      "sources": [
+        {
+          "path": "lean_recovered_extra/UniformOddCrossCoordinate.lean",
+          "sha256": "fb5768f6658bda1506fdd24f2f9a414a879c76d4c314030fd2bda84b3bb5ad27",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_recovered_extra/UniversalGridFirstAxisArithmetic.lean",
+          "sha256": "85e4f1a049a1f839e87675515c13f08c7609fea622d612f30baddc9b0bdd5b62",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "OMA.GridParameters.balanced_grid_ceiling",
+        "OMA.GridParameters.candidate_for_every_first_axis",
+        "OMA.GridParameters.even_balance",
+        "OMA.GridParameters.odd_balance",
+        "OMA.UniformOddGrid.cross_coordinate_action"
+      ]
+    },
+    {
+      "unit": "grid_extended",
+      "record": "lean_extended/verification/20261201T025745Z/verification.json",
+      "record_sha256": "aec277670dee51427cead3ab0aeddb015db2d762e527b9df2a2b72bfdd196cfd",
+      "all_passed": true,
+      "proof_modules": 4,
+      "audited_public_declarations": 15,
+      "sources": [
+        {
+          "path": "lean_extended/RectangularGridArms.lean",
+          "sha256": "678af48faaf37ef94082764f74c4e3c5be3e747a30e3788227642b337b5d6129",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_extended/CombinedArmCircuits.lean",
+          "sha256": "e9f540922693659db13c8b495ce4998e2dde502f38ca7e77d39e5033a8da5dd1",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_extended/DeficitTwoVandermonde.lean",
+          "sha256": "7edf07d38d5870a7e2a711bc718042513e50c4fa00ad4bd2a408db2f10efd581",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        },
+        {
+          "path": "lean_extended/MixedPencilElementary.lean",
+          "sha256": "1ca26af9a424f2e45dee3c98cfd6cd45ef3bd53ed4b1f7d43ec716a84e8d7fa7",
+          "matches_accepted_record": true,
+          "proof_module": true,
+          "both_implicit_modes_disabled": true
+        }
+      ],
+      "audited_fully_qualified_names": [
+        "FriedlandMixed.h3_candidates",
+        "FriedlandMixed.singleton_sum",
+        "OMA.CombinedArmCircuits.arm_correction",
+        "OMA.CombinedArmCircuits.arm_saving_count",
+        "OMA.CombinedArmCircuits.capacity_iff",
+        "OMA.CombinedArmCircuits.complement_reconstruction",
+        "OMA.DeficitTwoVandermonde.circuit_dual_zero",
+        "OMA.DeficitTwoVandermonde.even_group_sums",
+        "OMA.DeficitTwoVandermonde.odd_group_sums",
+        "OMA.DeficitTwoVandermonde.square_band_iff",
+        "OMA.RectangularGridArms.armSpan_sum",
+        "OMA.RectangularGridArms.base",
+        "OMA.RectangularGridArms.base_centre",
+        "OMA.RectangularGridArms.extreme",
+        "OMA.RectangularGridArms.transpose"
+      ]
+    }
+  ]
+}

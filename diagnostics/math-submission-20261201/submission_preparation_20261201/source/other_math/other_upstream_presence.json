@@ -1,0 +1,32 @@
+[
+  {
+    "path": "reductions/AlgebraicNormality.irrational_algebraic_normal_in_some_base.R1.lean",
+    "in_upstream": true,
+    "blob": "4885d16cd6cb6ce4d9f42c6276b85e0d96f3dd31"
+  },
+  {
+    "path": "reductions/ClassNumberProblem.class_number_problem.R1.lean",
+    "in_upstream": true,
+    "blob": "efad54a7aeeeed16506db48953931de92f0a5489"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.mul.lean",
+    "in_upstream": true,
+    "blob": "86f552158f1e7c1a62441226e5469703dcb1c7a3"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.prime_pow.lean",
+    "in_upstream": true,
+    "blob": "5dca52e32eae07e099ae1d92984e8781a42c26f9"
+  },
+  {
+    "path": "proofs/Erdos292.erdos_292.variants.two_mul.lean",
+    "in_upstream": true,
+    "blob": "b57275a606679df0b065106fd3da51af0a851d28"
+  },
+  {
+    "path": "proofs/Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R2.H3.R3.H1.lean",
+    "in_upstream": true,
+    "blob": "c4edde7595b9576cb883a27ed7c3f95b4d5d23a4"
+  }
+]

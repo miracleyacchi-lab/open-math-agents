@@ -1,0 +1,35 @@
+{
+  "sha": "8a3201b9070bbc8e295bf13d97077ed24ef1b1a5",
+  "node_id": "C_kwDOV-1AZdoAKDhhMzIwMWI5MDcwYmJjOGUyOTViZjEzZDk3MDc3ZWQyNGVmMWIxYTU",
+  "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/8a3201b9070bbc8e295bf13d97077ed24ef1b1a5",
+  "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/8a3201b9070bbc8e295bf13d97077ed24ef1b1a5",
+  "author": {
+    "name": "miracleyacchi-lab",
+    "email": "335390011+miracleyacchi-lab@users.noreply.github.com",
+    "date": "2026-11-30T15:38:05Z"
+  },
+  "committer": {
+    "name": "miracleyacchi-lab",
+    "email": "335390011+miracleyacchi-lab@users.noreply.github.com",
+    "date": "2026-11-30T15:38:05Z"
+  },
+  "tree": {
+    "sha": "a2d7885c9dcb6203d019a07a5fb3a31fe0434215",
+    "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/trees/a2d7885c9dcb6203d019a07a5fb3a31fe0434215"
+  },
+  "message": "Record prepared forest reduction R2, validation limits, and upstream PR permission block",
+  "parents": [
+    {
+      "sha": "1abde2a31db68567917c0e27c890a3879e32ba09",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/1abde2a31db68567917c0e27c890a3879e32ba09",
+      "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/1abde2a31db68567917c0e27c890a3879e32ba09"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

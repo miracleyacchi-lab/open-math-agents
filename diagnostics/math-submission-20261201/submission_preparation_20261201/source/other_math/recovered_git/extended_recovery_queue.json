@@ -1,0 +1,106 @@
+[
+  {
+    "name": "research/friedland-combined-arm-circuits-20261130",
+    "commit": {
+      "sha": "6466f556f168b080546d45c62e49c53f7dd8992b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6466f556f168b080546d45c62e49c53f7dd8992b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-coordinatewise-plateau-20261129",
+    "commit": {
+      "sha": "245eda3356ca426f937761908db244929642b5cb",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/245eda3356ca426f937761908db244929642b5cb"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-deficit-one-circuit-20261129",
+    "commit": {
+      "sha": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f01209fbaee4f5ca81d5075126d292ff66c590f6"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-deficit-two-vandermonde-20261130",
+    "commit": {
+      "sha": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b751eed16566fdd4866faabd1cfc46af89a540d4"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-five-five-all-rectangles-20261129",
+    "commit": {
+      "sha": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8f621fd13451e6673b9aac3434b3a099db4d1102"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-four-square-all-m-20261129",
+    "commit": {
+      "sha": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/177483186fd46b9fd0a40be625f2094abe82e4cf"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-mixed-pencil-blocks-20261130",
+    "commit": {
+      "sha": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0dcb1d11fc01cdece008083b7fc0022fd479b418"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-multi-relation-partition-20261130",
+    "commit": {
+      "sha": "e39c111876be753b13ff9a2b21328c1560373344",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e39c111876be753b13ff9a2b21328c1560373344"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-near-critical-band-20261129",
+    "commit": {
+      "sha": "8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-rectangular-rank-plateaus-20261129",
+    "commit": {
+      "sha": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/55ce4d2ce4ae719b4ba4f7fc283767f59268a09d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-residue-seed-lift-20261130",
+    "commit": {
+      "sha": "44ae8b7ae3644f69d4ada4364d2f6eef4af48be2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/44ae8b7ae3644f69d4ada4364d2f6eef4af48be2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-seven-nine-rectangular-strip-20261129",
+    "commit": {
+      "sha": "992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-three-even-squares-20261129",
+    "commit": {
+      "sha": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f2da41dd0d20dd52e5950a9cd20ddf35cab45e11"
+    },
+    "protected": false
+  }
+]

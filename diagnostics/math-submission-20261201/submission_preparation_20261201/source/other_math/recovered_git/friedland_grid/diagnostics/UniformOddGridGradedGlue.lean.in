@@ -1,0 +1,32 @@
+-- Append to an unmodified scratch copy of the exact upstream R1.H2.R2
+-- reduction. This uses its actual private determinant and graded lemmas.
+namespace SixSliceTensor.Growth
+open MvPolynomial
+
+/-- Each diagonal block may have its own parameter witness, but all
+blocks of the final matrix share ONE parameter assignment. The
+off-diagonal zero conditions are polynomial identities, not numerical
+observations. This is the algebraic gluing needed by the odd-d grid. -/
+theorem simultaneous_graded_surjective
+    {R C S V : Type} [Fintype R] [Fintype C] [Fintype S] [DecidableEq S]
+    (f : R → S) (g : C → S) (priority : S → Fin 3)
+    (A : Matrix R C (MvPolynomial V ℂ))
+    (zero_above : ∀ i j, f i ≠ g j → priority (f i) ≤ priority (g j) → A i j = 0)
+    (each : ∀ s : S, ∃ x : V → ℂ, Function.Surjective
+      (((A.submatrix (fun i : {i // f i=s} => i.val)
+          (fun j : {j // g j=s} => j.val)).map (eval x))).mulVec) :
+    ∃ x : V → ℂ, Function.Surjective (A.map (eval x)).mulVec := by
+  classical
+  let M (s : S) := A.submatrix (fun i : {i // f i=s} => i.val)
+    (fun j : {j // g j=s} => j.val)
+  obtain ⟨x, _, hx⟩ := simultaneous_surjectivity M each 1 one_ne_zero
+  refine ⟨x, graded_surjective f g priority (A.map (eval x)) ?_ ?_⟩
+  · intro i j h hle
+    change eval x (A i j) = 0
+    rw [zero_above i j h hle]
+    simp
+  · intro s
+    exact hx s
+
+#print axioms simultaneous_graded_surjective
+end SixSliceTensor.Growth

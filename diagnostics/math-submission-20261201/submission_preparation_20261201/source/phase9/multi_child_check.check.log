@@ -1,0 +1,81 @@
+{
+  "status": "EXACT_MULTI_CHILD_CONSTANTS_AND_SCOPED_CONTROLS_ACCEPTED",
+  "thresholds": [
+    {
+      "cutoff": 7,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 3,
+        "residual_branches_all_children_at_most_B": 5,
+        "residual_unary_reset_without_five": 6,
+        "residual_unary_with_five": 4
+      },
+      "available_ordinary_primes": 2,
+      "charged_count_using_distinct_primes": 1,
+      "additional_charged_count_if_3_is_charged": 0
+    },
+    {
+      "cutoff": 10,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 5,
+        "residual_branches_all_children_at_most_B": 7,
+        "residual_unary_reset_without_five": 9,
+        "residual_unary_with_five": 6
+      },
+      "available_ordinary_primes": 2,
+      "charged_count_using_distinct_primes": 1,
+      "additional_charged_count_if_3_is_charged": 0
+    },
+    {
+      "cutoff": 30,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 15,
+        "residual_branches_all_children_at_most_B": 23,
+        "residual_unary_reset_without_five": 30,
+        "residual_unary_with_five": 19
+      },
+      "available_ordinary_primes": 8,
+      "charged_count_using_distinct_primes": 7,
+      "additional_charged_count_if_3_is_charged": 2
+    },
+    {
+      "cutoff": 100,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 52,
+        "residual_branches_all_children_at_most_B": 78,
+        "residual_unary_reset_without_five": 105,
+        "residual_unary_with_five": 65
+      },
+      "available_ordinary_primes": 23,
+      "charged_count_using_distinct_primes": 19,
+      "additional_charged_count_if_3_is_charged": 9
+    },
+    {
+      "cutoff": 1000,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 529,
+        "residual_branches_all_children_at_most_B": 794,
+        "residual_unary_reset_without_five": 1058,
+        "residual_unary_with_five": 661
+      },
+      "available_ordinary_primes": 166,
+      "charged_count_using_distinct_primes": 152,
+      "additional_charged_count_if_3_is_charged": 83
+    }
+  ],
+  "prime_forest_roots": [
+    41,
+    1301,
+    2147205121
+  ],
+  "linear_defect_counterexample": {
+    "delta": {
+      "numerator": 29,
+      "denominator": 65
+    },
+    "claimed_sum": {
+      "numerator": 10,
+      "denominator": 21
+    }
+  },
+  "certificate": "multi_child_certificates.json"
+}

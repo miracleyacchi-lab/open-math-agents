@@ -1,0 +1,20 @@
+{
+  "branch": "research/friedland-deficit-one-circuit-20261129",
+  "commit": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+      "sha": "24c251ad22ba0912574c94d5f37773f36c2656a2",
+      "type": "blob",
+      "bytes": 8704,
+      "sha256": "559e99e56508a8dee2f683fade2989265c03db00852ca4eb59b90be5dbeb99ae"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "sha": "a5a5d3075f09be02133c92a43a390618e2b861ef",
+      "type": "blob",
+      "bytes": 8191,
+      "sha256": "e2701c1fe861d9b27e5bbaf8c169bcb44448724252f4943c31c6d5ddfeebe725"
+    }
+  ]
+}

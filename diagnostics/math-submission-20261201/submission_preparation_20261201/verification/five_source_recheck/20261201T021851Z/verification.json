@@ -1,0 +1,112 @@
+{
+  "created_utc": "20261201T021851Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "source_sha256": {
+    "Erdos1052FiveSourceBound.lean": "61fddefd691b508de3149b6b4edb0aec421432321dd224fac824576ba75e6cae",
+    "Erdos1052FiveSourceBoundAudit.lean": "69faa536d0b385a82e8176efab90f85e0691dba231a68f85cd21e2a8b7320aec"
+  },
+  "source_matches_historical_sha256": true,
+  "fresh_build_directory": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/five_source_recheck/20261201T021851Z/build",
+  "uses_original_audit": true,
+  "source_modified": false,
+  "official_ci_acceptance_claimed": false,
+  "all_passed": true,
+  "checks": [
+    {
+      "module": "Erdos1052FiveSourceBound",
+      "command": [
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-R",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/source/five_source_prior",
+        "-o",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/five_source_recheck/20261201T021851Z/build/Erdos1052FiveSourceBound.olean",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/source/five_source_prior/Erdos1052FiveSourceBound.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 12.028,
+      "log": "Erdos1052FiveSourceBound.log",
+      "passed": true
+    },
+    {
+      "module": "Erdos1052FiveSourceBoundAudit",
+      "command": [
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true",
+        "-R",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/source/five_source_prior",
+        "-o",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/five_source_recheck/20261201T021851Z/build/Erdos1052FiveSourceBoundAudit.olean",
+        "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/source/five_source_prior/Erdos1052FiveSourceBoundAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.67,
+      "log": "Erdos1052FiveSourceBoundAudit.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "theorem_count": 9,
+    "theorems": {
+      "Erdos1052FiveSourceBound.two_pow_mod_125": [
+        "propext"
+      ],
+      "Erdos1052FiveSourceBound.exists_odd_mul_fifty_of_125_dvd": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.two_pow_fifty_add_one_dvd_of_125_dvd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.forty_one_and_one_hundred_one_dvd_of_125_dvd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.source_41_101_collision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.not_dvd_125_of_balance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.source_factorization_five_le_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.source_padicValNat_five_le_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos1052FiveSourceBound.unitary_balance_source_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  },
+  "source_unchanged_after_check": true
+}

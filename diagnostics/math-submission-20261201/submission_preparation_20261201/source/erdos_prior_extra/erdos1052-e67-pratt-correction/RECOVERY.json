@@ -1,0 +1,188 @@
+{
+  "branch": "historic/erdos1052-e67-pratt-correction",
+  "commit": "068ac3507d602927f880837edb18393651c52ea9",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "bytes": 4744,
+      "git_blob": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "bytes": 1883,
+      "git_blob": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "bytes": 37341,
+      "git_blob": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "bytes": 9146,
+      "git_blob": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "bytes": 3345,
+      "git_blob": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "bytes": 1332,
+      "git_blob": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 2257,
+      "git_blob": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "bytes": 1296,
+      "git_blob": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-erdos1052-odd-five.yml",
+      "bytes": 3125,
+      "git_blob": "d584e0e61f59b9c20b130add385cf8dc5d6476d6",
+      "sha256": "34efd46bc7e8934fdf511e9efe4c7745ab5f47a8508f60479cf99fffac8f7eb3"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "bytes": 3388,
+      "git_blob": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_E94_VERIFIED_DONE_NOTE.txt",
+      "bytes": 1643,
+      "git_blob": "f20197fd636d927fcbeeaea990f7b825471c06d8",
+      "sha256": "f1208800648b1622ad3db5fca30604f41a6e03b32be3a8a46ce2f9ee568d29fd"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_EXTERNAL_RESEARCH_LANDSCAPE_20261129.md",
+      "bytes": 8845,
+      "git_blob": "e1e1e6fc2fd8d3b66b5e7b63d8bba0d5d05803c9",
+      "sha256": "4346eb61604cb5407d8406d122e6b9eeca5d1390671d26fb0e0c7581dfde9687"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_ODD_EXPONENT_OBSTRUCTION.md",
+      "bytes": 11064,
+      "git_blob": "da0fb9172b0a6240d3cd18fee6fd94db701df4ef",
+      "sha256": "386c1775a7b4cca4d58eaa474b884dd3fb0a69aa3151432b2f7bb089b20cfe5b"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_PRIME_CHAIN_67_94.md",
+      "bytes": 9720,
+      "git_blob": "17751220c597b1d08e149ba3ad3b91e2fdc51e2e",
+      "sha256": "f5dfdb3cf699bbd757174325c8a12d7174c79623982e13ada6a40b4504da90e5"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_SIEVE_LIMITATION.md",
+      "bytes": 4598,
+      "git_blob": "435b165023792fcdc2288c87a8b996fce549f759",
+      "sha256": "25e25b09956d217ef34319e06529ea90080e595dcd95eb16b7c9ef86920cb7ce"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_TEAM_NOTE.txt",
+      "bytes": 1357,
+      "git_blob": "c561dac9a9cdc4701bb09cdbfddc0f98252c0c23",
+      "sha256": "3215f5ae3995673d03dd8eefc1d71b6f664a3ec1518b6bd6dbcfb8d0cd3d72ac"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_VERIFIED_DONE_NOTE.txt",
+      "bytes": 1442,
+      "git_blob": "772fca6927dc1a5068057940b29f77b142957b14",
+      "sha256": "090eab6883054cfb2a920fbf4fdc241c0afbcd4e718a2dff8807af2e8b995335"
+    },
+    {
+      "path": "diagnostics/Erdos1052EvenFiveNinetyFour.lean",
+      "bytes": 7973,
+      "git_blob": "062c71dce109124240b784e055f6228feefd5bb8",
+      "sha256": "5e2a6b244cd9a5e622b1e7ecc7c716a5f727bc44b9f9ffdbd6ec589ac7f5d4de"
+    },
+    {
+      "path": "diagnostics/Erdos1052OddFiveTwoAdic.lean",
+      "bytes": 15187,
+      "git_blob": "93467262cf58be770d2fd6d5871e57c20344cac5",
+      "sha256": "3355161c2edcb213efbede2b9ab5226aa21262ada0f6b01983e8a2f32d365f3d"
+    },
+    {
+      "path": "diagnostics/Erdos1052SixtySevenExclusion.lean",
+      "bytes": 6629,
+      "git_blob": "9b0c498710284cfe9f58dd0b66bdb23430f2bb65",
+      "sha256": "74438bed4653ab5933e74d986d00e537e27641c985bf7aacbe447adeffd5d1bf"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_both_isolated.sh",
+      "bytes": 1556,
+      "git_blob": "0b68dcebd5ce3c34abef07d80bc1405a7fa7e1a6",
+      "sha256": "35df1639268eb35020c1d8f596d13525fec0529a99502d490408bc7388146265"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_e67_local.sh",
+      "bytes": 737,
+      "git_blob": "2a4314aae6379212a27acb05e141d41e5155eda5",
+      "sha256": "6ccdc3c57be5eddb26bb90a3a4d841e6ada77fc476b30e84571d1d8d2c808964"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_e67_pinned.sh",
+      "bytes": 2846,
+      "git_blob": "f16f302c6b5db41ee26e62773fea1c0ed76ac7bc",
+      "sha256": "bedeebf5d3fc80d22074191951c69b83728cb71f81dc54eb7a32437cc30b654a"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_e94_isolated.sh",
+      "bytes": 2366,
+      "git_blob": "6d044f938c7e25ebb08f0794260509ca430bcc43",
+      "sha256": "1b9620648474f61321508702423383a1fdccf435ecfe6b516e2b3d92a28efb30"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_odd_five_local.sh",
+      "bytes": 5655,
+      "git_blob": "700304e309b2ef37546900be24fbeadda852f805",
+      "sha256": "315e76e55f663718e1f2ee6624ef55221a1d0e951904a8485cf8b02d5aba59a2"
+    },
+    {
+      "path": "diagnostics/erdos1052_e67_pratt_certificate.py",
+      "bytes": 3190,
+      "git_blob": "9491418b64c9128fbd8fb918daafdaacbd89bd8d",
+      "sha256": "889fcc339942c8b81c323e04aa54a0f90c67d43c22ae2e0bf0e87f63d69d861f"
+    },
+    {
+      "path": "diagnostics/erdos1052_e94_exact_seed.py",
+      "bytes": 1292,
+      "git_blob": "c7e05dae08ba425f68d3960c5549cb42f8b51186",
+      "sha256": "c9cbe4731a45ae30f5d7827d764d57efee58648b89bf05c343afa07ca0bf2b27"
+    },
+    {
+      "path": "diagnostics/erdos1052_h2_odd_dyadic_audit.py",
+      "bytes": 3255,
+      "git_blob": "af4fa719d46bd600313ceca5b68105e08eaa798e",
+      "sha256": "df541901e1c94fe55f7276de398522b5be5e35949c9117f5e80dd209378cf2eb"
+    },
+    {
+      "path": "diagnostics/erdos1052_h2_sieve_unbounded.py",
+      "bytes": 2276,
+      "git_blob": "4109996617aa0e003092be28d9432fd8daf05169",
+      "sha256": "6e4f8b95ed3b577b233b6a0dcacf3adebf45a8c1b2bd5b3e02d9de558217c5c5"
+    },
+    {
+      "path": "diagnostics/generate_erdos1052_e67_pinned.py",
+      "bytes": 5963,
+      "git_blob": "b81cff08ec513155352c70acc32b50e1c73432d6",
+      "sha256": "27f941e62f236e26825438c0b7a5400b193ea92447535a344550147865f68213"
+    }
+  ],
+  "source_git_blobs_verified": true,
+  "fresh_kernel_acceptance_claimed": false
+}

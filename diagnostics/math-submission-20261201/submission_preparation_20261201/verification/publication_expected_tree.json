@@ -1,0 +1,232 @@
+{
+  "base_tree": "a2d7885c9dcb6203d019a07a5fb3a31fe0434215",
+  "expected_remote_tree_sha": "326bd8c3000b6af94bf7a1a3175d24bc32c475e9",
+  "files": [
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/EndpointGcdBlock.lean",
+      "git_blob": "084aa6f27e92bb1d810efb5b11b36c52d45005ef",
+      "sha256": "e19e36fed3cbbc450757ed19f004b4192d0237ea59054282aba10b169d67be93",
+      "bytes": 6589
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/EndpointRemainderBounds.lean",
+      "git_blob": "0542dbee79c893e70c6a94b0026641f3a3ed8cfc",
+      "sha256": "21422936580e7c5b64d03dd7ca400566f326a3053b312a31cbb2df8de56cc6c8",
+      "bytes": 5741
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/ExplicitEndpointBound.lean",
+      "git_blob": "82b92fc6b8c379374f0b917229220a5de71e8150",
+      "sha256": "fc5ff5659f266aa30814efd1abed8a7b38a21aea6482cf4ee2f556cf8902427d",
+      "bytes": 8838
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/FiniteMonotoneBlocks.lean",
+      "git_blob": "df7b022905b71a2abd0867fa858c461a2cebdf84",
+      "sha256": "a124426718b65df84fbd83ec076eaac20c535c9b57f1de29f3005d562d862884",
+      "bytes": 5331
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/PrimeRayFiniteBlock.lean",
+      "git_blob": "26b9debe791ebe59aa636aee89f3efdad677b0e1",
+      "sha256": "9d2b21ad822d56a649a7db02adbcf24bcd87e4a4485c995db842555cc732bf4a",
+      "bytes": 8375
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/PrimeRayIrrationalLimit.lean",
+      "git_blob": "62e35044785b682bca3509a06e2a78a5fbe5d65a",
+      "sha256": "79fcc1bf92e20e06f9a999e445c41dc0b523618d82a34c73f5e2eb6a021d868f",
+      "bytes": 7385
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/README.md",
+      "git_blob": "d59bb9ce069f5ee0dd09b69e02f3bfb3a44b3e47",
+      "sha256": "9413190398a63cfa41a2641c7ab0c66214ec4cf1beeb293a095c8c17835ba869",
+      "bytes": 8916
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/PR_BODY.md",
+      "git_blob": "95a5cf17d3844daa162b0556f3531fad8ca2bedf",
+      "sha256": "13c00276c2b1b3af1ae39326e213507caa1c42b918c8bfa8b54acfa7722c9513",
+      "bytes": 2723
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verify.py",
+      "git_blob": "d622380bd3958b3b862f4a27135547a1213e16ca",
+      "sha256": "78b4d4eb271d1b91f65eca171987ef20bc17c4536602d16043657ad56aec6cd4",
+      "bytes": 5976
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/AxiomAudit.log",
+      "git_blob": "4b66b51954e89e2cb773ae05fa2962c9aa94bfe7",
+      "sha256": "ccd3667c8366b0b1e8dcdcd4eefbdbf220d2193f84eab079f3e6fa63318d2bce",
+      "bytes": 2868
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointGcdBlock.log",
+      "git_blob": "8e0b56f32b7049ac2b9a73cf44f2a7b73e612e32",
+      "sha256": "e8346cfe88ccd484f071007c76a4ed284f665c255cbcdb7238935d6a906270f6",
+      "bytes": 102
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointRemainderBounds.log",
+      "git_blob": "06d30305fb46324de9d6a539261d81fb20806e96",
+      "sha256": "eb19edc3999861c1ea9eda29c6ccd402b9d9583265a3aefba4458a02fa43e5c9",
+      "bytes": 330
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/ExplicitEndpointBound.log",
+      "git_blob": "9b2bca8004108a7457d8d76628f6b2a23dbc1cad",
+      "sha256": "e5be1ebd6de3392c32bb73035bb89153823185d90d03981e7690234b2f1e4d1e",
+      "bytes": 335
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/FiniteMonotoneBlocks.log",
+      "git_blob": "adfd3e6fbf0595e3f5cf40ae966bda4e107f2632",
+      "sha256": "b5d7a76f96ec8ef8fe51eeab9e09a049e0566e877ad761fdf80a3fb48be0a74b",
+      "bytes": 94
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayFiniteBlock.log",
+      "git_blob": "f772799a746d6e824bb78b293b077482972059a1",
+      "sha256": "e2e204c81cafcd5897f13a5b6102e80e5c6986f3ca0dd2cb5121218b54aa3c87",
+      "bytes": 410
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayIrrationalLimit.log",
+      "git_blob": "17d1e0b80d54593e78a137ac119330ce967748dd",
+      "sha256": "9c096b48e6673ca82b1f25b80a0e940df702e3063d10d6a9e2314c210b823d1b",
+      "bytes": 216
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/verification.json",
+      "git_blob": "2193339b29810424fd52ac8bec563661e5525817",
+      "sha256": "0318d2b3cb9fb9ecde169fcb33cbf392e1df505978004acbc70294e238164e86",
+      "bytes": 5665
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/LICENSE",
+      "git_blob": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "bytes": 11359
+    },
+    {
+      "path": "diagnostics/prime-ray-formal-20261201/NOTICE",
+      "git_blob": "9e897be14a5dd9b0a87f43473ecd0a87c8f88ac1",
+      "sha256": "37540eacfec71e528c005ba26b36c2f86f7a4315758659dafc450d28841f0411",
+      "bytes": 301
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/GridFamilyArithmetic.lean",
+      "git_blob": "fc850d35544f999d6c9fe2afadace4db7d5ea3b9",
+      "sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
+      "bytes": 2298
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/PrimeGridCoverage.lean",
+      "git_blob": "fe4719c1b41247f14b6aaeb2f79f1b5ea01e7091",
+      "sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
+      "bytes": 2409
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/UniformGridBlockSurjectivity.lean",
+      "git_blob": "8ec0657a55f8ddf7e468518064514e8771d95c0b",
+      "sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
+      "bytes": 1331
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/UniformMarkPerturbation.lean",
+      "git_blob": "6d31048870f16207ccdc1c95b5007e0c0423203c",
+      "sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
+      "bytes": 3466
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/UniformOddPairThree.lean",
+      "git_blob": "5c90add7562ce01a6e439aa2f029b8d689eee4d3",
+      "sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
+      "bytes": 2281
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/README.md",
+      "git_blob": "e7e65162cfc06bdf6931152673b83cfd3d212e1c",
+      "sha256": "af13d4368b6a5687cbee40c7c9c5d4374ef08b74ab0da196520fc4756811f31e",
+      "bytes": 6703
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/PR_BODY.md",
+      "git_blob": "9c6fe88e37eab3b5319bc0ad054ae60819aacac7",
+      "sha256": "e61346fa3ee3d50dd379b3a06fbc2dd8dafc5a424b2f69a001eb761d01e96824",
+      "bytes": 2112
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verify.py",
+      "git_blob": "6df7c3fba13010d4def4bd1b5cbaf8a5bc3726a5",
+      "sha256": "42d676da6661583b63285df6b42d858be4cbcee2055482920aa9d8b3a8e5995c",
+      "bytes": 6131
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/SOURCE_MAP.json",
+      "git_blob": "133d8d9f51330d17ff233e22963202a925837cd8",
+      "sha256": "96ece2eec91d6a08b64c251596dbd374d86e8f331d4f120df5845c37cd8629ad",
+      "bytes": 4670
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/AxiomAudit.log",
+      "git_blob": "939b42d3d616c234db6d7f209a52fc5e1e000bdd",
+      "sha256": "8a658d0f6760587cf47d88c2e06279cf74f8881bdba5b798e12978a0aaf8b0f3",
+      "bytes": 1049
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/GridFamilyArithmetic.log",
+      "git_blob": "eba7ac9beece6fe8181201f745361229fe1c4641",
+      "sha256": "a28bfc36a20801a3f006b19bc6bb2fb4b9783c085bbacc7973b80e619ccedb3e",
+      "bytes": 324
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/PrimeGridCoverage.log",
+      "git_blob": "70dbcb36ce1e633c803f582c7222e455b12c65ee",
+      "sha256": "fe869f888ca819daeae78d7393ed08263025be0a9e0f267f5447415146031f4b",
+      "bytes": 298
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformGridBlockSurjectivity.log",
+      "git_blob": "10a04b1ce279293082f06ddd9709dc179cd1bd48",
+      "sha256": "c253d115cebfe7b4466560b42b47622b02b1c2b9bf4f6be73915bbda72296f06",
+      "bytes": 108
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformMarkPerturbation.log",
+      "git_blob": "32dd116621d0e8a4d863c530ec01b95606b5b9eb",
+      "sha256": "6e6fbc42b86536f20bd76664bc76ce280da84a5b89e9ed5e1b37ebbd18fbe1e5",
+      "bytes": 112
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformOddPairThree.log",
+      "git_blob": "ca87d1ac07744dda999b22b27fd3bc5ad0c24336",
+      "sha256": "6fbf82a635303328f279af0a121deff34d1e3d862aaa7d97f649ffab228a9234",
+      "bytes": 207
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/verification.json",
+      "git_blob": "e5e2b098bdab2eceefaf153ff613d6a184d62744",
+      "sha256": "be3973db169e30636f0014be07b26e137b38b99fa2946d2daa0561cdb8f35d70",
+      "bytes": 3153
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/LICENSE",
+      "git_blob": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "bytes": 11359
+    },
+    {
+      "path": "diagnostics/friedland-aux-formal-20261201/NOTICE",
+      "git_blob": "9e897be14a5dd9b0a87f43473ecd0a87c8f88ac1",
+      "sha256": "37540eacfec71e528c005ba26b36c2f86f7a4315758659dafc450d28841f0411",
+      "bytes": 301
+    }
+  ],
+  "patch_sha256": "c8245f27587bcd8a9ec9d3c7ca91f9bb1a33262a9a06c03e7cc4ab0f4c64b388",
+  "patch_bytes": 146718,
+  "commit_created": false,
+  "branch_created": false
+}

@@ -1,0 +1,9 @@
+{
+  "base": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "prepared_tree": "00c88837853be2c874b5c2d7120a1da6c63c0282",
+  "diff_name_status": "A\treductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "exactly_one_added_file": true,
+  "patch_sha256": "b68c81e139796e4555563dd2c48d8cead2c682504e641363a949b028efdac42b",
+  "original_fork_merge_base": "unavailable in shallow recovered history; historical fork branch must not be assumed to have one-file upstream diff",
+  "preparation": "fresh alternate index read from current main; git apply --cached --check and apply; no change to working branch or primary index"
+}

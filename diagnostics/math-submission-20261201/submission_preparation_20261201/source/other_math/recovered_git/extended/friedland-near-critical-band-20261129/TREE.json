@@ -1,0 +1,31 @@
+{
+  "branch": "research/friedland-near-critical-band-20261129",
+  "commit": "8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d",
+  "entries": [
+    {
+      "path": "diagnostics/BoundedToPrivateSpans.lean",
+      "sha": "fe41c06992f826267a54d20634a74f9c3c898dab",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/CRITICAL_RANK_STAIRCASE.md",
+      "sha": "26f7a9631fa3c4fbc17eadc5a20458f312ba81da",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/NEAR_CRITICAL_BAND.md",
+      "sha": "607990e4e447a9ea4b63cc81df34d0af07a64e01",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/NearCriticalBand.lean",
+      "sha": "ce78a779acf7237206d34eb20af06ced5f8ea1b6",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/TangentTruncationPlateau.lean",
+      "sha": "188b98b704b249bcf350594ec73903b006433b64",
+      "type": "blob"
+    }
+  ]
+}

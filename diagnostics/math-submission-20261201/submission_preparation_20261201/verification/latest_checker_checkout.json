@@ -1,0 +1,8 @@
+{
+  "head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "candidate_sha256_before": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "candidate_sha256_after": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "all_tools_checked_out": true,
+  "resource_build_ongoing": "unaffected FormalConjectures checkout, exact ancestor source unchanged"
+}

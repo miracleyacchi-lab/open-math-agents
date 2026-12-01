@@ -1,0 +1,109 @@
+{
+  "created_utc": "20261201T020925Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": true,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "UniformMarkPerturbation",
+      "source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
+      "exit_code": 0,
+      "elapsed_seconds": 3.645,
+      "log": "UniformMarkPerturbation.log",
+      "passed": true
+    },
+    {
+      "module": "UniformOddPairThree",
+      "source_sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
+      "exit_code": 0,
+      "elapsed_seconds": 8.211,
+      "log": "UniformOddPairThree.log",
+      "passed": true
+    },
+    {
+      "module": "PrimeGridCoverage",
+      "source_sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
+      "exit_code": 0,
+      "elapsed_seconds": 3.016,
+      "log": "PrimeGridCoverage.log",
+      "passed": true
+    },
+    {
+      "module": "UniformGridBlockSurjectivity",
+      "source_sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
+      "exit_code": 0,
+      "elapsed_seconds": 0.735,
+      "log": "UniformGridBlockSurjectivity.log",
+      "passed": true
+    },
+    {
+      "module": "GridFamilyArithmetic",
+      "source_sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
+      "exit_code": 0,
+      "elapsed_seconds": 3.139,
+      "log": "GridFamilyArithmetic.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "theorem_count": 10,
+    "theorems": {
+      "OMA.UniformMarkPerturbation.nonzero_specialization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.UniformOddGrid.pairThree_right_inverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.UniformOddGrid.pairThree_complex_surj": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridPrimeReduction.first_axis_cases": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridPrimeReduction.odd_progression_balance": [
+        "propext"
+      ],
+      "OMA.GridPrimeReduction.all_first_axes_from_prime_families": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridParameters.surjective_base_with_repeated_blocks": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RecoveredGridArithmetic.balanced_grid_ceiling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RecoveredGridArithmetic.d7_exact_ceiling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RecoveredGridArithmetic.d11_exact_ceiling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  }
+}

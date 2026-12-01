@@ -1,0 +1,38 @@
+[
+  {
+    "path": "diagnostics/DeficitOneCircuit.lean",
+    "git_blob": "b79ca649bbc7559def918c27485691461de38b26"
+  },
+  {
+    "path": "diagnostics/DeficitOnePerturbation.lean",
+    "git_blob": "21fb24e886f031ad7d123c37dd41fc19707f3517"
+  },
+  {
+    "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+    "git_blob": "24c251ad22ba0912574c94d5f37773f36c2656a2"
+  },
+  {
+    "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_FULL_BAND.md",
+    "git_blob": "861d7dc37d25eaa59c8e963783e103dba1dfa69e"
+  },
+  {
+    "path": "diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+    "git_blob": "a5a5d3075f09be02133c92a43a390618e2b861ef"
+  },
+  {
+    "path": "diagnostics/RectangularGridArms.lean",
+    "git_blob": "6bd5c0f7c2c2092fa6289f56fbd3fb3d1433a6e2"
+  },
+  {
+    "path": "diagnostics/RectangularGridGlue.lean.in",
+    "git_blob": "cd40b9c8b6201b2fc927b441ab66815e84c35b63"
+  },
+  {
+    "path": "diagnostics/verify_deficit_one_circuit.py",
+    "git_blob": "9c25c97b39be02c4b2742e9a7547d44cb20b7872"
+  },
+  {
+    "path": "diagnostics/verify_rectangular_grid_extremes.py",
+    "git_blob": "428937e0cb934c6235608c12896d04a112e9bb3b"
+  }
+]

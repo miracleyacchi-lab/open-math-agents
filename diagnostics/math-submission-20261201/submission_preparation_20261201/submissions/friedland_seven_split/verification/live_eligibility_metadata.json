@@ -1,0 +1,6 @@
+{
+  "url": "https://lefttosolve.com/api/problems/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2?reduction=1",
+  "method": "GET",
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "error": "HTTPError: HTTP Error 403: Forbidden"
+}

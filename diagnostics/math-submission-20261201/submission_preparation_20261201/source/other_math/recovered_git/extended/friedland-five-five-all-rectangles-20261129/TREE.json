@@ -1,0 +1,26 @@
+{
+  "branch": "research/friedland-five-five-all-rectangles-20261129",
+  "commit": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+  "entries": [
+    {
+      "path": "diagnostics/FIVE_FIVE_ALL_RECTANGLES.md",
+      "sha": "75430d983368b5ea3edb236de60c6cb9e51c7b70",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FiveFiveRectangularClosure.lean",
+      "sha": "7bce05828b1e00e3a51269d4541c755979e3a8cd",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/TangentTruncationPlateau.lean",
+      "sha": "188b98b704b249bcf350594ec73903b006433b64",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/certify_five_five_rectangles.py",
+      "sha": "24ea8640daa3b87ff5b725eb1a5ac911cb9ec502",
+      "type": "blob"
+    }
+  ]
+}

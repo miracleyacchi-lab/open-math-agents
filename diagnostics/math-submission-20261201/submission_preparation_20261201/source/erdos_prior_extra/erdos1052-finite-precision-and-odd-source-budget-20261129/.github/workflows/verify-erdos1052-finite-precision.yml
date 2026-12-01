@@ -1,0 +1,27 @@
+name: Erdos1052 finite precision and odd source budget (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-finite-precision-and-odd-source-budget-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_FINITE_PRECISION_AND_ODD_SOURCE_BUDGET_20261129.md
+      - diagnostics/erdos1052_finite_precision_bridge_audit.py
+      - diagnostics/erdos1052_odd_source_divisor_budget_audit.py
+      - diagnostics/erdos1052_multichain_precision_audit.py
+      - .github/workflows/verify-erdos1052-finite-precision.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify finite-stage precision and leaf budgets
+        run: python3 -I -X utf8 diagnostics/erdos1052_finite_precision_bridge_audit.py
+      - name: Verify all odd-source packets and forced Mersenne leaves
+        run: python3 -I -X utf8 diagnostics/erdos1052_odd_source_divisor_budget_audit.py
+      - name: Verify multichain certificates and finite-core bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_multichain_precision_audit.py

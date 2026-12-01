@@ -1,0 +1,335 @@
+{
+  "known_complete_source_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "S2": {
+        "P": [],
+        "roots": [],
+        "leaves": [],
+        "mersenne_leaves": [],
+        "positive_five_leaves": [],
+        "U": 0,
+        "V": 0,
+        "F": "1",
+        "root_factor": "1",
+        "leaf_potential": "1",
+        "internal_slacks": {},
+        "marked_vertices": 0,
+        "longest_unmarked_chain": 0
+      },
+      "S5": {
+        "P": [
+          3
+        ],
+        "roots": [
+          3
+        ],
+        "leaves": [
+          3
+        ],
+        "mersenne_leaves": [
+          3
+        ],
+        "positive_five_leaves": [],
+        "U": 2,
+        "V": 0,
+        "F": "4/3",
+        "root_factor": "2/3",
+        "leaf_potential": "2",
+        "internal_slacks": {},
+        "marked_vertices": 1,
+        "longest_unmarked_chain": 0
+      }
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "S2": {
+        "P": [
+          7,
+          13
+        ],
+        "roots": [
+          13
+        ],
+        "leaves": [
+          7
+        ],
+        "mersenne_leaves": [
+          7
+        ],
+        "positive_five_leaves": [],
+        "U": 4,
+        "V": 0,
+        "F": "16/13",
+        "root_factor": "12/13",
+        "leaf_potential": "4/3",
+        "internal_slacks": {
+          "13": "1"
+        },
+        "marked_vertices": 2,
+        "longest_unmarked_chain": 0
+      },
+      "S5": {
+        "P": [
+          3
+        ],
+        "roots": [
+          3
+        ],
+        "leaves": [
+          3
+        ],
+        "mersenne_leaves": [
+          3
+        ],
+        "positive_five_leaves": [],
+        "U": 2,
+        "V": 0,
+        "F": "4/3",
+        "root_factor": "2/3",
+        "leaf_potential": "2",
+        "internal_slacks": {},
+        "marked_vertices": 1,
+        "longest_unmarked_chain": 0
+      }
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "S2": {
+        "P": [
+          3,
+          7,
+          11,
+          13,
+          19,
+          37,
+          109
+        ],
+        "roots": [
+          13,
+          37,
+          109
+        ],
+        "leaves": [
+          3,
+          7,
+          19
+        ],
+        "mersenne_leaves": [
+          3,
+          7
+        ],
+        "positive_five_leaves": [
+          19
+        ],
+        "U": 12,
+        "V": 2,
+        "F": "102400/52429",
+        "root_factor": "46656/52429",
+        "leaf_potential": "80/27",
+        "internal_slacks": {
+          "11": "4/5",
+          "13": "1",
+          "37": "1",
+          "109": "25/27"
+        },
+        "marked_vertices": 6,
+        "longest_unmarked_chain": 1
+      },
+      "S5": {
+        "P": [
+          79,
+          157,
+          313
+        ],
+        "roots": [
+          313
+        ],
+        "leaves": [
+          79
+        ],
+        "mersenne_leaves": [],
+        "positive_five_leaves": [
+          79
+        ],
+        "U": 6,
+        "V": 1,
+        "F": "320/313",
+        "root_factor": "312/313",
+        "leaf_potential": "40/39",
+        "internal_slacks": {
+          "157": "1",
+          "313": "1"
+        },
+        "marked_vertices": 2,
+        "longest_unmarked_chain": 1
+      }
+    }
+  ]
+}
+EXACT_LEAF_ROOT_SLACK_IDENTITIES_ACCEPTED
+{
+  "local_controls_not_full_balance": {
+    "three_leaf_partial_dyadic_source": {
+      "P": [
+        7,
+        31,
+        127,
+        55117
+      ],
+      "roots": [
+        55117
+      ],
+      "leaves": [
+        7,
+        31,
+        127
+      ],
+      "mersenne_leaves": [
+        7,
+        31,
+        127
+      ],
+      "positive_five_leaves": [],
+      "U": 16,
+      "V": 0,
+      "F": "65536/55117",
+      "root_factor": "55116/55117",
+      "leaf_potential": "4096/2835",
+      "internal_slacks": {
+        "55117": "1260/1531"
+      },
+      "marked_vertices": 4,
+      "longest_unmarked_chain": 0
+    },
+    "four_leaf_not_a_dyadic_source_root": {
+      "P": [
+        7,
+        31,
+        127,
+        8191,
+        7223544607
+      ],
+      "roots": [
+        7223544607
+      ],
+      "leaves": [
+        7,
+        31,
+        127,
+        8191
+      ],
+      "mersenne_leaves": [
+        7,
+        31,
+        127,
+        8191
+      ],
+      "positive_five_leaves": [],
+      "U": 33,
+      "V": 0,
+      "F": "8589934592/7223544607",
+      "root_factor": "7223544606/7223544607",
+      "leaf_potential": "16777216/11609325",
+      "internal_slacks": {
+        "7223544607": "990662400/1203924101"
+      },
+      "marked_vertices": 5,
+      "longest_unmarked_chain": 0
+    },
+    "one_leaf_five_vertex_chain": {
+      "P": [
+        7,
+        13,
+        103,
+        823,
+        41149
+      ],
+      "roots": [
+        41149
+      ],
+      "leaves": [
+        7
+      ],
+      "mersenne_leaves": [
+        7
+      ],
+      "positive_five_leaves": [],
+      "U": 11,
+      "V": 2,
+      "F": "51200/41149",
+      "root_factor": "41148/41149",
+      "leaf_potential": "4/3",
+      "internal_slacks": {
+        "13": "1",
+        "103": "16/17",
+        "823": "136/137",
+        "41149": "3425/3429"
+      },
+      "marked_vertices": 2,
+      "longest_unmarked_chain": 3
+    }
+  }
+}
+LOCAL_CONTROLS_ARE_NOT_ASSERTED_TO_SOLVE_E
+LEAF_MARKING_AND_UNARY_CHAIN_CONTROLS_ACCEPTED
+{
+  "mersenne_bounds": {
+    "excluding_three_direct_upper": "201326592/169294937",
+    "excluding_three_leaf_potential_upper": "4194304/2902095",
+    "including_three_direct_upper": "268435456/169294937",
+    "including_three_leaf_potential_upper": "8388608/2902095"
+  }
+}
+{
+  "universal_no_three_bound": {
+    "mixed_leaf_potential_upper": "1000/851",
+    "no_three_forest_upper": "838860800/493936569",
+    "simple_strict_upper": "17/10"
+  }
+}
+UNIVERSAL_NO_THREE_FOREST_UPPER_BOUND_ACCEPTED
+{
+  "no_three_k9_budget_exclusion": {
+    "k": 9,
+    "m": 20,
+    "abundance_lower": "1953125/1048577",
+    "forest_upper": "838860800/493936569",
+    "displayed_upper_numerator": 4194304000,
+    "displayed_upper_denominator": 2469682845,
+    "cross_left": 4823599306640625,
+    "cross_right": 4398050705408000,
+    "positive_difference": 425548601232625,
+    "conclusion": "k=9 is impossible for a genuine solution with 3 not in S2"
+  }
+}
+K9_EXCLUDED_WHEN_THREE_ABSENT_FROM_S2
+{
+  "uniform_large_leaf_bounds": [
+    {
+      "B": 100,
+      "V": 42,
+      "rational_upper": "1566998752895114348542918842392790662972273157776571397834769260498963803/667910171614494174718856811523437500000000000000000000000000000000000000"
+    },
+    {
+      "B": 1000,
+      "V": 42,
+      "rational_upper": "741832303747689804042831668549916319740049268451749264130220547486393851100334887763366083937257239866180645813003/681232847909996053203940391540527343750000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "B": 10000,
+      "V": 42,
+      "rational_upper": "687874397967353081527968914170494502955403410237680518991375972628855320573761930107804450334870362791783720502297231135256540088404193972373055064575630003/682065515178464920609258115291595458984375000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "B": 1000000,
+      "V": 42,
+      "rational_upper": "682178326845195334811415174302783559998852039592370706285001000858635662128326582028786730495204212892534155381158211743834415539905132765049190625628662404806672386322350436013995697609644885612773558396298500145986879305000645750063000003/682120158967958190032732090912759304046630859375000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
+MERSENNE_AND_FIXED_FIVE_BUDGET_LEAF_TAILS_ACCEPTED
+FIXED_E_FOREST_AUDIT_COMPLETED_NOT_A_PROOF_OF_FULL_FIXED_E_FINITENESS

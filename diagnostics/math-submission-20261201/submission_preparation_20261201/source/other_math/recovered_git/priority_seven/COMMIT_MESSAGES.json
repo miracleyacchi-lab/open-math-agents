@@ -1,0 +1,90 @@
+[
+  {
+    "label": "friedland-seven-nine-twenty-six-gf3",
+    "commit": "b6d4c432e18d777080b7022f620f5a4ad817651e\n2026-11-29T11:06:48+09:00\nci: check full finite 7x9x26 characteristic-three tangent\n"
+  },
+  {
+    "label": "seven-15-grid-gf3",
+    "commit": "da763ee3b14ff98b58a51f55d3ce3985fb63bb9c\n2026-11-29T06:41:37+09:00\nQualify original private Spans in same-source grid15 audit\n"
+  },
+  {
+    "label": "seven-28-radix-chunk-pilot",
+    "commit": "5783b153da7eb1a490a7f6e10d8406193f4625f0\n2026-11-29T09:55:06+09:00\nPilot 48-row proof chunks at beginning, middle and end; never count as full square proof\n"
+  },
+  {
+    "label": "seven-85-border-actual-match-fix",
+    "commit": "748966b0f493df4ac070f6d798516cbc3b56897e\n2026-11-29T10:37:45+09:00\nci: independently check corrected exact 7x85 border representation and GF11 lift\n"
+  },
+  {
+    "label": "seven-85-border-gf11",
+    "commit": "20a2908af48a53e5ccaec9f967ae4d6813a857d2\n2026-11-29T07:50:00+09:00\nFix definitional Fin coercion in slope bound and explicitly reduce characteristic eleven\n"
+  },
+  {
+    "label": "seven-85-border-grouped-matrix",
+    "commit": "4ca4e41725f16e20c7d81561701b7a829363208b\n2026-11-29T08:46:35+09:00\nci: verify full structured GF11 border certificate and exact target axiom audit\n"
+  },
+  {
+    "label": "seven-85-grid-gf3",
+    "commit": "90c06d2faa57da26df09b3d597229c138d21667a\n2026-11-29T04:52:26+09:00\nresearch: exact GF(3) grid witness for perfect 7x85x85 format\n"
+  },
+  {
+    "label": "seven-eleven-direct-gf2",
+    "commit": "f24121d306a1a3ff305e632194f98349ec6f44d2\n2026-11-29T02:29:20+09:00\nci: audit exact 7x11x11 tensor tangent rank\n"
+  },
+  {
+    "label": "seven-even-10-28-certificates",
+    "commit": "46debd93ed99b3d06de6bdbc17460b374cec073a\n2026-11-29T06:46:25+09:00\nIndependently verify even-width exact certificates and kernel-check the 10 square\n"
+  },
+  {
+    "label": "seven-even-border-gf11-kernel",
+    "commit": "42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e\n2026-11-29T07:54:16+09:00\nRun pinned Lean kernel verification of both exact even-width GF11 borders\n"
+  },
+  {
+    "label": "seven-even-square-radix",
+    "commit": "c9fcd554cae957fda9ecafb3617f446e599bd2b6\n2026-11-29T07:55:53+09:00\nCheck width10 and width28 bounded full tangent via the compact radix proof\n"
+  },
+  {
+    "label": "seven-fifteen-border-exact-link",
+    "commit": "c365d742d5888441062301342f5825aef7be0084\n2026-11-29T04:47:01+09:00\nConnect checked 448x467 certificate to exact Sum-indexed Border(7,15,2,45,7)\n"
+  },
+  {
+    "label": "seven-fifteen-border-kernel",
+    "commit": "858818b70a2588f3f70d8c00b35ac9e4a186fe3f\n2026-11-29T03:47:31+09:00\nCheck all 209216 border matrix bits, 448 inverse columns and complex transfer\n"
+  },
+  {
+    "label": "seven-fifteen-direct-gf2",
+    "commit": "261d453a0e3d25eef82b7234236c3d8c818d58b8\n2026-11-29T02:32:01+09:00\nci: validate exact seven-fifteen tensor rank certificate\n"
+  },
+  {
+    "label": "seven-fifteen-growth",
+    "commit": "5d963764c964d7b4d9352a073a0fab7fcf4e3b25\n2026-11-29T06:41:35+09:00\nQualify original private Spans in same-source grid15 audit\n"
+  },
+  {
+    "label": "seven-fifteen-to-seventeen-growth-gf2",
+    "commit": "07973a58b8a3f080fbd55645404ba57efa26530c\n2026-11-29T02:38:59+09:00\nformal: rewrite nonlinear ceiling bounds before omega\n"
+  },
+  {
+    "label": "seven-odd-13-15-17-gf2",
+    "commit": "447f3e084a52193409a55177025d4d4bef29178c\n2026-11-29T03:51:00+09:00\nUpdate handoff with repaired exact-link and actual parent growth audit runs\n"
+  },
+  {
+    "label": "seven-odd-full-kernel",
+    "commit": "705c9646383bca72683d7f3cfd7aedd6131acc50\n2026-11-29T04:48:13+09:00\nGenerate and independently kernel-check direct 7x11/13/15/17 tangent right inverses\n"
+  },
+  {
+    "label": "seven-square-radix-kernel",
+    "commit": "ab373091567aa58c1ab9b9b32b453bcfe797545a\n2026-11-29T08:47:25+09:00\nci: audit remaining small seven-slice squares 7, 8 and 11\n"
+  },
+  {
+    "label": "seven-nine-unconditional-growth",
+    "commit": "6cbc763f20c86bb807f484993bbfcba2d6ccb1a0\n2026-11-29T04:49:23+09:00\nAudit unconditional original growth using pinned 7x9 base and Cross(7,2,7) witnesses\n"
+  },
+  {
+    "label": "seven-nine-border-exact-link",
+    "commit": "501733c8c1c10134fd588686bace06be5a89a9ca\n2026-11-29T03:50:14+09:00\nEnumerate exact integer Sum-axis tangent via verified Fin-axis bijections\n"
+  },
+  {
+    "label": "seven-nine-original-border-growth-audit",
+    "commit": "2a96569b104624e34f1ada2d5ea469ddc14b9b68\n2026-11-29T03:50:45+09:00\nAudit exact private parent Border and conditional grow in unmodified source scope (scratch only)\n"
+  }
+]

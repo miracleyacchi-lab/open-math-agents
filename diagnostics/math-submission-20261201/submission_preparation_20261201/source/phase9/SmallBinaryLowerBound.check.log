@@ -1,0 +1,30 @@
+theorem Erdos1052Phase3.ExactData.fourteen_le_binary_exponent : ∀ {a e : ℕ} {P : Finset ℕ},
+  ExactData a e P → 0 < a → 2 ≤ e → ¬8 ∣ e → 14 ≤ a :=
+fun {a e} {P} E ha he h8 =>
+  And.casesOn (excludes_small_binary_exponents E he h8) fun h1 right =>
+    And.casesOn right fun h2 right =>
+      And.casesOn right fun h6 h10 =>
+        have h3 := exclude_a_three E;
+        have h4 := exclude_a_four E;
+        have h5 := exclude_a_five E;
+        have h7 := exclude_a_seven E;
+        have h8a := exclude_a_eight E;
+        have h9 := exclude_a_nine E;
+        have h11 := exclude_a_eleven E;
+        have h12 := exclude_a_twelve E;
+        have h13 := exclude_a_thirteen E;
+        Decidable.byContradiction fun a_1 =>
+          fourteen_le_binary_exponent._proof_1_1 ha h1 h2 h6 h10 h3 h4 h5 h7 h8a h9 h11 h12 h13 a_1
+'Erdos1052Phase3.ExactData.fourteen_le_binary_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Erdos1052Phase4.SmallBinaryLowerBound.upstream_H2_fourteen_le_binary_exponent : ∀ {n : ℕ},
+  Erdos1052.IsUnitaryPerfect n →
+    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) →
+      41 ≤ n.factorization 5 → ¬8 ∣ n.factorization 5 → 14 ≤ padicValNat 2 n :=
+fun {n} hn hr he h8 =>
+  have h :=
+    ExactData.fourteen_le_binary_exponent (exactData hn hr) (factorization_two_pos hn hr)
+      (Decidable.byContradiction fun a => upstream_H2_fourteen_le_binary_exponent._proof_1_1 he a) h8;
+  Eq.mp (congrArg (LE.le 14) (normalized_dyadic_exponent n)) h
+'Erdos1052Phase4.SmallBinaryLowerBound.upstream_H2_fourteen_le_binary_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

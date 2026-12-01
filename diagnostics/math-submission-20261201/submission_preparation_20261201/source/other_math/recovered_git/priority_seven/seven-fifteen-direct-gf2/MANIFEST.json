@@ -1,0 +1,91 @@
+{
+  "head": "261d453a0e3d25eef82b7234236c3d8c818d58b8",
+  "branch": "research/seven-fifteen-direct-gf2-20261129",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-fifteen-full-rank-gf2.yml",
+      "type": "blob",
+      "sha": "b6785b1a01ee09b355faef9126686e982137bc36",
+      "bytes": 444,
+      "sha256": "a6b878a576faa269d8afa337877cfb1ef85cd786c2184c3e05ed6aa1039906fc"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/SEVEN_FIFTEEN_DIRECT.md",
+      "type": "blob",
+      "sha": "f2a9a76a11defa74bf923cd0cf98ff37b6500700",
+      "bytes": 1678,
+      "sha256": "ce912bacc247260e0b457d919d8a894090db866e6a79cd6c0359c92bc2b51dae"
+    },
+    {
+      "path": "diagnostics/certify_seven_fifteen_full_rank_gf2.py",
+      "type": "blob",
+      "sha": "73b7b804aef9d4167b53105b2fc2e297ecc30e12",
+      "bytes": 2886,
+      "sha256": "be8a0e1c21d00c4b5b6eddf8fe69baa47955a4eb4c1c7d7118c3e1dbd1f3b052"
+    }
+  ]
+}

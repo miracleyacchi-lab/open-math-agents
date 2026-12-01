@@ -1,0 +1,75 @@
+{
+  "commit": "42c2dfcbd8e2c46994cea38e1d798b30fda65739",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "sha": "b91ef307706baf934a02872bbece170477037015",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "sha": "522163cf22e1e0d8c93ad50fe796b2d59aa754bd",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "sha": "574cab0c4e3dd1a33b1d78a12730ee80e7c4765b",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/physics-check.yml",
+      "sha": "32a036725acdf7889865cc17667fef715b0b1065",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/proposals.yml",
+      "sha": "3dd7d92eec3c95354116eef894da11bf97984442",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "sha": "9425578c630140ee5d7425c311b1caf839e23546",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "sha": "402e4a96417d1ca3688697eaf96755db4f15088f",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_MARK_RESIDUE_CHECKPOINT.md",
+      "sha": "1447a48def15dc91c57034db4aacfa83b8545c8a",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_UNIFORM_K_PLUS_ONE_MARKS.md",
+      "sha": "f53204bab1dfc68297d0d2d40473612ff2d969a4",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/friedland_uniform_k_plus_one.py",
+      "sha": "02be510a4dee46c93c7803bef3fa0109b75af5e7",
+      "type": "blob"
+    }
+  ]
+}

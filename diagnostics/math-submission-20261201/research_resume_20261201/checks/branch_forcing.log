@@ -1,0 +1,345 @@
+{
+  "status": "EXACT_BRANCH_FORCING_CERTIFICATE_ACCEPTED",
+  "candidate_pairs": [
+    {
+      "u": 1,
+      "v": 4,
+      "label": 1249,
+      "factor": {
+        "numerator": "700",
+        "denominator": "699"
+      }
+    },
+    {
+      "u": 1,
+      "v": 6,
+      "label": 31249,
+      "factor": {
+        "numerator": "17500",
+        "denominator": "17499"
+      }
+    },
+    {
+      "u": 2,
+      "v": 1,
+      "label": 19,
+      "factor": {
+        "numerator": "56",
+        "denominator": "51"
+      }
+    },
+    {
+      "u": 2,
+      "v": 3,
+      "label": 499,
+      "factor": {
+        "numerator": "280",
+        "denominator": "279"
+      }
+    },
+    {
+      "u": 2,
+      "v": 5,
+      "label": 12499,
+      "factor": {
+        "numerator": "7000",
+        "denominator": "6999"
+      }
+    },
+    {
+      "u": 3,
+      "v": 0,
+      "label": 7,
+      "factor": {
+        "numerator": "56",
+        "denominator": "45"
+      }
+    },
+    {
+      "u": 3,
+      "v": 2,
+      "label": 199,
+      "factor": {
+        "numerator": "112",
+        "denominator": "111"
+      }
+    },
+    {
+      "u": 3,
+      "v": 4,
+      "label": 4999,
+      "factor": {
+        "numerator": "2800",
+        "denominator": "2799"
+      }
+    },
+    {
+      "u": 3,
+      "v": 6,
+      "label": 124999,
+      "factor": {
+        "numerator": "70000",
+        "denominator": "69999"
+      }
+    },
+    {
+      "u": 4,
+      "v": 1,
+      "label": 79,
+      "factor": {
+        "numerator": "224",
+        "denominator": "219"
+      }
+    },
+    {
+      "u": 4,
+      "v": 3,
+      "label": 1999,
+      "factor": {
+        "numerator": "1120",
+        "denominator": "1119"
+      }
+    },
+    {
+      "u": 4,
+      "v": 5,
+      "label": 49999,
+      "factor": {
+        "numerator": "28000",
+        "denominator": "27999"
+      }
+    },
+    {
+      "u": 5,
+      "v": 0,
+      "label": 31,
+      "factor": {
+        "numerator": "16",
+        "denominator": "15"
+      }
+    },
+    {
+      "u": 5,
+      "v": 2,
+      "label": 799,
+      "factor": {
+        "numerator": "448",
+        "denominator": "447"
+      }
+    },
+    {
+      "u": 5,
+      "v": 4,
+      "label": 19999,
+      "factor": {
+        "numerator": "11200",
+        "denominator": "11199"
+      }
+    },
+    {
+      "u": 5,
+      "v": 6,
+      "label": 499999,
+      "factor": {
+        "numerator": "280000",
+        "denominator": "279999"
+      }
+    },
+    {
+      "u": 6,
+      "v": 1,
+      "label": 319,
+      "factor": {
+        "numerator": "896",
+        "denominator": "891"
+      }
+    },
+    {
+      "u": 6,
+      "v": 3,
+      "label": 7999,
+      "factor": {
+        "numerator": "4480",
+        "denominator": "4479"
+      }
+    },
+    {
+      "u": 6,
+      "v": 5,
+      "label": 199999,
+      "factor": {
+        "numerator": "112000",
+        "denominator": "111999"
+      }
+    },
+    {
+      "u": 7,
+      "v": 0,
+      "label": 127,
+      "factor": {
+        "numerator": "896",
+        "denominator": "885"
+      }
+    },
+    {
+      "u": 7,
+      "v": 2,
+      "label": 3199,
+      "factor": {
+        "numerator": "1792",
+        "denominator": "1791"
+      }
+    },
+    {
+      "u": 7,
+      "v": 4,
+      "label": 79999,
+      "factor": {
+        "numerator": "44800",
+        "denominator": "44799"
+      }
+    },
+    {
+      "u": 7,
+      "v": 6,
+      "label": 1999999,
+      "factor": {
+        "numerator": "1120000",
+        "denominator": "1119999"
+      }
+    },
+    {
+      "u": 8,
+      "v": 1,
+      "label": 1279,
+      "factor": {
+        "numerator": "3584",
+        "denominator": "3579"
+      }
+    },
+    {
+      "u": 8,
+      "v": 3,
+      "label": 31999,
+      "factor": {
+        "numerator": "17920",
+        "denominator": "17919"
+      }
+    },
+    {
+      "u": 8,
+      "v": 5,
+      "label": 799999,
+      "factor": {
+        "numerator": "448000",
+        "denominator": "447999"
+      }
+    },
+    {
+      "u": 9,
+      "v": 0,
+      "label": 511,
+      "factor": {
+        "numerator": "256",
+        "denominator": "255"
+      }
+    },
+    {
+      "u": 9,
+      "v": 2,
+      "label": 12799,
+      "factor": {
+        "numerator": "7168",
+        "denominator": "7167"
+      }
+    },
+    {
+      "u": 9,
+      "v": 4,
+      "label": 319999,
+      "factor": {
+        "numerator": "179200",
+        "denominator": "179199"
+      }
+    },
+    {
+      "u": 9,
+      "v": 6,
+      "label": 7999999,
+      "factor": {
+        "numerator": "4480000",
+        "denominator": "4479999"
+      }
+    },
+    {
+      "u": 10,
+      "v": 1,
+      "label": 5119,
+      "factor": {
+        "numerator": "14336",
+        "denominator": "14331"
+      }
+    },
+    {
+      "u": 10,
+      "v": 3,
+      "label": 127999,
+      "factor": {
+        "numerator": "71680",
+        "denominator": "71679"
+      }
+    },
+    {
+      "u": 10,
+      "v": 5,
+      "label": 3199999,
+      "factor": {
+        "numerator": "1792000",
+        "denominator": "1791999"
+      }
+    }
+  ],
+  "finite_product": {
+    "numerator": "4722462293492446653368363112549721102151705987064084032453345814751732186480640000000000000000000000000000000000000000000000",
+    "denominator": "2277041724838613425313764443363558029795097805407758336611887729917340848202983131883092095011751993015630163757864140117233"
+  },
+  "geometric_tail_upper": {
+    "numerator": "79149",
+    "denominator": "16000000"
+  },
+  "global_upper": {
+    "numerator": "75559396695879146453893809800795537634427295793025344519253533036027714983690240000000000000000000000000000000000000000000000000000",
+    "denominator": "36252442021938563391020071951889146222221312690323914721205709376742225960453312198224058663959946729754888508294555053049589125283"
+  },
+  "bound": "21/10",
+  "positive_cross_multiplication_margin": "5707315501918366672483412981716694322374608566548763952784566551309595332617156162705231943158881324852658674185656114041371630943",
+  "source_lower_a6_e3": {
+    "numerator": "1600",
+    "denominator": "819"
+  },
+  "source_lower_a14_e3": {
+    "numerator": "409600",
+    "denominator": "206451"
+  },
+  "forced_substructure": {
+    "leaves": [
+      3,
+      7,
+      19,
+      31
+    ],
+    "child_of_13": 7,
+    "multiplier_of_13": 2,
+    "lower_bound_a": 14,
+    "scope": "exact balance, odd e>=3"
+  },
+  "leaf31_improved_theta": {
+    "numerator": "67",
+    "denominator": "112"
+  },
+  "leaf31_cap_correction": {
+    "numerator": "224",
+    "denominator": "227"
+  },
+  "note": "General finite-product and tail argument is in THETA_BRANCH_FORCING.md; no Lean claim."
+}

@@ -1,0 +1,22 @@
+{
+  "change": "Replace the bridge product annotation by explicit Finset.prod of p + 1.",
+  "modified_copies": [
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/submissions/erdos1052_r2/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean"
+  ],
+  "before_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "after_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "before_bytes": 64805,
+  "after_bytes": 64827,
+  "preserved_raw_source": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/source/fork_recovery/r2.lean",
+  "raw_source_sha256_after": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "changed_lines": 1,
+  "H1_H2_core_main_and_parent_hypotheses_unchanged": true,
+  "warning_only_module_docstrings_unchanged": true,
+  "parser_references": {
+    "mathlib_file": "Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+    "bigprod_body_precedence": 67,
+    "lean_file": "Init/Notation.lean",
+    "addition_precedence": 65
+  }
+}

@@ -1,0 +1,9 @@
+'Erdos1052Phase6.FiniteCunningham.finite_multiplier_two_closed_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase6.FiniteCunningham.finite_prime_segment_length_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase6.FiniteCunningham.finite_prime_segment_endpoint_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,34 @@
+{
+  "branch": "research/friedland-mixed-pencil-blocks-20261130",
+  "commit": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_MIXED_PENCIL_BLOCKS.md",
+      "sha": "7b9dec8f5cae8ecdd57d53408d680f720fdfc606",
+      "type": "blob",
+      "bytes": 5820,
+      "sha256": "bb0e7b09030967159361792caf4faf14fbadfe4a1dabc421eba2d094c82edffa"
+    },
+    {
+      "path": "diagnostics/MixedPencilBlocks.lean",
+      "sha": "d8fa857dc324ad3bdf07eb63e9e5f04a241b18c9",
+      "type": "blob",
+      "bytes": 6583,
+      "sha256": "63861aae2d330725cb7cd3847d23145751d71f5f3e08f6b1233aa3eca00ecb20"
+    },
+    {
+      "path": "diagnostics/friedland_mixed_pencil.py",
+      "sha": "7d16d4d6fdec1d07f31eb3eccffed2aed9d82384",
+      "type": "blob",
+      "bytes": 3218,
+      "sha256": "e9683452ba8c70ca85bbdc4cf73f7d0491b30d0200ed22c73c6adbbe2d0aa690"
+    },
+    {
+      "path": "diagnostics/friedland_mixed_pencil_results.txt",
+      "sha": "2ec96ad357ba83165d5190f3bb897aad7b1a526f",
+      "type": "blob",
+      "bytes": 492,
+      "sha256": "e927e51977a8c9eb2ffadbd94efe181b09180878a5ff16f05986444653f6b455"
+    }
+  ]
+}

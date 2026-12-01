@@ -1,0 +1,32 @@
+name: Erdos1052 component concentration arithmetic (research only)
+on:
+  push:
+    branches:
+      - research/erdos1052-component-concentration-and-escape-20261129
+  pull_request:
+    paths:
+      - diagnostics/ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md
+      - diagnostics/erdos1052_component_tail_concentration_audit.py
+      - diagnostics/erdos1052_bounded_component_escape_audit.py
+      - diagnostics/erdos1052_component_limit_audit.py
+      - diagnostics/erdos1052_small_leaf_attachment_audit.py
+      - .github/workflows/verify-erdos1052-component-concentration.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify component concentration and finite leaf counts
+        run: python3 -I -X utf8 diagnostics/erdos1052_component_tail_concentration_audit.py
+      - name: Verify bounded-size source components and internal exponents
+        run: python3 -I -X utf8 diagnostics/erdos1052_bounded_component_escape_audit.py
+      - name: Verify rational gaps and threshold-dependent vertex bounds
+        run: python3 -I -X utf8 diagnostics/erdos1052_component_limit_audit.py
+      - name: Verify finite attachment sets and source-order transport
+        run: python3 -I -X utf8 diagnostics/erdos1052_small_leaf_attachment_audit.py
+      - name: Verify the inherited all-vertex uniform tail
+        run: python3 -I -X utf8 diagnostics/erdos1052_s_unit_leaf_tail_audit.py

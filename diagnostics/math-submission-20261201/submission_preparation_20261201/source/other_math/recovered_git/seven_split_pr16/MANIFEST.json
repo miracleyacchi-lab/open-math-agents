@@ -1,0 +1,17 @@
+{
+  "commit": "689daa75a39922e93d04f9fb0d29cf880744dbb6",
+  "files": [
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "bytes": 2422,
+      "sha256": "ddbc9647ed0f89e128322212e99633739dc946902c0aac18a239f59d16c35c4b",
+      "blob": "df43ee145c07615042a8a972905aaf58a3da86a2"
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+      "bytes": 2647,
+      "sha256": "93e0d7f48cf6cade05e5e7b0f1deb5df604fd31a25dabc2a75af9755299b525b",
+      "blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26"
+    }
+  ]
+}

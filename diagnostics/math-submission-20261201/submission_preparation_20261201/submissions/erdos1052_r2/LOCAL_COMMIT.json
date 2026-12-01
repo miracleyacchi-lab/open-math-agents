@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-01T03:09:46.584578+00:00",
+  "original_public_head": "3fcc99e08f810e63d629b551344830161f348bc3",
+  "compatible_main": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "branch": "reduction/erdos1052-h2-r2-forest-3fcc99e",
+  "local_repair_commit": "1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+  "tree": "3f5a66315e864e1a5e9bc31ce90d1158e5937050",
+  "source_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+  "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "repair_diff": "M\treductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "repair_is_fast_forward_of_original": true,
+  "bundle": "submission.bundle",
+  "bundle_bytes": 879,
+  "bundle_sha256": "95a6eb5f5029f45ed64c69bd3d4fe2e50c5b62c3ea4ed084793983c3821e1649",
+  "bundle_verify_exit": 0,
+  "remote_branch_updated": false,
+  "upstream_pr_created": false
+}

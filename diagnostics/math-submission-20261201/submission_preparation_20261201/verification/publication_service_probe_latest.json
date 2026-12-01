@@ -1,0 +1,7 @@
+{
+  "date_utc": "2026-12-01",
+  "operation": "GitHub connector GET own fork main ref",
+  "result": "MCP internal error -32603",
+  "write_attempted": false,
+  "changes_to_credentials": false
+}

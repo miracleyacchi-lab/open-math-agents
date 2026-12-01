@@ -1,0 +1,135 @@
+{
+  "sha": "ff98b9c31f87b8a212170e5525a22f12332e6f45",
+  "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/trees/ff98b9c31f87b8a212170e5525a22f12332e6f45",
+  "tree": [
+    {
+      "path": "FRIEDLAND_EVEN_GRID_CHECKPOINT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5383e02f6e8e09dab76d6b63b28148145af31355",
+      "size": 2385,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/5383e02f6e8e09dab76d6b63b28148145af31355"
+    },
+    {
+      "path": "FRIEDLAND_GRID_ARM_SUM_D7_D11_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "030d8b9e4ea21dc50bfbcd37848b0ecf4c449db6",
+      "size": 3966,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/030d8b9e4ea21dc50bfbcd37848b0ecf4c449db6"
+    },
+    {
+      "path": "FRIEDLAND_UNIFORM_ODD_GRID_ARMS_PROOF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "903041c9b891409b5763a54354e3908e60b0d61e",
+      "size": 11643,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/903041c9b891409b5763a54354e3908e60b0d61e"
+    },
+    {
+      "path": "GridD11Family.lean.in",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe340044b849eddefa19dce70fd2c8ccf0777ed0",
+      "size": 1724,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/fe340044b849eddefa19dce70fd2c8ccf0777ed0"
+    },
+    {
+      "path": "GridD7Family.lean.in",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "524b5d8f5a5ad9ce7caebacd219e774034f25200",
+      "size": 1692,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/524b5d8f5a5ad9ce7caebacd219e774034f25200"
+    },
+    {
+      "path": "OriginalGridArmSum.lean.in",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d238e670dcd60ae26b68235a8fe87d0e7137851b",
+      "size": 8995,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/d238e670dcd60ae26b68235a8fe87d0e7137851b"
+    },
+    {
+      "path": "PrimeGridCoverage.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e7bc246acc98cbc1c8bbfbab9e9549610251a4",
+      "size": 2293,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/27e7bc246acc98cbc1c8bbfbab9e9549610251a4"
+    },
+    {
+      "path": "UNIVERSAL_GRID_FIRST_AXIS_PARAMETERS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b230202edaa4be06328104ada1c71d4cf52abc2f",
+      "size": 3487,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/b230202edaa4be06328104ada1c71d4cf52abc2f"
+    },
+    {
+      "path": "UniformGridBlockSurjectivity.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31c545d1df3852e6dd5c2b1a8fadb66d37f0506",
+      "size": 1180,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/e31c545d1df3852e6dd5c2b1a8fadb66d37f0506"
+    },
+    {
+      "path": "UniformOddCrossCoordinate.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e20a362cadefb2e867c45ab260f807a47f65488",
+      "size": 3931,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/2e20a362cadefb2e867c45ab260f807a47f65488"
+    },
+    {
+      "path": "UniformOddGridGradedGlue.lean.in",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "871592a39393ec0c170d0133b8c8b3c3e7e5ac95",
+      "size": 1475,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/871592a39393ec0c170d0133b8c8b3c3e7e5ac95"
+    },
+    {
+      "path": "UniformOddPairThree.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0039e1f4214acd27d9f3e9c641acf8acdb78b155",
+      "size": 2029,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/0039e1f4214acd27d9f3e9c641acf8acdb78b155"
+    },
+    {
+      "path": "UniversalGridFirstAxisArithmetic.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c8cb3045ce7f5c449b418337a0fee2fcc214a13",
+      "size": 3050,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/9c8cb3045ce7f5c449b418337a0fee2fcc214a13"
+    },
+    {
+      "path": "certify_grid_d7_d11.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b787fa945042760c3053e5f53094e02ce608fcf",
+      "size": 9655,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/7b787fa945042760c3053e5f53094e02ce608fcf"
+    },
+    {
+      "path": "check_universal_grid_params.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a0b47556f1761dd0ac55d0b9fc9ff646e0550b8",
+      "size": 1156,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/3a0b47556f1761dd0ac55d0b9fc9ff646e0550b8"
+    },
+    {
+      "path": "verify_uniform_odd_grid_arms.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "702d37c14c11196206ea27c6138dc810e28df319",
+      "size": 3921,
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/blobs/702d37c14c11196206ea27c6138dc810e28df319"
+    }
+  ],
+  "truncated": false
+}

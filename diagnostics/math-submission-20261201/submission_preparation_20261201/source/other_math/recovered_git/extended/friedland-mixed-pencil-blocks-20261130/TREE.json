@@ -1,0 +1,26 @@
+{
+  "branch": "research/friedland-mixed-pencil-blocks-20261130",
+  "commit": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+  "entries": [
+    {
+      "path": "diagnostics/FRIEDLAND_MIXED_PENCIL_BLOCKS.md",
+      "sha": "7b9dec8f5cae8ecdd57d53408d680f720fdfc606",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/MixedPencilBlocks.lean",
+      "sha": "d8fa857dc324ad3bdf07eb63e9e5f04a241b18c9",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/friedland_mixed_pencil.py",
+      "sha": "7d16d4d6fdec1d07f31eb3eccffed2aed9d82384",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/friedland_mixed_pencil_results.txt",
+      "sha": "2ec96ad357ba83165d5190f3bb897aad7b1a526f",
+      "type": "blob"
+    }
+  ]
+}

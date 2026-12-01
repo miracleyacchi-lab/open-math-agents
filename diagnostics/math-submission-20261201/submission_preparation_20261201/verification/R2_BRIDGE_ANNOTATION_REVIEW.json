@@ -1,0 +1,90 @@
+{
+  "reviewed_utc": "2026-12-01T03:09:35.929238+00:00",
+  "kind": "independent source/diff/premise and completed checker-record review; no compiler rerun by reviewer",
+  "all_source_checks_passed": true,
+  "raw_source": "source/fork_recovery/r2.lean",
+  "raw_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "prepared_source": "submissions/erdos1052_r2/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "prepared_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "upstream_copy": "upstream/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "upstream_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "actual_parent_source": "upstream/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+  "actual_parent_sha256": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+  "checks": {
+    "exactly_one_expression_replaced": true,
+    "prepared_and_upstream_byte_identical": true,
+    "forest_core_before_bridge_byte_identical": true,
+    "H1_definition_byte_identical": true,
+    "H2_definition_byte_identical": true,
+    "main_byte_identical": true,
+    "bridge_proof_and_all_following_source_byte_identical": true,
+    "actual_parent_source_unchanged": true,
+    "same_parent_premises_in_H1": true,
+    "same_parent_premises_in_H2": true
+  },
+  "changed_lines": [
+    {
+      "line": 1345,
+      "original": "        (∏ p ∈ (n.primeFactors.erase 2).erase 5, p+1) =",
+      "prepared": "        (Finset.prod ((n.primeFactors.erase 2).erase 5) (fun p : ℕ => p + 1)) ="
+    }
+  ],
+  "change_scope": "One product term in the declared conclusion of ForestCore.exact_balance_of_unitaryPerfect. No proof body, child definition, forest core, or parent hypothesis is changed.",
+  "intended_semantics": "Multiply p+1 separately for every p in the complete actual ordinary support (n.primeFactors.erase 2).erase 5. This is the pointwise successor product used by the ancestor balance theorem and bounded_complexity.",
+  "historical_rejection_record": "verification/r2_integrated/attempt_02_latest/verdict.json",
+  "historical_rejection_record_sha256": "9fdf05633af68b1748c9df2803a8ed27c082abba5a2fad3730fa221b4c2c7169",
+  "historical_rejection_reason": "does not compile",
+  "historical_rejection_is_not_only_resource_failure": true,
+  "fixed_attempt": "verification/r2_integrated/attempt_03_bridge_fixed",
+  "auxiliary_package_totals_unchanged": {
+    "packages": 6,
+    "proof_modules": 20,
+    "distinct_audited_public_declarations": 73
+  },
+  "fixed_kernel_acceptance_claimed_at_initial_diff_review": false,
+  "fixed_attempt_status_at_initial_diff_review": "running; verdict pending",
+  "parser_cause": {
+    "primary_sources": [
+      {
+        "path": "runtime/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+        "sha256": "2f39541f66288cb9ae9f77d97fd3656825a1dd1a4b5ca6a156f938d8fa1678a8",
+        "declaration": "syntax (name := bigprod) \"∏ \" bigOpBinders BigOpWith ? \", \" term:67 : term"
+      },
+      {
+        "path": "runtime/lean-4.33.1-linux/src/lean/Init/Notation.lean",
+        "sha256": "0a064de7925f6bb8f28ee9e6874076c59fb11f4f507dafd730187596843ce4d0",
+        "declaration": "@[inherit_doc] infixl:65 \" + \"   => HAdd.hAdd"
+      }
+    ],
+    "original_expression_parses_as": "(Finset.prod P (fun p => p)) + 1",
+    "corrected_expression": "Finset.prod P (fun p : ℕ => p + 1)",
+    "product_body_precedence": 67,
+    "addition_precedence": 65,
+    "correction_is_semantic_type_repair_not_only_formatting": true
+  },
+  "completed_checker_review": {
+    "reviewed_utc": "2026-12-01T03:12:33.363833+00:00",
+    "verdict_record": "verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+    "verdict_record_sha256": "4a8096187363fd8bbd12f3e5c26d1657aa1de87b5c73d9eace1584b2a271ecdc",
+    "run_record": "verification/r2_integrated/attempt_03_bridge_fixed/run.json",
+    "run_record_sha256": "c72a3a79c0f60b3fb8fcc8f46fc10c90b18b4cb91646d5dd149b908c31a7dbcc",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "exit_code": 0,
+    "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+    "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3_H2_R2.main",
+    "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.H2",
+    "remaining_open_children": 2,
+    "elapsed_seconds": 165.971,
+    "finished_utc": "2026-12-01T03:11:16.401582+00:00",
+    "local_normal_official_checker_acceptance": true,
+    "remote_GitHub_CI_acceptance_claimed": false,
+    "raw_original_source_acceptance_claimed": false,
+    "remaining_log_warning": "More than one module docstring; accepted checker log retains this style warning.",
+    "main_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

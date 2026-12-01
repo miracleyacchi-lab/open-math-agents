@@ -1,0 +1,104 @@
+{
+  "modules": [
+    {
+      "module": "RectangularGridArms",
+      "source_commit": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+      "source_path": "source/other_math/recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/RectangularGridArms.lean",
+      "source_git_blob_sha": "6bd5c0f7c2c2092fa6289f56fbd3fb3d1433a6e2",
+      "source_sha256": "1ee388ebcdbe5651299e06f251dddd23c53e4f9234ebe9d9d4d8a892ece6c15a",
+      "output_sha256": "678af48faaf37ef94082764f74c4e3c5be3e747a30e3788227642b337b5d6129",
+      "source_unchanged": true,
+      "public_statement_changes": false,
+      "proof_changes": true,
+      "changes": [
+        "Replaced umbrella/reduction import with narrow Mathlib imports",
+        "Disabled autoImplicit and relaxedAutoImplicit",
+        "Removed unused simp arguments, unreachable ring calls, and unnecessary sequence-focus combinators to satisfy strict linters"
+      ],
+      "public_theorem_names": [
+        "armSpan_sum",
+        "extreme",
+        "transpose",
+        "base",
+        "base_centre"
+      ],
+      "public_statements_exactly_preserved": true
+    },
+    {
+      "module": "CombinedArmCircuits",
+      "source_commit": "6466f556f168b080546d45c62e49c53f7dd8992b",
+      "source_path": "source/other_math/recovered_git/extended/friedland-combined-arm-circuits-20261130/diagnostics/CombinedArmCircuits.lean",
+      "source_git_blob_sha": "a71ef0e380a197060ed070c65b8c1f267343404a",
+      "source_sha256": "1213a2abeadf2474e980b06f639bdf8304807193786a871309a6204b6329f474",
+      "output_sha256": "e9f540922693659db13c8b495ce4998e2dde502f38ca7e77d39e5033a8da5dd1",
+      "source_unchanged": true,
+      "public_statement_changes": false,
+      "proof_changes": true,
+      "changes": [
+        "Replaced umbrella/reduction import with narrow Mathlib imports",
+        "Disabled autoImplicit and relaxedAutoImplicit",
+        "Restored the needed finite ring-sum import and used an ordered two-step sum-distribution rewrite in complement_reconstruction"
+      ],
+      "public_theorem_names": [
+        "arm_correction",
+        "complement_reconstruction",
+        "arm_saving_count",
+        "capacity_iff"
+      ],
+      "public_statements_exactly_preserved": true
+    },
+    {
+      "module": "DeficitTwoVandermonde",
+      "source_commit": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+      "source_path": "source/other_math/recovered_git/extended/friedland-deficit-two-vandermonde-20261130/diagnostics/DeficitTwoVandermonde.lean",
+      "source_git_blob_sha": "3f508258c3c361c213179a8ec380fd651f304e5c",
+      "source_sha256": "4086e2886cd4fe469f0d15fbb7874d8011dde199d069aa39d5bcbc10d3f1c56c",
+      "output_sha256": "7edf07d38d5870a7e2a711bc718042513e50c4fa00ad4bd2a408db2f10efd581",
+      "source_unchanged": true,
+      "public_statement_changes": false,
+      "proof_changes": false,
+      "changes": [
+        "Replaced umbrella/reduction import with narrow Mathlib imports",
+        "Disabled autoImplicit and relaxedAutoImplicit",
+        "Included the finite ring-sum import required by circuit_dual_zero"
+      ],
+      "public_theorem_names": [
+        "circuit_dual_zero",
+        "even_group_sums",
+        "odd_group_sums",
+        "square_band_iff"
+      ],
+      "public_statements_exactly_preserved": true
+    },
+    {
+      "module": "MixedPencilElementary",
+      "source_commit": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+      "source_path": "source/other_math/recovered_git/extended/friedland-mixed-pencil-blocks-20261130/diagnostics/MixedPencilBlocks.lean",
+      "source_git_blob_sha": "d8fa857dc324ad3bdf07eb63e9e5f04a241b18c9",
+      "source_sha256": "63861aae2d330725cb7cd3847d23145751d71f5f3e08f6b1233aa3eca00ecb20",
+      "output_sha256": "1ca26af9a424f2e45dee3c98cfd6cd45ef3bd53ed4b1f7d43ec716a84e8d7fa7",
+      "source_unchanged": true,
+      "public_statement_changes": false,
+      "proof_changes": true,
+      "changes": [
+        "Replaced umbrella/reduction import with narrow Mathlib imports",
+        "Disabled autoImplicit and relaxedAutoImplicit",
+        "Extracted only singleton_sum and h3_candidates, retaining exact statements; variable_blocks is not included",
+        "Removed one unused simp argument and normalized all finite-case hypotheses together to avoid already-closed-goal errors"
+      ],
+      "public_theorem_names": [
+        "singleton_sum",
+        "h3_candidates"
+      ],
+      "public_statements_exactly_preserved": true
+    }
+  ],
+  "unverified_original_remainder": [
+    "MixedPencilBlocks.variable_blocks and its R3 dependency integration",
+    "RectangularGridGlue.lean.in and private-scope Spans suffixes"
+  ],
+  "duplicate_source": "DeficitTwoVandermonde.lean is byte-identical in the combined-arm and deficit-two recovered branches and is checked only once.",
+  "accepted_verification_record": "verification/20261201T025745Z/verification.json",
+  "accepted_proof_modules": 4,
+  "accepted_individually_audited_public_theorems": 15
+}

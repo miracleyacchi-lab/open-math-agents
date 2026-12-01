@@ -1,0 +1,206 @@
+/-! Research suffix to the LITERAL original R1.H2.R2 reduction.
+Unlike the upstream square Grid, the group types and block widths are independent.
+No replacement of Spans, no publicizing a private theorem. -/
+namespace SixSliceTensor.RectangularGrid
+
+open MvPolynomial SixSliceTensor.Growth
+private abbrev Slot (G H : Type) := G × H
+private abbrev Parameters (G H W : Type) (d e : ℕ) := Slot G H × (Fin d ⊕ (Fin e ⊕ W))
+private abbrev Columns (G H W : Type) (d e : ℕ) :=
+  (G × Fin d) ⊕ ((H × Fin e) ⊕ W)
+variable {d e : ℕ}
+
+private def LocalSpan {G H W : Type} [Fintype G] [Fintype H]
+    (a : Slot G H → Fin d → ℂ) (b : Slot G H → Fin e → ℂ)
+    (c : Slot G H → W → ℂ) (g : G) (h : H) : Prop :=
+  ∀ T : Fin d → Fin e → W → ℂ,
+    ∃ u : G → Fin d → ℂ, ∃ v : H → Fin e → ℂ, ∃ w : W → ℂ, ∀ i j k,
+      T i j k =
+        (∑ l, u l i * (b (l,h) j * c (l,h) k)) +
+        (∑ l, a (g,l) i * (v l j * c (g,l) k)) +
+        a (g,h) i * (b (g,h) j * w k)
+
+private def pad {G : Type} [DecidableEq G] {n : ℕ}
+    (g : G) (v : Fin n → ℂ) (i : G × Fin n) : ℂ :=
+  if g = i.1 then v i.2 else 0
+
+private lemma assemble {G H W : Type} [Fintype G] [Fintype H]
+    [DecidableEq G] [DecidableEq H]
+    (a : Slot G H → Fin d → ℂ) (b : Slot G H → Fin e → ℂ)
+    (c : Slot G H → W → ℂ) (hl : ∀ g h, LocalSpan a b c g h)
+    (T : (G × Fin d) → (H × Fin e) → W → ℂ) :
+    ∃ u : Slot G H → (G × Fin d) → ℂ,
+    ∃ v : Slot G H → (H × Fin e) → ℂ,
+    ∃ w : Slot G H → W → ℂ, ∀ i j k,
+      T i j k = ∑ z, (u z i * (pad z.2 (b z) j * c z k) +
+        pad z.1 (a z) i * (v z j * c z k) +
+        pad z.1 (a z) i * (pad z.2 (b z) j * w z k)) := by
+  classical
+  choose U V Z h using fun g h => hl g h (fun i j k => T (g,i) (h,j) k)
+  refine ⟨fun z i => U i.1 z.2 z.1 i.2,
+    fun z j => V z.1 j.1 z.2 j.2, fun z => Z z.1 z.2, ?_⟩
+  rintro ⟨g,i⟩ ⟨f,j⟩ k
+  rw [h g f i j k]
+  simp only [Finset.sum_add_distrib]
+  congr 1
+  · congr 1
+    · simp [Fintype.sum_prod_type, pad, ite_mul, mul_ite, Finset.sum_ite_irrel]
+    · simp [Fintype.sum_prod_type, pad, ite_mul, mul_ite, Finset.sum_ite_irrel]
+  · simp [Fintype.sum_prod_type, pad, ite_mul, mul_ite, Finset.sum_ite_irrel]
+
+private def aval {G H W : Type} (x : Parameters G H W d e → ℂ) (z : Slot G H) (i : Fin d) := x (z, Sum.inl i)
+private def bval {G H W : Type} (x : Parameters G H W d e → ℂ) (z : Slot G H) (j : Fin e) := x (z, Sum.inr (Sum.inl j))
+private def cval {G H W : Type} (x : Parameters G H W d e → ℂ) (z : Slot G H) (k : W) := x (z, Sum.inr (Sum.inr k))
+
+private noncomputable def polynomialMatrix {G H W : Type} [DecidableEq W] (g : G) (h : H) :
+    Matrix (Fin d × Fin e × W) (Columns G H W d e) (MvPolynomial (Parameters G H W d e) ℂ)
+  | (i,j,k), Sum.inl (l,q) =>
+      if q = i then X ((l,h), Sum.inr (Sum.inl j)) * X ((l,h), Sum.inr (Sum.inr k)) else 0
+  | (i,j,k), Sum.inr (Sum.inl (l,q)) =>
+      if q = j then X ((g,l), Sum.inl i) * X ((g,l), Sum.inr (Sum.inr k)) else 0
+  | (i,j,k), Sum.inr (Sum.inr q) =>
+      if q = k then X ((g,h), Sum.inl i) * X ((g,h), Sum.inr (Sum.inl j)) else 0
+
+private lemma polynomial_action {G H W : Type} [Fintype G] [Fintype H] [Fintype W] [DecidableEq W]
+    (g : G) (h : H) (x : Parameters G H W d e → ℂ)
+    (y : Columns G H W d e → ℂ) (i : Fin d) (j : Fin e) (k : W) :
+    ((polynomialMatrix (d:=d) (e:=e) g h).map (eval x)).mulVec y (i,j,k) =
+      (∑ l, y (Sum.inl (l,i)) * (bval x (l,h) j * cval x (l,h) k)) +
+      (∑ l, aval x (g,l) i * (y (Sum.inr (Sum.inl (l,j))) * cval x (g,l) k)) +
+      aval x (g,h) i * (bval x (g,h) j * y (Sum.inr (Sum.inr k))) := by
+  classical
+  change (∑ z : Columns G H W d e, eval x (polynomialMatrix g h (i,j,k) z) * y z) = _
+  simp [Fintype.sum_sum_type, Fintype.sum_prod_type, polynomialMatrix, aval, bval, cval,
+    apply_ite, Finset.sum_ite_eq', mul_assoc, mul_comm, add_assoc]
+
+private lemma local_iff_surjective {G H W : Type} [Fintype G] [Fintype H] [Fintype W] [DecidableEq W]
+    (g : G) (h : H) (x : Parameters G H W d e → ℂ) :
+    LocalSpan (aval x) (bval x) (cval x) g h ↔
+      Function.Surjective ((polynomialMatrix (d:=d) (e:=e) g h).map (eval x)).mulVec := by
+  constructor
+  · intro hs T
+    obtain ⟨u,v,w,ht⟩ := hs fun i j k => T (i,j,k)
+    let y : Columns G H W d e → ℂ := Sum.elim (fun z => u z.1 z.2)
+      (Sum.elim (fun z => v z.1 z.2) w)
+    refine ⟨y, ?_⟩
+    funext z
+    obtain ⟨i,j,k⟩ := z
+    rw [polynomial_action]
+    exact (ht i j k).symm
+  · intro hs T
+    obtain ⟨y,hy⟩ := hs fun z => T z.1 z.2.1 z.2.2
+    refine ⟨fun l i => y (Sum.inl (l,i)), fun l j => y (Sum.inr (Sum.inl (l,j))),
+      fun k => y (Sum.inr (Sum.inr k)), ?_⟩
+    intro i j k
+    exact (congrFun hy (i,j,k)).symm.trans (polynomial_action g h x y i j k)
+
+private lemma simultaneous_local {G H W : Type} [Fintype G] [Fintype H] [Fintype W] [DecidableEq W]
+    (hl : ∀ (g : G) (h : H), ∃ x : Parameters G H W d e → ℂ,
+      LocalSpan (aval x) (bval x) (cval x) g h) :
+    ∃ x : Parameters G H W d e → ℂ, ∀ g h, LocalSpan (aval x) (bval x) (cval x) g h := by
+  classical
+  have h (p : G × H) : ∃ x : Parameters G H W d e → ℂ,
+      Function.Surjective ((polynomialMatrix p.1 p.2).map (eval x)).mulVec := by
+    obtain ⟨x,hx⟩ := hl p.1 p.2
+    exact ⟨x, (local_iff_surjective _ _ _).mp hx⟩
+  obtain ⟨x, _, hx⟩ := simultaneous_surjectivity (fun p : G × H => polynomialMatrix p.1 p.2)
+    h 1 one_ne_zero
+  exact ⟨x, fun g h => (local_iff_surjective g h x).mpr (hx (g,h))⟩
+
+private lemma relabel_local {G H W : Type} [Fintype G] [Fintype H] (eg : G ≃ G) (eh : H ≃ H)
+    (a : Slot G H → Fin d → ℂ) (b : Slot G H → Fin e → ℂ)
+    (c : Slot G H → W → ℂ) (g : G) (h : H)
+    (hs : LocalSpan a b c (eg g) (eh h)) :
+    LocalSpan (fun z => a (eg z.1,eh z.2)) (fun z => b (eg z.1,eh z.2))
+      (fun z => c (eg z.1,eh z.2)) g h := by
+  intro T
+  obtain ⟨u,v,w,ht⟩ := hs T
+  refine ⟨fun l => u (eg l), fun l => v (eh l), w, ?_⟩
+  intro i j k
+  rw [ht i j k]
+  congr 1
+  congr 1
+  · exact (eg.sum_comp (fun l => u l i * (b (l,eh h) j * c (l,eh h) k))).symm
+  · exact (eh.sum_comp (fun l => a (eg g,l) i * (v l j * c (eg g,l) k))).symm
+
+/-- The precise original Spans target, but for independent grid dimensions. -/
+private lemma spans_of_cell {g h d e a : ℕ} [NeZero g] [NeZero h]
+    (x₀ : Parameters (Fin g) (Fin h) (Fin a) d e → ℂ)
+    (h₀ : LocalSpan (aval x₀) (bval x₀) (cval x₀) 0 0) :
+    SixSliceTensor.Spans a (g*d) (h*e) (g*h) := by
+  classical
+  let G := Fin g
+  let H := Fin h
+  let W := Fin a
+  have hw (i : G) (j : H) : ∃ x : Parameters G H W d e → ℂ,
+      LocalSpan (aval x) (bval x) (cval x) i j := by
+    let eg := Equiv.swap i 0
+    let eh := Equiv.swap j 0
+    have ho : LocalSpan (aval x₀) (bval x₀) (cval x₀) (eg i) (eh j) := by simpa [eg,eh] using h₀
+    exact ⟨fun z => x₀ ((eg z.1.1,eh z.1.2),z.2),
+      relabel_local eg eh (aval x₀) (bval x₀) (cval x₀) i j ho⟩
+  obtain ⟨x,hx⟩ := simultaneous_local hw
+  let A := fun z : Slot G H => pad z.1 (aval x z)
+  let B := fun z : Slot G H => pad z.2 (bval x z)
+  let C := cval x
+  let eb : (G × Fin d) ≃ Fin (g*d) := finProdFinEquiv
+  let ec : (H × Fin e) ≃ Fin (h*e) := finProdFinEquiv
+  let er : Slot G H ≃ Fin (g*h) := finProdFinEquiv
+  refine ⟨fun t => C (er.symm t),fun t j => A (er.symm t) (eb.symm j),
+    fun t k => B (er.symm t) (ec.symm k),?_⟩
+  intro T
+  obtain ⟨u,v,w,hw⟩ := assemble (aval x) (bval x) (cval x) hx (fun j k i => T i (eb j) (ec k))
+  refine ⟨fun t => w (er.symm t),fun t j => u (er.symm t) (eb.symm j),
+    fun t k => v (er.symm t) (ec.symm k),?_⟩
+  intro i j k
+  have hv := hw (eb.symm j) (ec.symm k) i
+  simp only [Equiv.apply_symm_apply] at hv
+  rw [hv, ← er.sum_comp]
+  apply Finset.sum_congr rfl
+  intro t _
+  simp only [Equiv.symm_apply_apply,A,B,C]
+  ring
+
+
+/-- A distinguished pair of arm lists is realized by the actual grid parameters.
+The ONLY compatibility requirement is equality of the two centre long factors. -/
+private lemma spans_of_arms {g h d e a : ℕ} [NeZero g] [NeZero h]
+    (ub : Fin g → Fin e → ℂ) (uc : Fin g → Fin a → ℂ)
+    (va : Fin h → Fin d → ℂ) (vc : Fin h → Fin a → ℂ)
+    (centre : uc 0 = vc 0)
+    (hs : ∀ T : Fin d → Fin e → Fin a → ℂ,
+      ∃ u : Fin g → Fin d → ℂ, ∃ v : Fin h → Fin e → ℂ,
+      ∃ w : Fin a → ℂ, ∀ i j k, T i j k =
+        (∑ l, u l i * (ub l j * uc l k)) +
+        (∑ l, va l i * (v l j * vc l k)) +
+        va 0 i * (ub 0 j * w k)) :
+    SixSliceTensor.Spans a (g*d) (h*e) (g*h) := by
+  let G := Fin g
+  let H := Fin h
+  let W := Fin a
+  let cx (z : G × H) : W → ℂ :=
+    if z.2 = 0 then uc z.1 else vc z.2
+  let x₀ : Parameters G H W d e → ℂ := fun z =>
+    z.2.elim (va z.1.2) (Sum.elim (ub z.1.1) (cx z.1))
+  apply spans_of_cell x₀
+  intro T
+  obtain ⟨u,v,w,ht⟩ := hs T
+  refine ⟨u,v,w,?_⟩
+  intro i j k
+  change T i j k =
+    (∑ l, u l i * (ub l j * cx (l,0) k)) +
+    (∑ l, va l i * (v l j * cx (0,l) k)) +
+    va 0 i * (ub 0 j * w k)
+  have hu (l : G) (k : W) : cx (l,0) k = uc l k := by
+    simp [cx]
+  have hv (l : H) (k : W) : cx (0,l) k = vc l k := by
+    by_cases hl : l = 0
+    · subst l
+      simp [cx,centre]
+    · simp [cx,hl]
+  simpa only [hu,hv] using ht i j k
+
+end SixSliceTensor.RectangularGrid
+
+#print axioms SixSliceTensor.RectangularGrid.spans_of_cell
+#print axioms SixSliceTensor.RectangularGrid.spans_of_arms

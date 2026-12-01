@@ -1,0 +1,2 @@
+'Erdos1052Phase3.ExactData.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.excludes_small_binary_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

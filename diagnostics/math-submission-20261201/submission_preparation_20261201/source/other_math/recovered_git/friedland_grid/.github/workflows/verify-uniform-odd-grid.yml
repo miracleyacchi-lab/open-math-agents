@@ -1,0 +1,125 @@
+# Partial formal audit: integer pair-three witness and original polynomial graded glue.
+# Kept off the formal one-file proof PR; needs no secrets or write token.
+name: verify-uniform-odd-grid
+on:
+  push:
+    branches: ["research/friedland-uniform-odd-grid-arms-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-uniform-odd-grid-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [pair-three, cross-coordinate, graded-glue]
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            diagnostics/UniformOddPairThree.lean
+            diagnostics/UniformOddCrossCoordinate.lean
+            diagnostics/UniformOddGridGradedGlue.lean.in
+            diagnostics/verify_uniform_odd_grid_arms.mjs
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+            reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+      - name: Pinned formal-conjectures
+        id: fc
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean and Mathlib
+        shell: bash
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" = true ]; then
+            echo "Restored pinned cache"
+            exit 0
+          fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-cross-seven-v1-${{ steps.fc.outputs.commit }}
+      - name: Exact integer and finite-field witnesses
+        run: node diagnostics/verify_uniform_odd_grid_arms.mjs
+      - name: Kernel audit
+        env:
+          CASE: ${{ matrix.case }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+          BASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+          test "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e
+          test "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715
+          case "$CASE" in
+            pair-three)
+              cp diagnostics/UniformOddPairThree.lean "$OMA_FC/UniformOddAudit.lean"
+              ;;
+            cross-coordinate)
+              cp diagnostics/UniformOddCrossCoordinate.lean "$OMA_FC/UniformOddAudit.lean"
+              ;;
+            graded-glue)
+              mkdir -p "$OMA_FC/OMAReductions"
+              cp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"
+              { cat "$PARENT"; printf '\n'; cat diagnostics/UniformOddGridGradedGlue.lean.in; } > "$OMA_FC/UniformOddAudit.lean"
+              ;;
+            *) exit 2 ;;
+          esac
+          cd "$OMA_FC"
+          if [ "$CASE" = graded-glue ]; then
+            grep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml
+            timeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1
+          fi
+          timeout 3600 "$ELAN_HOME/bin/lake" env lean UniformOddAudit.lean > /tmp/uniform-odd.log 2>&1 || { tail -200 /tmp/uniform-odd.log; exit 1; }
+          cat /tmp/uniform-odd.log
+          if grep -q 'sorryAx\|error:' /tmp/uniform-odd.log; then exit 1; fi
+          python3 - "$CASE" <<'PY'
+          import re,sys
+          s=open('/tmp/uniform-odd.log',encoding='utf-8').read()
+          expected=['pairThree_right_inverse','pairThree_complex_surj'] if sys.argv[1]=='pair-three' else ['cross_coordinate_action'] if sys.argv[1]=='cross-coordinate' else ['simultaneous_graded_surjective']
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for suffix in expected:
+              matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
+              matches += [(n,'') for n in re.findall(r"'([^']+)' does not depend on any axioms",s)]
+              valid=[x for x in matches if x[0].endswith(suffix)]
+              assert valid,('missing axiom check',suffix)
+              for name,axes in valid:
+                  assert set(x.strip() for x in axes.split(',') if x.strip())<=allowed,(name,axes)
+          print('UNIFORM_ODD_GRID_PARTIAL_KERNEL_ACCEPTED',sys.argv[1])
+          PY

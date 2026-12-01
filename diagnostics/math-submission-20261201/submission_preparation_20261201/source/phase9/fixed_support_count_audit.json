@@ -1,0 +1,67 @@
+{
+  "verdict": "accepted",
+  "scope": "Independent semantic audit of paper count theorem and review of source-closure Lean lemmas; no new Lean formalization of ESS or assembled cardinality bound",
+  "targets": {
+    "note": "/workspace/scratch/8ae63d7eac75/phase9/root/QUANTITATIVE_FIXED_SUPPORT_COUNT.md",
+    "note_sha256_at_review": "735ce155cd75db786021a501e7c4c42718ef8d49f3ebf04e9b3e8b87cc9265f6",
+    "source": "/workspace/scratch/8ae63d7eac75/phase9/root/SourceSupportUniqueness.lean",
+    "source_sha256": "bd6bbad029ebe1764190f09ad4be4316706156db166e88a25a196bb0d3fab1d5"
+  },
+  "checks": {
+    "shape_count": "passed",
+    "raw_term_bound_3_pow_N_plus_2": "passed",
+    "partitions_T_pow_2T": "passed",
+    "total_block_count_le_T": "passed",
+    "ESS_rank_d_times_k_minus_one": "passed",
+    "ESS_primary_theorem_formula": "passed",
+    "template_source_pair_rigidity": "passed using inherited phase8 proof",
+    "support_uniqueness": "passed",
+    "uniform_fixed_group_hypothesis": "preserved",
+    "cardinality_not_height": "preserved, minor wording refinement suggested"
+  },
+  "primary_source": {
+    "url": "https://arxiv.org/pdf/math/0409604",
+    "theorem": "Theorem 1.1",
+    "printed_pages": [
+      808,
+      810
+    ],
+    "checked_via": "retrieved primary PDF text"
+  },
+  "source_uniqueness_axiom_reports": [
+    {
+      "declaration": "Erdos1052Phase3.ExactData.mem_iff_complete_source_reach",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.support_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.binary_component_source_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos1052Phase3.ExactData.five_component_source_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "wording_refinement": "Replace largest a/e is not bounded by (1) with largest a/e is not shown to be bounded by (1).",
+  "audit_note": "FIXED_SUPPORT_COUNT_INDEPENDENT_AUDIT.md"
+}

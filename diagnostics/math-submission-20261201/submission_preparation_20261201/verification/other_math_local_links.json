@@ -1,0 +1,943 @@
+{
+  "checked_utc": "2026-12-01T03:12:00.759848+00:00",
+  "files": [
+    "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+    "papers/FRIEDLAND_GRID_SUBMISSION.md",
+    "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+    "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+    "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+    "submissions/friedland_seven_split/README.md",
+    "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+    "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md"
+  ],
+  "checked_local_links": 185,
+  "missing": [],
+  "all_local_links_exist": true,
+  "records": [
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "ERDOS_SUBMISSION_INVENTORY.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/branch_family_inventory.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/current_upstream_target_files.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/upstream_target_manifest.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/other_upstream_presence.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/all_fork_branches.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/branch_family_inventory.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/github_readonly/fork_pr_16.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/github_readonly/upstream_pr_20540.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/fork_main_git_commit.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy_commit.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy_diagnostics_tree_mcp.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/recovered_git/friedland_grid/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_mark_residue_commit.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/FRIEDLAND_MARK_RESIDUE.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/TensorSeven_GF2_GF3_GF5_Verified_blocks.zip",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/upstream/",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/dirichlet_comparison.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy/FRIEDLAND_UNIFORM_ODD_GRID_ARMS_PROOF.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy/FRIEDLAND_EVEN_GRID_CHECKPOINT.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/friedland_even_cauchy/UNIVERSAL_GRID_FIRST_AXIS_PARAMETERS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/FRIEDLAND_UNIFORM_K_PLUS_ONE_MARKS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/FRIEDLAND_MARK_RESIDUE.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/UniformMarkPerturbation.lean",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/library_recovered/TensorSeven_GF2_GF3_GF5_Verified_blocks/TensorSeven_Blocks_Verification_Readme_ja.txt",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../submissions/friedland_seven_split/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/seven_family_ci_log.log",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_extended/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_portfolio/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../source/other_math/recovered_git/friedland_grid/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_recovered_extra/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../submissions/friedland_seven_split/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_recovered_extra/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_portfolio/README.md",
+      "exists": true
+    },
+    {
+      "file": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "link": "../lean_extended/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../lean_other/verification/20261201T020925Z/verification.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../lean_recovered_extra/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../lean_recovered_extra/verification/20261201T022436Z/verification.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/friedland_grid/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/friedland_even_cauchy/FRIEDLAND_UNIFORM_ODD_GRID_ARMS_PROOF.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/friedland_even_cauchy/FRIEDLAND_EVEN_GRID_CHECKPOINT.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/friedland_even_cauchy/UNIVERSAL_GRID_FIRST_AXIS_PARAMETERS.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "link": "../inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../lean_other/verification/20261201T020925Z/verification.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../source/other_math/library_recovered/FRIEDLAND_MARK_RESIDUE.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../source/other_math/library_recovered/FRIEDLAND_UNIFORM_K_PLUS_ONE_MARKS.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/marked_residue/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../lean_other/SOURCE_MAP.json",
+      "exists": true
+    },
+    {
+      "file": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "link": "../inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "FRIEDLAND_GRID_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/RECOVERY_SUMMARY.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../submissions/friedland_seven_split/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/seven_family_ci_log.log",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/seven_family/diagnostics/SevenSquareFamilyClosure.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/RectangularGridArms.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/RectangularGridGlue.lean.in",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/verify_rectangular_grid_extremes.py",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../lean_extended/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-combined-arm-circuits-20261130/diagnostics/FRIEDLAND_DEFICIT_TWO_VANDERMONDE.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-combined-arm-circuits-20261130/diagnostics/FRIEDLAND_COMBINED_ARM_CIRCUITS.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-combined-arm-circuits-20261130/FULL_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../lean_extended/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-mixed-pencil-blocks-20261130/diagnostics/FRIEDLAND_MIXED_PENCIL_BLOCKS.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-mixed-pencil-blocks-20261130/diagnostics/MixedPencilBlocks.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../lean_extended/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-residue-seed-lift-20261130/diagnostics/FRIEDLAND_RESIDUE_SEED_LIFT.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-residue-seed-lift-20261130/FULL_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-residue-seed-lift-20261130/diagnostics/FRIEDLAND_MARKED_BLOCK_OBSTRUCTION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-multi-relation-partition-20261130/diagnostics/FRIEDLAND_MULTI_RELATION_PARTITION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-multi-relation-partition-20261130/FULL_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-seven-nine-rectangular-strip-20261129/FULL_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-five-five-all-rectangles-20261129/diagnostics/FIVE_FIVE_ALL_RECTANGLES.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-five-five-all-rectangles-20261129/diagnostics/certify_five_five_rectangles.py",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-five-five-all-rectangles-20261129/FULL_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../source/other_math/dirichlet_comparison.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "../lean_portfolio/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "link": "SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/TOTAL_RECOVERY.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/CI_LOG_MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/BORDER_TYPE_COMPARISON.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/seven_family/diagnostics/SevenSquareFamilyClosure.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/seven_family_ci_log.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/SEVEN_CLOSURE_INPUT_MAP.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-square-radix-kernel/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-square-radix-kernel/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/upstream/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H2.R2.H1.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-nine-border-exact-link/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-15-grid-gf3/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-fifteen-border-exact-link/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-85-grid-gf3/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-85-border-actual-match-fix/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-square-radix/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-border-gf11-kernel/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-square-radix/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-border-gf11-kernel/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-square-radix/CI_JOB_141160240715.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-border-gf11-kernel/CI_JOB_141159671431.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-even-border-gf11-kernel/CI_JOB_141159671185.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-85-border-gf11/CI_JOB_141145408271.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-85-structured-success/CI_JOB_141115214165.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-85-border-grouped-matrix/CI_JOB_141159909296.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-fifteen-growth/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-fifteen-growth/CI_JOB_141127457681.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/seven-square-radix-success-13-15-17/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/eight-33-grid-gf3/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/eight-33-grid-gf3/CI_JOB_141161748277.log",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "FRIEDLAND_GRID_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/friedland-seven-nine-twenty-six-gf3/diagnostics/SEVEN_NINE_TWENTY_SIX_GF3.md",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/friedland-seven-nine-twenty-six-gf3/diagnostics/seven_nine_twenty_six_gf3_factors.json",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/priority_seven/friedland-seven-nine-twenty-six-gf3/diagnostics/certify_seven_nine_twenty_six_gf3.py",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-seven-nine-rectangular-strip-20261129/diagnostics/SEVEN_NINE_RECTANGULAR_STRIP.md",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../source/other_math/recovered_git/extended/friedland-multi-relation-partition-20261130/diagnostics/FRIEDLAND_MULTI_RELATION_PARTITION.md",
+      "exists": true
+    },
+    {
+      "file": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "link": "../submissions/friedland_seven_split/README.md",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "PR_BODY.md",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "submission.patch",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "SUBMISSION.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "submission.bundle",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "verification/local_bundle.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "ELIGIBILITY.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "../../verification/latest_main_compatibility.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "verification/fork_push.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "verification/static_lint.log",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "verification/static_lint_original.log",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "verification/module_chain.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "../../source/other_math/seven_family_ci_summary.json",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "../../source/other_math/seven_family_ci_log.log",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "../../source/other_math/recovered_git/seven_family/diagnostics/SevenSquareFamilyClosure.lean",
+      "exists": true
+    },
+    {
+      "file": "submissions/friedland_seven_split/README.md",
+      "link": "../../papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.lean",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../source/other_math/recovered_git/friedland_grid/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../source/other_math/recovered_git/marked_residue/MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../lean_other/README.md",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../lean_recovered_extra/README.md",
+      "exists": true
+    },
+    {
+      "file": "verification/FRIEDLAND_MANUSCRIPT_STATIC_REVIEW.md",
+      "link": "../lean_portfolio/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/README.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../verification/source_budget_historical_audit.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/RECOVERY_SUMMARY.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/RationalProductBound.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/ExactBalanceExponentBound.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/SourceBudgetExchange.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/FiveSourceExponentBound.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/DescendantValuationBound.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/EvenSeedEleven.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-source-budget-20261130/diagnostics/erdos1052-source-budget-20261130/TerminalExponentBound.lean",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_FINITE_PRECISION_AND_ODD_SOURCE_BUDGET_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/erdos1052_odd_source_divisor_budget_audit.py",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_H2_FERMAT_ROOT_RIGIDITY_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_FACTORIAL_E_BOUND_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_FACTORIAL_COMPONENT_BOUND_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-e67-pratt-correction/diagnostics/erdos1052_e67_pratt_certificate.py",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../verification/e67_integer_certificate/verification.json",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-e67-pratt-correction/diagnostics/ERDOS1052_H2_PRIME_CHAIN_67_94.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-even-a-240-pratt-20261129/diagnostics/ERDOS1052_FINITE_EVEN_A_240_PRATT_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_THREE_FORCED_CUTOFF128_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_SEVEN_FORCED_ALL_H2_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_EVEN_E_1027_SOURCE_SIEVE_20261129.md",
+      "exists": true
+    },
+    {
+      "file": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "link": "../source/erdos_prior_extra/erdos1052-finite-precision-and-odd-source-budget-20261129/diagnostics/ERDOS1052_GLOBAL_BUDGET_AND_LEAN_EXCLUSIONS_20261129.md",
+      "exists": true
+    }
+  ]
+}

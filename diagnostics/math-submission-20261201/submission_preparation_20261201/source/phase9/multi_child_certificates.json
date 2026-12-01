@@ -1,0 +1,322 @@
+{
+  "status": "EXACT_MULTI_CHILD_CONSTANTS_AND_SCOPED_CONTROLS_ACCEPTED",
+  "leaf_potential_cap_reused_from_PR44_phase4": {
+    "numerator": 1677721600,
+    "denominator": 493936569
+  },
+  "H2_target_floor_a14_e41": {
+    "numerator": 149011611938476562500000000000000,
+    "denominator": 74510353442747145891189575196951
+  },
+  "total_log_loss_strict_upper": {
+    "numerator": 53,
+    "denominator": 100
+  },
+  "critical_frontier_reciprocal_sum_strict_upper": {
+    "numerator": 53,
+    "denominator": 50
+  },
+  "cutoff_thresholds": [
+    {
+      "cutoff": 7,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 3,
+        "residual_branches_all_children_at_most_B": 5,
+        "residual_unary_reset_without_five": 6,
+        "residual_unary_with_five": 4
+      },
+      "available_ordinary_primes": 2,
+      "charged_count_using_distinct_primes": 1,
+      "additional_charged_count_if_3_is_charged": 0
+    },
+    {
+      "cutoff": 10,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 5,
+        "residual_branches_all_children_at_most_B": 7,
+        "residual_unary_reset_without_five": 9,
+        "residual_unary_with_five": 6
+      },
+      "available_ordinary_primes": 2,
+      "charged_count_using_distinct_primes": 1,
+      "additional_charged_count_if_3_is_charged": 0
+    },
+    {
+      "cutoff": 30,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 15,
+        "residual_branches_all_children_at_most_B": 23,
+        "residual_unary_reset_without_five": 30,
+        "residual_unary_with_five": 19
+      },
+      "available_ordinary_primes": 8,
+      "charged_count_using_distinct_primes": 7,
+      "additional_charged_count_if_3_is_charged": 2
+    },
+    {
+      "cutoff": 100,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 52,
+        "residual_branches_all_children_at_most_B": 78,
+        "residual_unary_reset_without_five": 105,
+        "residual_unary_with_five": 65
+      },
+      "available_ordinary_primes": 23,
+      "charged_count_using_distinct_primes": 19,
+      "additional_charged_count_if_3_is_charged": 9
+    },
+    {
+      "cutoff": 1000,
+      "individual_factor_count_bounds": {
+        "charged_vertices_at_most_B": 529,
+        "residual_branches_all_children_at_most_B": 794,
+        "residual_unary_reset_without_five": 1058,
+        "residual_unary_with_five": 661
+      },
+      "available_ordinary_primes": 166,
+      "charged_count_using_distinct_primes": 152,
+      "additional_charged_count_if_3_is_charged": 83
+    }
+  ],
+  "forbidden_charged_subsets": [
+    {
+      "charged_subset": [
+        3,
+        7
+      ],
+      "Euler_product_upper": {
+        "numerator": 6710886400,
+        "denominator": 3457555983
+      }
+    },
+    {
+      "charged_subset": [
+        3,
+        13,
+        19
+      ],
+      "Euler_product_upper": {
+        "numerator": 26843545600,
+        "denominator": 13555814727
+      }
+    },
+    {
+      "charged_subset": [
+        3,
+        13,
+        31,
+        61
+      ],
+      "Euler_product_upper": {
+        "numerator": 2684354560000,
+        "denominator": 1349160297303
+      }
+    },
+    {
+      "charged_subset": [
+        3,
+        13,
+        31,
+        79
+      ],
+      "Euler_product_upper": {
+        "numerator": 268435456000,
+        "denominator": 134405628609
+      }
+    }
+  ],
+  "nonexcluded_charged_subset_control": {
+    "set": [
+      3,
+      19,
+      31,
+      61,
+      79
+    ],
+    "envelope": {
+      "numerator": 104689827840000,
+      "denominator": 51925374519277
+    },
+    "scope": "passes this upper bound only, not an existence certificate"
+  },
+  "complete_prime_forest_controls": [
+    {
+      "scope": "complete finite prime forest; NOT an ExactBalance solution",
+      "root": 41,
+      "children": [
+        3,
+        7
+      ],
+      "selected_child": 7,
+      "rho": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "linear_defect": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "sum_extra_reciprocals": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "theta": {
+        "numerator": 9,
+        "denominator": 10
+      },
+      "charged_vertices": [
+        41,
+        3
+      ],
+      "leaf_count": 2,
+      "branch_count": 1,
+      "branch_excess": 1,
+      "Euler_product": {
+        "numerator": 64,
+        "denominator": 41
+      },
+      "primality_method": "complete trial division through integer square root"
+    },
+    {
+      "scope": "complete finite prime forest; NOT an ExactBalance solution",
+      "root": 1301,
+      "children": [
+        3,
+        7,
+        31
+      ],
+      "selected_child": 31,
+      "rho": {
+        "numerator": 36,
+        "denominator": 65
+      },
+      "linear_defect": {
+        "numerator": 29,
+        "denominator": 65
+      },
+      "sum_extra_reciprocals": {
+        "numerator": 10,
+        "denominator": 21
+      },
+      "theta": {
+        "numerator": 63,
+        "denominator": 65
+      },
+      "charged_vertices": [
+        1301,
+        3,
+        7
+      ],
+      "leaf_count": 3,
+      "branch_count": 1,
+      "branch_excess": 2,
+      "Euler_product": {
+        "numerator": 2048,
+        "denominator": 1301
+      },
+      "primality_method": "complete trial division through integer square root"
+    },
+    {
+      "scope": "complete finite prime forest; NOT an ExactBalance solution",
+      "root": 2147205121,
+      "children": [
+        8191,
+        131071
+      ],
+      "selected_child": 131071,
+      "rho": {
+        "numerator": 17891055,
+        "denominator": 17893376
+      },
+      "linear_defect": {
+        "numerator": 2321,
+        "denominator": 17893376
+      },
+      "sum_extra_reciprocals": {
+        "numerator": 1,
+        "denominator": 8191
+      },
+      "theta": {
+        "numerator": 35786479,
+        "denominator": 35786752
+      },
+      "charged_vertices": [
+        2147205121,
+        8191
+      ],
+      "leaf_count": 2,
+      "branch_count": 1,
+      "branch_excess": 1,
+      "Euler_product": {
+        "numerator": 2147483648,
+        "denominator": 2147205121
+      },
+      "primality_method": "complete trial division through integer square root"
+    }
+  ],
+  "integer_relaxation": {
+    "scope": "integer-label relaxation only; primality fails already at exponent 21",
+    "uniform_paper_log_loss_bound": {
+      "numerator": 1,
+      "denominator": 8
+    },
+    "all_n_formula": "m_1=5; m_(i+1)=1+4*product_(j<=i)m_j; leaves=2^m_i-1; root=2*product(leaves)-1",
+    "finite_controls": [
+      {
+        "leaf_count": 1,
+        "leaf_exponents": [
+          5
+        ],
+        "root": 61,
+        "total_root_internal_correction": {
+          "numerator": 60,
+          "denominator": 61
+        },
+        "correction_strictly_greater_than": {
+          "numerator": 7,
+          "denominator": 8
+        }
+      },
+      {
+        "leaf_count": 2,
+        "leaf_exponents": [
+          5,
+          21
+        ],
+        "root": 130023361,
+        "total_root_internal_correction": {
+          "numerator": 125829000,
+          "denominator": 130023361
+        },
+        "correction_strictly_greater_than": {
+          "numerator": 7,
+          "denominator": 8
+        }
+      },
+      {
+        "leaf_count": 3,
+        "leaf_exponents": [
+          5,
+          21,
+          421
+        ],
+        "root": 704124678408398402777233036817911781578547855159787274607405230905982595308055246134769790382057714963836657575103407515647869032857661,
+        "total_root_internal_correction": {
+          "numerator": 52416204167897838486462181246475372493945829440724703100529788934669048158033964321138362311550147081192403648446882517978964719950000,
+          "denominator": 54163436800646030982864079755223983198349835012291328815954248531229430408311942010366906952465978074141281351931031347357528387142897
+        },
+        "correction_strictly_greater_than": {
+          "numerator": 7,
+          "denominator": 8
+        }
+      }
+    ]
+  },
+  "scope": {
+    "universal_algebra_Lean": "MultiChildGraham.lean",
+    "forest_counts_Lean": "ForestCharges.lean",
+    "global_log_and_threshold_application": "paper proof",
+    "unbounded_ExactBalance_family_constructed": false,
+    "absolute_H2_bound_proved": false
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "head": "07973a58b8a3f080fbd55645404ba57efa26530c",
+  "branch": "research/seven-fifteen-to-seventeen-growth-gf2-20261129",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-fifteen-to-seventeen-growth-gf2.yml",
+      "type": "blob",
+      "sha": "4819a8c50e592743d4c382c7c2f9741f813f4c7e",
+      "bytes": 458,
+      "sha256": "ead44024183102f00219136b32cfe9dfbcc15084ab1da1133d027fd6696d1ede"
+    },
+    {
+      "path": ".github/workflows/verify-seven-odd-ceiling-lean.yml",
+      "type": "blob",
+      "sha": "ac433124f5cb53e0f30fe1d7ab5e95275a87748e",
+      "bytes": 3107,
+      "sha256": "9e5b50fe78c7c99539753eff55ff300d3b191b5c043e0611b8707da32533a34c"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/SEVEN_FIFTEEN_GROWTH.md",
+      "type": "blob",
+      "sha": "ecce8e255eb66ef055972e6ac140d37d075323f8",
+      "bytes": 1958,
+      "sha256": "b176aac09201a48f2656107baf1b7638e4394844f86c3e55941d2893765431bd"
+    },
+    {
+      "path": "diagnostics/SevenOddCeiling.lean",
+      "type": "blob",
+      "sha": "6dc1ec67cfb1b76fa18586d40eafb15beab94687",
+      "bytes": 2402,
+      "sha256": "655004a622bc701183ae3150a3ab4936568f5fe44d5eb839354611f520431185"
+    },
+    {
+      "path": "diagnostics/certify_seven_fifteen_to_seventeen_growth.py",
+      "type": "blob",
+      "sha": "8cdcf217c5b1f02e0b3d694bd810fe56aae73b78",
+      "bytes": 4589,
+      "sha256": "d8dc6c45104a2dcb8e123b8be8316a442a970169e0b1f41e2b6186a0498e6ba0"
+    }
+  ]
+}

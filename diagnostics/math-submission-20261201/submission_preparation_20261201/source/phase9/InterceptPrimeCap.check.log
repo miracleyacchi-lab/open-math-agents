@@ -1,0 +1,6 @@
+'Erdos1052Phase8.InterceptPrimeCap.multiplier_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase8.InterceptPrimeCap.intercept_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase8.InterceptPrimeCap.source_height_le_five_cap' depends on axioms: [propext]
+'Erdos1052Phase8.InterceptPrimeCap.intercept_divisor_le_five_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

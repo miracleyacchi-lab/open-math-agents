@@ -1,0 +1,7 @@
+'Erdos1052Phase5.PureFiveChain.exact_five_divisibility_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.exact_exponent_divisibility_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase5.PureFiveChain.no_pure_equation' depends on axioms: [propext, Classical.choice, Quot.sound]

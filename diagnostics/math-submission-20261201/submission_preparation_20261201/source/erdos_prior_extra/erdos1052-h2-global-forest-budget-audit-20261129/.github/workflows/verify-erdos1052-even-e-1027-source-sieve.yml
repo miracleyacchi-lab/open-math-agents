@@ -1,0 +1,19 @@
+# Research-only exact integer source sieve; not original H2 proof.
+name: verify-erdos1052-even-e-1027-source-sieve
+on:
+  push:
+    branches: ["research/erdos1052-even-e-1027-source-sieve-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-source-prime-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all 1027-residue primes and forbidden odd-multiple seeds below one million
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_even_e_1027_source_sieve.py
+          echo ERDOS1052_EXACT_88_PRIMES_63_SEEDS_30_H2_VISIBLE_CLASSES_ACCEPTED

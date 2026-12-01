@@ -1,0 +1,1752 @@
+﻿2026-11-28T21:41:40.4159472Z Current runner version: '2.338.2'
+2026-11-28T21:41:40.4181879Z ##[group]Runner Image Provisioner
+2026-11-28T21:41:40.4182607Z Hosted Compute Agent
+2026-11-28T21:41:40.4183168Z Version: 20261111.635
+2026-11-28T21:41:40.4183878Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T21:41:40.4184709Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T21:41:40.4185646Z Worker ID: {84d10d19-8a2b-42b6-ab55-dc8a0180b5e7}
+2026-11-28T21:41:40.4186640Z Region: eastus2
+2026-11-28T21:41:40.4187310Z Cloud: Azure
+2026-11-28T21:41:40.4187939Z ##[endgroup]
+2026-11-28T21:41:40.4189316Z ##[group]Operating System
+2026-11-28T21:41:40.4189949Z Ubuntu
+2026-11-28T21:41:40.4190418Z 26.04.1
+2026-11-28T21:41:40.4191270Z LTS
+2026-11-28T21:41:40.4191715Z ##[endgroup]
+2026-11-28T21:41:40.4192175Z ##[group]Runner Image
+2026-11-28T21:41:40.4192706Z Image: ubuntu-26.04
+2026-11-28T21:41:40.4193348Z Version: 20261122.9.1
+2026-11-28T21:41:40.4194422Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T21:41:40.4195603Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T21:41:40.4196676Z ##[endgroup]
+2026-11-28T21:41:40.4197679Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T21:41:40.4199641Z Contents: read
+2026-11-28T21:41:40.4200142Z Metadata: read
+2026-11-28T21:41:40.4200594Z ##[endgroup]
+2026-11-28T21:41:40.4202880Z Secret source: Actions
+2026-11-28T21:41:40.4203600Z Cache mode: write
+2026-11-28T21:41:40.4204384Z Prepare workflow directory
+2026-11-28T21:41:40.4528715Z Prepare all required actions
+2026-11-28T21:41:40.4568355Z Getting action download info
+2026-11-28T21:41:40.6230528Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T21:41:40.7354859Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-28T21:41:40.9346048Z Complete job name: check
+2026-11-28T21:41:41.0089577Z ##[group]Run actions/checkout@v4
+2026-11-28T21:41:41.0090688Z with:
+2026-11-28T21:41:41.0093172Z   sparse-checkout: data
+diagnostics/SevenFifteenExactBorder.lean
+diagnostics/SevenFifteenGridAudit.lean
+diagnostics/CrossAllStandalone.lean
+reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+
+2026-11-28T21:41:41.0095791Z   repository: miracleyacchi-lab/open-math-agents
+2026-11-28T21:41:41.0101780Z   token: ***
+2026-11-28T21:41:41.0102387Z   ssh-strict: true
+2026-11-28T21:41:41.0102966Z   ssh-user: git
+2026-11-28T21:41:41.0103573Z   persist-credentials: true
+2026-11-28T21:41:41.0104205Z   clean: true
+2026-11-28T21:41:41.0104765Z   sparse-checkout-cone-mode: true
+2026-11-28T21:41:41.0105430Z   fetch-depth: 1
+2026-11-28T21:41:41.0106030Z   fetch-tags: false
+2026-11-28T21:41:41.0106824Z   show-progress: true
+2026-11-28T21:41:41.0107429Z   lfs: false
+2026-11-28T21:41:41.0107980Z   submodules: false
+2026-11-28T21:41:41.0108617Z   set-safe-directory: true
+2026-11-28T21:41:41.0109275Z   allow-unsafe-pr-checkout: false
+2026-11-28T21:41:41.0110318Z env:
+2026-11-28T21:41:41.0110893Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T21:41:41.0111528Z   OMA_FC: /mnt/oma/fc
+2026-11-28T21:41:41.0112090Z ##[endgroup]
+2026-11-28T21:41:41.3166801Z Syncing repository: miracleyacchi-lab/open-math-agents
+2026-11-28T21:41:41.3169903Z ##[group]Getting Git version info
+2026-11-28T21:41:41.3171335Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T21:41:41.3173664Z [command]/usr/bin/git version
+2026-11-28T21:41:41.3179936Z git version 2.56.1
+2026-11-28T21:41:41.3196718Z ##[endgroup]
+2026-11-28T21:41:41.3209635Z Temporarily overriding HOME='/home/runner/work/_temp/3d2c2f8e-3a41-47e4-aa42-bb4b2f9c403d' before making global git config changes
+2026-11-28T21:41:41.3212957Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T21:41:41.3215979Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T21:41:41.3301213Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T21:41:41.3304684Z ##[group]Initializing the repository
+2026-11-28T21:41:41.3309107Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T21:41:41.3408583Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T21:41:41.3411303Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T21:41:41.3413773Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T21:41:41.3415788Z hint: call:
+2026-11-28T21:41:41.3417098Z hint:
+2026-11-28T21:41:41.3418513Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T21:41:41.3420414Z hint:
+2026-11-28T21:41:41.3422174Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T21:41:41.3424996Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T21:41:41.3427281Z hint:
+2026-11-28T21:41:41.3428505Z hint: 	git branch -m <name>
+2026-11-28T21:41:41.3429849Z hint:
+2026-11-28T21:41:41.3431545Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T21:41:41.3434118Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-28T21:41:41.3440133Z [command]/usr/bin/git remote add origin https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T21:41:41.3484694Z ##[endgroup]
+2026-11-28T21:41:41.3486982Z ##[group]Disabling automatic garbage collection
+2026-11-28T21:41:41.3489006Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T21:41:41.3523678Z ##[endgroup]
+2026-11-28T21:41:41.3525384Z ##[group]Setting up auth
+2026-11-28T21:41:41.3528748Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T21:41:41.3576038Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T21:41:41.4147211Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T21:41:41.4181281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T21:41:41.4452628Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T21:41:41.4493107Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T21:41:41.4771978Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T21:41:41.5752422Z ##[endgroup]
+2026-11-28T21:41:41.5755569Z ##[group]Fetching the repository
+2026-11-28T21:41:41.5761463Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +5d963764c964d7b4d9352a073a0fab7fcf4e3b25:refs/remotes/origin/research/seven-fifteen-growth-20261129
+2026-11-28T21:41:41.8238660Z From https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T21:41:41.8241733Z  * [new ref]         5d963764c964d7b4d9352a073a0fab7fcf4e3b25 -> origin/research/seven-fifteen-growth-20261129
+2026-11-28T21:41:41.8247347Z ##[endgroup]
+2026-11-28T21:41:41.8249366Z ##[group]Determining the checkout info
+2026-11-28T21:41:41.8251481Z ##[endgroup]
+2026-11-28T21:41:41.8253309Z ##[group]Setting up sparse checkout
+2026-11-28T21:41:41.8258956Z [command]/usr/bin/git sparse-checkout set data diagnostics/SevenFifteenExactBorder.lean diagnostics/SevenFifteenGridAudit.lean diagnostics/CrossAllStandalone.lean reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean
+2026-11-28T21:41:41.8313365Z ##[endgroup]
+2026-11-28T21:41:41.8314527Z ##[group]Checking out the ref
+2026-11-28T21:41:41.8319142Z [command]/usr/bin/git checkout --progress --force -B research/seven-fifteen-growth-20261129 refs/remotes/origin/research/seven-fifteen-growth-20261129
+2026-11-28T21:41:43.2076233Z Updating files:   0% (1/1862)
+2026-11-28T21:41:43.2099077Z Updating files:   1% (19/1862)
+2026-11-28T21:41:43.2125001Z Updating files:   2% (38/1862)
+2026-11-28T21:41:43.2163611Z Updating files:   3% (56/1862)
+2026-11-28T21:41:43.2176647Z Updating files:   4% (75/1862)
+2026-11-28T21:41:43.2205982Z Updating files:   5% (94/1862)
+2026-11-28T21:41:43.2223126Z Updating files:   6% (112/1862)
+2026-11-28T21:41:43.2232320Z Updating files:   7% (131/1862)
+2026-11-28T21:41:43.2242354Z Updating files:   8% (149/1862)
+2026-11-28T21:41:43.2252968Z Updating files:   9% (168/1862)
+2026-11-28T21:41:43.2263676Z Updating files:  10% (187/1862)
+2026-11-28T21:41:43.2274731Z Updating files:  11% (205/1862)
+2026-11-28T21:41:43.2286826Z Updating files:  12% (224/1862)
+2026-11-28T21:41:43.2297027Z Updating files:  13% (243/1862)
+2026-11-28T21:41:43.2408240Z Updating files:  14% (261/1862)
+2026-11-28T21:41:43.2446901Z Updating files:  15% (280/1862)
+2026-11-28T21:41:43.2460121Z Updating files:  16% (298/1862)
+2026-11-28T21:41:43.2497150Z Updating files:  17% (317/1862)
+2026-11-28T21:41:43.2497749Z Updating files:  18% (336/1862)
+2026-11-28T21:41:43.2498096Z Updating files:  19% (354/1862)
+2026-11-28T21:41:43.2508494Z Updating files:  20% (373/1862)
+2026-11-28T21:41:43.2519883Z Updating files:  21% (392/1862)
+2026-11-28T21:41:43.2531408Z Updating files:  22% (410/1862)
+2026-11-28T21:41:43.2561469Z Updating files:  23% (429/1862)
+2026-11-28T21:41:43.2578530Z Updating files:  24% (447/1862)
+2026-11-28T21:41:43.2596399Z Updating files:  25% (466/1862)
+2026-11-28T21:41:43.2622544Z Updating files:  26% (485/1862)
+2026-11-28T21:41:43.2639803Z Updating files:  27% (503/1862)
+2026-11-28T21:41:43.2651035Z Updating files:  28% (522/1862)
+2026-11-28T21:41:43.2663986Z Updating files:  29% (540/1862)
+2026-11-28T21:41:43.2675588Z Updating files:  30% (559/1862)
+2026-11-28T21:41:43.2687706Z Updating files:  31% (578/1862)
+2026-11-28T21:41:43.2704185Z Updating files:  32% (596/1862)
+2026-11-28T21:41:43.2715043Z Updating files:  33% (615/1862)
+2026-11-28T21:41:43.2727095Z Updating files:  34% (634/1862)
+2026-11-28T21:41:43.2736698Z Updating files:  35% (652/1862)
+2026-11-28T21:41:43.2755005Z Updating files:  36% (671/1862)
+2026-11-28T21:41:43.2766638Z Updating files:  37% (689/1862)
+2026-11-28T21:41:43.2781195Z Updating files:  38% (708/1862)
+2026-11-28T21:41:43.2792727Z Updating files:  39% (727/1862)
+2026-11-28T21:41:43.2808293Z Updating files:  40% (745/1862)
+2026-11-28T21:41:43.2821705Z Updating files:  41% (764/1862)
+2026-11-28T21:41:43.2833718Z Updating files:  42% (783/1862)
+2026-11-28T21:41:43.2850178Z Updating files:  43% (801/1862)
+2026-11-28T21:41:43.2862450Z Updating files:  44% (820/1862)
+2026-11-28T21:41:43.2886357Z Updating files:  45% (838/1862)
+2026-11-28T21:41:43.2899839Z Updating files:  46% (857/1862)
+2026-11-28T21:41:43.2914430Z Updating files:  47% (876/1862)
+2026-11-28T21:41:43.2929437Z Updating files:  48% (894/1862)
+2026-11-28T21:41:43.2944034Z Updating files:  49% (913/1862)
+2026-11-28T21:41:43.2961783Z Updating files:  50% (931/1862)
+2026-11-28T21:41:43.2976627Z Updating files:  51% (950/1862)
+2026-11-28T21:41:43.2985755Z Updating files:  52% (969/1862)
+2026-11-28T21:41:43.2997978Z Updating files:  53% (987/1862)
+2026-11-28T21:41:43.3009055Z Updating files:  54% (1006/1862)
+2026-11-28T21:41:43.3027278Z Updating files:  55% (1025/1862)
+2026-11-28T21:41:43.3038124Z Updating files:  56% (1043/1862)
+2026-11-28T21:41:43.3058639Z Updating files:  57% (1062/1862)
+2026-11-28T21:41:43.3069843Z Updating files:  58% (1080/1862)
+2026-11-28T21:41:43.3080802Z Updating files:  59% (1099/1862)
+2026-11-28T21:41:43.3092991Z Updating files:  60% (1118/1862)
+2026-11-28T21:41:43.3106159Z Updating files:  61% (1136/1862)
+2026-11-28T21:41:43.3141512Z Updating files:  62% (1155/1862)
+2026-11-28T21:41:43.3153508Z Updating files:  63% (1174/1862)
+2026-11-28T21:41:43.3184187Z Updating files:  64% (1192/1862)
+2026-11-28T21:41:43.3203602Z Updating files:  65% (1211/1862)
+2026-11-28T21:41:43.3214598Z Updating files:  66% (1229/1862)
+2026-11-28T21:41:43.3226641Z Updating files:  67% (1248/1862)
+2026-11-28T21:41:43.3237991Z Updating files:  68% (1267/1862)
+2026-11-28T21:41:43.3246704Z Updating files:  69% (1285/1862)
+2026-11-28T21:41:43.3256692Z Updating files:  70% (1304/1862)
+2026-11-28T21:41:43.3266767Z Updating files:  71% (1323/1862)
+2026-11-28T21:41:43.3306919Z Updating files:  72% (1341/1862)
+2026-11-28T21:41:43.3317281Z Updating files:  73% (1360/1862)
+2026-11-28T21:41:43.3335168Z Updating files:  74% (1378/1862)
+2026-11-28T21:41:43.3348723Z Updating files:  75% (1397/1862)
+2026-11-28T21:41:43.3359986Z Updating files:  76% (1416/1862)
+2026-11-28T21:41:43.3373054Z Updating files:  77% (1434/1862)
+2026-11-28T21:41:43.3381781Z Updating files:  78% (1453/1862)
+2026-11-28T21:41:43.3393493Z Updating files:  79% (1471/1862)
+2026-11-28T21:41:43.3407229Z Updating files:  80% (1490/1862)
+2026-11-28T21:41:43.3416781Z Updating files:  81% (1509/1862)
+2026-11-28T21:41:43.3438010Z Updating files:  82% (1527/1862)
+2026-11-28T21:41:43.3451286Z Updating files:  83% (1546/1862)
+2026-11-28T21:41:43.3458034Z Updating files:  84% (1565/1862)
+2026-11-28T21:41:43.3467205Z Updating files:  85% (1583/1862)
+2026-11-28T21:41:43.3478058Z Updating files:  86% (1602/1862)
+2026-11-28T21:41:43.3490382Z Updating files:  87% (1620/1862)
+2026-11-28T21:41:43.3503758Z Updating files:  88% (1639/1862)
+2026-11-28T21:41:43.3511939Z Updating files:  89% (1658/1862)
+2026-11-28T21:41:43.3523001Z Updating files:  90% (1676/1862)
+2026-11-28T21:41:43.3535828Z Updating files:  91% (1695/1862)
+2026-11-28T21:41:43.3562820Z Updating files:  92% (1714/1862)
+2026-11-28T21:41:43.3579802Z Updating files:  93% (1732/1862)
+2026-11-28T21:41:43.3604441Z Updating files:  94% (1751/1862)
+2026-11-28T21:41:43.3616825Z Updating files:  95% (1769/1862)
+2026-11-28T21:41:43.3631204Z Updating files:  96% (1788/1862)
+2026-11-28T21:41:43.3640268Z Updating files:  97% (1807/1862)
+2026-11-28T21:41:43.3667750Z Updating files:  98% (1825/1862)
+2026-11-28T21:41:43.3678005Z Updating files:  99% (1844/1862)
+2026-11-28T21:41:43.3678376Z Updating files: 100% (1862/1862)
+2026-11-28T21:41:43.3678694Z Updating files: 100% (1862/1862), done.
+2026-11-28T21:41:43.3746083Z Switched to a new branch 'research/seven-fifteen-growth-20261129'
+2026-11-28T21:41:43.3751387Z branch 'research/seven-fifteen-growth-20261129' set up to track 'origin/research/seven-fifteen-growth-20261129'.
+2026-11-28T21:41:43.3765402Z ##[endgroup]
+2026-11-28T21:41:43.3811893Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T21:41:43.3837056Z 5d963764c964d7b4d9352a073a0fab7fcf4e3b25
+2026-11-28T21:41:43.4105690Z ##[group]Run set -euo pipefail
+2026-11-28T21:41:43.4106127Z [36;1mset -euo pipefail[0m
+2026-11-28T21:41:43.4106397Z [36;1msudo mkdir -p /mnt/oma[0m
+2026-11-28T21:41:43.4106917Z [36;1msudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-11-28T21:41:43.4107488Z [36;1mC=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')[0m
+2026-11-28T21:41:43.4108019Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T21:41:43.4108307Z [36;1mgit init -q "$OMA_FC"[0m
+2026-11-28T21:41:43.4108823Z [36;1mgit -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-11-28T21:41:43.4109289Z [36;1mgit -C "$OMA_FC" fetch -q --depth 1 origin "$C"[0m
+2026-11-28T21:41:43.4109621Z [36;1mgit -C "$OMA_FC" checkout -q FETCH_HEAD[0m
+2026-11-28T21:41:43.4144410Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T21:41:43.4144766Z env:
+2026-11-28T21:41:43.4145047Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T21:41:43.4145291Z   OMA_FC: /mnt/oma/fc
+2026-11-28T21:41:43.4145510Z ##[endgroup]
+2026-11-28T21:41:43.8888253Z ##[group]Run actions/cache/restore@v4
+2026-11-28T21:41:43.8888493Z with:
+2026-11-28T21:41:43.8888681Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-11-28T21:41:43.8889160Z   key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T21:41:43.8889456Z   enableCrossOsArchive: false
+2026-11-28T21:41:43.8889663Z   fail-on-cache-miss: false
+2026-11-28T21:41:43.8889853Z   lookup-only: false
+2026-11-28T21:41:43.8890050Z env:
+2026-11-28T21:41:43.8890208Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T21:41:43.8890392Z   OMA_FC: /mnt/oma/fc
+2026-11-28T21:41:43.8890564Z ##[endgroup]
+2026-11-28T21:41:43.9799431Z (node:2220) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T21:41:43.9800016Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T21:41:44.0625483Z Cache hit for: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T21:41:44.0722049Z (node:2220) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-28T21:41:45.1347536Z Received 268435456 of 3296303321 (8.1%), 253.7 MBs/sec
+2026-11-28T21:41:46.1365157Z Received 612368384 of 3296303321 (18.6%), 290.1 MBs/sec
+2026-11-28T21:41:47.1366820Z Received 939524096 of 3296303321 (28.5%), 297.4 MBs/sec
+2026-11-28T21:41:48.1407705Z Received 1279262720 of 3296303321 (38.8%), 303.9 MBs/sec
+2026-11-28T21:41:49.1375695Z Received 1610612736 of 3296303321 (48.9%), 306.3 MBs/sec
+2026-11-28T21:41:50.1375579Z Received 1941962752 of 3296303321 (58.9%), 307.9 MBs/sec
+2026-11-28T21:41:51.1677510Z Received 2281701376 of 3296303321 (69.2%), 309.0 MBs/sec
+2026-11-28T21:41:52.1705799Z Received 2604662784 of 3296303321 (79.0%), 308.7 MBs/sec
+2026-11-28T21:41:53.1702688Z Received 2948595712 of 3296303321 (89.5%), 310.8 MBs/sec
+2026-11-28T21:41:54.1735092Z Received 3200253952 of 3296303321 (97.1%), 303.7 MBs/sec
+2026-11-28T21:41:54.8844157Z Received 3296303321 of 3296303321 (100.0%), 292.1 MBs/sec
+2026-11-28T21:41:54.8846796Z Cache Size: ~3144 MB (3296303321 B)
+2026-11-28T21:41:54.8949767Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c4d574d2-659a-47f4-8cfd-ae17cc9e8536/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-11-28T21:42:59.2288176Z Cache restored successfully
+2026-11-28T21:42:59.3793145Z Cache restored from key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T21:42:59.6322334Z ##[group]Run set -euo pipefail
+2026-11-28T21:42:59.6322811Z [36;1mset -euo pipefail[0m
+2026-11-28T21:42:59.6323130Z [36;1mif [ "$HIT" = true ]; then[0m
+2026-11-28T21:42:59.6323479Z [36;1m  echo "Restored pinned cache"[0m
+2026-11-28T21:42:59.6323809Z [36;1m  exit 0[0m
+2026-11-28T21:42:59.6324059Z [36;1mfi[0m
+2026-11-28T21:42:59.6324326Z [36;1mif [ ! -x "$ELAN_HOME/bin/lake" ]; then[0m
+2026-11-28T21:42:59.6325086Z [36;1m  curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh[0m
+2026-11-28T21:42:59.6325858Z [36;1m  sh /tmp/elan-init.sh -y --default-toolchain none[0m
+2026-11-28T21:42:59.6326126Z [36;1mfi[0m
+2026-11-28T21:42:59.6326297Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T21:42:59.6326678Z [36;1m"$ELAN_HOME/bin/lake" exe cache get[0m
+2026-11-28T21:42:59.6704497Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T21:42:59.6704826Z env:
+2026-11-28T21:42:59.6705076Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T21:42:59.6705332Z   OMA_FC: /mnt/oma/fc
+2026-11-28T21:42:59.6705511Z   HIT: true
+2026-11-28T21:42:59.6705681Z ##[endgroup]
+2026-11-28T21:42:59.7292022Z Restored pinned cache
+2026-11-28T21:42:59.7893722Z ##[group]Run set -euo pipefail
+2026-11-28T21:42:59.7894063Z [36;1mset -euo pipefail[0m
+2026-11-28T21:42:59.7894394Z [36;1mPARENT=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean[0m
+2026-11-28T21:42:59.7894867Z [36;1mBASE=reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean[0m
+2026-11-28T21:42:59.7895320Z [36;1mtest "$(git hash-object "$PARENT")" = 673c04b5d83642f872bcde896424ac50edd7ae1e[0m
+2026-11-28T21:42:59.7895945Z [36;1mtest "$(git hash-object "$BASE")" = 34ef7941b6dc9418c877acd25fef135c4b446715[0m
+2026-11-28T21:42:59.7896305Z [36;1mmkdir -p "$OMA_FC/OMAReductions"[0m
+2026-11-28T21:42:59.7896917Z [36;1mcp "$BASE" "$OMA_FC/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean"[0m
+2026-11-28T21:42:59.7897359Z [36;1m# Do not edit the repository's original reduction or the public[0m
+2026-11-28T21:42:59.7897735Z [36;1m# proof interface. This is an extra local diagnostic source file.[0m
+2026-11-28T21:42:59.7898096Z [36;1m{[0m
+2026-11-28T21:42:59.7898284Z [36;1m  printf 'import Mathlib\n'[0m
+2026-11-28T21:42:59.7898510Z [36;1m  cat "$PARENT"[0m
+2026-11-28T21:42:59.7898709Z [36;1m  printf '\n'[0m
+2026-11-28T21:42:59.7899007Z [36;1m  sed '1{/^import Mathlib$/d;}' diagnostics/SevenFifteenExactBorder.lean[0m
+2026-11-28T21:42:59.7899322Z [36;1m  printf '\n'[0m
+2026-11-28T21:42:59.7899546Z [36;1m  cat diagnostics/SevenFifteenGridAudit.lean[0m
+2026-11-28T21:42:59.7899797Z [36;1m  printf '\n'[0m
+2026-11-28T21:42:59.7900068Z [36;1m  sed '1{/^import Mathlib$/d;}' diagnostics/CrossAllStandalone.lean[0m
+2026-11-28T21:42:59.7900359Z [36;1m  printf '\n'[0m
+2026-11-28T21:42:59.7900538Z [36;1m  cat <<'LEAN'[0m
+2026-11-28T21:42:59.7900736Z [36;1mnamespace SixSliceTensor[0m
+2026-11-28T21:42:59.7900954Z [36;1m[0m
+2026-11-28T21:42:59.7901216Z [36;1mprivate theorem original_border_seven_fifteen : Border 7 15 2 45 7 :=[0m
+2026-11-28T21:42:59.7901606Z [36;1m  OMA.SevenFifteenBorderKernel.exact_border_seven_fifteen[0m
+2026-11-28T21:42:59.7901891Z [36;1m[0m
+2026-11-28T21:42:59.7902118Z [36;1mprivate theorem original_cross_seven : Cross 7 2 7 :=[0m
+2026-11-28T21:42:59.7902417Z [36;1m  OMA.CrossSmall.crossAll 7 (by decide)[0m
+2026-11-28T21:42:59.7902653Z [36;1m[0m
+2026-11-28T21:42:59.7902879Z [36;1mtheorem unconditional_seven_fifteen_growth (t : ℕ) :[0m
+2026-11-28T21:42:59.7903185Z [36;1m    Spans 7 (15+2*t) (15+2*t) (45+7*t) :=[0m
+2026-11-28T21:42:59.7903487Z [36;1m  grow 7 15 2 45 7 t SixSliceCertificate.Grid15.square15[0m
+2026-11-28T21:42:59.7903810Z [36;1m    original_border_seven_fifteen original_cross_seven[0m
+2026-11-28T21:42:59.7904078Z [36;1m[0m
+2026-11-28T21:42:59.7904344Z [36;1mtheorem optimal_seven_fifteen_to_eighty_three (t : ℕ) (ht : t < 35) :[0m
+2026-11-28T21:42:59.7904671Z [36;1m    Spans 7 (15+2*t) (15+2*t)[0m
+2026-11-28T21:42:59.7904925Z [36;1m      (7*(15+2*t)*(15+2*t) ⌈/⌉ (7+(15+2*t)+(15+2*t)-2)) := by[0m
+2026-11-28T21:42:59.7905264Z [36;1m  have h : 7*(15+2*t)*(15+2*t) ⌈/⌉ (7+(15+2*t)+(15+2*t)-2) = 45+7*t := by[0m
+2026-11-28T21:42:59.7905596Z [36;1m    interval_cases t <;> decide[0m
+2026-11-28T21:42:59.7905820Z [36;1m  rw [h][0m
+2026-11-28T21:42:59.7906036Z [36;1m  exact unconditional_seven_fifteen_growth t[0m
+2026-11-28T21:42:59.7906289Z [36;1m[0m
+2026-11-28T21:42:59.7906684Z [36;1m#print axioms original_border_seven_fifteen[0m
+2026-11-28T21:42:59.7906984Z [36;1m#print axioms unconditional_seven_fifteen_growth[0m
+2026-11-28T21:42:59.7907311Z [36;1m#print axioms optimal_seven_fifteen_to_eighty_three[0m
+2026-11-28T21:42:59.7907589Z [36;1mend SixSliceTensor[0m
+2026-11-28T21:42:59.7907788Z [36;1mLEAN[0m
+2026-11-28T21:42:59.7908016Z [36;1m} > "$OMA_FC/OriginalSevenFifteenGrowthAudit.lean"[0m
+2026-11-28T21:42:59.7908279Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T21:42:59.7908741Z [36;1mgrep -q 'name = "OMAReductions"' lakefile.toml || printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n' >> lakefile.toml[0m
+2026-11-28T21:42:59.7909556Z [36;1mtimeout 1200 "$ELAN_HOME/bin/lake" build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1[0m
+2026-11-28T21:42:59.7910192Z [36;1mtimeout 8100 "$ELAN_HOME/bin/lake" env lean OriginalSevenFifteenGrowthAudit.lean > /tmp/original-growth.log 2>&1 || {[0m
+2026-11-28T21:42:59.7910644Z [36;1m  cat /tmp/original-growth.log[0m
+2026-11-28T21:42:59.7910865Z [36;1m  exit 1[0m
+2026-11-28T21:42:59.7911036Z [36;1m}[0m
+2026-11-28T21:42:59.7911336Z [36;1mcat /tmp/original-growth.log[0m
+2026-11-28T21:42:59.7911656Z [36;1mif grep -q 'sorryAx\|error:' /tmp/original-growth.log; then exit 1; fi[0m
+2026-11-28T21:42:59.7912046Z [36;1mgrep -Fq 'original_border_seven_fifteen' /tmp/original-growth.log[0m
+2026-11-28T21:42:59.7912441Z [36;1mgrep -Fq 'unconditional_seven_fifteen_growth' /tmp/original-growth.log[0m
+2026-11-28T21:42:59.7913037Z [36;1mgrep -Fq "'SixSliceTensor.optimal_seven_fifteen_to_eighty_three' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/original-growth.log[0m
+2026-11-28T21:42:59.7913615Z [36;1mecho "ORIGINAL_PARENT_UNCONDITIONAL_GROW_KERNEL_ACCEPTED"[0m
+2026-11-28T21:42:59.7943858Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T21:42:59.7944144Z env:
+2026-11-28T21:42:59.7944329Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T21:42:59.7944532Z   OMA_FC: /mnt/oma/fc
+2026-11-28T21:42:59.7944721Z ##[endgroup]
+2026-11-28T21:43:05.3228021Z ✔ [8705/8714] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (1.1s)
+2026-11-28T21:43:05.3229232Z ✔ [8706/8714] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (1.1s)
+2026-11-28T21:43:05.3253741Z ✔ [8707/8714] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (1.1s)
+2026-11-28T21:43:05.8237266Z ✔ [8708/8715] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (1.1s)
+2026-11-28T21:43:06.2258093Z ✔ [8709/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (941ms)
+2026-11-28T21:43:06.5288438Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (1.3s)
+2026-11-28T21:43:07.6281311Z ✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (1.8s)
+2026-11-28T21:43:08.1298240Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (1.6s)
+2026-11-28T21:43:10.1357761Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (3.9s)
+2026-11-28T21:43:10.6338207Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (2.5s)
+2026-11-28T21:43:10.9345190Z ✔ [8715/8721] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (5.6s)
+2026-11-28T21:43:10.9346674Z ✔ [8716/8721] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (3.4s)
+2026-11-28T21:43:11.5377969Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (1.4s)
+2026-11-28T21:43:12.0362678Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (1.4s)
+2026-11-28T21:43:12.5379414Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Powerfree (1.5s)
+2026-11-28T21:43:12.7398018Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (1.8s)
+2026-11-28T21:43:13.6418158Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (1.6s)
+2026-11-28T21:43:13.7412602Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (2.3s)
+2026-11-28T21:43:14.4457901Z ✔ [8723/8732] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (1.0s)
+2026-11-28T21:43:15.1449052Z ✔ [8724/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (2.5s)
+2026-11-28T21:43:15.7508152Z ✔ [8725/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (2.0s)
+2026-11-28T21:43:16.1498311Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (2.4s)
+2026-11-28T21:43:17.1538214Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (2.6s)
+2026-11-28T21:43:17.4558432Z ✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (2.3s)
+2026-11-28T21:43:18.1564860Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (2.5s)
+2026-11-28T21:43:18.4598023Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (2.3s)
+2026-11-28T21:43:18.9601876Z ✔ [8731/8737] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (1.8s)
+2026-11-28T21:43:20.3618239Z ✔ [8732/8740] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (2.9s)
+2026-11-28T21:43:20.3667574Z ✔ [8733/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (2.1s)
+2026-11-28T21:43:20.7628073Z ✔ [8734/8741] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (1.7s)
+2026-11-28T21:43:21.5698088Z ✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (3.1s)
+2026-11-28T21:43:22.1685148Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (1.8s)
+2026-11-28T21:43:22.6718158Z ✔ [8737/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.9s)
+2026-11-28T21:43:23.4698367Z ✔ [8738/8744] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (3.2s)
+2026-11-28T21:43:23.6748134Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (1.5s)
+2026-11-28T21:43:24.4771937Z ✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (2.0s)
+2026-11-28T21:43:25.2764996Z ✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (2.6s)
+2026-11-28T21:43:25.4768045Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (2.0s)
+2026-11-28T21:43:26.9818042Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (3.3s)
+2026-11-28T21:43:28.0884602Z ✔ [8744/8752] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (2.8s)
+2026-11-28T21:43:28.0887419Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (2.6s)
+2026-11-28T21:43:28.4883856Z ✔ [8746/8753] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (3.0s)
+2026-11-28T21:43:28.5931447Z ✔ [8747/8754] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (1.5s)
+2026-11-28T21:43:29.8042056Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (1.7s)
+2026-11-28T21:43:29.8043242Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (1.3s)
+2026-11-28T21:43:30.5069704Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (1.9s)
+2026-11-28T21:43:30.9073860Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.1s)
+2026-11-28T21:43:31.9091778Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.5s)
+2026-11-28T21:43:32.7128413Z ✔ [8753/8759] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (2.0s)
+2026-11-28T21:43:33.5168248Z ✔ [8754/8760] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (1.6s)
+2026-11-28T21:43:34.8183060Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (6.7s)
+2026-11-28T21:43:35.4238152Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (1.9s)
+2026-11-28T21:43:36.5278267Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (3.8s)
+2026-11-28T21:43:36.8318269Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (2.0s)
+2026-11-28T21:43:37.4317988Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (2.0s)
+2026-11-28T21:43:37.7348313Z ✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (1.1s)
+2026-11-28T21:43:38.2327993Z ✔ [8761/8770] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (1.4s)
+2026-11-28T21:43:38.3327485Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.Basic (7.5s)
+2026-11-28T21:43:39.4339818Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.7s)
+2026-11-28T21:43:39.6349708Z ✔ [8764/8774] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (1.3s)
+2026-11-28T21:43:39.7350790Z ✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (2.3s)
+2026-11-28T21:43:39.9387873Z ✔ [8766/8774] Built FormalConjecturesForMathlib.Combinatorics.Roommates (1.6s)
+2026-11-28T21:43:40.7418572Z ✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (1.4s)
+2026-11-28T21:43:41.0438465Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (1.4s)
+2026-11-28T21:43:41.6504802Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (1.9s)
+2026-11-28T21:43:41.7528053Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.8s)
+2026-11-28T21:43:42.6518021Z ✔ [8771/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (1.9s)
+2026-11-28T21:43:42.9516959Z ✔ [8772/8780] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.2s)
+2026-11-28T21:43:43.2518127Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (2.3s)
+2026-11-28T21:43:43.8538133Z ✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.2s)
+2026-11-28T21:43:44.0548774Z ✔ [8775/8782] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (1.2s)
+2026-11-28T21:43:44.0577723Z ✔ [8776/8782] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.2s)
+2026-11-28T21:43:44.5588045Z ✔ [8777/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.2s)
+2026-11-28T21:43:45.1573909Z ✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (1.1s)
+2026-11-28T21:43:45.5559424Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.7s)
+2026-11-28T21:43:45.7588308Z ✔ [8780/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (1.6s)
+2026-11-28T21:43:46.1598074Z ✔ [8781/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (1.7s)
+2026-11-28T21:43:46.4621653Z ✔ [8782/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (1.3s)
+2026-11-28T21:43:46.7623639Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (1.2s)
+2026-11-28T21:43:47.3653413Z ✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (1.7s)
+2026-11-28T21:43:47.7668195Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (1.6s)
+2026-11-28T21:43:48.1776052Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (1.4s)
+2026-11-28T21:43:48.7768080Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (1.4s)
+2026-11-28T21:43:48.9768234Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (1.2s)
+2026-11-28T21:43:49.4760852Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (1.3s)
+2026-11-28T21:43:49.5759002Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (3.1s)
+2026-11-28T21:43:49.9778154Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.2s)
+2026-11-28T21:43:50.5839064Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.6s)
+2026-11-28T21:43:50.6910839Z ✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (1.2s)
+2026-11-28T21:43:51.1948103Z ✔ [8794/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (1.2s)
+2026-11-28T21:43:51.8953807Z ✔ [8795/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (1.2s)
+2026-11-28T21:43:52.1978289Z ✔ [8796/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (2.7s)
+2026-11-28T21:43:52.3972761Z ✔ [8797/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (1.8s)
+2026-11-28T21:43:53.0018073Z ✔ [8798/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (1.8s)
+2026-11-28T21:43:53.3008133Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (1.1s)
+2026-11-28T21:43:53.6091333Z ✔ [8800/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (1.7s)
+2026-11-28T21:43:54.3098204Z ✔ [8801/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (1.9s)
+2026-11-28T21:43:54.3099194Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (1.4s)
+2026-11-28T21:43:54.8147917Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (1.5s)
+2026-11-28T21:43:55.5158102Z ✔ [8804/8812] Built FormalConjecturesForMathlib.Data.Finset.Card (1.2s)
+2026-11-28T21:43:55.8138967Z ✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (2.2s)
+2026-11-28T21:43:56.7197908Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (1.9s)
+2026-11-28T21:43:57.3330968Z ✔ [8807/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (3.0s)
+2026-11-28T21:43:57.4300949Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (1.6s)
+2026-11-28T21:43:57.5308588Z ✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (2.0s)
+2026-11-28T21:43:57.9308057Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (1.2s)
+2026-11-28T21:43:58.7320597Z ✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (1.2s)
+2026-11-28T21:43:58.9322791Z ✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (1.6s)
+2026-11-28T21:43:59.2325536Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (1.3s)
+2026-11-28T21:43:59.5331972Z ✔ [8814/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (2.2s)
+2026-11-28T21:44:00.1358133Z ✔ [8815/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (1.5s)
+2026-11-28T21:44:00.3338162Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (1.3s)
+2026-11-28T21:44:00.7357148Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (1.2s)
+2026-11-28T21:44:00.8336093Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (1.6s)
+2026-11-28T21:44:01.4358082Z ✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (1.1s)
+2026-11-28T21:44:01.5368079Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (1.3s)
+2026-11-28T21:44:01.9388408Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (1.1s)
+2026-11-28T21:44:02.4358140Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (1.8s)
+2026-11-28T21:44:02.5352953Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (1.1s)
+2026-11-28T21:44:03.0369322Z ✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (1.1s)
+2026-11-28T21:44:03.4378303Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (1.9s)
+2026-11-28T21:44:04.1398123Z ✔ [8826/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (1.1s)
+2026-11-28T21:44:04.4408288Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (1.0s)
+2026-11-28T21:44:04.6397752Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (1.2s)
+2026-11-28T21:44:05.7468794Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (3.2s)
+2026-11-28T21:44:05.8459841Z ✔ [8830/8836] Built FormalConjecturesForMathlib.Computability.DFA (1.2s)
+2026-11-28T21:44:06.2478505Z ✔ [8831/8839] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (2.2s)
+2026-11-28T21:44:06.3468047Z ✔ [8832/8840] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (1.9s)
+2026-11-28T21:44:06.8498132Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Computability.Primrec (1.1s)
+2026-11-28T21:44:07.4498191Z ✔ [8834/8842] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (1.2s)
+2026-11-28T21:44:07.5594386Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Data.Bool.Basic (693ms)
+2026-11-28T21:44:07.6618153Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Computability.Complexity (1.3s)
+2026-11-28T21:44:08.5648288Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (2.7s)
+2026-11-28T21:44:08.6657820Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Data.Finset.Powerset (1.2s)
+2026-11-28T21:44:08.8658111Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (1.3s)
+2026-11-28T21:44:09.4657048Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (1.9s)
+2026-11-28T21:44:09.5678025Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (649ms)
+2026-11-28T21:44:09.6816805Z ✔ [8842/8849] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (1.1s)
+2026-11-28T21:44:09.6865621Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (985ms)
+2026-11-28T21:44:10.3837997Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (713ms)
+2026-11-28T21:44:10.8828589Z ✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (1.4s)
+2026-11-28T21:44:11.0829658Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (1.5s)
+2026-11-28T21:44:12.0880297Z ✔ [8847/8854] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (1.6s)
+2026-11-28T21:44:12.0917690Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (970ms)
+2026-11-28T21:44:12.4907698Z ✔ [8849/8855] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (2.0s)
+2026-11-28T21:44:12.9918000Z ✔ [8850/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (972ms)
+2026-11-28T21:44:13.1917896Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (1.1s)
+2026-11-28T21:44:13.4948670Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (2.7s)
+2026-11-28T21:44:13.5980596Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (1.1s)
+2026-11-28T21:44:14.9018094Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Real.NearestInt (1.4s)
+2026-11-28T21:44:15.1995904Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (2.1s)
+2026-11-28T21:44:15.6002905Z ✔ [8856/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (2.4s)
+2026-11-28T21:44:15.6024566Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Real.Constants (2.1s)
+2026-11-28T21:44:16.2031805Z ✔ [8858/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (1.3s)
+2026-11-28T21:44:16.3038061Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (1.1s)
+2026-11-28T21:44:16.7028041Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.1s)
+2026-11-28T21:44:16.9017476Z ✔ [8861/8868] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (1.3s)
+2026-11-28T21:44:17.3020928Z ✔ [8862/8869] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (1.1s)
+2026-11-28T21:44:17.5027873Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.2s)
+2026-11-28T21:44:17.8037989Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.1s)
+2026-11-28T21:44:19.2079921Z ✔ [8865/8871] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (2.4s)
+2026-11-28T21:44:19.4132069Z ✔ [8866/8875] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (1.5s)
+2026-11-28T21:44:21.1158031Z ✔ [8867/8876] Built FormalConjecturesForMathlib.Data.Set.Density (3.9s)
+2026-11-28T21:44:21.2169133Z ✔ [8868/8877] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (3.8s)
+2026-11-28T21:44:21.2197823Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (1.0s)
+2026-11-28T21:44:21.3151729Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (1.9s)
+2026-11-28T21:44:22.8228186Z ✔ [8871/8880] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (1.6s)
+2026-11-28T21:44:22.8247202Z ✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Metric (1.6s)
+2026-11-28T21:44:23.5288436Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (2.3s)
+2026-11-28T21:44:24.4252173Z ✔ [8874/8882] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (1.6s)
+2026-11-28T21:44:24.6258054Z ✔ [8875/8883] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (1.8s)
+2026-11-28T21:44:26.5348052Z ✔ [8876/8883] Built FormalConjecturesForMathlib.Geometry.«3d» (3.1s)
+2026-11-28T21:44:26.7358018Z ✔ [8877/8884] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (2.3s)
+2026-11-28T21:44:28.3388023Z ✔ [8878/8884] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (1.7s)
+2026-11-28T21:44:28.8408124Z ✔ [8879/8885] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (2.2s)
+2026-11-28T21:44:30.0413809Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (1.7s)
+2026-11-28T21:44:30.2448175Z ✔ [8881/8888] Built FormalConjecturesForMathlib.Geometry.«2d» (5.6s)
+2026-11-28T21:44:30.2477750Z ✔ [8882/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (1.4s)
+2026-11-28T21:44:31.2514184Z ✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (1.3s)
+2026-11-28T21:44:31.5518172Z ✔ [8884/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (1.3s)
+2026-11-28T21:44:31.5570776Z ✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (1.3s)
+2026-11-28T21:44:32.5538052Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (1.3s)
+2026-11-28T21:44:32.7536062Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (1.2s)
+2026-11-28T21:44:32.9558556Z ✔ [8888/8894] Built FormalConjecturesForMathlib.GroupTheory.Torsion (1.4s)
+2026-11-28T21:44:33.2568424Z ✔ [8889/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (442ms)
+2026-11-28T21:44:34.3628064Z ✔ [8890/8899] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (13s)
+2026-11-28T21:44:34.3637593Z ✔ [8891/8899] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (1.4s)
+2026-11-28T21:44:34.7608160Z ✔ [8892/8901] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (1.5s)
+2026-11-28T21:44:35.2598025Z ✔ [8893/8901] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (2.7s)
+2026-11-28T21:44:35.7605843Z ✔ [8894/8902] Built FormalConjecturesForMathlib.ModelTheory.Encoding (1.4s)
+2026-11-28T21:44:36.2633482Z ✔ [8895/8903] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (1.9s)
+2026-11-28T21:44:36.2657526Z ✔ [8896/8903] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (1.5s)
+2026-11-28T21:44:36.7651933Z ✔ [8897/8903] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (1.1s)
+2026-11-28T21:44:36.8708061Z ✔ [8898/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (1.6s)
+2026-11-28T21:44:37.6668128Z ✔ [8899/8905] Built FormalConjecturesForMathlib.ModelTheory.Decidability (1.5s)
+2026-11-28T21:44:38.0698163Z ✔ [8900/8906] Built FormalConjecturesForMathlib.ModelTheory.Real (1.9s)
+2026-11-28T21:44:38.1728442Z ✔ [8901/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (1.3s)
+2026-11-28T21:44:38.7716198Z ✔ [8902/8908] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (1.9s)
+2026-11-28T21:44:39.1717956Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.Amicable (1.5s)
+2026-11-28T21:44:40.0742649Z ✔ [8904/8913] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (1.0s)
+2026-11-28T21:44:40.3767946Z ✔ [8905/8915] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.2s)
+2026-11-28T21:44:40.3769314Z ✔ [8906/8915] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.6s)
+2026-11-28T21:44:41.4758018Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (1.2s)
+2026-11-28T21:44:41.9780927Z ✔ [8908/8915] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (1.7s)
+2026-11-28T21:44:44.1938068Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (2.2s)
+2026-11-28T21:44:46.0998175Z ✔ [8910/8919] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (6.1s)
+2026-11-28T21:44:46.1057608Z ✔ [8911/8919] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (1.9s)
+2026-11-28T21:44:46.9018045Z ✔ [8912/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (5.4s)
+2026-11-28T21:44:47.6020827Z ✔ [8913/8923] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (8.4s)
+2026-11-28T21:44:47.6022363Z ✔ [8914/8923] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (1.5s)
+2026-11-28T21:44:47.6037437Z ✔ [8915/8923] Built FormalConjecturesForMathlib.NumberTheory.Divisors (1.5s)
+2026-11-28T21:44:48.9059906Z ✔ [8916/8923] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (2.1s)
+2026-11-28T21:44:49.0088171Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (1.4s)
+2026-11-28T21:44:49.3078007Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (1.8s)
+2026-11-28T21:44:50.7080914Z ✔ [8919/8927] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (1.7s)
+2026-11-28T21:44:50.7082361Z ✔ [8920/8927] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (1.4s)
+2026-11-28T21:44:50.8108108Z ✔ [8921/8928] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (1.8s)
+2026-11-28T21:44:52.1128368Z ✔ [8922/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (1.4s)
+2026-11-28T21:44:52.1147339Z ✔ [8923/8930] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (1.3s)
+2026-11-28T21:44:52.5158097Z ✔ [8924/8931] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (1.8s)
+2026-11-28T21:44:53.0168211Z ✔ [8925/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (900ms)
+2026-11-28T21:44:53.7238263Z ✔ [8926/8933] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (1.2s)
+2026-11-28T21:44:54.4198233Z ✔ [8927/8935] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (2.3s)
+2026-11-28T21:44:54.4287979Z ✔ [8928/8935] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (1.4s)
+2026-11-28T21:44:55.1237964Z ✔ [8929/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (1.4s)
+2026-11-28T21:44:55.4228238Z ✔ [8930/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (989ms)
+2026-11-28T21:44:55.9258291Z ✔ [8931/8938] Built FormalConjecturesForMathlib.NumberTheory.Primitive (1.5s)
+2026-11-28T21:44:56.3268067Z ✔ [8932/8939] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (1.2s)
+2026-11-28T21:44:57.2258071Z ✔ [8933/8940] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (1.4s)
+2026-11-28T21:44:58.1272621Z ✔ [8934/8941] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (2.6s)
+2026-11-28T21:44:58.7324786Z ✔ [8935/8942] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (2.4s)
+2026-11-28T21:44:58.9358623Z ✔ [8936/8943] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (1.7s)
+2026-11-28T21:44:59.7342416Z ✔ [8937/8944] Built FormalConjecturesForMathlib.Order.Bounds.Basic (791ms)
+2026-11-28T21:45:00.0358392Z ✔ [8938/8945] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (1.3s)
+2026-11-28T21:45:00.5508184Z ✔ [8939/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (2.4s)
+2026-11-28T21:45:00.5537457Z ✔ [8940/8946] Built FormalConjecturesForMathlib.Order.Nat (782ms)
+2026-11-28T21:45:01.0465019Z ✔ [8941/8948] Built FormalConjecturesForMathlib.Order.Unimodular (1.1s)
+2026-11-28T21:45:01.7479461Z ✔ [8942/8950] Built FormalConjecturesForMathlib.Probability.FiniteMethod (1.2s)
+2026-11-28T21:45:02.2498395Z ✔ [8943/8953] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (1.7s)
+2026-11-28T21:45:02.6485727Z ✔ [8944/8955] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (15s)
+2026-11-28T21:45:02.8498291Z ✔ [8945/8955] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (1.8s)
+2026-11-28T21:45:03.2508213Z ✔ [8946/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (1.0s)
+2026-11-28T21:45:03.4512039Z ✔ [8947/8956] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (1.7s)
+2026-11-28T21:45:04.9619727Z ✔ [8948/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (2.1s)
+2026-11-28T21:45:05.2678319Z ✔ [8949/8957] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (1.0s)
+2026-11-28T21:45:06.8718232Z ✔ [8950/8958] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (3.5s)
+2026-11-28T21:45:06.9729595Z ✔ [8951/8958] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (2.0s)
+2026-11-28T21:45:07.1737943Z ✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (1.9s)
+2026-11-28T21:45:08.6790103Z ✔ [8953/8960] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (6.0s)
+2026-11-28T21:45:08.6807544Z ✔ [8954/8960] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (1.5s)
+2026-11-28T21:45:09.0800482Z ✔ [8955/8961] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (2.1s)
+2026-11-28T21:45:09.3823889Z ✔ [8956/8962] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (2.3s)
+2026-11-28T21:45:09.9839768Z ✔ [8957/8965] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (1.3s)
+2026-11-28T21:45:09.9867787Z ✔ [8958/8965] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (1.2s)
+2026-11-28T21:45:10.2842784Z ✔ [8959/8966] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (1.3s)
+2026-11-28T21:45:10.4868160Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (1.1s)
+2026-11-28T21:45:10.6847859Z ✔ [8961/8968] Built FormalConjecturesForMathlib.Tactic.Linter.Term (699ms)
+2026-11-28T21:45:11.1868370Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (1.2s)
+2026-11-28T21:45:11.7898152Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (1.5s)
+2026-11-28T21:45:11.8898116Z ✔ [8964/8970] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (1.4s)
+2026-11-28T21:45:11.9871299Z ✔ [8965/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (1.4s)
+2026-11-28T21:45:12.2877972Z ✔ [8966/8972] Built FormalConjecturesForMathlib.Topology.Discrete (1.2s)
+2026-11-28T21:45:12.8901468Z ✔ [8967/8976] Built FormalConjecturesForMathlib.Topology.GDelta (1.1s)
+2026-11-28T21:45:12.9924001Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.Homogeneous (1.1s)
+2026-11-28T21:45:13.1927980Z ✔ [8969/8980] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (1.1s)
+2026-11-28T21:45:13.5918033Z ✔ [8970/8983] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (1.3s)
+2026-11-28T21:45:13.5947364Z ✔ [8971/8983] Built FormalConjecturesUtil.Linters.CopyrightLinter (585ms)
+2026-11-28T21:45:13.7948221Z ✔ [8972/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (622ms)
+2026-11-28T21:45:14.3997982Z ✔ [8973/8984] Built FormalConjecturesUtil.Attributes.AMS (1.4s)
+2026-11-28T21:45:14.5997863Z ✔ [8975/8988] Built FormalConjecturesUtil.Linters.ImportLinter (1000ms)
+2026-11-28T21:45:14.6027418Z ✔ [8976/8988] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (1.0s)
+2026-11-28T21:45:15.2000198Z ✔ [8977/8988] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (826ms)
+2026-11-28T21:45:15.2002256Z ✔ [8978/8988] Built FormalConjecturesUtil.Linters.NamespaceLinter (557ms)
+2026-11-28T21:45:15.7018014Z ✔ [8979/8988] Built FormalConjecturesUtil.Linters.StubLinter (567ms)
+2026-11-28T21:45:16.9029181Z ✔ [8980/8988] Built FormalConjecturesUtil.Attributes.Basic (2.3s)
+2026-11-28T21:45:17.3027876Z ✔ [8981/8988] Built FormalConjecturesForMathlib (3.5s)
+2026-11-28T21:45:18.2074047Z ✔ [8982/8988] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (1.4s)
+2026-11-28T21:45:18.4072769Z ✔ [8983/8988] Built FormalConjecturesUtil.Linters.CategoryLinter (1.5s)
+2026-11-28T21:45:18.4073314Z ✔ [8984/8988] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.6s)
+2026-11-28T21:45:18.8076766Z ✔ [8985/8988] Built FormalConjecturesUtil.Linters.AMSLinter (1.5s)
+2026-11-28T21:45:21.5103412Z ✔ [8986/8988] Built FormalConjecturesUtil (2.7s)
+2026-11-28T21:45:25.2164492Z ✔ [8987/8988] Built FormalConjectures.Arxiv.«0805.3777».TensorRank (3.8s)
+2026-11-28T21:45:34.7254150Z ⚠ [8988/8988] Built OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1 (9.4s)
+2026-11-28T21:45:34.7258109Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7258934Z /-
+2026-11-28T21:45:34.7259204Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7259439Z 
+2026-11-28T21:45:34.7259703Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7260199Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7260574Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7260778Z 
+2026-11-28T21:45:34.7260939Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7261188Z 
+2026-11-28T21:45:34.7261394Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7261879Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7262357Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7262929Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7263425Z limitations under the License.
+2026-11-28T21:45:34.7263713Z -/
+2026-11-28T21:45:34.7263852Z 
+2026-11-28T21:45:34.7264206Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7265388Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7266101Z /-
+2026-11-28T21:45:34.7266292Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7266805Z 
+2026-11-28T21:45:34.7266991Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7267598Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7267979Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7268170Z 
+2026-11-28T21:45:34.7268312Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7268532Z 
+2026-11-28T21:45:34.7268714Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7269169Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7269643Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7270122Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7270503Z limitations under the License.
+2026-11-28T21:45:34.7270742Z -/
+2026-11-28T21:45:34.7270841Z 
+2026-11-28T21:45:34.7271140Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7271997Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7272647Z /-
+2026-11-28T21:45:34.7272860Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7273070Z 
+2026-11-28T21:45:34.7273728Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7274146Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7274518Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7274703Z 
+2026-11-28T21:45:34.7274838Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7275057Z 
+2026-11-28T21:45:34.7275232Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7275842Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7276315Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7276920Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7277283Z limitations under the License.
+2026-11-28T21:45:34.7277518Z -/
+2026-11-28T21:45:34.7277626Z 
+2026-11-28T21:45:34.7277911Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7278773Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7279425Z /-
+2026-11-28T21:45:34.7279656Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7279864Z 
+2026-11-28T21:45:34.7280042Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7280473Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7280829Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7281023Z 
+2026-11-28T21:45:34.7281153Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7281358Z 
+2026-11-28T21:45:34.7281542Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7282014Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7282498Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7282999Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7283380Z limitations under the License.
+2026-11-28T21:45:34.7283611Z -/
+2026-11-28T21:45:34.7283714Z 
+2026-11-28T21:45:34.7283989Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7284837Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7285480Z /-
+2026-11-28T21:45:34.7285691Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7285901Z 
+2026-11-28T21:45:34.7286069Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7286594Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7286979Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7287221Z 
+2026-11-28T21:45:34.7287339Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7287555Z 
+2026-11-28T21:45:34.7287732Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7288165Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7288614Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7289085Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7289492Z limitations under the License.
+2026-11-28T21:45:34.7289728Z -/
+2026-11-28T21:45:34.7289825Z 
+2026-11-28T21:45:34.7290107Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7290953Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7291588Z /-
+2026-11-28T21:45:34.7291799Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7292013Z 
+2026-11-28T21:45:34.7292317Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7292737Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7293098Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7293275Z 
+2026-11-28T21:45:34.7293406Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7293616Z 
+2026-11-28T21:45:34.7293788Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7294359Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7294812Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7295268Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7295627Z limitations under the License.
+2026-11-28T21:45:34.7295863Z -/
+2026-11-28T21:45:34.7295959Z 
+2026-11-28T21:45:34.7296237Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7297216Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7297857Z /-
+2026-11-28T21:45:34.7298082Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7298288Z 
+2026-11-28T21:45:34.7298459Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7298875Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7299223Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7299410Z 
+2026-11-28T21:45:34.7299540Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7299743Z 
+2026-11-28T21:45:34.7299926Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7300359Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7300825Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7301287Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7301650Z limitations under the License.
+2026-11-28T21:45:34.7301875Z -/
+2026-11-28T21:45:34.7301979Z 
+2026-11-28T21:45:34.7302263Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7303107Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7303746Z /-
+2026-11-28T21:45:34.7303954Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7304167Z 
+2026-11-28T21:45:34.7304338Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7304743Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7305084Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7305266Z 
+2026-11-28T21:45:34.7305384Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7305596Z 
+2026-11-28T21:45:34.7305772Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7306210Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7306791Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7307240Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7307605Z limitations under the License.
+2026-11-28T21:45:34.7307836Z -/
+2026-11-28T21:45:34.7307937Z 
+2026-11-28T21:45:34.7308207Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7309050Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7309676Z /-
+2026-11-28T21:45:34.7309893Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7310097Z 
+2026-11-28T21:45:34.7310402Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7310824Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7311169Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7311348Z 
+2026-11-28T21:45:34.7311465Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7311674Z 
+2026-11-28T21:45:34.7311844Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7312402Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7312856Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7313315Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7313667Z limitations under the License.
+2026-11-28T21:45:34.7313904Z -/
+2026-11-28T21:45:34.7313999Z 
+2026-11-28T21:45:34.7314276Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7315122Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7315795Z /-
+2026-11-28T21:45:34.7316240Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7316573Z 
+2026-11-28T21:45:34.7316742Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7317152Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7317510Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7317749Z 
+2026-11-28T21:45:34.7317869Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7318117Z 
+2026-11-28T21:45:34.7318350Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7318817Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7319298Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7319755Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7320121Z limitations under the License.
+2026-11-28T21:45:34.7320349Z -/
+2026-11-28T21:45:34.7320450Z 
+2026-11-28T21:45:34.7320717Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7321550Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7322187Z /-
+2026-11-28T21:45:34.7322394Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7322599Z 
+2026-11-28T21:45:34.7322754Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7323169Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7323514Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7323688Z 
+2026-11-28T21:45:34.7323810Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7324018Z 
+2026-11-28T21:45:34.7324190Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7324626Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7325074Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7325531Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7325886Z limitations under the License.
+2026-11-28T21:45:34.7326127Z -/
+2026-11-28T21:45:34.7326220Z 
+2026-11-28T21:45:34.7326627Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7327463Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7328091Z /-
+2026-11-28T21:45:34.7328304Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7328498Z 
+2026-11-28T21:45:34.7328812Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7329217Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7329555Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7329740Z 
+2026-11-28T21:45:34.7329864Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7330060Z 
+2026-11-28T21:45:34.7330240Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7330776Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7331233Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7331688Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7332042Z limitations under the License.
+2026-11-28T21:45:34.7332270Z -/
+2026-11-28T21:45:34.7332372Z 
+2026-11-28T21:45:34.7332650Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7333492Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7334187Z /-
+2026-11-28T21:45:34.7334398Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7334604Z 
+2026-11-28T21:45:34.7334766Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7335170Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7335513Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7335689Z 
+2026-11-28T21:45:34.7335802Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7336013Z 
+2026-11-28T21:45:34.7336186Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7336722Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7337170Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7337634Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7337984Z limitations under the License.
+2026-11-28T21:45:34.7338213Z -/
+2026-11-28T21:45:34.7338315Z 
+2026-11-28T21:45:34.7338584Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7339427Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7340069Z /-
+2026-11-28T21:45:34.7340274Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7340477Z 
+2026-11-28T21:45:34.7340631Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7341040Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7341386Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7341563Z 
+2026-11-28T21:45:34.7341676Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7341884Z 
+2026-11-28T21:45:34.7342053Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7342495Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7342941Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7343386Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7343742Z limitations under the License.
+2026-11-28T21:45:34.7343975Z -/
+2026-11-28T21:45:34.7344069Z 
+2026-11-28T21:45:34.7344345Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7345167Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7345805Z /-
+2026-11-28T21:45:34.7346011Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7346210Z 
+2026-11-28T21:45:34.7351107Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7351634Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7351997Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7352178Z 
+2026-11-28T21:45:34.7352323Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7352540Z 
+2026-11-28T21:45:34.7352718Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7353487Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7353958Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7354423Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7354788Z limitations under the License.
+2026-11-28T21:45:34.7355023Z -/
+2026-11-28T21:45:34.7355130Z 
+2026-11-28T21:45:34.7355435Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7356292Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7357110Z /-
+2026-11-28T21:45:34.7357339Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7357543Z 
+2026-11-28T21:45:34.7357713Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7358124Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7358476Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7358660Z 
+2026-11-28T21:45:34.7358788Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7358992Z 
+2026-11-28T21:45:34.7359172Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7359611Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7360063Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7360530Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7360883Z limitations under the License.
+2026-11-28T21:45:34.7361114Z -/
+2026-11-28T21:45:34.7361222Z 
+2026-11-28T21:45:34.7361495Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7362334Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7362959Z /-
+2026-11-28T21:45:34.7363180Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7363391Z 
+2026-11-28T21:45:34.7363556Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7363959Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7364305Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7364487Z 
+2026-11-28T21:45:34.7364600Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7364806Z 
+2026-11-28T21:45:34.7364991Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7365424Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7365877Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7366323Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7366817Z limitations under the License.
+2026-11-28T21:45:34.7367055Z -/
+2026-11-28T21:45:34.7367149Z 
+2026-11-28T21:45:34.7367430Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7368248Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7368878Z /-
+2026-11-28T21:45:34.7369087Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7369287Z 
+2026-11-28T21:45:34.7369442Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7369995Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7370349Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7370521Z 
+2026-11-28T21:45:34.7370646Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7370851Z 
+2026-11-28T21:45:34.7371019Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7371584Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7372031Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7372482Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7372827Z limitations under the License.
+2026-11-28T21:45:34.7373056Z -/
+2026-11-28T21:45:34.7373146Z 
+2026-11-28T21:45:34.7373419Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7374242Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7374856Z /-
+2026-11-28T21:45:34.7375067Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7375263Z 
+2026-11-28T21:45:34.7375420Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7375817Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7376164Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7376342Z 
+2026-11-28T21:45:34.7381434Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7381707Z 
+2026-11-28T21:45:34.7381902Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7382344Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7382812Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7383282Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7383650Z limitations under the License.
+2026-11-28T21:45:34.7383881Z -/
+2026-11-28T21:45:34.7383986Z 
+2026-11-28T21:45:34.7384277Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7385372Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:260:21: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+2026-11-28T21:45:34.7386655Z Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+2026-11-28T21:45:34.7387288Z For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+2026-11-28T21:45:34.7387651Z 
+2026-11-28T21:45:34.7387882Z Note: This linter can be disabled with `set_option linter.style.openClassical false`
+2026-11-28T21:45:34.7388677Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7389306Z /-
+2026-11-28T21:45:34.7389543Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7389752Z 
+2026-11-28T21:45:34.7389926Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7390336Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7390692Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7390880Z 
+2026-11-28T21:45:34.7391013Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7391217Z 
+2026-11-28T21:45:34.7391401Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7391843Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7392286Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7392742Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7393262Z limitations under the License.
+2026-11-28T21:45:34.7393501Z -/
+2026-11-28T21:45:34.7393768Z 
+2026-11-28T21:45:34.7394134Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7395062Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7396022Z /-
+2026-11-28T21:45:34.7396334Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7396733Z 
+2026-11-28T21:45:34.7396912Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7397476Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7397965Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7398189Z 
+2026-11-28T21:45:34.7398437Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7398710Z 
+2026-11-28T21:45:34.7398924Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7399527Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7409873Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7410362Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7410730Z limitations under the License.
+2026-11-28T21:45:34.7410981Z -/
+2026-11-28T21:45:34.7411091Z 
+2026-11-28T21:45:34.7411389Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7412238Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7412868Z /-
+2026-11-28T21:45:34.7413100Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7413304Z 
+2026-11-28T21:45:34.7413473Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7413889Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7414244Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7414435Z 
+2026-11-28T21:45:34.7414569Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7414783Z 
+2026-11-28T21:45:34.7414971Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7415411Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7415881Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7416338Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7416856Z limitations under the License.
+2026-11-28T21:45:34.7417114Z -/
+2026-11-28T21:45:34.7417221Z 
+2026-11-28T21:45:34.7417513Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7418363Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7418990Z /-
+2026-11-28T21:45:34.7419205Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7419418Z 
+2026-11-28T21:45:34.7419590Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7420004Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7420362Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7420559Z 
+2026-11-28T21:45:34.7420680Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7420892Z 
+2026-11-28T21:45:34.7421075Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7421513Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7421966Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7422414Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7423032Z limitations under the License.
+2026-11-28T21:45:34.7423267Z -/
+2026-11-28T21:45:34.7423370Z 
+2026-11-28T21:45:34.7423644Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7424483Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7425234Z /-
+2026-11-28T21:45:34.7425451Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7425658Z 
+2026-11-28T21:45:34.7425815Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7426228Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7426707Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7426882Z 
+2026-11-28T21:45:34.7427010Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7427216Z 
+2026-11-28T21:45:34.7427389Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7427840Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7428289Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7428740Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7429095Z limitations under the License.
+2026-11-28T21:45:34.7429336Z -/
+2026-11-28T21:45:34.7429430Z 
+2026-11-28T21:45:34.7429711Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7430529Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7431161Z /-
+2026-11-28T21:45:34.7431375Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7431580Z 
+2026-11-28T21:45:34.7431747Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7432155Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7432505Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7432683Z 
+2026-11-28T21:45:34.7432806Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7433002Z 
+2026-11-28T21:45:34.7433177Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7433606Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7434151Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7434606Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7434959Z limitations under the License.
+2026-11-28T21:45:34.7435191Z -/
+2026-11-28T21:45:34.7435296Z 
+2026-11-28T21:45:34.7435567Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7436395Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7437158Z /-
+2026-11-28T21:45:34.7437372Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7437582Z 
+2026-11-28T21:45:34.7437747Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7438151Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7438493Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7438690Z 
+2026-11-28T21:45:34.7438817Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7439016Z 
+2026-11-28T21:45:34.7439194Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7439631Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7440084Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7440538Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7440897Z limitations under the License.
+2026-11-28T21:45:34.7441270Z -/
+2026-11-28T21:45:34.7441375Z 
+2026-11-28T21:45:34.7441645Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7442482Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7443098Z /-
+2026-11-28T21:45:34.7443418Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7443623Z 
+2026-11-28T21:45:34.7443781Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7444198Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7444542Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7444726Z 
+2026-11-28T21:45:34.7444842Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7445049Z 
+2026-11-28T21:45:34.7445225Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7445663Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7446115Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7446674Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7447044Z limitations under the License.
+2026-11-28T21:45:34.7447275Z -/
+2026-11-28T21:45:34.7447368Z 
+2026-11-28T21:45:34.7447654Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7448461Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7449089Z /-
+2026-11-28T21:45:34.7449412Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7449621Z 
+2026-11-28T21:45:34.7449777Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7450177Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7450523Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7450696Z 
+2026-11-28T21:45:34.7450820Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7451026Z 
+2026-11-28T21:45:34.7451195Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7451631Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7452075Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7452527Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7452878Z limitations under the License.
+2026-11-28T21:45:34.7453110Z -/
+2026-11-28T21:45:34.7453212Z 
+2026-11-28T21:45:34.7453487Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7454304Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7454932Z /-
+2026-11-28T21:45:34.7455157Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7455353Z 
+2026-11-28T21:45:34.7455511Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7455913Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7456260Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7456559Z 
+2026-11-28T21:45:34.7456685Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7456886Z 
+2026-11-28T21:45:34.7457061Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7457489Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7457935Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7458390Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7458737Z limitations under the License.
+2026-11-28T21:45:34.7459093Z -/
+2026-11-28T21:45:34.7459200Z 
+2026-11-28T21:45:34.7459462Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7460277Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7460897Z /-
+2026-11-28T21:45:34.7461250Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7461454Z 
+2026-11-28T21:45:34.7461615Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7462014Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7462354Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7462614Z 
+2026-11-28T21:45:34.7462740Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7462955Z 
+2026-11-28T21:45:34.7463133Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7463601Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7464058Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7464515Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7464877Z limitations under the License.
+2026-11-28T21:45:34.7465110Z -/
+2026-11-28T21:45:34.7465213Z 
+2026-11-28T21:45:34.7465478Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7466306Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7467082Z /-
+2026-11-28T21:45:34.7467297Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7467504Z 
+2026-11-28T21:45:34.7467660Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7468070Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7468426Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7468601Z 
+2026-11-28T21:45:34.7468731Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7468940Z 
+2026-11-28T21:45:34.7469107Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7469553Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7470007Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7470456Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7470804Z limitations under the License.
+2026-11-28T21:45:34.7471042Z -/
+2026-11-28T21:45:34.7471138Z 
+2026-11-28T21:45:34.7471410Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7472225Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7472848Z /-
+2026-11-28T21:45:34.7473070Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7473267Z 
+2026-11-28T21:45:34.7473436Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7473844Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7474192Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7474369Z 
+2026-11-28T21:45:34.7474488Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7474690Z 
+2026-11-28T21:45:34.7474861Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7475298Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7475739Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7476181Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7476758Z limitations under the License.
+2026-11-28T21:45:34.7476990Z -/
+2026-11-28T21:45:34.7477214Z 
+2026-11-28T21:45:34.7477497Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7478305Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7478924Z /-
+2026-11-28T21:45:34.7479141Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7479448Z 
+2026-11-28T21:45:34.7479610Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7480008Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7480357Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7480540Z 
+2026-11-28T21:45:34.7480663Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7480859Z 
+2026-11-28T21:45:34.7481034Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7481463Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7481910Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7482357Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7482707Z limitations under the License.
+2026-11-28T21:45:34.7482937Z -/
+2026-11-28T21:45:34.7483037Z 
+2026-11-28T21:45:34.7483310Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7484128Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7484737Z /-
+2026-11-28T21:45:34.7484958Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7485169Z 
+2026-11-28T21:45:34.7485342Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7485760Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7486118Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7486307Z 
+2026-11-28T21:45:34.7486535Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7486761Z 
+2026-11-28T21:45:34.7486945Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7487384Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7487828Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7488293Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7488648Z limitations under the License.
+2026-11-28T21:45:34.7488882Z -/
+2026-11-28T21:45:34.7488983Z 
+2026-11-28T21:45:34.7489250Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7490082Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7490709Z /-
+2026-11-28T21:45:34.7490925Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7491129Z 
+2026-11-28T21:45:34.7491293Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7491705Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7492051Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7492237Z 
+2026-11-28T21:45:34.7492360Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7492568Z 
+2026-11-28T21:45:34.7492739Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7493181Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7493636Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7494074Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7494425Z limitations under the License.
+2026-11-28T21:45:34.7494657Z -/
+2026-11-28T21:45:34.7494886Z 
+2026-11-28T21:45:34.7495163Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7495969Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7496711Z /-
+2026-11-28T21:45:34.7496925Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7497243Z 
+2026-11-28T21:45:34.7497416Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7497815Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7498164Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7498338Z 
+2026-11-28T21:45:34.7498461Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7498666Z 
+2026-11-28T21:45:34.7498834Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7499267Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7499718Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7500168Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7500515Z limitations under the License.
+2026-11-28T21:45:34.7500742Z -/
+2026-11-28T21:45:34.7500842Z 
+2026-11-28T21:45:34.7501111Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7501939Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7502555Z /-
+2026-11-28T21:45:34.7502772Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7502965Z 
+2026-11-28T21:45:34.7503140Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7503629Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7504127Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7504344Z 
+2026-11-28T21:45:34.7504468Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7504671Z 
+2026-11-28T21:45:34.7504850Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7505281Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7505730Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7506198Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7506672Z limitations under the License.
+2026-11-28T21:45:34.7506896Z -/
+2026-11-28T21:45:34.7506997Z 
+2026-11-28T21:45:34.7507262Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7508082Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7508709Z /-
+2026-11-28T21:45:34.7508915Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7509120Z 
+2026-11-28T21:45:34.7509283Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7509679Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7510025Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7510207Z 
+2026-11-28T21:45:34.7510328Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7510532Z 
+2026-11-28T21:45:34.7510703Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7511129Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7511572Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7512019Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7512380Z limitations under the License.
+2026-11-28T21:45:34.7512603Z -/
+2026-11-28T21:45:34.7512699Z 
+2026-11-28T21:45:34.7513128Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7513956Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7514589Z /-
+2026-11-28T21:45:34.7514803Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7515124Z 
+2026-11-28T21:45:34.7515283Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7515691Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7516055Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7516231Z 
+2026-11-28T21:45:34.7516356Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7516668Z 
+2026-11-28T21:45:34.7516835Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7517280Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7517722Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7518164Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7518512Z limitations under the License.
+2026-11-28T21:45:34.7518745Z -/
+2026-11-28T21:45:34.7518841Z 
+2026-11-28T21:45:34.7519114Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7519928Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7520547Z /-
+2026-11-28T21:45:34.7520769Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7520967Z 
+2026-11-28T21:45:34.7521131Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7521532Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7521883Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7522066Z 
+2026-11-28T21:45:34.7522188Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7522387Z 
+2026-11-28T21:45:34.7522564Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7522987Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7523435Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7523882Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7524232Z limitations under the License.
+2026-11-28T21:45:34.7524455Z -/
+2026-11-28T21:45:34.7524556Z 
+2026-11-28T21:45:34.7524822Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7525632Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7526245Z /-
+2026-11-28T21:45:34.7526568Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7526778Z 
+2026-11-28T21:45:34.7526939Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7527356Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7527703Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7527889Z 
+2026-11-28T21:45:34.7528009Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7528223Z 
+2026-11-28T21:45:34.7528401Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7528841Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7529287Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7529740Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7530099Z limitations under the License.
+2026-11-28T21:45:34.7530344Z -/
+2026-11-28T21:45:34.7530454Z 
+2026-11-28T21:45:34.7530871Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7531901Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7532555Z /-
+2026-11-28T21:45:34.7532746Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7533023Z 
+2026-11-28T21:45:34.7533157Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7533499Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7533812Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7533958Z 
+2026-11-28T21:45:34.7534073Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7534245Z 
+2026-11-28T21:45:34.7534382Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7534737Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7535105Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7535472Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7535773Z limitations under the License.
+2026-11-28T21:45:34.7535969Z -/
+2026-11-28T21:45:34.7536051Z 
+2026-11-28T21:45:34.7536275Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7537123Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7537620Z /-
+2026-11-28T21:45:34.7537806Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7537974Z 
+2026-11-28T21:45:34.7538103Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7538428Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7538721Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7538864Z 
+2026-11-28T21:45:34.7538972Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7539153Z 
+2026-11-28T21:45:34.7539299Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7539663Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7540021Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7540382Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7540663Z limitations under the License.
+2026-11-28T21:45:34.7540855Z -/
+2026-11-28T21:45:34.7540934Z 
+2026-11-28T21:45:34.7541169Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7541833Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7542324Z /-
+2026-11-28T21:45:34.7542521Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7542684Z 
+2026-11-28T21:45:34.7542828Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7543158Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7543436Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7543586Z 
+2026-11-28T21:45:34.7543699Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7543869Z 
+2026-11-28T21:45:34.7544027Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7544406Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7544781Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7545153Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7545440Z limitations under the License.
+2026-11-28T21:45:34.7545637Z -/
+2026-11-28T21:45:34.7545728Z 
+2026-11-28T21:45:34.7546070Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7546907Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7547405Z /-
+2026-11-28T21:45:34.7547588Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7547861Z 
+2026-11-28T21:45:34.7548002Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7548328Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7548608Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7548755Z 
+2026-11-28T21:45:34.7548863Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7549038Z 
+2026-11-28T21:45:34.7549186Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7549535Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7549899Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7550253Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7550539Z limitations under the License.
+2026-11-28T21:45:34.7550729Z -/
+2026-11-28T21:45:34.7550815Z 
+2026-11-28T21:45:34.7551027Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7551672Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7552164Z /-
+2026-11-28T21:45:34.7552348Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7552518Z 
+2026-11-28T21:45:34.7552647Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7552983Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7553262Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7553408Z 
+2026-11-28T21:45:34.7553510Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7553672Z 
+2026-11-28T21:45:34.7553807Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7554149Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7554498Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7554853Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7555127Z limitations under the License.
+2026-11-28T21:45:34.7555319Z -/
+2026-11-28T21:45:34.7555396Z 
+2026-11-28T21:45:34.7555610Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7556237Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7556954Z /-
+2026-11-28T21:45:34.7557142Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7557299Z 
+2026-11-28T21:45:34.7557436Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7557757Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7558035Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7558174Z 
+2026-11-28T21:45:34.7558278Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7558438Z 
+2026-11-28T21:45:34.7558580Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7558912Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7559267Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7559634Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7559925Z limitations under the License.
+2026-11-28T21:45:34.7560119Z -/
+2026-11-28T21:45:34.7560205Z 
+2026-11-28T21:45:34.7560544Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7561220Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7561716Z /-
+2026-11-28T21:45:34.7561898Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7562065Z 
+2026-11-28T21:45:34.7562303Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7562632Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7562908Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7563055Z 
+2026-11-28T21:45:34.7563165Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7563327Z 
+2026-11-28T21:45:34.7563475Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7563823Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7564185Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7564552Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7564831Z limitations under the License.
+2026-11-28T21:45:34.7565020Z -/
+2026-11-28T21:45:34.7565109Z 
+2026-11-28T21:45:34.7565323Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7565971Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7566581Z /-
+2026-11-28T21:45:34.7566823Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7566990Z 
+2026-11-28T21:45:34.7567119Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7567448Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7567723Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7567867Z 
+2026-11-28T21:45:34.7567972Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7568136Z 
+2026-11-28T21:45:34.7568271Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7568634Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7568993Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7569358Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7569641Z limitations under the License.
+2026-11-28T21:45:34.7569832Z -/
+2026-11-28T21:45:34.7569912Z 
+2026-11-28T21:45:34.7570126Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7570757Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7571244Z /-
+2026-11-28T21:45:34.7571424Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7571585Z 
+2026-11-28T21:45:34.7571720Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7572071Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7572354Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7572495Z 
+2026-11-28T21:45:34.7572600Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7572772Z 
+2026-11-28T21:45:34.7572909Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7573253Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7573616Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7573972Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7574250Z limitations under the License.
+2026-11-28T21:45:34.7574440Z -/
+2026-11-28T21:45:34.7574527Z 
+2026-11-28T21:45:34.7574855Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7575507Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7575986Z /-
+2026-11-28T21:45:34.7576174Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7576334Z 
+2026-11-28T21:45:34.7576631Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7577068Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7577351Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7577502Z 
+2026-11-28T21:45:34.7577609Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7577769Z 
+2026-11-28T21:45:34.7577912Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7578256Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7578615Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7578974Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7579257Z limitations under the License.
+2026-11-28T21:45:34.7579447Z -/
+2026-11-28T21:45:34.7579535Z 
+2026-11-28T21:45:34.7579744Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7580385Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7580868Z /-
+2026-11-28T21:45:34.7581047Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7581217Z 
+2026-11-28T21:45:34.7581354Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7581679Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7581960Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7582106Z 
+2026-11-28T21:45:34.7582210Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7582379Z 
+2026-11-28T21:45:34.7582525Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7582869Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7583221Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7583573Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7583864Z limitations under the License.
+2026-11-28T21:45:34.7584054Z -/
+2026-11-28T21:45:34.7584133Z 
+2026-11-28T21:45:34.7584349Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7584985Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7585473Z /-
+2026-11-28T21:45:34.7585657Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7585821Z 
+2026-11-28T21:45:34.7585948Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7586267Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7586751Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7586896Z 
+2026-11-28T21:45:34.7586999Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7587169Z 
+2026-11-28T21:45:34.7587305Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7587648Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7588000Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7588349Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7588625Z limitations under the License.
+2026-11-28T21:45:34.7588816Z -/
+2026-11-28T21:45:34.7588900Z 
+2026-11-28T21:45:34.7589230Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7589886Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7590364Z /-
+2026-11-28T21:45:34.7590551Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7590712Z 
+2026-11-28T21:45:34.7590846Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7591311Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7591591Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7591741Z 
+2026-11-28T21:45:34.7591845Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7592006Z 
+2026-11-28T21:45:34.7592149Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7592490Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7592850Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7593210Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7593487Z limitations under the License.
+2026-11-28T21:45:34.7593674Z -/
+2026-11-28T21:45:34.7593761Z 
+2026-11-28T21:45:34.7593977Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7594608Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7595089Z /-
+2026-11-28T21:45:34.7595265Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7595431Z 
+2026-11-28T21:45:34.7595563Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7595879Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7596149Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7596294Z 
+2026-11-28T21:45:34.7596391Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7596738Z 
+2026-11-28T21:45:34.7596886Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7597234Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7597588Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7597944Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7598229Z limitations under the License.
+2026-11-28T21:45:34.7598415Z -/
+2026-11-28T21:45:34.7598501Z 
+2026-11-28T21:45:34.7598717Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7599361Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7599846Z /-
+2026-11-28T21:45:34.7600029Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7600200Z 
+2026-11-28T21:45:34.7600329Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7600662Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7600937Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7601084Z 
+2026-11-28T21:45:34.7601184Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7601349Z 
+2026-11-28T21:45:34.7601490Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7601836Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7602189Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7602547Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7602825Z limitations under the License.
+2026-11-28T21:45:34.7603018Z -/
+2026-11-28T21:45:34.7603097Z 
+2026-11-28T21:45:34.7603432Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7604091Z warning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+2026-11-28T21:45:34.7604589Z /-
+2026-11-28T21:45:34.7604773Z Copyright 2026 The Formal Conjectures Authors.
+2026-11-28T21:45:34.7604931Z 
+2026-11-28T21:45:34.7605066Z Licensed under the Apache License, Version 2.0 (the "License");
+2026-11-28T21:45:34.7605494Z you may not use this file except in compliance with the License.
+2026-11-28T21:45:34.7605781Z You may obtain a copy of the License at
+2026-11-28T21:45:34.7605923Z 
+2026-11-28T21:45:34.7606026Z     https://www.apache.org/licenses/LICENSE-2.0
+2026-11-28T21:45:34.7606190Z 
+2026-11-28T21:45:34.7606327Z Unless required by applicable law or agreed to in writing, software
+2026-11-28T21:45:34.7606811Z distributed under the License is distributed on an "AS IS" BASIS,
+2026-11-28T21:45:34.7607176Z WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+2026-11-28T21:45:34.7607530Z See the License for the specific language governing permissions and
+2026-11-28T21:45:34.7607807Z limitations under the License.
+2026-11-28T21:45:34.7607999Z -/
+2026-11-28T21:45:34.7608084Z 
+2026-11-28T21:45:34.7608299Z Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+2026-11-28T21:45:34.7799790Z Build completed successfully (8988 jobs).
+2026-11-28T21:58:07.2893841Z OriginalSevenFifteenGrowthAudit.lean:786:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-28T21:58:07.2894450Z 
+2026-11-28T21:58:07.2894761Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-28T21:58:07.2895538Z OriginalSevenFifteenGrowthAudit.lean:1050:2: warning: try 'simp' instead of 'simpa'
+2026-11-28T21:58:07.2895989Z 
+2026-11-28T21:58:07.2896201Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-11-28T21:58:07.2896912Z OriginalSevenFifteenGrowthAudit.lean:4108:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-28T21:58:07.2897234Z 
+2026-11-28T21:58:07.2897421Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-28T21:58:07.2897988Z OriginalSevenFifteenGrowthAudit.lean:4116:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-28T21:58:07.2898362Z 
+2026-11-28T21:58:07.2898583Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-28T21:58:07.2899481Z OriginalSevenFifteenGrowthAudit.lean:4295:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-11-28T21:58:07.2900771Z 
+2026-11-28T21:58:07.2901073Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-11-28T21:58:07.2901749Z OriginalSevenFifteenGrowthAudit.lean:5945:6: warning: try 'simp' instead of 'simpa'
+2026-11-28T21:58:07.2902191Z 
+2026-11-28T21:58:07.2902476Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-11-28T21:58:07.2903263Z 'OMA.SevenFifteenBorderKernel.all_mod2_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2904777Z OriginalSevenFifteenGrowthAudit.lean:6027:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-11-28T21:58:07.2905769Z 
+2026-11-28T21:58:07.2906070Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-11-28T21:58:07.2906999Z OriginalSevenFifteenGrowthAudit.lean:6077:40: warning: This simp argument is unused:
+2026-11-28T21:58:07.2907523Z   h
+2026-11-28T21:58:07.2907645Z 
+2026-11-28T21:58:07.2907784Z Hint: Omit it from the simp argument list.
+2026-11-28T21:58:07.2908125Z   [apply] simp
+2026-11-28T21:58:07.2908280Z 
+2026-11-28T21:58:07.2911089Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-28T21:58:07.2911959Z OriginalSevenFifteenGrowthAudit.lean:6084:57: warning: This simp argument is unused:
+2026-11-28T21:58:07.2912524Z   h
+2026-11-28T21:58:07.2912649Z 
+2026-11-28T21:58:07.2912796Z Hint: Omit it from the simp argument list.
+2026-11-28T21:58:07.2913147Z   [apply] simp
+2026-11-28T21:58:07.2915793Z 
+2026-11-28T21:58:07.2916012Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-28T21:58:07.2916621Z OriginalSevenFifteenGrowthAudit.lean:6091:2: warning: Try this: 
+2026-11-28T21:58:07.2922269Z   letI̵
+2026-11-28T21:58:07.2922374Z 
+2026-11-28T21:58:07.2922523Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-11-28T21:58:07.2922894Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-11-28T21:58:07.2923259Z But this is not relevant for proofs because of proof irrelevance.
+2026-11-28T21:58:07.2923476Z 
+2026-11-28T21:58:07.2923662Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-11-28T21:58:07.2924201Z 'OMA.SevenFifteenBorderKernel.complex_border_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2925159Z 'OMA.SevenFifteenBorderReindex.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2926045Z 'OMA.SevenFifteenBorderReindex.colEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2927045Z 'OMA.SevenFifteenBorderReindex.surj_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2927587Z 'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2928090Z 'OMA.BorderLinearBridge.tangent_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2928556Z 'OMA.SevenFifteenBorderAxes.rowAxis' depends on axioms: [propext, Quot.sound]
+2026-11-28T21:58:07.2928988Z 'OMA.SevenFifteenBorderAxes.colAxis' depends on axioms: [propext, Quot.sound]
+2026-11-28T21:58:07.2929451Z 'OMA.SevenFifteenBorderAxes.row_axis_surjective' depends on axioms: [propext, Quot.sound]
+2026-11-28T21:58:07.2929924Z 'OMA.SevenFifteenBorderAxes.col_axis_injective' depends on axioms: [propext, Quot.sound]
+2026-11-28T21:58:07.2930460Z 'OMA.SevenFifteenBorderKernel.exact_border_seven_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2931052Z 'SixSliceCertificate.Grid15.square15' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2931930Z OriginalSevenFifteenGrowthAudit.lean:7466:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-11-28T21:58:07.2932547Z 
+2026-11-28T21:58:07.2932745Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-11-28T21:58:07.2933229Z 'OMA.CrossAll.cross_all_of_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2934066Z OriginalSevenFifteenGrowthAudit.lean:7567:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+2026-11-28T21:58:07.2934658Z 
+2026-11-28T21:58:07.2934849Z Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+2026-11-28T21:58:07.2935410Z 'OMA.CrossSmall.crossAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2936332Z '_private.OriginalSevenFifteenGrowthAudit.0.SixSliceTensor.original_border_seven_fifteen' depends on axioms: [propext,
+2026-11-28T21:58:07.2937215Z  Classical.choice,
+2026-11-28T21:58:07.2937490Z  Quot.sound]
+2026-11-28T21:58:07.2938042Z 'SixSliceTensor.unconditional_seven_fifteen_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2938855Z 'SixSliceTensor.optimal_seven_fifteen_to_eighty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-28T21:58:07.2947689Z ORIGINAL_PARENT_UNCONDITIONAL_GROW_KERNEL_ACCEPTED
+2026-11-28T21:58:07.3112411Z Post job cleanup.
+2026-11-28T21:58:07.5062105Z [command]/usr/bin/git version
+2026-11-28T21:58:07.5114431Z git version 2.56.1
+2026-11-28T21:58:07.5151690Z Temporarily overriding HOME='/home/runner/work/_temp/bf358f15-0dbc-4f31-b224-2832d38ed2e0' before making global git config changes
+2026-11-28T21:58:07.5153160Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T21:58:07.5156952Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T21:58:07.5202958Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T21:58:07.5250178Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T21:58:07.5673068Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T21:58:07.5713978Z http.https://github.com/.extraheader
+2026-11-28T21:58:07.5727855Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T21:58:07.5764263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T21:58:07.6081264Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T21:58:07.6119975Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T21:58:07.6534770Z Cleaning up orphan processes
+2026-11-28T21:58:07.7049041Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

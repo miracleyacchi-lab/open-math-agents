@@ -1,0 +1,38 @@
+{
+  "source_file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+  "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000",
+    "-DElab.async=false",
+    "--profile"
+  ],
+  "mode": "normal complete official checker; no batch lint flags",
+  "source_change_record": "../bridge_annotation_fix.json",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/r2_integrated/attempt_03_bridge_fixed/verdict.json"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream",
+  "started_utc": "2026-12-01T03:08:30.430269+00:00",
+  "status": "completed",
+  "sampling_interval_seconds": 10.0,
+  "clock_ticks_per_second": 100,
+  "exit_code": 0,
+  "elapsed_seconds": 165.971,
+  "finished_utc": "2026-12-01T03:11:16.401582+00:00",
+  "maxrss_kib": 5848536,
+  "total_child_user_cpu_seconds": 66.838098,
+  "total_child_system_cpu_seconds": 52.512602,
+  "resource_sample_count": 17,
+  "sampled_peak_sum_rss_kib": 6274780,
+  "sampled_sum_rss_note": "May double-count pages shared by concurrent processes.",
+  "source_sha256_after": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "checker_sha256_after": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115"
+}

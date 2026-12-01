@@ -1,0 +1,31 @@
+{
+  "branch": "research/friedland-three-even-squares-20261129",
+  "commit": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+  "entries": [
+    {
+      "path": "diagnostics/CrossAllStandalone.lean",
+      "sha": "45739648959200c9ac3a46d2312f0a8402a3d186",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/THREE_EVEN_SQUARE_FAMILY.md",
+      "sha": "39ea63fd01996ade5aba1c4bfbc638c5202b9867",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/ThreeEvenSquareFamilyClosure.lean",
+      "sha": "4bd6b6b59fcecac8012b246cc6af6b24fed41d0e",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/certify_three_even_square_seeds.py",
+      "sha": "c3cb6b5362ef9f8aad010df725b37e6432131f5d",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/generate_three_even_lean.py",
+      "sha": "d9a33bc98f4649e07c8c4effe3d00cbb73cf1089",
+      "type": "blob"
+    }
+  ]
+}

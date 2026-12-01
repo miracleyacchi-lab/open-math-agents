@@ -1,0 +1,41 @@
+{
+  "branch": "research/friedland-three-even-squares-20261129",
+  "commit": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+  "files": [
+    {
+      "path": "diagnostics/CrossAllStandalone.lean",
+      "sha": "45739648959200c9ac3a46d2312f0a8402a3d186",
+      "type": "blob",
+      "bytes": 9364,
+      "sha256": "b4fe03002b785ab8543aa2d48740d59415c89d1685e07516b7c2af90b20e780a"
+    },
+    {
+      "path": "diagnostics/THREE_EVEN_SQUARE_FAMILY.md",
+      "sha": "39ea63fd01996ade5aba1c4bfbc638c5202b9867",
+      "type": "blob",
+      "bytes": 1667,
+      "sha256": "06e3a892b93abe00dce16ff585a228bf74ac69279df3026690179d25acfccc40"
+    },
+    {
+      "path": "diagnostics/ThreeEvenSquareFamilyClosure.lean",
+      "sha": "4bd6b6b59fcecac8012b246cc6af6b24fed41d0e",
+      "type": "blob",
+      "bytes": 3406,
+      "sha256": "e7c7da42f16f7adb068595a2e31034b5d2249ac6f7d817f884d8d67f8b619274"
+    },
+    {
+      "path": "diagnostics/certify_three_even_square_seeds.py",
+      "sha": "c3cb6b5362ef9f8aad010df725b37e6432131f5d",
+      "type": "blob",
+      "bytes": 4570,
+      "sha256": "821395122152ca28bc4a2d4e077413072075e8c478ed3d75a93f312881f2f72e"
+    },
+    {
+      "path": "diagnostics/generate_three_even_lean.py",
+      "sha": "d9a33bc98f4649e07c8c4effe3d00cbb73cf1089",
+      "type": "blob",
+      "bytes": 7415,
+      "sha256": "d3c406016fb0797d112f24ab46b7ea29a4ace2a7327193f2e94b0c14ba85609f"
+    }
+  ]
+}

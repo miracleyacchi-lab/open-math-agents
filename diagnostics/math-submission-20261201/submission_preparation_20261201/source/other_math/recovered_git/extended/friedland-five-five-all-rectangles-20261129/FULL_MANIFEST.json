@@ -1,0 +1,34 @@
+{
+  "branch": "research/friedland-five-five-all-rectangles-20261129",
+  "commit": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+  "files": [
+    {
+      "path": "diagnostics/FIVE_FIVE_ALL_RECTANGLES.md",
+      "sha": "75430d983368b5ea3edb236de60c6cb9e51c7b70",
+      "type": "blob",
+      "bytes": 2180,
+      "sha256": "5b0a5142634233e40cd4931a9c7b79d632ac4f0d38ac1e90b7e645ddec24170a"
+    },
+    {
+      "path": "diagnostics/FiveFiveRectangularClosure.lean",
+      "sha": "7bce05828b1e00e3a51269d4541c755979e3a8cd",
+      "type": "blob",
+      "bytes": 2835,
+      "sha256": "950da0d356b3a773381df93f11c6d6d24ccb5905718d28bb524a4990e5f6e2c1"
+    },
+    {
+      "path": "diagnostics/TangentTruncationPlateau.lean",
+      "sha": "188b98b704b249bcf350594ec73903b006433b64",
+      "type": "blob",
+      "bytes": 3349,
+      "sha256": "6be342c7192c4f3a8459b190e53548244394feccd7b3b3f839f53ebdfab81ec6"
+    },
+    {
+      "path": "diagnostics/certify_five_five_rectangles.py",
+      "sha": "24ea8640daa3b87ff5b725eb1a5ac911cb9ec502",
+      "type": "blob",
+      "bytes": 5791,
+      "sha256": "10b857e9313789ff620d7b9ccd8853117391ecf0cf75a6c1638d9e23571b7675"
+    }
+  ]
+}

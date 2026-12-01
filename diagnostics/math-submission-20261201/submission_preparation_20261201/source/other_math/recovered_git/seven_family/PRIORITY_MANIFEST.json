@@ -1,0 +1,17 @@
+{
+  "commit": "52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9",
+  "files": [
+    {
+      "path": "diagnostics/SevenSquareFamilyClosure.lean",
+      "bytes": 7132,
+      "sha256": "401f9e9d7afcfeecf9c3fa63b501a79475adbedf7e6586887039855fb7a12423",
+      "blob": "3bf42c11697614af4f8c1bcdab0d04edbc146c4c"
+    },
+    {
+      "path": ".github/workflows/verify-seven-square-family-closure.yml",
+      "bytes": 4328,
+      "sha256": "0731556e305a74f60efb9851dd72364011229ac02254a0c2377a6b27fb559102",
+      "blob": "dc366ac98f5e93f5ee2319807be097bab9079093"
+    }
+  ]
+}

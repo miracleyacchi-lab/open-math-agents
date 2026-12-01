@@ -1,0 +1,11 @@
+{
+  "heads": 25,
+  "source_files_with_repeats": 472,
+  "diagnostic_files_with_repeats": 145,
+  "distinct_source_blobs": 83,
+  "distinct_diagnostic_blobs": 47,
+  "bytes_with_repeats": 5530743,
+  "git_blob_hash_match": "all",
+  "ci_logs": 23,
+  "ci_log_bytes": 1153593
+}

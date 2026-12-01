@@ -1,0 +1,232 @@
+{
+  "research_date": "2026-11-30",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "parent_proof_commit": "4e083ca04741753b332511a8abee0e0e41d2d3cf",
+  "ledger_start_head": "5fd3f68773ad04f40ed2f524b1a99bd9ba339ff6",
+  "ledger_plan_commit": "8e48c640da66f3b25822b04f9447831a56684713",
+  "ledger_path": "diagnostics/ERDOS1052_SHARED_LEDGER.md",
+  "ledger_branch": "research/erdos1052-shared-ledger",
+  "ledger_start_file": "ledger_start.md",
+  "primary_external_finiteness_source": {
+    "authors": "Evertse, Schlickewei, Schmidt",
+    "title": "Linear equations in variables which lie in a multiplicative group",
+    "journal": "Annals of Mathematics 155 (2002), 807–836",
+    "theorem": "1.1",
+    "urls": [
+      "https://arxiv.org/pdf/math/0409604",
+      "https://annals.math.princeton.edu/2002/155-3/p04"
+    ],
+    "scope": "Fixed equation dimension and finite group rank; no uniform bound in an unbounded number of exceptional stages is inferred."
+  },
+  "research_refs_checked_before_publication": [
+    {
+      "ref": "refs/heads/research/erdos1052-a22-even-five-lean-20261129",
+      "sha": "4a4a87de8f8c7ced943e9672508b3f6581cc5606"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-bounded-components-equivalence-20261129",
+      "sha": "2aac80e624b7e41905a92ad55e0cefc70325a801"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-bounded-exception-integration-4e083ca",
+      "sha": "4e083ca04741753b332511a8abee0e0e41d2d3cf"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-component-concentration-and-escape-20261129",
+      "sha": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-construction-rigidity-20261130",
+      "sha": "432f47821c9ad3aa3989e6f2561f997cdd35c84a"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-cross-factor-coprimality-20261129",
+      "sha": "d9fc94f874282d1b15df79bb6b709663fcedda79"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-cyclotomic-budget-and-local-dichotomy-20261129",
+      "sha": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-dual-fixed-a-five-exponent-bound-20261129",
+      "sha": "ad9be738f0380a152c74ffcf562f4c4aa372c418"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-even-e-1027-source-sieve-20261129",
+      "sha": "fdc9ee2a72d9af515124cdcd6cde39bd2753949c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-even-e-source-successor-20261129",
+      "sha": "f0e3c3719da288506b2ea0c6aed6feebfd528fcd"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-even-even-bad-source-dichotomy-20261129",
+      "sha": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-exact-internal-root-dual-20261129",
+      "sha": "d11b8be5b3d9720714e7523ee2c16b992e192aa0"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-exact-support-closure-20261129",
+      "sha": "23dc678bc474b9462296d4e7e7a4a9f2c492807b"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-explicit-component-gap-20261129",
+      "sha": "f4e66628c91ad65fcc009c81ea32d3f2c656d071"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-fermat-root-source-v5-uniform-20261129",
+      "sha": "bfc2fd920f63853362ead196373519b4b420a758"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-finite-dyadic-2-78-20261129",
+      "sha": "0c7206502d23a5548dfe36c5e867481f5afb02df"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-finite-even-a-240-pratt-20261129",
+      "sha": "20872c1c7abd1a5b9a2b415864dd3a9c41a68172"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-finite-precision-and-odd-source-budget-20261129",
+      "sha": "f1ad4c7976baa35c648aa2d7c91de525481b559d"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-five-divisors-forcing-ea0bc1d",
+      "sha": "ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-fixed-e-leaves-chain-limits-20261129",
+      "sha": "b50ababc5707d0394eeafda885de4be5095709c0"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-forced-forest-20261129",
+      "sha": "f46c8668171efe3e7e25351fb2823eb8a7028838"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-four-leaf-exclusion-20261130",
+      "sha": "05bd0a756025a89a74c3327f77ddff2403756e9f"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-full-root-compatibility-20261129",
+      "sha": "225d701003eb50ce0ad8b0881a965f67fab1986c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-general-smooth-ray-20261130",
+      "sha": "79e7a9e4f90383c48eb42b4dfd0aed783adf4f9a"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-global-41-exclusion-20261130",
+      "sha": "19f73a26288e81b13aa2f4450f6cb5b4b2e3f48f"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-h2-global-forest-budget-audit-20261129",
+      "sha": "543146cf50bb2dd9428bd44827482dff558fcbf0"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-h2-odd-exponent-dyadic-20261129",
+      "sha": "46c6cf7ea41400edd8144bb96b24854e2cad57c4"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-leaf-integration-20261130",
+      "sha": "2e097d213e8b7e4447bcde38f84bdfc2da48dc40"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-local-support-residue-20261129",
+      "sha": "535d090cf7d28558afa719942d6f7ad7882bbba2"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-mixed-ray-20261130",
+      "sha": "bd49968d90cb9d9ea54a32ec90ec4e7024115176"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-multichain-source-groups-20261129",
+      "sha": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-normalized-gap-criterion-20261129",
+      "sha": "5be57500d25696bfde4954700aeff1aaaf2e8448"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-pr-synthesis-20261130",
+      "sha": "e3b4248cea4280f3970fd324dbf85c44e8e46085"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-profinite-limit-escape-obstruction-20261129",
+      "sha": "706e00f64173764d21bbdccdd45115263d02a9b1"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-pure-dyadic-root-obstructions-20261129",
+      "sha": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-root-order-upper-bound-barrier-20261129",
+      "sha": "71b4633431f6249679ce2e3b67652fbc3762643c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-seven-forced-three-source-20261129",
+      "sha": "eb91cc5a2204a9d9c863a647b9856bc040899481"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-shared-ledger",
+      "sha": "8e48c640da66f3b25822b04f9447831a56684713"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-single-ray-irrationality-20261130",
+      "sha": "8fe8b4aa16180c335a41512b7234dc806508f551"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-single-solution-design-20261130",
+      "sha": "082df12d6fe3fd5da4499e059466fda963c3548e"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-source-budget-20261130",
+      "sha": "eec8956ac76d41942e585b491fe1f4497a63ec0c"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-source-gap-20261130",
+      "sha": "ebe161c2970596886fb7a447966d2365b0881808"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-source-partition-budgets-20261129",
+      "sha": "e1a9bf969f6d3781bd2c8482b9f9a75446e9b6d3"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-source-partition-explicit-gap-20261129",
+      "sha": "e692ccfd547d2aa1983fc01176a23499d558fd40"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-source-successor-collisions-20261129",
+      "sha": "2b6395ec602ce40639a8f8c6ddd1c8c2112444f6"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-three-class-source-7702-21566-20261129",
+      "sha": "fc37c6157781feb672f899be37486591b47a4c4e"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-three-forced-cutoff128-20261129",
+      "sha": "c4e259bc4f3a58c4321faa6ce8f8392d617d0216"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-three-source-forces-13-19-20261129",
+      "sha": "1211d2b42561b53bb59800f6f9c1f2e0999ac075"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-three-source-forces-31-37-20261129",
+      "sha": "f6449994ee0c62ddc328170c4fd0b2fc6660e96d"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-two-leaf-source-20261130",
+      "sha": "1240573cecc64fea7897f0b0afe40b85d368b75e"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-uniform-prime-tail-20261129",
+      "sha": "4b4c9c4f29944ccd093bcefdc494406ffe60d9b0"
+    },
+    {
+      "ref": "refs/heads/research/erdos1052-universal-two-source-residue-20261129",
+      "sha": "fc37c6157781feb672f899be37486591b47a4c4e"
+    }
+  ],
+  "automatic_integration_scope": "The parent proof/certificates and its scoped automatic-research reconciliation are retained. No replay of the pinned 69-branch search is claimed; missing archive inputs/pin mismatch are not bypassed."
+}

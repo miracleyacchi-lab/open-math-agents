@@ -1,0 +1,170 @@
+{
+  "status": "EXACT_FOREST_POTENTIAL_CERTIFICATE_ACCEPTED",
+  "scope": "odd-e exact balances; conditional mandatory-leaf list also assumes a>=14,e>=41",
+  "cutoff": 100000,
+  "potential_count": 4784,
+  "smooth_multiplier_count": 36,
+  "constraints_checked": 159189,
+  "leaves_below_cutoff": 20,
+  "finite_leaf_product": {
+    "numerator": 63661647384774020487942526598458936986752456542758151247197078814720000000000000000000000000,
+    "denominator": 31770741352897984181959590595400344062263180988541066708081757701942314983064872410078514157,
+    "decimal": "2.0037822434687093394589202989485"
+  },
+  "smooth_reciprocal_tail": {
+    "numerator": 271369,
+    "denominator": 4608000000,
+    "decimal": "0.000058890842013888888888888888888889"
+  },
+  "tail_factor_excess_sum_bound": {
+    "numerator": 4522907123,
+    "denominator": 38400000000000,
+    "decimal": "0.00011778403966145833333333333333333"
+  },
+  "tail_product_upper_bound": {
+    "numerator": 38400000000000,
+    "denominator": 38395477092877,
+    "decimal": "1.0001177979143756771951688535903"
+  },
+  "universal_forest_upper_bound": {
+    "numerator": 814869086525107462245664340460274393430431443747304335964122608828416000000000000000000000000000000000000,
+    "denominator": 406617590612971526545966450834323703987903429687727750339449164870336140114106362270406771113376682786563,
+    "decimal": "2.0040182848378529688363363552694"
+  },
+  "simple_upper_bound": {
+    "numerator": 401,
+    "denominator": 200,
+    "decimal": "2.005"
+  },
+  "target_a14_e41": {
+    "numerator": 149011611938476562500000000000000,
+    "denominator": 74510353442747145891189575196951,
+    "decimal": "1.9998779371376258773268233139627"
+  },
+  "mandatory_leaves_a14_e41": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499
+  ],
+  "no_lean_verification_claimed": true
+}
+{
+  "forced_vertices_excluding_3": [
+    7,
+    13,
+    19,
+    31,
+    37,
+    61,
+    73,
+    79,
+    103,
+    127,
+    157,
+    199,
+    313,
+    397,
+    499
+  ],
+  "forced_unary_edges": [
+    {
+      "parent": 13,
+      "child": 7,
+      "multiplier": 2
+    },
+    {
+      "parent": 37,
+      "child": 19,
+      "multiplier": 2
+    },
+    {
+      "parent": 61,
+      "child": 31,
+      "multiplier": 2
+    },
+    {
+      "parent": 157,
+      "child": 79,
+      "multiplier": 2
+    },
+    {
+      "parent": 397,
+      "child": 199,
+      "multiplier": 2
+    },
+    {
+      "parent": 103,
+      "child": 13,
+      "multiplier": 8
+    },
+    {
+      "parent": 73,
+      "child": 37,
+      "multiplier": 2
+    },
+    {
+      "parent": 313,
+      "child": 157,
+      "multiplier": 2
+    }
+  ],
+  "multiple_unary_choices": [
+    {
+      "child": 61,
+      "theta": {
+        "numerator": 61,
+        "denominator": 448,
+        "decimal": "0.13616071428571428571428571428571"
+      },
+      "root_factor_upper_bound": {
+        "numerator": 447,
+        "denominator": 448,
+        "decimal": "0.99776785714285714285714285714286"
+      },
+      "branch_factor_upper_bound": {
+        "numerator": 3272487,
+        "denominator": 3279584,
+        "decimal": "0.99783600603003307736590982270922"
+      },
+      "root_excluded": true,
+      "branch_excluded": true,
+      "unary_multiplier_upper_bound": 196,
+      "remaining_unary_candidates": [
+        {
+          "multiplier": 8,
+          "parent": 487,
+          "eta_upper_bound": {
+            "numerator": 1,
+            "denominator": 1,
+            "decimal": "1"
+          },
+          "parent_primality_checked": true
+        },
+        {
+          "multiplier": 32,
+          "parent": 1951,
+          "eta_upper_bound": {
+            "numerator": 290848,
+            "denominator": 291329,
+            "decimal": "0.99834894569370024954604587940095"
+          },
+          "parent_primality_checked": true
+        },
+        {
+          "multiplier": 50,
+          "parent": 3049,
+          "eta_upper_bound": {
+            "numerator": 45445,
+            "denominator": 45528,
+            "decimal": "0.99817694605517483746266034088912"
+          },
+          "parent_primality_checked": true
+        }
+      ]
+    }
+  ]
+}

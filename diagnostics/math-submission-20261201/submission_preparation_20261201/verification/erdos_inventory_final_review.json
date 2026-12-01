@@ -1,0 +1,12 @@
+{
+  "reviewed_utc": "2026-12-01T03:14:33.009986+00:00",
+  "file": "inventory/ERDOS_SUBMISSION_INVENTORY.md",
+  "checked_local_links": 39,
+  "missing": [],
+  "all_local_links_exist": true,
+  "accepted_repair_commit": "1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+  "accepted_source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+  "verdict": "verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+  "original_3fcc_source_not_claimed_accepted": true,
+  "remote_push_or_PR_success_claimed": false
+}

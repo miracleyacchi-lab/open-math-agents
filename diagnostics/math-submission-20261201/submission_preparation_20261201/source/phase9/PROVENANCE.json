@@ -1,0 +1,52 @@
+{
+  "research_date_jst": "2026-11-30",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "repository_destination": "diagnostics/erdos1052-triangular-boundary-20261130",
+  "parent_proof_commit": "26c29e860ecabbe4c17f503d67c9d5a238317887",
+  "initial_ledger_commit": "75e511bd0fc67aa2c4f8398cf128bc6eed1071b7",
+  "initial_ledger_blob": "546c837deb97fd84fcb934e98a893074afb6d161",
+  "new_lean_files": [
+    "DyadicChainDigits.lean",
+    "ExactPrefixCompletion.lean",
+    "ExactPrefixRootProduct.lean",
+    "PrefixResolution.lean",
+    "PrefixRootCertificates.lean",
+    "SourceSupportUniqueness.lean",
+    "TriangularPositiveCore.lean"
+  ],
+  "frozen_parent_lean_files": 59,
+  "original_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "external_input": {
+    "ESS": {
+      "url": "https://arxiv.org/pdf/math/0409604",
+      "theorem": "1.1, printed page808",
+      "role": "Fixed-group nondegenerate monomial-ratio templates; paper theorem only"
+    },
+    "Bugeaud_Cipu_Mignotte": {
+      "url": "https://irma.math.unistra.fr/~bugeaud/travaux/Ribfinal1.pdf",
+      "theorem": "3.1, printed page3",
+      "role": "Effective two-base digit-change lower bound; applied only for N>32; paper theorem only"
+    }
+  },
+  "scope": {
+    "triangular_positive_polynomial_intercept_finiteness": "paper proof, analytic core Lean checked",
+    "explicit_fixed_support_solution_count": "paper proof; not a claimed exponent height bound",
+    "complete_source_support_uniqueness": "Lean kernel checked",
+    "actual_reduced_prefix_denominator": "Lean kernel checked",
+    "actual_prefix_boundary_completion_and_resolution": "Lean kernel checked; no cutoff-ordering premise",
+    "dyadic_defect_bit_indices_and_exception_gaps": "Lean kernel checked",
+    "effective_completely_dyadic_reset_growth": "paper proof; mixed-terminal correction explicit",
+    "original_H2": "open",
+    "bounded_L_implies_bounded_K_without_extra_certificate": "open",
+    "leaf_divergence_excluded": false,
+    "bounded_positive_unit_sum_length_finiteness": "paper theorem, independently audited",
+    "binary_intercept_weight_boundedness_equivalence": "paper theorem for actual classes with a fixed leaf cap"
+  },
+  "correction": {
+    "file": "UNIFORM_SMOOTH_TAIL.md",
+    "section": "6",
+    "description": "Displayed block multiplier count is K_block=1, not actual valuation exception K; original retained in PRIOR_PHASE8_UNIFORM_SMOOTH_TAIL.md"
+  },
+  "no_official_submission": true,
+  "automatic_69_branch_replay_performed": false
+}

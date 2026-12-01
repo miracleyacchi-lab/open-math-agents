@@ -1,0 +1,40 @@
+{
+  "created_utc": "20261201T022148Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": true,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "FiveEightCoinArithmetic",
+      "source_sha256": "9f32c9bccecb4084b263994a27d6da8d018799530da176f84e6ab34205e62fcd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.141,
+      "log": "FiveEightCoinArithmetic.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "theorem_count": 2,
+    "theorems": {
+      "OMA.Oeis153330.five_eight_representable_of_ge": [
+        "propext",
+        "Quot.sound"
+      ],
+      "OMA.Oeis153330.only_small_obstruction": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  }
+}

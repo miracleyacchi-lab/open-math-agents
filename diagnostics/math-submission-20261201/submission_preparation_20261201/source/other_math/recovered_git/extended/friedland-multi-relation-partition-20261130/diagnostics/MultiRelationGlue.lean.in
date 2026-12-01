@@ -1,0 +1,34 @@
+/-! Append inside the original reduction compilation unit, not a separate import.
+Research candidate: not kernel-checked. The predicate is the original private Spans.
+No additional axioms; local spanning hypotheses are explicit. -/
+namespace SixSliceTensor
+
+private theorem spans_of_grouped_third {G : Type*} [DecidableEq G]
+    {a b c r : ℕ}
+    (g : Fin r → G) (h : Fin c → G)
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ)
+    (z : Fin r → Fin c → ℂ)
+    (hz : ∀ t k, g t ≠ h k → z t k = 0)
+    (hlocal : ∀ q : G, ∀ T : Fin a → Fin b → Fin c → ℂ,
+      ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ,
+      ∃ w : Fin r → Fin c → ℂ,
+      ∀ i j k, h k = q →
+        T i j k = ∑ t, ((if g t = q then
+          u t i * (y t j * z t k) + x t i * (v t j * z t k)
+          else 0) + x t i * (y t j * w t k))) :
+    Spans a b c r := by
+  classical
+  refine ⟨x,y,z,?_⟩
+  intro T
+  choose u v w hw using fun q => hlocal q T
+  refine ⟨fun t i => u (g t) t i, fun t j => v (g t) t j,
+    fun t k => w (h k) t k, ?_⟩
+  intro i j k
+  rw [hw (h k) i j k rfl]
+  apply Finset.sum_congr rfl
+  intro t _
+  by_cases e : g t = h k
+  · simp [e]
+  · simp [e, hz t k e]
+
+end SixSliceTensor

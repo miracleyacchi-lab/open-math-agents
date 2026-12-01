@@ -1,0 +1,8 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_new/PrimeRayEulerProduct.lean:54:53: error: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PrimeRayEulerProduct.partialProduct_eq_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRayEulerProduct.positive_ordered_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRayEulerProduct.exists_positive_irrational_product_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

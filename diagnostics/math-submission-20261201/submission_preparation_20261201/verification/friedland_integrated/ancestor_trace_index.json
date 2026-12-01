@@ -1,0 +1,41 @@
+[
+  {
+    "module": "R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1",
+    "trace_sha256": "18155f39b4895c784d13b18cf8802e5a3d9acadc8c90d05f90b0c8748ff462a5",
+    "synthetic": false,
+    "log_entries": 61,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "info",
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2",
+    "trace_sha256": "f6c49ace44ea9c404e9c02d6a72fc047b71ba836558ad91db5afeb12e8e5cf0f",
+    "synthetic": false,
+    "log_entries": 415,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "info",
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+    "trace_sha256": "60a06d5342ad1ac36686efef61e9a11d3f73eedf092913a3b6fed3ac49c13857",
+    "synthetic": false,
+    "log_entries": 9,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "info",
+      "trace",
+      "warning"
+    ]
+  }
+]

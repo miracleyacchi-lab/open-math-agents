@@ -1,0 +1,45 @@
+{
+  "status": "EXPLICIT_ENDPOINT_BOUND_INVARIANTS_PASSED",
+  "scope": {
+    "starting_primes": [
+      2,
+      3,
+      7,
+      11,
+      13
+    ],
+    "multipliers": [
+      2,
+      12
+    ],
+    "max_edges": 6,
+    "D": [
+      1,
+      10
+    ],
+    "positive_endpoint_E": [
+      1,
+      40
+    ],
+    "C": "all positive integers satisfying the endpoint range"
+  },
+  "counts": {
+    "bad_edges": 3407,
+    "blocks_with_nontrivial_denominator_strip": 441,
+    "endpoint_cases": 3674,
+    "entirely_small_prime_cases": 2461,
+    "good_blocks": 1407,
+    "large_prime_suffix_cases": 1213,
+    "largest_chain_edge_count": 6,
+    "noncoprime_C_D_cases": 1330,
+    "nonempty_good_blocks": 187,
+    "nonzero_length_cases": 2421,
+    "prime_chain_prefixes_generated": 654
+  },
+  "not_claimed": [
+    "unrestricted theorem from computation",
+    "numerical expansion of the enormous B recursion",
+    "Lean acceptance"
+  ],
+  "script_sha256": "7d5cb41b2577fb5f8b26aeb35afc72b7e22727444d6efe005b96979a28f479a3"
+}

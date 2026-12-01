@@ -1,0 +1,38 @@
+[
+  {
+    "workflow": "verify-seven-even-10-28.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-nine-unconditional-growth.yml",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "workflow": "verify-seven-85-grouped-matrix.yml",
+    "status": 200,
+    "count": 8,
+    "runs": [
+      {
+        "id": 46203214963,
+        "name": "verify-seven-85-grouped-matrix",
+        "head_sha": "4ca4e41725f16e20c7d81561701b7a829363208b",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "workflow": "verify-seven-85-sparse-actual-match.yml",
+    "status": 200,
+    "count": 4,
+    "runs": [
+      {
+        "id": 46203214970,
+        "name": "verify-seven-85-sparse-actual-match",
+        "head_sha": "4ca4e41725f16e20c7d81561701b7a829363208b",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  }
+]

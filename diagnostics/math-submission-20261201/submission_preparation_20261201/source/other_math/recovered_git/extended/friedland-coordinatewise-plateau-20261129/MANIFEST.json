@@ -1,0 +1,13 @@
+{
+  "branch": "research/friedland-coordinatewise-plateau-20261129",
+  "commit": "245eda3356ca426f937761908db244929642b5cb",
+  "files": [
+    {
+      "path": "diagnostics/COORDINATEWISE_RANK_PLATEAUS.md",
+      "sha": "eb51d147c170e5aabcd56d60f4c974287d890fb6",
+      "type": "blob",
+      "bytes": 2484,
+      "sha256": "18c7eb1f18e5f225cecbc69e1b6a4ef251ac99725b123b14607ae7d918c64849"
+    }
+  ]
+}

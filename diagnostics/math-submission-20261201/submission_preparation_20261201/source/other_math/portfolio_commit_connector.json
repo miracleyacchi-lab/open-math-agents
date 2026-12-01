@@ -1,0 +1,40 @@
+{
+  "commit": {
+    "sha": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+    "message": "research: add precise Collatz-difference finite-obstruction reduction and caveat",
+    "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+    "html_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+    "diff": "@@ -18,6 +18,18 @@ Initial research allocation: ~60% exploration and proof work on alternative open\n \n Pinned source: \\`google-deepmind/formal-conjectures\\` commit \\`9097e2f90e66d2f6244209cb1c07f7120d17ec53\\`, files \\`FormalConjectures/ErdosProblems/{556,151,366,723,1160}.lean\\`. **\"Open\" is a source-specific research status and must be rechecked before claiming a new result.** Left to Solve's numeric difficulty scores are not calibrated success probabilities.\n \n+## Sixth candidate: OEIS A153330 conjecture3\n+\n+A new high-leverage arithmetic reduction was identified: all n≥28\n+are representable as 5x+8y; the conjecture reduces to avoiding a\n+finite set of 25 signed **values** of the Collatz stopping-time\n+difference at infinitely many indices. A finite scan n≤100000 found\n+no counterexample. See [A153330_CONJECTURE3_REDUCTION.md](./A153330_CONJECTURE3_REDUCTION.md).\n+The pinned Lean statement's signed exclusions are slightly stronger\n+than the prose's absolute-value exclusions, so this must be checked\n+before any claimed proof. Treat this as exploratory third candidate,\n+not an assured short solution.\n+\n ## Executed finite audit for candidate 2 (#151)\n \n Source: [\\`erdos151_small_graph_exhaust.cpp\\`](./erdos151_small_graph_exhaust.cpp).",
+    "files": [
+      {
+        "filename": "diagnostics/OPEN_PROBLEM_PORTFOLIO_20261129.md",
+        "patch": "@@ -18,6 +18,18 @@ Initial research allocation: ~60% exploration and proof work on alternative open\n \n Pinned source: \\`google-deepmind/formal-conjectures\\` commit \\`9097e2f90e66d2f6244209cb1c07f7120d17ec53\\`, files \\`FormalConjectures/ErdosProblems/{556,151,366,723,1160}.lean\\`. **\"Open\" is a source-specific research status and must be rechecked before claiming a new result.** Left to Solve's numeric difficulty scores are not calibrated success probabilities.\n \n+## Sixth candidate: OEIS A153330 conjecture3\n+\n+A new high-leverage arithmetic reduction was identified: all n≥28\n+are representable as 5x+8y; the conjecture reduces to avoiding a\n+finite set of 25 signed **values** of the Collatz stopping-time\n+difference at infinitely many indices. A finite scan n≤100000 found\n+no counterexample. See [A153330_CONJECTURE3_REDUCTION.md](./A153330_CONJECTURE3_REDUCTION.md).\n+The pinned Lean statement's signed exclusions are slightly stronger\n+than the prose's absolute-value exclusions, so this must be checked\n+before any claimed proof. Treat this as exploratory third candidate,\n+not an assured short solution.\n+\n ## Executed finite audit for candidate 2 (#151)\n \n Source: [\\`erdos151_small_graph_exhaust.cpp\\`](./erdos151_small_graph_exhaust.cpp)."
+      }
+    ],
+    "repository_full_name": "miracleyacchi-lab/open-math-agents",
+    "comments": null,
+    "author": {
+      "login": "miracleyacchi-lab",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/335390011?v=4",
+      "id": 335390011
+    },
+    "committer": {
+      "login": "miracleyacchi-lab",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/335390011?v=4",
+      "id": 335390011
+    },
+    "created_at": "2026-11-29T02:52:28Z",
+    "git_author_email": null,
+    "display_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+    "display_title": "research: add precise Collatz-difference finite-obstruction reduction and caveat"
+  },
+  "url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+  "title": "research: add precise Collatz-difference finite-obstruction reduction and caveat",
+  "diff": "@@ -18,6 +18,18 @@ Initial research allocation: ~60% exploration and proof work on alternative open\n \n Pinned source: \\`google-deepmind/formal-conjectures\\` commit \\`9097e2f90e66d2f6244209cb1c07f7120d17ec53\\`, files \\`FormalConjectures/ErdosProblems/{556,151,366,723,1160}.lean\\`. **\"Open\" is a source-specific research status and must be rechecked before claiming a new result.** Left to Solve's numeric difficulty scores are not calibrated success probabilities.\n \n+## Sixth candidate: OEIS A153330 conjecture3\n+\n+A new high-leverage arithmetic reduction was identified: all n≥28\n+are representable as 5x+8y; the conjecture reduces to avoiding a\n+finite set of 25 signed **values** of the Collatz stopping-time\n+difference at infinitely many indices. A finite scan n≤100000 found\n+no counterexample. See [A153330_CONJECTURE3_REDUCTION.md](./A153330_CONJECTURE3_REDUCTION.md).\n+The pinned Lean statement's signed exclusions are slightly stronger\n+than the prose's absolute-value exclusions, so this must be checked\n+before any claimed proof. Treat this as exploratory third candidate,\n+not an assured short solution.\n+\n ## Executed finite audit for candidate 2 (#151)\n \n Source: [\\`erdos151_small_graph_exhaust.cpp\\`](./erdos151_small_graph_exhaust.cpp).",
+  "display_url": "https://github.com/miracleyacchi-lab/open-math-agents/commit/c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+  "display_title": "research: add precise Collatz-difference finite-obstruction reduction and caveat"
+}

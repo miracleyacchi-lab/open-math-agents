@@ -1,0 +1,8 @@
+'Erdos1052Forest.NatForest.reciprocal_tail_le_capped_leaf_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.actual_leaf_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.actual_leaf_pair_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.actual_leaf_capped_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.reciprocal_tail_le_uniform_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.abundance_tail_le_uniform_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]

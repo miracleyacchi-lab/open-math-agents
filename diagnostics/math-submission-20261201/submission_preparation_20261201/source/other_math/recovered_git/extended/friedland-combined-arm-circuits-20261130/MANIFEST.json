@@ -1,0 +1,34 @@
+{
+  "branch": "research/friedland-combined-arm-circuits-20261130",
+  "commit": "6466f556f168b080546d45c62e49c53f7dd8992b",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_COMBINED_ARM_CIRCUITS.md",
+      "sha": "6f6b0a549add5674ae007fc07e790372e8427292",
+      "type": "blob",
+      "bytes": 8029,
+      "sha256": "2ce30b9b5746ef7f752e7a44d4bc334dbbd58f68d5b4efd20bb7aaca69f5878f"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_TWO_VANDERMONDE.md",
+      "sha": "41b0cab15dd82f66c52f0cb22b43113602bcd262",
+      "type": "blob",
+      "bytes": 9613,
+      "sha256": "9dbde94c5c2db77d2a249742365523174deba502a2061846583d808661acba5a"
+    },
+    {
+      "path": "diagnostics/combined_arm_circuits_results.txt",
+      "sha": "72a304b658ffdb76e5713e0d9e834d691c03363b",
+      "type": "blob",
+      "bytes": 926,
+      "sha256": "569d3a0b350b75a49de45f3d62996ec235ef63f7c7c0e24a70e94bf545235630"
+    },
+    {
+      "path": "diagnostics/deficit_two_vandermonde_results.txt",
+      "sha": "2ac4cd8ee2a7fc64c0644676ffb5aea44bb1f9fd",
+      "type": "blob",
+      "bytes": 1359,
+      "sha256": "56569cccd5b9224609550345685b4c18180bc9b89b6eefc222a0c59a5b7253e5"
+    }
+  ]
+}

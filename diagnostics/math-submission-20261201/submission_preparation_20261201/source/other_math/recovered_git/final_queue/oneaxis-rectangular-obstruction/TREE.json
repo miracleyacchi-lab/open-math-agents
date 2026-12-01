@@ -1,0 +1,10 @@
+[
+  {
+    "path": "diagnostics/ONE_AXIS_RECTANGULAR_OBSTRUCTION.md",
+    "git_blob": "20cc0b9977eb8e450a68019a148d8686dee05080"
+  },
+  {
+    "path": "diagnostics/OneAxisRectangularObstruction.lean",
+    "git_blob": "08c6efdb4f79726f2e816c078c8d2c413c8363ec"
+  }
+]

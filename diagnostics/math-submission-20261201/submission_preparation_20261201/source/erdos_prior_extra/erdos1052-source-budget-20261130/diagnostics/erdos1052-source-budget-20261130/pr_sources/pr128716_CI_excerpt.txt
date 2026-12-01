@@ -1,0 +1,10 @@
+PR #128716
+https://github.com/lefttosolve2/open-math-agents/pull/128716
+Workflow run: https://github.com/lefttosolve2/open-math-agents/actions/runs/46332979655
+Job: 141566825572
+PR head confirmed separately: 3fbd9c12e14ecc3bb87b654931dee1731be8a03d
+Retrieved with github_fetch_workflow_job_logs; excerpt, not the complete log.
+
+2026-11-30T01:07:54.4932062Z HEAD is now at 3b250c8c Merge 3fbd9c12e14ecc3bb87b654931dee1731be8a03d into 0213694562ccd9f7c326f59af197853bbff54b70
+2026-11-30T01:10:07.2507383Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+

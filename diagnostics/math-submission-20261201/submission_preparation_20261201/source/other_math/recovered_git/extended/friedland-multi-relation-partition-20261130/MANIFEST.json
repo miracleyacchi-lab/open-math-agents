@@ -1,0 +1,13 @@
+{
+  "branch": "research/friedland-multi-relation-partition-20261130",
+  "commit": "e39c111876be753b13ff9a2b21328c1560373344",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_MULTI_RELATION_PARTITION.md",
+      "sha": "9c3940c4ee29e8a204ed867ea1435ec1201653bb",
+      "type": "blob",
+      "bytes": 5455,
+      "sha256": "a895a566e195520a0689efafe544caf446f004790ca4812952563497b21c2141"
+    }
+  ]
+}

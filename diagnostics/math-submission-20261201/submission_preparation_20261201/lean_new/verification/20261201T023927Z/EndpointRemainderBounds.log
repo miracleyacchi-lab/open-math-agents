@@ -1,0 +1,3 @@
+'EndpointRemainderBounds.endpoint_integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointRemainderBounds.endpoint_natural_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointRemainderBounds.endpoint_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

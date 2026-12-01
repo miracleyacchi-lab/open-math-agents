@@ -1,0 +1,10 @@
+'Erdos1052Phase3.ExactData.odd_divisor_count_le_five_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.three_add_odd_part_divisor_count_le_total_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

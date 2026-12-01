@@ -1,0 +1,296 @@
+{
+  "checked_utc": "2026-12-01T03:21:19.918343+00:00",
+  "base_commit": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "final_fetched_main_commit": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "final_ref": "refs/remotes/research-objects/final-main-20261201",
+  "fetch_record": "FINAL_MAIN_FETCH.json",
+  "latest_main_fetch_attempts_this_task": 1,
+  "working_checkout_HEAD_unchanged": true,
+  "working_checkout_HEAD": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "checkout_or_source_edit_performed": false,
+  "remote_write_performed": false,
+  "files": [
+    {
+      "path": "tools/check.sh",
+      "base_blob": "1e5b92452447f13e2033f42b772f1501aecfc985",
+      "final_blob": "1e5b92452447f13e2033f42b772f1501aecfc985",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "tools/lint.py",
+      "base_blob": "aa0862b9f15919634301a7a48850c241c65106a3",
+      "final_blob": "aa0862b9f15919634301a7a48850c241c65106a3",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "data/catalog.json",
+      "base_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "final_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "lib/join.ts",
+      "base_blob": "a6293b2812e3f6fc7fa44966d19787442ca8d55d",
+      "final_blob": "a6293b2812e3f6fc7fa44966d19787442ca8d55d",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "base_blob": "cdf6c0a1bdd0822bb68c89b66a5515bb131142da",
+      "final_blob": "cdf6c0a1bdd0822bb68c89b66a5515bb131142da",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "VERIFY.md",
+      "base_blob": "a159e0421c0fc0398de6bdb2c98a41a79d882496",
+      "final_blob": "a159e0421c0fc0398de6bdb2c98a41a79d882496",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "base_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "final_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "base_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "final_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "base_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "final_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "base_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "final_blob": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+      "base_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "final_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean",
+      "base_blob": "34ef7941b6dc9418c877acd25fef135c4b446715",
+      "final_blob": "34ef7941b6dc9418c877acd25fef135c4b446715",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "base_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+      "final_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+      "base_blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+      "final_blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+      "unchanged": true,
+      "role": "actual_ancestor"
+    },
+    {
+      "path": "tools/oma_stage.lean",
+      "base_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "final_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "tools/oma_audit.lean",
+      "base_blob": "88d66374165cc645261df6e5549d4f2570cbef80",
+      "final_blob": "88d66374165cc645261df6e5549d4f2570cbef80",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    },
+    {
+      "path": "tools/proof_checkout.py",
+      "base_blob": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "final_blob": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "unchanged": true,
+      "role": "checker_or_submission_rule"
+    }
+  ],
+  "actual_ancestor_import_audit": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+      "base_imports": [
+        "FormalConjectures.ErdosProblems.«1052»"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "base_imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+      "base_imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean",
+      "base_imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+      "base_imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Data.Finset.Insert",
+        "Mathlib.Data.Int.NatAbs",
+        "Mathlib.Data.Nat.Factors",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.RingTheory.Polynomial.Cyclotomic.Eval",
+        "Mathlib.Tactic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean",
+      "base_imports": [
+        "FormalConjectures.Arxiv.«0805.3777».TensorRank"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "base_imports": [
+        "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1"
+      ],
+      "final_contents_identical": true
+    },
+    {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+      "base_imports": [
+        "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2"
+      ],
+      "final_contents_identical": true
+    }
+  ],
+  "unmapped_project_imports": [],
+  "targets": {
+    "erdos_r2": {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+      "defining_ancestor": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+      "parent_declaration": "H2",
+      "declaration_present_at_checked_base": true,
+      "defining_ancestor_unchanged": true,
+      "final_proof_blob": null,
+      "final_direct_reductions": {
+        "R1": "15d8d9ae762ee7d4d472a24b849e3a423ded2bfc",
+        "R2": null,
+        "R3": null
+      },
+      "direct_reduction_count": 1,
+      "proposed_slot": "R2",
+      "proposed_slot_empty": true,
+      "checked_target_paths_unchanged": true,
+      "structurally_available": true,
+      "live_eligibility_or_queue_verified": false
+    },
+    "friedland_seven": {
+      "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+      "defining_ancestor": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+      "parent_declaration": "H2",
+      "declaration_present_at_checked_base": true,
+      "defining_ancestor_unchanged": true,
+      "final_proof_blob": null,
+      "final_direct_reductions": {
+        "R1": null,
+        "R2": null,
+        "R3": null
+      },
+      "direct_reduction_count": 0,
+      "proposed_slot": "R1",
+      "proposed_slot_empty": true,
+      "checked_target_paths_unchanged": true,
+      "structurally_available": true,
+      "live_eligibility_or_queue_verified": false
+    }
+  },
+  "all_selected_files_unchanged": true,
+  "all_selected_ancestor_blobs_unchanged": true,
+  "all_selected_checker_and_rule_blobs_unchanged": true,
+  "both_submission_slots_structurally_available": true,
+  "changes": [],
+  "scope_limit": "One final read-only main fetch and exact file/blob comparisons. No checkout, rebase, checker changes, live eligibility endpoint, reservation, lease, or PR operation. Free Git-tree slots do not certify live queue eligibility or absence of competing unmerged PRs.",
+  "submitted_sources": [
+    {
+      "unit": "erdos_r2",
+      "source_file": "submissions/erdos1052_r2/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+      "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3",
+        "Mathlib.Algebra.BigOperators.Associated",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Rat.Lemmas",
+        "Mathlib.FieldTheory.Finite.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Tactic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "direct_project_ancestors": [
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean"
+      ],
+      "all_project_imports_in_compared_closure": true
+    },
+    {
+      "unit": "friedland_seven",
+      "source_file": "submissions/friedland_seven_split/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "imports": [
+        "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+        "Mathlib"
+      ],
+      "direct_project_ancestors": [
+        "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean"
+      ],
+      "all_project_imports_in_compared_closure": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "commit": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+  "files": [
+    {
+      "path": ".github/workflows/verify-friedland-universal-grid-arithmetic.yml",
+      "sha": "4960654d8e15fcb885eefd268b3cb7c8fd24ee1b",
+      "type": "blob",
+      "bytes": 3255,
+      "sha256": "63a84d5e050480557f83fef02993c93f6d78571ad93555ac037b225ed87b90e1"
+    },
+    {
+      "path": ".github/workflows/verify-grid-arm-sum-d7-d11.yml",
+      "sha": "a5217fc1f6d118fe26b538159b0cfc82de87f285",
+      "type": "blob",
+      "bytes": 6097,
+      "sha256": "6956597b04138f67bddb0e778c2972ddf08221cc96f3120f5f981bf45f34b130"
+    },
+    {
+      "path": ".github/workflows/verify-uniform-odd-grid.yml",
+      "sha": "34c7be06ac357b93397c9987c4b48c3cc5ab6c18",
+      "type": "blob",
+      "bytes": 5625,
+      "sha256": "c18d79e875cc231abc350a827018240876582337b51e0dfdfde17505c50ba572"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_EVEN_GRID_CHECKPOINT.md",
+      "sha": "5383e02f6e8e09dab76d6b63b28148145af31355",
+      "type": "blob",
+      "bytes": 2385,
+      "sha256": "a87c7d07267f642dd6a6dae36868bc6559846f71f1eadb11b9582e8759eddb28"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_GRID_ARM_SUM_D7_D11_HANDOFF.md",
+      "sha": "030d8b9e4ea21dc50bfbcd37848b0ecf4c449db6",
+      "type": "blob",
+      "bytes": 3966,
+      "sha256": "b8200101668a836350c54eaad09f7c851beee1a949eb9417b03a4af53a774af3"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_UNIFORM_ODD_GRID_ARMS_PROOF.md",
+      "sha": "903041c9b891409b5763a54354e3908e60b0d61e",
+      "type": "blob",
+      "bytes": 11643,
+      "sha256": "59bb16b8ee24913fb1069809a08110cb2fd63780cfc2f35806061def70b0bf9f"
+    },
+    {
+      "path": "diagnostics/GridD11Family.lean.in",
+      "sha": "fe340044b849eddefa19dce70fd2c8ccf0777ed0",
+      "type": "blob",
+      "bytes": 1724,
+      "sha256": "eda92cd0a918afd149239939d0737b278fd16db576100229ba13f9b183681242"
+    },
+    {
+      "path": "diagnostics/GridD7Family.lean.in",
+      "sha": "524b5d8f5a5ad9ce7caebacd219e774034f25200",
+      "type": "blob",
+      "bytes": 1692,
+      "sha256": "7b17b4a0e8a032ac4ad39c842feb8890c7f53f9280ba2b1e80ce9ce1e0f78033"
+    },
+    {
+      "path": "diagnostics/OriginalGridArmSum.lean.in",
+      "sha": "d238e670dcd60ae26b68235a8fe87d0e7137851b",
+      "type": "blob",
+      "bytes": 8995,
+      "sha256": "4330f4cbf4edb1302be35bf28efed4d6099127631bc1a7094bfe14767a865b47"
+    },
+    {
+      "path": "diagnostics/PrimeGridCoverage.lean",
+      "sha": "27e7bc246acc98cbc1c8bbfbab9e9549610251a4",
+      "type": "blob",
+      "bytes": 2293,
+      "sha256": "af546bb76b8159b69964ed0c8a61ab5435d6bfd9961189b1a7f3a2b9d30a61a7"
+    },
+    {
+      "path": "diagnostics/UNIVERSAL_GRID_FIRST_AXIS_PARAMETERS.md",
+      "sha": "b230202edaa4be06328104ada1c71d4cf52abc2f",
+      "type": "blob",
+      "bytes": 3487,
+      "sha256": "2538c1715132e4bc04495bcd6af4e7b377334877c555701e809a52d2c46a47f5"
+    },
+    {
+      "path": "diagnostics/UniformGridBlockSurjectivity.lean",
+      "sha": "e31c545d1df3852e6dd5c2b1a8fadb66d37f0506",
+      "type": "blob",
+      "bytes": 1180,
+      "sha256": "fcb9fc06b3c9b03efc35fe60d31ed08c4d50d9f05265737f085b9a51b52d3d5b"
+    },
+    {
+      "path": "diagnostics/UniformOddCrossCoordinate.lean",
+      "sha": "2e20a362cadefb2e867c45ab260f807a47f65488",
+      "type": "blob",
+      "bytes": 3931,
+      "sha256": "e04536edb1091cb94edc1efaf3e69ed33b149d08713ec423686cbd9605a82bcd"
+    },
+    {
+      "path": "diagnostics/UniformOddGridGradedGlue.lean.in",
+      "sha": "871592a39393ec0c170d0133b8c8b3c3e7e5ac95",
+      "type": "blob",
+      "bytes": 1475,
+      "sha256": "e45dda02dc58478bfc5f6b25b4fd48ca4c536c39669f91c619d43d0c69813cf0"
+    },
+    {
+      "path": "diagnostics/UniformOddPairThree.lean",
+      "sha": "0039e1f4214acd27d9f3e9c641acf8acdb78b155",
+      "type": "blob",
+      "bytes": 2029,
+      "sha256": "37b3c7000505eaab339f1226dd974e67f515a6c617185e03f4ce4383d4a16a3c"
+    },
+    {
+      "path": "diagnostics/UniversalGridFirstAxisArithmetic.lean",
+      "sha": "9c8cb3045ce7f5c449b418337a0fee2fcc214a13",
+      "type": "blob",
+      "bytes": 3050,
+      "sha256": "5546c31a31dd9b7401f8e43f12ceb39c02ab0ffa2e4cb4d3f6b2a5f72a3ce13e"
+    },
+    {
+      "path": "diagnostics/certify_grid_d7_d11.mjs",
+      "sha": "7b787fa945042760c3053e5f53094e02ce608fcf",
+      "type": "blob",
+      "bytes": 9655,
+      "sha256": "16c1c20474ab3f76855c707b33e0d9cf34110caae6ca5cc778265d71d98becda"
+    },
+    {
+      "path": "diagnostics/check_universal_grid_params.py",
+      "sha": "3a0b47556f1761dd0ac55d0b9fc9ff646e0550b8",
+      "type": "blob",
+      "bytes": 1156,
+      "sha256": "4dd0dfc4fab3423421a0c065286fc60f71636314493756a541d5053960956bf8"
+    },
+    {
+      "path": "diagnostics/verify_uniform_odd_grid_arms.mjs",
+      "sha": "702d37c14c11196206ea27c6138dc810e28df319",
+      "type": "blob",
+      "bytes": 3921,
+      "sha256": "a9b1aecf370f81c817829eff2a36ca54663d149a70c77d6c0177ef79191361cc"
+    }
+  ]
+}

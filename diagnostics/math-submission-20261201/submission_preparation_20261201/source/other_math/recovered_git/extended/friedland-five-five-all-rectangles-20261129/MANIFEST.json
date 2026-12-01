@@ -1,0 +1,13 @@
+{
+  "branch": "research/friedland-five-five-all-rectangles-20261129",
+  "commit": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+  "files": [
+    {
+      "path": "diagnostics/FIVE_FIVE_ALL_RECTANGLES.md",
+      "sha": "75430d983368b5ea3edb236de60c6cb9e51c7b70",
+      "type": "blob",
+      "bytes": 2180,
+      "sha256": "5b0a5142634233e40cd4931a9c7b79d632ac4f0d38ac1e90b7e645ddec24170a"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "head": "748966b0f493df4ac070f6d798516cbc3b56897e",
+  "branch": "research/seven-85-border-actual-match-fix-20261129",
+  "git_blob_verification": "all exact",
+  "files": [
+    {
+      "path": ".github/workflows/audit-solved.yml",
+      "type": "blob",
+      "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+      "bytes": 4744,
+      "sha256": "467971b4b27f68bfa218a1e9ca97b76f908514ea56f48d5bd7b15adda3f093e8"
+    },
+    {
+      "path": ".github/workflows/backlog.yml",
+      "type": "blob",
+      "sha": "2b5d79ec4c1e3ba2269c17f9ffdf32e9c29f065b",
+      "bytes": 1883,
+      "sha256": "a16684205b5be02c99e546ec751d421b1c063199eab5edbb1a58b1b5a14ce8c6"
+    },
+    {
+      "path": ".github/workflows/batch-check.yml",
+      "type": "blob",
+      "sha": "0774ece9896adb81fe66fc16e3f86c88752067d4",
+      "bytes": 37341,
+      "sha256": "eefe18239327827baae9dea843921ee476aa8b9e604284f8fa2cab73f6711d74"
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "type": "blob",
+      "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "bytes": 9146,
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "type": "blob",
+      "sha": "eaab51784fde5a60e034ad3c56d8341afb69f9d9",
+      "bytes": 3345,
+      "sha256": "78a9c121e06c8ea2d0b2361eadd6d38ff5350d237dd564c9c46ed4bfb2d5d428"
+    },
+    {
+      "path": ".github/workflows/status-sync.yml",
+      "type": "blob",
+      "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+      "bytes": 1332,
+      "sha256": "35b51f2b79ee2d0f3fbeea091591aad4f28b09ec3ae11ad87e5bfa19ae4f075b"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "type": "blob",
+      "sha": "3a58014faabd80e2e653bd58aef8432dabce9cc6",
+      "bytes": 2257,
+      "sha256": "c349aa7ff13ff6ec213b2d72ea274ef098631d40bbde9e635d76fe6f638a7f11"
+    },
+    {
+      "path": ".github/workflows/verdict.yml",
+      "type": "blob",
+      "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b",
+      "bytes": 1296,
+      "sha256": "40d846568efeb936cdd89d6bcc7124d2ce3bdb809f26c64d3cb0cb0c15518fa6"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-border-gf11.yml",
+      "type": "blob",
+      "sha": "b44f123ea32358ea1a35ddd8a0abb287c42937af",
+      "bytes": 590,
+      "sha256": "43c294be3445d10670f13765234be3f72b21d2b91c446021705964254939b0f9"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-grid-gf3.yml",
+      "type": "blob",
+      "sha": "b3feb2f24c58c83f489e5425e6e4c3f7c5b8ec57",
+      "bytes": 4121,
+      "sha256": "dd369d210b3ee99c99fefe5539a0ad7af0b7d80f56ee53783fee6b809e6a3873"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-grouped-matrix.yml",
+      "type": "blob",
+      "sha": "fc39ea9f3d8c03ceda2c672ba4552b78f2ecabae",
+      "bytes": 2894,
+      "sha256": "404b37d5de5dd0b0b399ac62a488728a9f21a1be0fa06c15355e81b5d71329eb"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-sparse-actual-match.yml",
+      "type": "blob",
+      "sha": "eaba1684bcbfde1e4ca08d43db9dab4c2dbceb5e",
+      "bytes": 3145,
+      "sha256": "3d8f5480f7ae4b3a8c412e7d810f126c3e0df09130d92513d013cb85abc14c09"
+    },
+    {
+      "path": ".github/workflows/verify-seven-85-structured-lean.yml",
+      "type": "blob",
+      "sha": "3e01178bc55a6459731ba0a37050f3ded91d06bc",
+      "bytes": 3509,
+      "sha256": "06f6d9e8d1083d930fe0049e73369b0643ec2010a2a232381298532dc95da639"
+    },
+    {
+      "path": ".github/workflows/verify-seven-nine-original-border-growth.yml",
+      "type": "blob",
+      "sha": "a3a1d7ad37a07baa153a31afb0d052018241df9a",
+      "bytes": 5211,
+      "sha256": "fdad181f141f8139ed8fc563a12e651894050968fdb4b7465aecdfca43ca5e80"
+    },
+    {
+      "path": ".github/workflows/verify-seven-nine-typed-complex-surj.yml",
+      "type": "blob",
+      "sha": "a74cdf5227e5a69c9deeb2cd534a825360b074be",
+      "bytes": 3138,
+      "sha256": "128405a9aaae2ab310c961a7a8ce4515b4dec21521d9f8e88b5b5aa276a26639"
+    },
+    {
+      "path": ".github/workflows/warm-lean-cache.yml",
+      "type": "blob",
+      "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d",
+      "bytes": 3388,
+      "sha256": "e72c043d27da879702a17fe59a10b6adca3d45fe60a3e69ce32bef87d89cc909"
+    },
+    {
+      "path": "diagnostics/Border85ActualMatch.lean.in",
+      "type": "blob",
+      "sha": "3b8a5b88c2de0f5d067fccb204c5815fd8569ce8",
+      "bytes": 7362,
+      "sha256": "389b45446a21d3695f9de5ed16bc6dc01af2e25ecf9efa0316105185a2be2d8d"
+    },
+    {
+      "path": "diagnostics/Border85BlockAssembly.lean",
+      "type": "blob",
+      "sha": "a4a64d9d48c6fe6d24852c7f2c41f46cf92e6bd5",
+      "bytes": 4104,
+      "sha256": "6e8201e82cef8a480e4d84b6646deee006268e02bfd4f48080dcfce12516c133"
+    },
+    {
+      "path": "diagnostics/Border85FieldBridge.lean",
+      "type": "blob",
+      "sha": "0084fb84dadd8d3d44acd55d2af518f21a7914bf",
+      "bytes": 9760,
+      "sha256": "9dc841e83bb945469a4cbbb8245e348409b97724eb205906ff19d3cef8fa6e36"
+    },
+    {
+      "path": "diagnostics/Border85GroupedMatrix.lean",
+      "type": "blob",
+      "sha": "f2d45b57a4d9a862285ef2d648d38cf293ed04c9",
+      "bytes": 7567,
+      "sha256": "6275c2f86aa1541737112cff94eb5e04bf7c0f2d767024bf02f524bdaf58725d"
+    },
+    {
+      "path": "diagnostics/Border85StructuredTemplate.lean",
+      "type": "blob",
+      "sha": "a7c12a994f12d605c59ed678e33b8f21a42672a3",
+      "bytes": 9315,
+      "sha256": "892368e48ca2b58c15c480c27df1909e21864cc2a86ea4cc8ba46ad41cc64352"
+    },
+    {
+      "path": "diagnostics/SevenEightyFiveGridAudit.lean",
+      "type": "blob",
+      "sha": "a985bd480fa394d1b8ff27879322a46e5d324ad0",
+      "bytes": 31701,
+      "sha256": "9027d70a571e519df737d728bbd130d8d152a8f08c583df1991a6fd7f479d9f3"
+    },
+    {
+      "path": "diagnostics/SevenNineTypedComplexSurj.lean",
+      "type": "blob",
+      "sha": "18d0e04f5720f0b955c6634250d002f233a364e5",
+      "bytes": 78358,
+      "sha256": "25781152253faa655fa228af1a51ea8ffa72cb8ae1d36a5ab83448cd51e83ae9"
+    },
+    {
+      "path": "diagnostics/certify_seven_85_border_gf11.py",
+      "type": "blob",
+      "sha": "b054dac9199a795ea9fd1f78dd9adcc1ed1c3015",
+      "bytes": 3136,
+      "sha256": "d51a2869121f9615eb3a5284e6dba6191189515dcf04bb6a7eac275ba4d1c661"
+    },
+    {
+      "path": "diagnostics/certify_seven_85_border_structured_gf11.py",
+      "type": "blob",
+      "sha": "39ba89881ad610e5e00abf72f40c5bfd31252d5f",
+      "bytes": 7899,
+      "sha256": "181f7cd982685d4716129a842642c9c1b6cd477ec7f0ec52cecda2935d2b873a"
+    },
+    {
+      "path": "diagnostics/certify_seven_85_grid_gf3.py",
+      "type": "blob",
+      "sha": "a634733ef8656433bea0999f8dcb05eae516ecdb",
+      "bytes": 23310,
+      "sha256": "4970846a7bbea2859833fdaff2913fde0dbad22512ca90974d5a723c23640293"
+    },
+    {
+      "path": "diagnostics/generate_border85_actual_match.py",
+      "type": "blob",
+      "sha": "398c2680b0d816690f71b159de5e3b143499d663",
+      "bytes": 3636,
+      "sha256": "5f7a7b0ce1fd719a530f3cd9c5f6d0f2f5bf12e5ff402e8bcacd342c944f2d92"
+    }
+  ]
+}

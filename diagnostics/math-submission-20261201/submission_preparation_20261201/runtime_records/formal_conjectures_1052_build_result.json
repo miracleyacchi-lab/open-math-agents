@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lake",
+    "--wfail",
+    "build",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures",
+  "environment_overrides": {
+    "LEAN_NUM_THREADS": "1",
+    "PATH_prefix": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin"
+  },
+  "local_resource_args": [
+    "-j1",
+    "-M7000"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 579.635,
+  "maxrss_kib": 3198448,
+  "log": "formal_conjectures_1052_build.log"
+}

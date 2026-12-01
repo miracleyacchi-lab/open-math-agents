@@ -1,0 +1,41 @@
+{
+  "branch": "research/friedland-deficit-one-circuit-20261129",
+  "commit": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+  "entries": [
+    {
+      "path": "diagnostics/DeficitOneCircuit.lean",
+      "sha": "b79ca649bbc7559def918c27485691461de38b26",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+      "sha": "24c251ad22ba0912574c94d5f37773f36c2656a2",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "sha": "a5a5d3075f09be02133c92a43a390618e2b861ef",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/RectangularGridArms.lean",
+      "sha": "6bd5c0f7c2c2092fa6289f56fbd3fb3d1433a6e2",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/RectangularGridGlue.lean.in",
+      "sha": "cd40b9c8b6201b2fc927b441ab66815e84c35b63",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/verify_deficit_one_circuit.py",
+      "sha": "9c25c97b39be02c4b2742e9a7547d44cb20b7872",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/verify_rectangular_grid_extremes.py",
+      "sha": "428937e0cb934c6235608c12896d04a112e9bb3b",
+      "type": "blob"
+    }
+  ]
+}

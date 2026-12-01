@@ -1,0 +1,97 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 22504,
+    "sha256": "61abd88a52f045f39a8431ed398a216e52b0ef53819bbd157c5b26be27348c96"
+  },
+  {
+    "path": "EvenSeedGrowth.lean",
+    "bytes": 11335,
+    "sha256": "f8bcd7d80baf9d7d7ccbca91edddcfe8c2629f1d446f23f6bad6d04126ff95c6"
+  },
+  {
+    "path": "TerminalExponentBound.lean",
+    "bytes": 3263,
+    "sha256": "05756da10b59305e4a5be6ae3176e2eb548c62fd11d01321904e9bd07deb9e47"
+  },
+  {
+    "path": "EvenSeedGrowthAdapter.lean",
+    "bytes": 1379,
+    "sha256": "d30db5e21393970a7e96481a6d037f372ba08469d4f6b416b69e42b465d822de"
+  },
+  {
+    "path": "leaf_audit.md",
+    "bytes": 12620,
+    "sha256": "a1a382b7cee932c40e4f09eb7182466e0c26c4855c99c293ad329a2728064beb"
+  },
+  {
+    "path": "rays_research.md",
+    "bytes": 10904,
+    "sha256": "527d7a5dc1610d904891db8e0f32ee737e5bb49d4e719872c3ff07cb70022902"
+  },
+  {
+    "path": "pr_review.md",
+    "bytes": 10306,
+    "sha256": "20e052fa10d938e98090209d9f2c7da517856f3f4ecc6f55766c801424034503"
+  },
+  {
+    "path": "verification.json",
+    "bytes": 1942,
+    "sha256": "bc3fc0fe981d531420104d84aa06f368f89c4223d6f63137eb35c8cb15c2a7d6"
+  },
+  {
+    "path": "EvenSeedGrowth.lean.check.log",
+    "bytes": 109,
+    "sha256": "142d16858a88e7db9a0975682df1d9086af81c62e35422036a73a35a80b584c8"
+  },
+  {
+    "path": "TerminalExponentBound.lean.check.log",
+    "bytes": 236,
+    "sha256": "7b2736dd21fbfd3e3f53dd4724a9d1746846cef1a55f37f40f67a233f497b11c"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 11359,
+    "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+  },
+  {
+    "path": "NOTICE",
+    "bytes": 1416,
+    "sha256": "fc82344b228fc730a1cf58fce6f032ae3e5556c391457dd7eb0b4d70c453db94"
+  },
+  {
+    "path": "background/erdos1052_general_ray_proof.md",
+    "bytes": 11972,
+    "sha256": "0ce761d9d2c73e2739d1367ded8352ba2b7247f9985efda06d883685c8d6885f"
+  },
+  {
+    "path": "background/erdos1052_leaf_bound_proof.md",
+    "bytes": 14906,
+    "sha256": "de4b66af0dab0a9777878cf3c997e0038af4e696d4e9707f2adf160d08097928"
+  },
+  {
+    "path": "background/erdos1052_leaf_bound_result.txt",
+    "bytes": 1743,
+    "sha256": "b8bf4b7b5da7dc01bde528e901cde53e8a02ee256e0f9abf86e9cab184c8b409"
+  },
+  {
+    "path": "background/erdos1052_leaf_bound_verify.py",
+    "bytes": 8547,
+    "sha256": "ad820b8149ca49e9bcb986b1415f3c0e13a678208ca2ed2bee81e4416334fb27"
+  },
+  {
+    "path": "terminal_probe.py",
+    "bytes": 4505,
+    "sha256": "01d2dd99dba73577bf436b2c25cdf75b87c8a18fcb46655aedf5e68e40d87747"
+  },
+  {
+    "path": "terminal_probe.md",
+    "bytes": 3901,
+    "sha256": "111c01bde61040d97de3160d8beb4b813c0f8d448c9a5734d703ae3b6acbcc68"
+  },
+  {
+    "path": "terminal_probe.check.json",
+    "bytes": 6840,
+    "sha256": "8064a9deaceae23da0d6d222a261627d6ee48ac7ca5a1de51fb80505f044e919"
+  }
+]

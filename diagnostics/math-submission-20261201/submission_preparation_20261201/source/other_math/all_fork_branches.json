@@ -1,0 +1,1674 @@
+[
+  {
+    "name": "cloudflare",
+    "commit": {
+      "sha": "fe9522c99f72f2527be6946ee50faa9093a8f1f8",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fe9522c99f72f2527be6946ee50faa9093a8f1f8"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/full-catalogue-and-agent-desk",
+    "commit": {
+      "sha": "eceda86bf7e64ce1db9bd186309d9a09abfde086",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/eceda86bf7e64ce1db9bd186309d9a09abfde086"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/pnp-parity",
+    "commit": {
+      "sha": "066b567e1eee59393dacc7443d2c57a82c08dcd9",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/066b567e1eee59393dacc7443d2c57a82c08dcd9"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/check-proof-windows-path-and-reduction-sync-20261128",
+    "commit": {
+      "sha": "468f6ddfcbc98722200800a80f88e71bea80578b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/468f6ddfcbc98722200800a80f88e71bea80578b"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/oma-gitbash-note-stdin-20261129",
+    "commit": {
+      "sha": "75111548bf52ce209f9f9358389e92084d360540",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/75111548bf52ce209f9f9358389e92084d360540"
+    },
+    "protected": false
+  },
+  {
+    "name": "main",
+    "commit": {
+      "sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2c51b93c40315f0d44015065a3363a1ce9b3503f"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/AlgebraicNormality.irrational_algebraic_normal_in_some_base.R1",
+    "commit": {
+      "sha": "53049ebfd2d2207846e2c8639d262c4ebfd0a002",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/53049ebfd2d2207846e2c8639d262c4ebfd0a002"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-cross-all-dimensions-20261128",
+    "commit": {
+      "sha": "aee7de9bed1e22ab862bc3cfbe76298fa8510428",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/aee7de9bed1e22ab862bc3cfbe76298fa8510428"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-general-growth-public",
+    "commit": {
+      "sha": "1edb77c48da04490ff1d3ec98d9d5a32693ea737",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1edb77c48da04490ff1d3ec98d9d5a32693ea737"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-eight-lean-ci",
+    "commit": {
+      "sha": "49a708f6e213a74046aa5902b85d844f22347b41",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/49a708f6e213a74046aa5902b85d844f22347b41"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H1-81-split-20261129",
+    "commit": {
+      "sha": "ab733051b12c92497109c8a6e794f9b3828ca9a4",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ab733051b12c92497109c8a6e794f9b3828ca9a4"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H1-proof-20261129",
+    "commit": {
+      "sha": "18ef166768cc78a79a8ca612510b2858474bac8b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/18ef166768cc78a79a8ca612510b2858474bac8b"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H1a-81-proof-20261129",
+    "commit": {
+      "sha": "9e5ce69731f3bfb71d66e5a1132669865acf0cfa",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/9e5ce69731f3bfb71d66e5a1132669865acf0cfa"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H1b-81-proof-20261129",
+    "commit": {
+      "sha": "e65126e8e60e82ff54f89765c33f0a3ab65e8cc0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e65126e8e60e82ff54f89765c33f0a3ab65e8cc0"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H2-proof-20261129",
+    "commit": {
+      "sha": "ac567f67411ee224e165120f5f0db872bbc298d1",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ac567f67411ee224e165120f5f0db872bbc298d1"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H3-proof-20261129",
+    "commit": {
+      "sha": "c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c7e6e2e2d5889b9a6fc3f66352fcfdd72f6967a0"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-direct-all-20261129",
+    "commit": {
+      "sha": "7b9b6996fba049f35f4cce48b8f6c139bb16051c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7b9b6996fba049f35f4cce48b8f6c139bb16051c"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-minimal-proof-20261129",
+    "commit": {
+      "sha": "b61bed559a2792a906866e696ce7812e1f17da47",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b61bed559a2792a906866e696ce7812e1f17da47"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-proof-20261129",
+    "commit": {
+      "sha": "60635ec65cfe3d99905ca82d684232965045c7cf",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/60635ec65cfe3d99905ca82d684232965045c7cf"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-rowwise-proof-20261129",
+    "commit": {
+      "sha": "a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/a0dbe0e804cdfa993d1a3087e5c22e14cbc6f000"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-structure-smoke-20261129",
+    "commit": {
+      "sha": "14f185236101fb2c8d2a25de4aaf0bd03d139cee",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/14f185236101fb2c8d2a25de4aaf0bd03d139cee"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H4-zmod-direct-20261129",
+    "commit": {
+      "sha": "a658d31ff4f08374483daf4fa2e6f3fed15f1cca",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/a658d31ff4f08374483daf4fa2e6f3fed15f1cca"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-H123-direct-candidates-20261129",
+    "commit": {
+      "sha": "289e102ac22628baf0353c09e464a2e54a61a930",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/289e102ac22628baf0353c09e464a2e54a61a930"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-basis-486-20261129",
+    "commit": {
+      "sha": "7faad4164df4fee3af82d8ece86da58bd6c62a28",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7faad4164df4fee3af82d8ece86da58bd6c62a28"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-basis-abstract-20261129",
+    "commit": {
+      "sha": "1c3b2a186dfcf1a8241bf90b102960113aa837f5",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1c3b2a186dfcf1a8241bf90b102960113aa837f5"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-block-benchmark-20261129",
+    "commit": {
+      "sha": "a9fbc703819867f7f0ad52fa604538e985c31123",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/a9fbc703819867f7f0ad52fa604538e985c31123"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-bool-bridge-20261129",
+    "commit": {
+      "sha": "7ea499516e17c9852a00e4cd7d225af13a3a9081",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7ea499516e17c9852a00e4cd7d225af13a3a9081"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-bool-direct-20261129",
+    "commit": {
+      "sha": "2ad228faf5d5317b3a36267037ee9d1dfefec2ab",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2ad228faf5d5317b3a36267037ee9d1dfefec2ab"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-ci-profile-20261128",
+    "commit": {
+      "sha": "3206e83496c5989def8673b33a3b72ce375b3d08",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/3206e83496c5989def8673b33a3b72ce375b3d08"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-column-all-20261129",
+    "commit": {
+      "sha": "d66d70b884f44131c3448f8391af70ea19d2847d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/d66d70b884f44131c3448f8391af70ea19d2847d"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-minimal-quarter-PR-20261129",
+    "commit": {
+      "sha": "22a8982735d862780701bc529c5a82789db1b005",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/22a8982735d862780701bc529c5a82789db1b005"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-minimal-quarter-reduction-20261129",
+    "commit": {
+      "sha": "999ce1c9a205bb742cbd434d8931f637ea427e4a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/999ce1c9a205bb742cbd434d8931f637ea427e4a"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-minimal-support-20261128",
+    "commit": {
+      "sha": "fdad7b9a6d6c322a5f731a0839cc9b5b6b93eeba",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fdad7b9a6d6c322a5f731a0839cc9b5b6b93eeba"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-optimized-inverse-20261128",
+    "commit": {
+      "sha": "116b2f5f6c7b86743af212f68941b0251f50bf03",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/116b2f5f6c7b86743af212f68941b0251f50bf03"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-quarter-lint-only-20261128",
+    "commit": {
+      "sha": "cacd5f2a03ae6f0acbe64e5aaf7a4ac0d1543f14",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/cacd5f2a03ae6f0acbe64e5aaf7a4ac0d1543f14"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-quarter-substeps-pr-20261128",
+    "commit": {
+      "sha": "9507d697e71edd21bf8a2e70dbbb968a6db2be13",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/9507d697e71edd21bf8a2e70dbbb968a6db2be13"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-quarters-reduction-20261128",
+    "commit": {
+      "sha": "c1e73afdc6095d743e16e424114c1d73b327261e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c1e73afdc6095d743e16e424114c1d73b327261e"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-quarters-structural-20261128",
+    "commit": {
+      "sha": "1318bfbb2d9bec0da689124a1d068f1c42a82e42",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1318bfbb2d9bec0da689124a1d068f1c42a82e42"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-sparse-factors-20261128",
+    "commit": {
+      "sha": "b871103e3a1807560574abc2ccdf2e535ab76c02",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b871103e3a1807560574abc2ccdf2e535ab76c02"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-sparse-lint-20261128",
+    "commit": {
+      "sha": "9d84624c8ccb32d485bc466a28a3b805766f7402",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/9d84624c8ccb32d485bc466a28a3b805766f7402"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-nine-zmod-direct-20261129",
+    "commit": {
+      "sha": "92b6f467a4633c569793ce99c67222b2400061e7",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/92b6f467a4633c569793ce99c67222b2400061e7"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-square-generalization-20261128",
+    "commit": {
+      "sha": "dc4a136e76875142a554bb5d4e71de172007f5ef",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/dc4a136e76875142a554bb5d4e71de172007f5ef"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-square-official-pr-20261129",
+    "commit": {
+      "sha": "689daa75a39922e93d04f9fb0d29cf880744dbb6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/689daa75a39922e93d04f9fb0d29cf880744dbb6"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-seven-square-split-20261129",
+    "commit": {
+      "sha": "feaa61ca048a378873ec49434f1d5c127282d9e1",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/feaa61ca048a378873ec49434f1d5c127282d9e1"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-8-reduction-draft",
+    "commit": {
+      "sha": "0dad2ea180c77f819e6b619603be832a99d3b419",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0dad2ea180c77f819e6b619603be832a99d3b419"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-proof",
+    "commit": {
+      "sha": "35932f7e6eadf76007dc1e4f8dc7c77bbb97a4ef",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/35932f7e6eadf76007dc1e4f8dc7c77bbb97a4ef"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-proof-9row-blocks",
+    "commit": {
+      "sha": "e3bd0c831cbd7423496f733c28ba2d69a47508ba",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e3bd0c831cbd7423496f733c28ba2d69a47508ba"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-proof-chunked",
+    "commit": {
+      "sha": "b565f982accd55939fdbb81320720ecb518101d2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b565f982accd55939fdbb81320720ecb518101d2"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-reduction",
+    "commit": {
+      "sha": "98325b48445d94bfd31138372fbc2329c63e0479",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/98325b48445d94bfd31138372fbc2329c63e0479"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-seven-slices",
+    "commit": {
+      "sha": "dd05219a83eb074107b034f2335f8f2309fe7084",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/dd05219a83eb074107b034f2335f8f2309fe7084"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-7-9-smoke",
+    "commit": {
+      "sha": "ef742e7796b4e9181d830180c7181651aa554562",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ef742e7796b4e9181d830180c7181651aa554562"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Arxiv0805-square-parent-sync-20261129",
+    "commit": {
+      "sha": "47ab1a1e0484b936e560750fe039ba1c7d943dd3",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/47ab1a1e0484b936e560750fe039ba1c7d943dd3"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/ClassNumberProblem.class_number_problem.R1",
+    "commit": {
+      "sha": "3c78207eff85a07758aae1bbb56bcb4408a7ae0f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/3c78207eff85a07758aae1bbb56bcb4408a7ae0f"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Erdos292.erdos_292.variants.mul",
+    "commit": {
+      "sha": "b69bfa74132dcd9297a0c5a3c5888dc62f761db8",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b69bfa74132dcd9297a0c5a3c5888dc62f761db8"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Erdos292.erdos_292.variants.prime_pow",
+    "commit": {
+      "sha": "5a25147595cb58ef5381978e572e4d56ff378f47",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/5a25147595cb58ef5381978e572e4d56ff378f47"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Erdos292.erdos_292.variants.two_mul",
+    "commit": {
+      "sha": "28ee886b695c27df1d52f6cde9b52464ed6f8156",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/28ee886b695c27df1d52f6cde9b52464ed6f8156"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/Erdos1140.erdos_1140.R1.H1.R1.H2.R1-verified",
+    "commit": {
+      "sha": "35f584bd2250ae23cde4c80b94d248565aedf1a5",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/35f584bd2250ae23cde4c80b94d248565aedf1a5"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/shorter-c7a-dirichlet",
+    "commit": {
+      "sha": "e26f8e80166a62f3d5114428caa7eb35512531da",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e26f8e80166a62f3d5114428caa7eb35512531da"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma/smooth-poincare-other-cases-r1-20261127",
+    "commit": {
+      "sha": "48f6ab54c8637436aa781ca93a786f73c0736346",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/48f6ab54c8637436aa781ca93a786f73c0736346"
+    },
+    "protected": false
+  },
+  {
+    "name": "oma-shorter/erdos101-R2-H1-R3-H2-R1-H2-R2-H3-R3-H1",
+    "commit": {
+      "sha": "e94366b5eff21eec175b4686484fdb8c04b76006",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e94366b5eff21eec175b4686484fdb8c04b76006"
+    },
+    "protected": false
+  },
+  {
+    "name": "proof/erdos1052-five-source-valuation-bound-20261129",
+    "commit": {
+      "sha": "3151f77462fe51a63d836bc4ce7e47f1a7933cbf",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/3151f77462fe51a63d836bc4ce7e47f1a7933cbf"
+    },
+    "protected": false
+  },
+  {
+    "name": "reduction/erdos1052-h2-r2-forest-3fcc99e",
+    "commit": {
+      "sha": "3fcc99e08f810e63d629b551344830161f348bc3",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/3fcc99e08f810e63d629b551344830161f348bc3"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/eight-33-grid-gf3-20261129",
+    "commit": {
+      "sha": "7ea29342bc14a3eecb27613290cb524ea8874bf0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7ea29342bc14a3eecb27613290cb524ea8874bf0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-a22-even-five-lean-20261129",
+    "commit": {
+      "sha": "4a4a87de8f8c7ced943e9672508b3f6581cc5606",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4a4a87de8f8c7ced943e9672508b3f6581cc5606"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-bounded-components-equivalence-20261129",
+    "commit": {
+      "sha": "2aac80e624b7e41905a92ad55e0cefc70325a801",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2aac80e624b7e41905a92ad55e0cefc70325a801"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-bounded-exception-integration-4e083ca",
+    "commit": {
+      "sha": "4e083ca04741753b332511a8abee0e0e41d2d3cf",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4e083ca04741753b332511a8abee0e0e41d2d3cf"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-component-concentration-and-escape-20261129",
+    "commit": {
+      "sha": "e5e2cf642c0d17f4e449f796af4bd234fd28a63c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e5e2cf642c0d17f4e449f796af4bd234fd28a63c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-construction-rigidity-20261130",
+    "commit": {
+      "sha": "432f47821c9ad3aa3989e6f2561f997cdd35c84a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/432f47821c9ad3aa3989e6f2561f997cdd35c84a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-critical-resolution-20261130",
+    "commit": {
+      "sha": "7785b505e07ae064c33a03d7256d3a69cb2311aa",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7785b505e07ae064c33a03d7256d3a69cb2311aa"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-cross-factor-coprimality-20261129",
+    "commit": {
+      "sha": "d9fc94f874282d1b15df79bb6b709663fcedda79",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/d9fc94f874282d1b15df79bb6b709663fcedda79"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-cyclotomic-budget-and-local-dichotomy-20261129",
+    "commit": {
+      "sha": "4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4b8e0e9dedb6dad4d2d727b2a277b60ce9645a8b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-dual-fixed-a-five-exponent-bound-20261129",
+    "commit": {
+      "sha": "ad9be738f0380a152c74ffcf562f4c4aa372c418",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ad9be738f0380a152c74ffcf562f4c4aa372c418"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-even-e-1027-source-sieve-20261129",
+    "commit": {
+      "sha": "fdc9ee2a72d9af515124cdcd6cde39bd2753949c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fdc9ee2a72d9af515124cdcd6cde39bd2753949c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-even-e-source-successor-20261129",
+    "commit": {
+      "sha": "f0e3c3719da288506b2ea0c6aed6feebfd528fcd",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f0e3c3719da288506b2ea0c6aed6feebfd528fcd"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-even-even-bad-source-dichotomy-20261129",
+    "commit": {
+      "sha": "4feaaf3eb8361c05b621bda08bc0ca6178ac7385",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4feaaf3eb8361c05b621bda08bc0ca6178ac7385"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-exact-internal-root-dual-20261129",
+    "commit": {
+      "sha": "d11b8be5b3d9720714e7523ee2c16b992e192aa0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/d11b8be5b3d9720714e7523ee2c16b992e192aa0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-exact-support-closure-20261129",
+    "commit": {
+      "sha": "23dc678bc474b9462296d4e7e7a4a9f2c492807b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/23dc678bc474b9462296d4e7e7a4a9f2c492807b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-explicit-component-gap-20261129",
+    "commit": {
+      "sha": "f4e66628c91ad65fcc009c81ea32d3f2c656d071",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f4e66628c91ad65fcc009c81ea32d3f2c656d071"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-explicit-forest-bound-1cce877",
+    "commit": {
+      "sha": "1cce877913a7feb6de4df15d19a2cc4767dd21ae",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1cce877913a7feb6de4df15d19a2cc4767dd21ae"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-fermat-root-source-v5-uniform-20261129",
+    "commit": {
+      "sha": "bfc2fd920f63853362ead196373519b4b420a758",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/bfc2fd920f63853362ead196373519b4b420a758"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-finite-dyadic-2-78-20261129",
+    "commit": {
+      "sha": "0c7206502d23a5548dfe36c5e867481f5afb02df",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0c7206502d23a5548dfe36c5e867481f5afb02df"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-finite-even-a-240-pratt-20261129",
+    "commit": {
+      "sha": "20872c1c7abd1a5b9a2b415864dd3a9c41a68172",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/20872c1c7abd1a5b9a2b415864dd3a9c41a68172"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-finite-precision-and-odd-source-budget-20261129",
+    "commit": {
+      "sha": "f1ad4c7976baa35c648aa2d7c91de525481b559d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f1ad4c7976baa35c648aa2d7c91de525481b559d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-five-divisors-forcing-ea0bc1d",
+    "commit": {
+      "sha": "ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-fixed-e-leaves-chain-limits-20261129",
+    "commit": {
+      "sha": "b50ababc5707d0394eeafda885de4be5095709c0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b50ababc5707d0394eeafda885de4be5095709c0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-forced-forest-20261129",
+    "commit": {
+      "sha": "f46c8668171efe3e7e25351fb2823eb8a7028838",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f46c8668171efe3e7e25351fb2823eb8a7028838"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-four-leaf-exclusion-20261130",
+    "commit": {
+      "sha": "05bd0a756025a89a74c3327f77ddff2403756e9f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/05bd0a756025a89a74c3327f77ddff2403756e9f"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-full-root-compatibility-20261129",
+    "commit": {
+      "sha": "225d701003eb50ce0ad8b0881a965f67fab1986c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/225d701003eb50ce0ad8b0881a965f67fab1986c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-general-smooth-ray-20261130",
+    "commit": {
+      "sha": "79e7a9e4f90383c48eb42b4dfd0aed783adf4f9a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/79e7a9e4f90383c48eb42b4dfd0aed783adf4f9a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-global-41-exclusion-20261130",
+    "commit": {
+      "sha": "19f73a26288e81b13aa2f4450f6cb5b4b2e3f48f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/19f73a26288e81b13aa2f4450f6cb5b4b2e3f48f"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-h2-global-forest-budget-audit-20261129",
+    "commit": {
+      "sha": "543146cf50bb2dd9428bd44827482dff558fcbf0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/543146cf50bb2dd9428bd44827482dff558fcbf0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-h2-odd-exponent-dyadic-20261129",
+    "commit": {
+      "sha": "46c6cf7ea41400edd8144bb96b24854e2cad57c4",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/46c6cf7ea41400edd8144bb96b24854e2cad57c4"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-intercept-support-forest-26c29e8",
+    "commit": {
+      "sha": "26c29e860ecabbe4c17f503d67c9d5a238317887",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/26c29e860ecabbe4c17f503d67c9d5a238317887"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-leaf-integration-20261130",
+    "commit": {
+      "sha": "2e097d213e8b7e4447bcde38f84bdfc2da48dc40",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2e097d213e8b7e4447bcde38f84bdfc2da48dc40"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-local-support-residue-20261129",
+    "commit": {
+      "sha": "535d090cf7d28558afa719942d6f7ad7882bbba2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/535d090cf7d28558afa719942d6f7ad7882bbba2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-mixed-ray-20261130",
+    "commit": {
+      "sha": "bd49968d90cb9d9ea54a32ec90ec4e7024115176",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/bd49968d90cb9d9ea54a32ec90ec4e7024115176"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-multichain-source-groups-20261129",
+    "commit": {
+      "sha": "1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1b3a6cf9a7a3c3390dc8d2fd9f3d341dc612b1c9"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-multiplier-variation-20261130",
+    "commit": {
+      "sha": "f1f3493ec79ac257faeba6a0b5ca6d245f219e12",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f1f3493ec79ac257faeba6a0b5ca6d245f219e12"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-normalized-gap-criterion-20261129",
+    "commit": {
+      "sha": "5be57500d25696bfde4954700aeff1aaaf2e8448",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/5be57500d25696bfde4954700aeff1aaaf2e8448"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-pr-synthesis-20261130",
+    "commit": {
+      "sha": "e3b4248cea4280f3970fd324dbf85c44e8e46085",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e3b4248cea4280f3970fd324dbf85c44e8e46085"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-profinite-limit-escape-obstruction-20261129",
+    "commit": {
+      "sha": "706e00f64173764d21bbdccdd45115263d02a9b1",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/706e00f64173764d21bbdccdd45115263d02a9b1"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-pure-dyadic-root-obstructions-20261129",
+    "commit": {
+      "sha": "7d23ebcfe9ccfe518c889e94a22b6c76c20929fb",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7d23ebcfe9ccfe518c889e94a22b6c76c20929fb"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-root-order-upper-bound-barrier-20261129",
+    "commit": {
+      "sha": "71b4633431f6249679ce2e3b67652fbc3762643c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/71b4633431f6249679ce2e3b67652fbc3762643c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-seven-forced-three-source-20261129",
+    "commit": {
+      "sha": "eb91cc5a2204a9d9c863a647b9856bc040899481",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/eb91cc5a2204a9d9c863a647b9856bc040899481"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-shared-ledger",
+    "commit": {
+      "sha": "8a3201b9070bbc8e295bf13d97077ed24ef1b1a5",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8a3201b9070bbc8e295bf13d97077ed24ef1b1a5"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-single-ray-irrationality-20261130",
+    "commit": {
+      "sha": "8fe8b4aa16180c335a41512b7234dc806508f551",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8fe8b4aa16180c335a41512b7234dc806508f551"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-single-solution-design-20261130",
+    "commit": {
+      "sha": "082df12d6fe3fd5da4499e059466fda963c3548e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/082df12d6fe3fd5da4499e059466fda963c3548e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-source-budget-20261130",
+    "commit": {
+      "sha": "eec8956ac76d41942e585b491fe1f4497a63ec0c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/eec8956ac76d41942e585b491fe1f4497a63ec0c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-source-gap-20261130",
+    "commit": {
+      "sha": "ebe161c2970596886fb7a447966d2365b0881808",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ebe161c2970596886fb7a447966d2365b0881808"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-source-partition-budgets-20261129",
+    "commit": {
+      "sha": "e1a9bf969f6d3781bd2c8482b9f9a75446e9b6d3",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e1a9bf969f6d3781bd2c8482b9f9a75446e9b6d3"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-source-partition-explicit-gap-20261129",
+    "commit": {
+      "sha": "e692ccfd547d2aa1983fc01176a23499d558fd40",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e692ccfd547d2aa1983fc01176a23499d558fd40"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-source-successor-collisions-20261129",
+    "commit": {
+      "sha": "2b6395ec602ce40639a8f8c6ddd1c8c2112444f6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2b6395ec602ce40639a8f8c6ddd1c8c2112444f6"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-three-class-source-7702-21566-20261129",
+    "commit": {
+      "sha": "fc37c6157781feb672f899be37486591b47a4c4e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fc37c6157781feb672f899be37486591b47a4c4e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-three-forced-cutoff128-20261129",
+    "commit": {
+      "sha": "c4e259bc4f3a58c4321faa6ce8f8392d617d0216",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c4e259bc4f3a58c4321faa6ce8f8392d617d0216"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-three-source-forces-13-19-20261129",
+    "commit": {
+      "sha": "1211d2b42561b53bb59800f6f9c1f2e0999ac075",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1211d2b42561b53bb59800f6f9c1f2e0999ac075"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-three-source-forces-31-37-20261129",
+    "commit": {
+      "sha": "f6449994ee0c62ddc328170c4fd0b2fc6660e96d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f6449994ee0c62ddc328170c4fd0b2fc6660e96d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-triangular-boundary-378456c",
+    "commit": {
+      "sha": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/378456cea23de1fc2c0374bb6c5925e84e9a35de"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-two-leaf-source-20261130",
+    "commit": {
+      "sha": "1240573cecc64fea7897f0b0afe40b85d368b75e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1240573cecc64fea7897f0b0afe40b85d368b75e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-uniform-prime-tail-20261129",
+    "commit": {
+      "sha": "4b4c9c4f29944ccd093bcefdc494406ffe60d9b0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4b4c9c4f29944ccd093bcefdc494406ffe60d9b0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/erdos1052-universal-two-source-residue-20261129",
+    "commit": {
+      "sha": "fc37c6157781feb672f899be37486591b47a4c4e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fc37c6157781feb672f899be37486591b47a4c4e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-cauchy-grid-increment-20261201",
+    "commit": {
+      "sha": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/eddfbcb385cb933c327bd0d465e779ccb841c275"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-combined-arm-circuits-20261130",
+    "commit": {
+      "sha": "6466f556f168b080546d45c62e49c53f7dd8992b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6466f556f168b080546d45c62e49c53f7dd8992b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-coordinatewise-plateau-20261129",
+    "commit": {
+      "sha": "245eda3356ca426f937761908db244929642b5cb",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/245eda3356ca426f937761908db244929642b5cb"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-deficit-one-circuit-20261129",
+    "commit": {
+      "sha": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f01209fbaee4f5ca81d5075126d292ff66c590f6"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-deficit-one-full-band-20261130",
+    "commit": {
+      "sha": "70f14c66658c1c6d14d7c5e5bacb99fc5d9459ab",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/70f14c66658c1c6d14d7c5e5bacb99fc5d9459ab"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-deficit-two-vandermonde-20261130",
+    "commit": {
+      "sha": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b751eed16566fdd4866faabd1cfc46af89a540d4"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-five-five-all-rectangles-20261129",
+    "commit": {
+      "sha": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8f621fd13451e6673b9aac3434b3a099db4d1102"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-four-mark-three-plane-20261130",
+    "commit": {
+      "sha": "4be6e6e214d03ab37a9b14c550992faa8cdcb058",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4be6e6e214d03ab37a9b14c550992faa8cdcb058"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-four-square-all-m-20261129",
+    "commit": {
+      "sha": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/177483186fd46b9fd0a40be625f2094abe82e4cf"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-generic-square-tail-20261129",
+    "commit": {
+      "sha": "1e9dbc0d6fb857743f24213628f5bc5c3a95b691",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1e9dbc0d6fb857743f24213628f5bc5c3a95b691"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-grid-arm-sum-d7-d11-20261129",
+    "commit": {
+      "sha": "4bc361001ec27715b9c3647e73047f3c2085f93b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4bc361001ec27715b9c3647e73047f3c2085f93b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run2",
+    "commit": {
+      "sha": "4c033868c98a286a5a651c4523e47c47fa459d18",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4c033868c98a286a5a651c4523e47c47fa459d18"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run3",
+    "commit": {
+      "sha": "f86cf933af7e70343f3fcab1f6e2eff8226fde55",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f86cf933af7e70343f3fcab1f6e2eff8226fde55"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run4",
+    "commit": {
+      "sha": "236289edb82ad515abf70da65bb1daa2326d5dae",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/236289edb82ad515abf70da65bb1daa2326d5dae"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run5",
+    "commit": {
+      "sha": "b401e2d46be63f6a10bd5ff20904bfa09960ec2c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b401e2d46be63f6a10bd5ff20904bfa09960ec2c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run6",
+    "commit": {
+      "sha": "cc60538cf4da2e27142052a03a413697a7adf791",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/cc60538cf4da2e27142052a03a413697a7adf791"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-handoff-20261129-run7",
+    "commit": {
+      "sha": "4332106c53f4a8870d678f37d12872ee1ba17a3a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4332106c53f4a8870d678f37d12872ee1ba17a3a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-mark-residue-20261130",
+    "commit": {
+      "sha": "42c2dfcbd8e2c46994cea38e1d798b30fda65739",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/42c2dfcbd8e2c46994cea38e1d798b30fda65739"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-mixed-pencil-blocks-20261130",
+    "commit": {
+      "sha": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0dcb1d11fc01cdece008083b7fc0022fd479b418"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-multi-relation-partition-20261130",
+    "commit": {
+      "sha": "e39c111876be753b13ff9a2b21328c1560373344",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e39c111876be753b13ff9a2b21328c1560373344"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-near-critical-band-20261129",
+    "commit": {
+      "sha": "8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-oneaxis-rectangular-obstruction-20261129",
+    "commit": {
+      "sha": "0c78b1496bcc116c65286d1b2b2a0d1053076027",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0c78b1496bcc116c65286d1b2b2a0d1053076027"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-parametric-grid-lift-20261129",
+    "commit": {
+      "sha": "e916bb5fa8b34d107ee87dcccd6801f131340a40",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/e916bb5fa8b34d107ee87dcccd6801f131340a40"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-parametric-grid-lift-d3-20261129",
+    "commit": {
+      "sha": "4b7cb738e022289b80d121f6e270ba369cccda40",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4b7cb738e022289b80d121f6e270ba369cccda40"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-parametric-grid-lift-d3-q1-20261129",
+    "commit": {
+      "sha": "0d119cef19ba440c215fb5511c1af728b8f82722",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0d119cef19ba440c215fb5511c1af728b8f82722"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-parametric-grid-lift-d4-20261129",
+    "commit": {
+      "sha": "6e33c3bb2b3bb7d2439b13935cf1087c652caead",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6e33c3bb2b3bb7d2439b13935cf1087c652caead"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-parametric-grid-lift-d5-20261129",
+    "commit": {
+      "sha": "22ce7f793a228517cabe1653db5762737f782d98",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/22ce7f793a228517cabe1653db5762737f782d98"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-rectangular-grid-extremes-20261129",
+    "commit": {
+      "sha": "b78525001e6d1c5478d4d9e8f39c74868c15fa09",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b78525001e6d1c5478d4d9e8f39c74868c15fa09"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-rectangular-rank-plateaus-20261129",
+    "commit": {
+      "sha": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/55ce4d2ce4ae719b4ba4f7fc283767f59268a09d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-residue-seed-lift-20261130",
+    "commit": {
+      "sha": "44ae8b7ae3644f69d4ada4364d2f6eef4af48be2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/44ae8b7ae3644f69d4ada4364d2f6eef4af48be2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-seven-nine-rectangular-strip-20261129",
+    "commit": {
+      "sha": "992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-seven-nine-twenty-six-gf3-20261129",
+    "commit": {
+      "sha": "b6d4c432e18d777080b7022f620f5a4ad817651e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b6d4c432e18d777080b7022f620f5a4ad817651e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-seven-square-separate-20261129",
+    "commit": {
+      "sha": "290a5bdee5c240013a6f247d4571f7ce292e5fa5",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/290a5bdee5c240013a6f247d4571f7ce292e5fa5"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-three-even-squares-20261129",
+    "commit": {
+      "sha": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f2da41dd0d20dd52e5950a9cd20ddf35cab45e11"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-uniform-even-grid-increment-20261130",
+    "commit": {
+      "sha": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/eddfbcb385cb933c327bd0d465e779ccb841c275"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-uniform-k-plus-one-marks-20261130",
+    "commit": {
+      "sha": "67c53c58ff47c8ef1a0691c19d28ffd7d5a4d23b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/67c53c58ff47c8ef1a0691c19d28ffd7d5a4d23b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-uniform-modp-to-rank-20261129",
+    "commit": {
+      "sha": "78a5f71e9f18266aa0066a083e34a56fe57c4b9b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/78a5f71e9f18266aa0066a083e34a56fe57c4b9b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-uniform-odd-grid-arms-20261129",
+    "commit": {
+      "sha": "2602cbd37d54caa5b33588ea3aba5bf890793997",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2602cbd37d54caa5b33588ea3aba5bf890793997"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-uniform-short-axis-increment-20261201",
+    "commit": {
+      "sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2c51b93c40315f0d44015065a3363a1ce9b3503f"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/friedland-universal-grid-parameters-20261129",
+    "commit": {
+      "sha": "4268ea2b31aa38459d38ac03e6cda2b647e19667",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4268ea2b31aa38459d38ac03e6cda2b647e19667"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/open-problem-portfolio-20261129",
+    "commit": {
+      "sha": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c16c425082d6522b6ca9aff7c50d3b5df12bbe26"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven28-one-axis-split-20261129",
+    "commit": {
+      "sha": "0ee2419580c50b882ff6998e9e8e8d90bd896637",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0ee2419580c50b882ff6998e9e8e8d90bd896637"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-15-grid-gf3-20261129",
+    "commit": {
+      "sha": "da763ee3b14ff98b58a51f55d3ce3985fb63bb9c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/da763ee3b14ff98b58a51f55d3ce3985fb63bb9c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-28-radix-chunk-pilot-20261129",
+    "commit": {
+      "sha": "5783b153da7eb1a490a7f6e10d8406193f4625f0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/5783b153da7eb1a490a7f6e10d8406193f4625f0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-85-border-actual-match-fix-20261129",
+    "commit": {
+      "sha": "748966b0f493df4ac070f6d798516cbc3b56897e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/748966b0f493df4ac070f6d798516cbc3b56897e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-85-border-gf11-20261129",
+    "commit": {
+      "sha": "20a2908af48a53e5ccaec9f967ae4d6813a857d2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/20a2908af48a53e5ccaec9f967ae4d6813a857d2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-85-border-grouped-matrix-20261129",
+    "commit": {
+      "sha": "4ca4e41725f16e20c7d81561701b7a829363208b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/4ca4e41725f16e20c7d81561701b7a829363208b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-85-grid-gf3-20261129",
+    "commit": {
+      "sha": "90c06d2faa57da26df09b3d597229c138d21667a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/90c06d2faa57da26df09b3d597229c138d21667a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-eleven-direct-gf2-20261129",
+    "commit": {
+      "sha": "f24121d306a1a3ff305e632194f98349ec6f44d2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/f24121d306a1a3ff305e632194f98349ec6f44d2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-even-10-28-certificates-20261129",
+    "commit": {
+      "sha": "46debd93ed99b3d06de6bdbc17460b374cec073a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/46debd93ed99b3d06de6bdbc17460b374cec073a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-even-border-gf11-kernel-20261129",
+    "commit": {
+      "sha": "42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-even-square-radix-20261129",
+    "commit": {
+      "sha": "c9fcd554cae957fda9ecafb3617f446e599bd2b6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c9fcd554cae957fda9ecafb3617f446e599bd2b6"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-fifteen-border-exact-link-20261129",
+    "commit": {
+      "sha": "c365d742d5888441062301342f5825aef7be0084",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/c365d742d5888441062301342f5825aef7be0084"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-fifteen-border-kernel-20261129",
+    "commit": {
+      "sha": "858818b70a2588f3f70d8c00b35ac9e4a186fe3f",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/858818b70a2588f3f70d8c00b35ac9e4a186fe3f"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-fifteen-direct-gf2-20261129",
+    "commit": {
+      "sha": "261d453a0e3d25eef82b7234236c3d8c818d58b8",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/261d453a0e3d25eef82b7234236c3d8c818d58b8"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-fifteen-growth-20261129",
+    "commit": {
+      "sha": "5d963764c964d7b4d9352a073a0fab7fcf4e3b25",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/5d963764c964d7b4d9352a073a0fab7fcf4e3b25"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-fifteen-to-seventeen-growth-gf2-20261129",
+    "commit": {
+      "sha": "07973a58b8a3f080fbd55645404ba57efa26530c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/07973a58b8a3f080fbd55645404ba57efa26530c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-growth-field-lift-20261129",
+    "commit": {
+      "sha": "67966bd8d878a4a5356c7d5327838dcc0186d8f4",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/67966bd8d878a4a5356c7d5327838dcc0186d8f4"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-axis-sum-equiv-20261129",
+    "commit": {
+      "sha": "fe46b1e4fe5197e19a0bc58450fec6eec4b01c92",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/fe46b1e4fe5197e19a0bc58450fec6eec4b01c92"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-exact-link-20261129",
+    "commit": {
+      "sha": "501733c8c1c10134fd588686bace06be5a89a9ca",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/501733c8c1c10134fd588686bace06be5a89a9ca"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-gf2-20261129",
+    "commit": {
+      "sha": "6c912aa32241fe3b1ba72000ae8efbcab55e6327",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6c912aa32241fe3b1ba72000ae8efbcab55e6327"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-mod2-bridge-probe-20261129",
+    "commit": {
+      "sha": "01c690a7250141d48dcb2ccb8444c7fc30dd186a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/01c690a7250141d48dcb2ccb8444c7fc30dd186a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-reindex-20261129",
+    "commit": {
+      "sha": "df31b701d4fba1a18ddd015f56a0e5f9b4da92cd",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/df31b701d4fba1a18ddd015f56a0e5f9b4da92cd"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-tangent-cast-20261129",
+    "commit": {
+      "sha": "75c826a315fc813cd2bfaabe77ae4a75a953f989",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/75c826a315fc813cd2bfaabe77ae4a75a953f989"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-border-typed-entry-20261129",
+    "commit": {
+      "sha": "00c04527514fd1e84668a7f4ca3415084c103c28",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/00c04527514fd1e84668a7f4ca3415084c103c28"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-complex-border-surj-20261129",
+    "commit": {
+      "sha": "24d49696893f292d0a88b38ecef3651aa9c123f9",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/24d49696893f292d0a88b38ecef3651aa9c123f9"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-five-leaf-audit-20261129",
+    "commit": {
+      "sha": "9145cf31f575f0fe0156fb6b51a6bfc631071bea",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/9145cf31f575f0fe0156fb6b51a6bfc631071bea"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-five-proof-chain-20261129",
+    "commit": {
+      "sha": "8b5cf9080f709c2cfba3828cbd9aecd76b9fcb68",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/8b5cf9080f709c2cfba3828cbd9aecd76b9fcb68"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-four-proof-integration-20261129",
+    "commit": {
+      "sha": "320b5e78d018d567e8c5ef843d2021ece3fc08f2",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/320b5e78d018d567e8c5ef843d2021ece3fc08f2"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-full-mod2-identity-20261129",
+    "commit": {
+      "sha": "5a47bc34c68adae65901c545bdf0c098150c1e38",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/5a47bc34c68adae65901c545bdf0c098150c1e38"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-generic-border-linear-bridge-20261129",
+    "commit": {
+      "sha": "b113d36f7a480c5ba768523cd93481d1f5dcc10e",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/b113d36f7a480c5ba768523cd93481d1f5dcc10e"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-linker-abstract-20261129",
+    "commit": {
+      "sha": "2437e41d6427b036d1231ed10e6f8c8c37739c83",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2437e41d6427b036d1231ed10e6f8c8c37739c83"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-list-range-fin-sum-20261129",
+    "commit": {
+      "sha": "0e4b2914ea9b990e23b21b606a9f19b112a8ac00",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0e4b2914ea9b990e23b21b606a9f19b112a8ac00"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-original-border-growth-audit-20261129",
+    "commit": {
+      "sha": "2a96569b104624e34f1ada2d5ea469ddc14b9b68",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/2a96569b104624e34f1ada2d5ea469ddc14b9b68"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-packed-mod2-linker-20261129",
+    "commit": {
+      "sha": "befa955cfe1cf82395ce1db6dc22366d491f1cb1",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/befa955cfe1cf82395ce1db6dc22366d491f1cb1"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-typed-complex-surj-20261129",
+    "commit": {
+      "sha": "6a1f365adfd9acb117be063424ddba3c51374555",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6a1f365adfd9acb117be063424ddba3c51374555"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-unconditional-growth-20261129",
+    "commit": {
+      "sha": "6cbc763f20c86bb807f484993bbfcba2d6ccb1a0",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/6cbc763f20c86bb807f484993bbfcba2d6ccb1a0"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-nine-xor-fold-bridge-20261129",
+    "commit": {
+      "sha": "0e80c190544b7aa76fe6a64452d8bb206603ce0d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/0e80c190544b7aa76fe6a64452d8bb206603ce0d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-odd-13-15-17-gf2-20261129",
+    "commit": {
+      "sha": "447f3e084a52193409a55177025d4d4bef29178c",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/447f3e084a52193409a55177025d4d4bef29178c"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-odd-full-kernel-20261129",
+    "commit": {
+      "sha": "705c9646383bca72683d7f3cfd7aedd6131acc50",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/705c9646383bca72683d7f3cfd7aedd6131acc50"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-square-family-closure-20261129",
+    "commit": {
+      "sha": "52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-square-gf3-base-certificates-20261129",
+    "commit": {
+      "sha": "ff6381e575d8e3ff5ec03f9c59493481fa2d503d",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ff6381e575d8e3ff5ec03f9c59493481fa2d503d"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-square-odd-cross-dimension-20261129",
+    "commit": {
+      "sha": "d771114b7f552e22c6b664a7110f0461d9674afb",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/d771114b7f552e22c6b664a7110f0461d9674afb"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-square-radix-kernel-20261129",
+    "commit": {
+      "sha": "ab373091567aa58c1ab9b9b32b453bcfe797545a",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/ab373091567aa58c1ab9b9b32b453bcfe797545a"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/seven-thirteen-direct-gf2-20261129",
+    "commit": {
+      "sha": "9ea5312a0b27c45c56b03a3e4109a94225200c5b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/9ea5312a0b27c45c56b03a3e4109a94225200c5b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/structured-borders-seven-eight-20261129",
+    "commit": {
+      "sha": "06c43bb628ddd40ce296adac54470828ac4debf6",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/06c43bb628ddd40ce296adac54470828ac4debf6"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/7x9-independent-567-certificate-audit-20261129",
+    "commit": {
+      "sha": "1b22028d61eb519469bc1d64a2e4ccfe39c4d5df",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/1b22028d61eb519469bc1d64a2e4ccfe39c4d5df"
+    },
+    "protected": false
+  },
+  {
+    "name": "sandbox/checker-test",
+    "commit": {
+      "sha": "253ed4f1abca35e1c7774a5e76edc09b6f2a612b",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/253ed4f1abca35e1c7774a5e76edc09b6f2a612b"
+    },
+    "protected": false
+  },
+  {
+    "name": "verify/cross-seven-kernel-20261128",
+    "commit": {
+      "sha": "7e22a7b2b50b5b17d0a09d2b6d42cc9a35719ed7",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/commits/7e22a7b2b50b5b17d0a09d2b6d42cc9a35719ed7"
+    },
+    "protected": false
+  }
+]

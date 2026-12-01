@@ -1,0 +1,96 @@
+{
+  "updated_at_utc": "2026-12-01T01:03:07.506686+00:00",
+  "main_result": "Every prime ray p_i+1=m_i p_(i-1), integer m_i>=2, has an irrational normalized limit and an irrational Euler product.",
+  "new_compactness_corollary": "For exact balances a,e>=1, bounded E_off(P)=card(P)-maximum_chain_length implies bounded max(a,e) and finitely many triples. Bound is non-explicit.",
+  "remaining_case": "At least two infinite components in a bounded-leaf rational-product limit; bounded L implies bounded K remains unproved.",
+  "main_note_independent_math_audit": "task1 reviewed the arbitrary-multiplier proof, denominator normalization, E_off compactness, and finite block lemma and reported no required corrections. Separate audit receipt follows.",
+  "auxiliary_defect_note_scope": "Full-quotient unary chain and T>b; no global bound or source-support containment claimed.",
+  "lean_status": "No Lean formalization or build attempted for these new results.",
+  "finite_integer_check": "EXACT_REVERSE_UNIQUENESS_SANITY_CHECKS_PASSED",
+  "files": {
+    "SMOOTH_PRIME_RAY_IRRATIONALITY.md": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/SMOOTH_PRIME_RAY_IRRATIONALITY.md",
+      "sha256": "e3b07460be2a4507018d6edce7175251cb8c1e20522be035154a2b9ed058451a",
+      "bytes": 18096
+    },
+    "FULL_QUOTIENT_DEFECT_VALUATIONS.md": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/FULL_QUOTIENT_DEFECT_VALUATIONS.md",
+      "sha256": "5a637182819a6678bc3c3f35a0060278c8649cec1e6f387615e2530b464537c7",
+      "bytes": 4970
+    },
+    "ray_inverse_audit.py": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/ray_inverse_audit.py",
+      "sha256": "6c9fac3d9d7a18e9c3ac6647e505153adafcf391b7c9960820480703ca647a7d",
+      "bytes": 4605
+    },
+    "ray_inverse_audit.json": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/ray_inverse_audit.json",
+      "sha256": "00aacd81fa84acc556c4eab6844bf28db26117eb11d8707fa73130538027fbff",
+      "bytes": 1315
+    },
+    "ENDPOINT_FINITE_INDEPENDENT_AUDIT.md": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/ENDPOINT_FINITE_INDEPENDENT_AUDIT.md",
+      "sha256": "19c7bdb0bc49879baf632bee37a8eada795449e2c20059ceb416fee3589fac88",
+      "bytes": 2361
+    },
+    "EXPLICIT_ENDPOINT_CHAIN_BOUND.md": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/EXPLICIT_ENDPOINT_CHAIN_BOUND.md",
+      "sha256": "9914dc5af463872fdefac61b2e86fdbcaa2d4e9b3864152fafc8b772c8d0a6a6",
+      "bytes": 9286
+    },
+    "endpoint_bound_audit.py": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/endpoint_bound_audit.py",
+      "sha256": "7d5cb41b2577fb5f8b26aeb35afc72b7e22727444d6efe005b96979a28f479a3",
+      "bytes": 5683
+    },
+    "endpoint_bound_audit.json": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task3/endpoint_bound_audit.json",
+      "sha256": "e9ac8187ca39d81fa61acd667063477bcff79f1de569e88b23f7359954d4c746",
+      "bytes": 1012
+    }
+  },
+  "latest_ledger_reconciliation": {
+    "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/source/ERDOS1052_SHARED_LEDGER_20261201.md",
+    "bytes": 93012,
+    "git_blob_sha1": "00f00853d74db21eb4651516bdc56d28fea8abb0",
+    "sha256": "209572ac2326c514184ec89067586e516ad79187e7cb9176b81843310ac2a699",
+    "sections_compared": [
+      "original H2",
+      "K20",
+      "M07",
+      "M22-M26",
+      "Section 17"
+    ],
+    "remote_blob_reported_by": "parent agent",
+    "git_blob_recomputed_from_local_bytes": true,
+    "original_and_general_L_to_K_remain_open": true
+  },
+  "independent_endpoint_audit": {
+    "reviewed_file": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task1/MULTIRAY_BARRIER_AND_ENDPOINT_FINITENESS.md",
+    "reviewed_sha256": "d7dcf39500c0faa786765bfdd2dd14a74428d7ae4b28d56856d6aaf00140dac1",
+    "verdict": "accepted paper proof; no Lean acceptance claim"
+  },
+  "main_note_independent_audit_file": {
+    "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task1/RAY_IRRATIONALITY_INDEPENDENT_AUDIT.md",
+    "sha256": "c17f5cc2c284d6b41efd24ff8f89c7421160b2a26f2f5242d2f022625347beb0",
+    "main_note_final_hash_mentioned": true
+  },
+  "explicit_endpoint_theorem": {
+    "input": "prime b; C,D,E positive integers; arbitrary integer multipliers >=2; D*p_n-C*A_n=E",
+    "coprime_C_D_required": false,
+    "constants": "H=D+E; R=2D+E; W0=R+D; B0=max(b,R^2); B_(j+1)=B_j*R^(H*(B_j+1)+1)",
+    "label_cap": "B_(W0+1)",
+    "edge_cap": "R+sum_(j=0)^W0 [H*(B_j+1)+1]",
+    "depends_on_C": false,
+    "uses_limits": false,
+    "uses_Konig": false,
+    "paper_audit": "task1 independently reviewed the complete proof and reported no required corrections",
+    "finite_check_status": "EXPLICIT_ENDPOINT_BOUND_INVARIANTS_PASSED",
+    "full_H2_application_requires": "A bound on endpoint parameters b,D,E, which is not proved from leaf count.",
+    "independent_audit_receipt": {
+      "path": "/workspace/scratch/8ae63d7eac75/research_resume_20261201/task1/EXPLICIT_ENDPOINT_BOUND_INDEPENDENT_AUDIT.md",
+      "sha256": "b3297f51e0644b0f94446b7ba5e26b0323042c3e671089129032045f20dcbef1",
+      "final_note_hash_confirmed": true
+    }
+  }
+}

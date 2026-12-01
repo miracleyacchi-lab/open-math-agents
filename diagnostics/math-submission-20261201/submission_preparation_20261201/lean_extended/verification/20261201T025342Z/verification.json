@@ -1,0 +1,48 @@
+{
+  "created_utc": "20261201T025342Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": false,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "RectangularGridArms",
+      "source_sha256": "60e2b8e84a5224a016d60da337ad95567e0ea311c5025d2ff6988da4b82ff978",
+      "exit_code": 1,
+      "elapsed_seconds": 49.152,
+      "log": "RectangularGridArms.log",
+      "passed": false
+    },
+    {
+      "module": "CombinedArmCircuits",
+      "source_sha256": "088f04a70b641c17c338e0e6f51b58dc3e23199225fa71b79bb8deb5658c915b",
+      "exit_code": 1,
+      "elapsed_seconds": 45.617,
+      "log": "CombinedArmCircuits.log",
+      "passed": false
+    },
+    {
+      "module": "DeficitTwoVandermonde",
+      "source_sha256": "7edf07d38d5870a7e2a711bc718042513e50c4fa00ad4bd2a408db2f10efd581",
+      "exit_code": 0,
+      "elapsed_seconds": 35.165,
+      "log": "DeficitTwoVandermonde.log",
+      "passed": true
+    },
+    {
+      "module": "MixedPencilElementary",
+      "source_sha256": "1ca26af9a424f2e45dee3c98cfd6cd45ef3bd53ed4b1f7d43ec716a84e8d7fa7",
+      "exit_code": 0,
+      "elapsed_seconds": 45.047,
+      "log": "MixedPencilElementary.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {}
+}

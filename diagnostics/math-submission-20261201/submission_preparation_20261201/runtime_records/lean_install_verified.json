@@ -1,0 +1,8 @@
+{
+  "version": "4.33.1",
+  "asset_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "asset_bytes": 570405234,
+  "compiler_root": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux",
+  "source_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "version_execution_passed": true
+}

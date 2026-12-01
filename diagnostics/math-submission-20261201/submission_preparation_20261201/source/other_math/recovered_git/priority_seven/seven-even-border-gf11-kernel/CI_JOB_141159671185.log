@@ -1,0 +1,211 @@
+﻿2026-11-28T23:45:47.2060772Z Current runner version: '2.338.2'
+2026-11-28T23:45:47.2088788Z ##[group]Runner Image Provisioner
+2026-11-28T23:45:47.2089804Z Hosted Compute Agent
+2026-11-28T23:45:47.2090543Z Version: 20261111.635
+2026-11-28T23:45:47.2091284Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T23:45:47.2092282Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T23:45:47.2093112Z Worker ID: {a2606cf7-1b1f-4880-b4fc-ae673295a4d0}
+2026-11-28T23:45:47.2094029Z Region: eastus
+2026-11-28T23:45:47.2094737Z Cloud: Azure
+2026-11-28T23:45:47.2096059Z ##[endgroup]
+2026-11-28T23:45:47.2097850Z ##[group]Operating System
+2026-11-28T23:45:47.2098655Z Ubuntu
+2026-11-28T23:45:47.2099332Z 26.04.1
+2026-11-28T23:45:47.2099959Z LTS
+2026-11-28T23:45:47.2100638Z ##[endgroup]
+2026-11-28T23:45:47.2101289Z ##[group]Runner Image
+2026-11-28T23:45:47.2102074Z Image: ubuntu-26.04
+2026-11-28T23:45:47.2102767Z Version: 20261122.9.1
+2026-11-28T23:45:47.2104383Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T23:45:47.2106452Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T23:45:47.2107749Z ##[endgroup]
+2026-11-28T23:45:47.2109121Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T23:45:47.2111420Z Contents: read
+2026-11-28T23:45:47.2112196Z Metadata: read
+2026-11-28T23:45:47.2112880Z ##[endgroup]
+2026-11-28T23:45:47.2115477Z Secret source: Actions
+2026-11-28T23:45:47.2116608Z Cache mode: write
+2026-11-28T23:45:47.2117864Z Prepare workflow directory
+2026-11-28T23:45:47.2556289Z Prepare all required actions
+2026-11-28T23:45:47.2612279Z Getting action download info
+2026-11-28T23:45:47.4060919Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T23:45:47.5254168Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-28T23:45:47.7165384Z Complete job name: check (28)
+2026-11-28T23:45:47.7878621Z ##[group]Run actions/checkout@v4
+2026-11-28T23:45:47.7879309Z with:
+2026-11-28T23:45:47.7879678Z   sparse-checkout: data
+diagnostics
+
+2026-11-28T23:45:47.7880178Z   repository: miracleyacchi-lab/open-math-agents
+2026-11-28T23:45:47.7883500Z   token: ***
+2026-11-28T23:45:47.7883856Z   ssh-strict: true
+2026-11-28T23:45:47.7884213Z   ssh-user: git
+2026-11-28T23:45:47.7884577Z   persist-credentials: true
+2026-11-28T23:45:47.7885123Z   clean: true
+2026-11-28T23:45:47.7885497Z   sparse-checkout-cone-mode: true
+2026-11-28T23:45:47.7885920Z   fetch-depth: 1
+2026-11-28T23:45:47.7886267Z   fetch-tags: false
+2026-11-28T23:45:47.7886627Z   show-progress: true
+2026-11-28T23:45:47.7886994Z   lfs: false
+2026-11-28T23:45:47.7887326Z   submodules: false
+2026-11-28T23:45:47.7887692Z   set-safe-directory: true
+2026-11-28T23:45:47.7888098Z   allow-unsafe-pr-checkout: false
+2026-11-28T23:45:47.7888651Z env:
+2026-11-28T23:45:47.7888984Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T23:45:47.7889410Z   OMA_FC: /mnt/oma/fc
+2026-11-28T23:45:47.7889770Z ##[endgroup]
+2026-11-28T23:45:47.9868203Z Syncing repository: miracleyacchi-lab/open-math-agents
+2026-11-28T23:45:47.9870185Z ##[group]Getting Git version info
+2026-11-28T23:45:47.9871138Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T23:45:47.9872115Z [command]/usr/bin/git version
+2026-11-28T23:45:47.9886938Z git version 2.56.1
+2026-11-28T23:45:47.9903995Z ##[endgroup]
+2026-11-28T23:45:47.9916623Z Temporarily overriding HOME='/home/runner/work/_temp/c3c61f97-4d98-4972-b470-ec68f9f7a141' before making global git config changes
+2026-11-28T23:45:47.9918277Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T23:45:47.9920859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T23:45:47.9971668Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T23:45:47.9974366Z ##[group]Initializing the repository
+2026-11-28T23:45:47.9977927Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T23:45:48.0045490Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T23:45:48.0046714Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T23:45:48.0047545Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T23:45:48.0048196Z hint: call:
+2026-11-28T23:45:48.0048560Z hint:
+2026-11-28T23:45:48.0049019Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T23:45:48.0049558Z hint:
+2026-11-28T23:45:48.0050069Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T23:45:48.0050866Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T23:45:48.0051490Z hint:
+2026-11-28T23:45:48.0051859Z hint: 	git branch -m <name>
+2026-11-28T23:45:48.0052276Z hint:
+2026-11-28T23:45:48.0052840Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T23:45:48.0061566Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-28T23:45:48.0070698Z [command]/usr/bin/git remote add origin https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T23:45:48.0114780Z ##[endgroup]
+2026-11-28T23:45:48.0115810Z ##[group]Disabling automatic garbage collection
+2026-11-28T23:45:48.0117971Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T23:45:48.0157331Z ##[endgroup]
+2026-11-28T23:45:48.0158599Z ##[group]Setting up auth
+2026-11-28T23:45:48.0160009Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T23:45:48.0193069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T23:45:48.0567038Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T23:45:48.0598354Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T23:45:48.0839725Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T23:45:48.0869794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T23:45:48.1096570Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T23:45:48.1131014Z ##[endgroup]
+2026-11-28T23:45:48.1132176Z ##[group]Fetching the repository
+2026-11-28T23:45:48.1140681Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e:refs/remotes/origin/research/seven-even-border-gf11-kernel-20261129
+2026-11-28T23:45:48.3467946Z From https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T23:45:48.3469215Z  * [new ref]         42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e -> origin/research/seven-even-border-gf11-kernel-20261129
+2026-11-28T23:45:48.3472414Z ##[endgroup]
+2026-11-28T23:45:48.3473146Z ##[group]Determining the checkout info
+2026-11-28T23:45:48.3474490Z ##[endgroup]
+2026-11-28T23:45:48.3475601Z ##[group]Setting up sparse checkout
+2026-11-28T23:45:48.3479476Z [command]/usr/bin/git sparse-checkout set data diagnostics
+2026-11-28T23:45:48.3529683Z ##[endgroup]
+2026-11-28T23:45:48.3530403Z ##[group]Checking out the ref
+2026-11-28T23:45:48.3534059Z [command]/usr/bin/git checkout --progress --force -B research/seven-even-border-gf11-kernel-20261129 refs/remotes/origin/research/seven-even-border-gf11-kernel-20261129
+2026-11-28T23:45:49.2363632Z Switched to a new branch 'research/seven-even-border-gf11-kernel-20261129'
+2026-11-28T23:45:49.2371222Z branch 'research/seven-even-border-gf11-kernel-20261129' set up to track 'origin/research/seven-even-border-gf11-kernel-20261129'.
+2026-11-28T23:45:49.2376499Z ##[endgroup]
+2026-11-28T23:45:49.2416848Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T23:45:49.2438294Z 42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e
+2026-11-28T23:45:49.2660531Z ##[group]Run set -euo pipefail
+2026-11-28T23:45:49.2661661Z [36;1mset -euo pipefail[0m
+2026-11-28T23:45:49.2662650Z [36;1msudo mkdir -p /mnt/oma[0m
+2026-11-28T23:45:49.2663762Z [36;1msudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-11-28T23:45:49.2666142Z [36;1mC=$(python3 -I -X utf8 -c 'import json;print(json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"])')[0m
+2026-11-28T23:45:49.2668302Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T23:45:49.2669424Z [36;1mgit init -q "$OMA_FC"[0m
+2026-11-28T23:45:49.2671032Z [36;1mgit -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-11-28T23:45:49.2672895Z [36;1mgit -C "$OMA_FC" fetch -q --depth 1 origin "$C"[0m
+2026-11-28T23:45:49.2674225Z [36;1mgit -C "$OMA_FC" checkout -q FETCH_HEAD[0m
+2026-11-28T23:45:49.2709946Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T23:45:49.2711171Z env:
+2026-11-28T23:45:49.2711969Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T23:45:49.2712874Z   OMA_FC: /mnt/oma/fc
+2026-11-28T23:45:49.2713699Z ##[endgroup]
+2026-11-28T23:45:49.7408739Z ##[group]Run actions/cache/restore@v4
+2026-11-28T23:45:49.7408983Z with:
+2026-11-28T23:45:49.7409178Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-11-28T23:45:49.7409485Z   key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T23:45:49.7409792Z   enableCrossOsArchive: false
+2026-11-28T23:45:49.7409994Z   fail-on-cache-miss: false
+2026-11-28T23:45:49.7410181Z   lookup-only: false
+2026-11-28T23:45:49.7410363Z env:
+2026-11-28T23:45:49.7410519Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T23:45:49.7410739Z   OMA_FC: /mnt/oma/fc
+2026-11-28T23:45:49.7410941Z ##[endgroup]
+2026-11-28T23:45:49.8243431Z (node:2228) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T23:45:49.8244131Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T23:45:49.8883063Z Cache hit for: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T23:45:49.8971124Z (node:2228) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-28T23:45:50.9380550Z Received 301989888 of 3296444320 (9.2%), 288.3 MBs/sec
+2026-11-28T23:45:51.9388606Z Received 629145600 of 3296444320 (19.1%), 300.0 MBs/sec
+2026-11-28T23:45:52.9639707Z Received 939524096 of 3296444320 (28.5%), 296.5 MBs/sec
+2026-11-28T23:45:53.9606120Z Received 1241513984 of 3296444320 (37.7%), 294.4 MBs/sec
+2026-11-28T23:45:54.9676022Z Received 1564475392 of 3296444320 (47.5%), 297.0 MBs/sec
+2026-11-28T23:45:55.9635483Z Received 1879048192 of 3296444320 (57.0%), 297.4 MBs/sec
+2026-11-28T23:45:56.9714608Z Received 2151677952 of 3296444320 (65.3%), 291.8 MBs/sec
+2026-11-28T23:45:57.9714385Z Received 2533359616 of 3296444320 (76.9%), 300.8 MBs/sec
+2026-11-28T23:45:58.9712569Z Received 2818572288 of 3296444320 (85.5%), 297.6 MBs/sec
+2026-11-28T23:45:59.9713596Z Received 3154116608 of 3296444320 (95.7%), 299.8 MBs/sec
+2026-11-28T23:46:00.5293978Z Received 3296444320 of 3296444320 (100.0%), 296.8 MBs/sec
+2026-11-28T23:46:00.5306889Z Cache Size: ~3144 MB (3296444320 B)
+2026-11-28T23:46:00.5355256Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0a519cdb-8ec1-424b-8851-6f5a4cc5d2be/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-11-28T23:47:02.5091510Z Cache restored successfully
+2026-11-28T23:47:02.6714205Z Cache restored from key: lean-cross-seven-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-28T23:47:02.7292731Z ##[group]Run set -euo pipefail
+2026-11-28T23:47:02.7293161Z [36;1mset -euo pipefail[0m
+2026-11-28T23:47:02.7293723Z [36;1mif [ "$HIT" = true ]; then[0m
+2026-11-28T23:47:02.7294064Z [36;1m  echo "Restored pinned cache"[0m
+2026-11-28T23:47:02.7294406Z [36;1m  exit 0[0m
+2026-11-28T23:47:02.7294652Z [36;1mfi[0m
+2026-11-28T23:47:02.7295072Z [36;1mif [ ! -x "$ELAN_HOME/bin/lake" ]; then[0m
+2026-11-28T23:47:02.7295810Z [36;1m  curl -sSfL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh[0m
+2026-11-28T23:47:02.7296508Z [36;1m  sh /tmp/elan-init.sh -y --default-toolchain none[0m
+2026-11-28T23:47:02.7296774Z [36;1mfi[0m
+2026-11-28T23:47:02.7296938Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T23:47:02.7297133Z [36;1m"$ELAN_HOME/bin/lake" exe cache get[0m
+2026-11-28T23:47:02.7527948Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T23:47:02.7528240Z env:
+2026-11-28T23:47:02.7528433Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T23:47:02.7528678Z   OMA_FC: /mnt/oma/fc
+2026-11-28T23:47:02.7528858Z   HIT: true
+2026-11-28T23:47:02.7529031Z ##[endgroup]
+2026-11-28T23:47:02.7592599Z Restored pinned cache
+2026-11-28T23:47:02.7676070Z ##[group]Run set -euo pipefail
+2026-11-28T23:47:02.7676332Z [36;1mset -euo pipefail[0m
+2026-11-28T23:47:02.7676564Z [36;1mpython3 -m venv /tmp/even-border-venv[0m
+2026-11-28T23:47:02.7676872Z [36;1m/tmp/even-border-venv/bin/pip install numpy==2.3.5[0m
+2026-11-28T23:47:02.7677356Z [36;1m/tmp/even-border-venv/bin/python diagnostics/generate_even_border_gf11.py "$M" "$OMA_FC/EvenBorderGF11.lean"[0m
+2026-11-28T23:47:02.7677776Z [36;1mcd "$OMA_FC"[0m
+2026-11-28T23:47:02.7678103Z [36;1mtimeout 9300 "$ELAN_HOME/bin/lake" env lean EvenBorderGF11.lean > /tmp/probe.log 2>&1 || {[0m
+2026-11-28T23:47:02.7678470Z [36;1m  tail -200 /tmp/probe.log[0m
+2026-11-28T23:47:02.7678691Z [36;1m  exit 1[0m
+2026-11-28T23:47:02.7678853Z [36;1m}[0m
+2026-11-28T23:47:02.7679024Z [36;1mtail -100 /tmp/probe.log[0m
+2026-11-28T23:47:02.7679303Z [36;1mif grep -q 'sorryAx\|error:' /tmp/probe.log; then exit 1; fi[0m
+2026-11-28T23:47:02.7679864Z [36;1mgrep -Fq "'OMA.EvenBorderKernel.exact_even_border' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/probe.log[0m
+2026-11-28T23:47:02.7680342Z [36;1mecho "EVEN_BORDER_GF11_KERNEL_ACCEPTED m=$M"[0m
+2026-11-28T23:47:02.7707719Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T23:47:02.7708002Z env:
+2026-11-28T23:47:02.7708177Z   ELAN_HOME: /mnt/oma/elan
+2026-11-28T23:47:02.7708375Z   OMA_FC: /mnt/oma/fc
+2026-11-28T23:47:02.7708548Z   M: 28
+2026-11-28T23:47:02.7708711Z ##[endgroup]
+2026-11-28T23:47:05.2032313Z Collecting numpy==2.3.5
+2026-11-28T23:47:05.2228122Z   Downloading numpy-2.3.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-28T23:47:05.2693879Z Downloading numpy-2.3.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-11-28T23:47:05.5297442Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 63.6 MB/s eta 0:00:00
+2026-11-28T23:47:05.5523693Z Installing collected packages: numpy
+2026-11-28T23:47:06.8609779Z Successfully installed numpy-2.3.5
+2026-11-28T23:47:14.0100253Z GF11_PACKED_BORDER_EXACT width=28 rows=812 cols=829 products=659344
+2026-11-28T23:47:14.1368274Z GF11_PACKED_BORDER_LEAN_GENERATED /mnt/oma/fc/EvenBorderGF11.lean
+2026-11-28T23:53:13.8838033Z ##[error]Process completed with exit code 143.
+2026-11-28T23:53:13.8849535Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-11-28T23:53:13.9636743Z Cleaning up orphan processes
+2026-11-28T23:53:14.1823471Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

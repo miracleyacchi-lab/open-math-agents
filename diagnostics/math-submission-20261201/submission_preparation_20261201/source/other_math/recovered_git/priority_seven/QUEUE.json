@@ -1,0 +1,134 @@
+[
+  {
+    "label": "friedland-seven-nine-twenty-six-gf3",
+    "branch": "research/friedland-seven-nine-twenty-six-gf3-20261129",
+    "head": "b6d4c432e18d777080b7022f620f5a4ad817651e",
+    "ref": "refs/remotes/research-objects/priority-friedland-seven-nine-twenty-six-gf3"
+  },
+  {
+    "label": "seven-15-grid-gf3",
+    "branch": "research/seven-15-grid-gf3-20261129",
+    "head": "da763ee3b14ff98b58a51f55d3ce3985fb63bb9c",
+    "ref": "refs/remotes/research-objects/priority-seven-15-grid-gf3"
+  },
+  {
+    "label": "seven-28-radix-chunk-pilot",
+    "branch": "research/seven-28-radix-chunk-pilot-20261129",
+    "head": "5783b153da7eb1a490a7f6e10d8406193f4625f0",
+    "ref": "refs/remotes/research-objects/priority-seven-28-radix-chunk-pilot"
+  },
+  {
+    "label": "seven-85-border-actual-match-fix",
+    "branch": "research/seven-85-border-actual-match-fix-20261129",
+    "head": "748966b0f493df4ac070f6d798516cbc3b56897e",
+    "ref": "refs/remotes/research-objects/priority-seven-85-border-actual-match-fix"
+  },
+  {
+    "label": "seven-85-border-gf11",
+    "branch": "research/seven-85-border-gf11-20261129",
+    "head": "20a2908af48a53e5ccaec9f967ae4d6813a857d2",
+    "ref": "refs/remotes/research-objects/priority-seven-85-border-gf11"
+  },
+  {
+    "label": "seven-85-border-grouped-matrix",
+    "branch": "research/seven-85-border-grouped-matrix-20261129",
+    "head": "4ca4e41725f16e20c7d81561701b7a829363208b",
+    "ref": "refs/remotes/research-objects/priority-seven-85-border-grouped-matrix"
+  },
+  {
+    "label": "seven-85-grid-gf3",
+    "branch": "research/seven-85-grid-gf3-20261129",
+    "head": "90c06d2faa57da26df09b3d597229c138d21667a",
+    "ref": "refs/remotes/research-objects/priority-seven-85-grid-gf3"
+  },
+  {
+    "label": "seven-eleven-direct-gf2",
+    "branch": "research/seven-eleven-direct-gf2-20261129",
+    "head": "f24121d306a1a3ff305e632194f98349ec6f44d2",
+    "ref": "refs/remotes/research-objects/priority-seven-eleven-direct-gf2"
+  },
+  {
+    "label": "seven-even-10-28-certificates",
+    "branch": "research/seven-even-10-28-certificates-20261129",
+    "head": "46debd93ed99b3d06de6bdbc17460b374cec073a",
+    "ref": "refs/remotes/research-objects/priority-seven-even-10-28-certificates"
+  },
+  {
+    "label": "seven-even-border-gf11-kernel",
+    "branch": "research/seven-even-border-gf11-kernel-20261129",
+    "head": "42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e",
+    "ref": "refs/remotes/research-objects/priority-seven-even-border-gf11-kernel"
+  },
+  {
+    "label": "seven-even-square-radix",
+    "branch": "research/seven-even-square-radix-20261129",
+    "head": "c9fcd554cae957fda9ecafb3617f446e599bd2b6",
+    "ref": "refs/remotes/research-objects/priority-seven-even-square-radix"
+  },
+  {
+    "label": "seven-fifteen-border-exact-link",
+    "branch": "research/seven-fifteen-border-exact-link-20261129",
+    "head": "c365d742d5888441062301342f5825aef7be0084",
+    "ref": "refs/remotes/research-objects/priority-seven-fifteen-border-exact-link"
+  },
+  {
+    "label": "seven-fifteen-border-kernel",
+    "branch": "research/seven-fifteen-border-kernel-20261129",
+    "head": "858818b70a2588f3f70d8c00b35ac9e4a186fe3f",
+    "ref": "refs/remotes/research-objects/priority-seven-fifteen-border-kernel"
+  },
+  {
+    "label": "seven-fifteen-direct-gf2",
+    "branch": "research/seven-fifteen-direct-gf2-20261129",
+    "head": "261d453a0e3d25eef82b7234236c3d8c818d58b8",
+    "ref": "refs/remotes/research-objects/priority-seven-fifteen-direct-gf2"
+  },
+  {
+    "label": "seven-fifteen-growth",
+    "branch": "research/seven-fifteen-growth-20261129",
+    "head": "5d963764c964d7b4d9352a073a0fab7fcf4e3b25",
+    "ref": "refs/remotes/research-objects/priority-seven-fifteen-growth"
+  },
+  {
+    "label": "seven-fifteen-to-seventeen-growth-gf2",
+    "branch": "research/seven-fifteen-to-seventeen-growth-gf2-20261129",
+    "head": "07973a58b8a3f080fbd55645404ba57efa26530c",
+    "ref": "refs/remotes/research-objects/priority-seven-fifteen-to-seventeen-growth-gf2"
+  },
+  {
+    "label": "seven-odd-13-15-17-gf2",
+    "branch": "research/seven-odd-13-15-17-gf2-20261129",
+    "head": "447f3e084a52193409a55177025d4d4bef29178c",
+    "ref": "refs/remotes/research-objects/priority-seven-odd-13-15-17-gf2"
+  },
+  {
+    "label": "seven-odd-full-kernel",
+    "branch": "research/seven-odd-full-kernel-20261129",
+    "head": "705c9646383bca72683d7f3cfd7aedd6131acc50",
+    "ref": "refs/remotes/research-objects/priority-seven-odd-full-kernel"
+  },
+  {
+    "label": "seven-square-radix-kernel",
+    "branch": "research/seven-square-radix-kernel-20261129",
+    "head": "ab373091567aa58c1ab9b9b32b453bcfe797545a",
+    "ref": "refs/remotes/research-objects/priority-seven-square-radix-kernel"
+  },
+  {
+    "label": "seven-nine-unconditional-growth",
+    "branch": "research/seven-nine-unconditional-growth-20261129",
+    "head": "6cbc763f20c86bb807f484993bbfcba2d6ccb1a0",
+    "ref": "refs/remotes/research-objects/priority-seven-nine-unconditional-growth"
+  },
+  {
+    "label": "seven-nine-border-exact-link",
+    "branch": "research/seven-nine-border-exact-link-20261129",
+    "head": "501733c8c1c10134fd588686bace06be5a89a9ca",
+    "ref": "refs/remotes/research-objects/priority-seven-nine-border-exact-link"
+  },
+  {
+    "label": "seven-nine-original-border-growth-audit",
+    "branch": "research/seven-nine-original-border-growth-audit-20261129",
+    "head": "2a96569b104624e34f1ada2d5ea469ddc14b9b68",
+    "ref": "refs/remotes/research-objects/priority-seven-nine-original-border-growth-audit"
+  }
+]

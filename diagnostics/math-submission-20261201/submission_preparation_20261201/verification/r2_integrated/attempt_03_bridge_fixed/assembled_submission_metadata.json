@@ -1,0 +1,6 @@
+{
+  "sha256": "5867776a5ffc915b0b8a97e72671c25540f0388799b896546b1898e35efe4963",
+  "source_bytes": 65204,
+  "construction": "Reconstructed from accepted fixed source plus the byte-identical root-qualified guard and axiom-report suffix captured from attempt02 under the same unchanged checker. The checker removed its temporary file after success.",
+  "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33"
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "module": "R_Erdos1052_erdos_1052_R1",
+    "trace_sha256": "80ae72b9b877dd396770e03d5ae48fcf1c58ec8918901ed93d91f917362628e8",
+    "synthetic": false,
+    "log_entries": 26,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Erdos1052_erdos_1052_R1_H2_R1",
+    "trace_sha256": "1b0314619e2f3e48767c4221768122fd6b8aa35956de87df99bd92265fe7066f",
+    "synthetic": false,
+    "log_entries": 63,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1",
+    "trace_sha256": "351318948cb3cdd32f1c573ab163b41ed57ed679a2f5e8ba3180eb3059899528",
+    "synthetic": false,
+    "log_entries": 171,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
+    "trace_sha256": "6ca892fe657c0a26fa8225cf8ff52162a01c04508e4f3dae4c7fc44747463edc",
+    "synthetic": false,
+    "log_entries": 544,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "info",
+      "trace",
+      "warning"
+    ]
+  },
+  {
+    "module": "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3",
+    "trace_sha256": "ffc2c585a0159ec1cc414b3530da09327b068908dce1541cff941436b856efcb",
+    "synthetic": false,
+    "log_entries": 60,
+    "has_j1": true,
+    "has_M7000": true,
+    "log_levels": [
+      "info",
+      "trace",
+      "warning"
+    ]
+  }
+]

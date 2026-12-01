@@ -1,0 +1,16 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:34:58: error: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [x, y, X, Y, Fintype.sum_prod_type, Finset.sum_ite_eq, mul_ite, ite_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/MixedPencilElementary.lean:46:23: error: No goals to be solved
+'FriedlandMixed.singleton_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FriedlandMixed.h3_candidates' depends on axioms: [propext, sorryAx]

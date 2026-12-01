@@ -1,0 +1,16 @@
+{
+  "status": "queued; heavyweight compilation has not started",
+  "head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/friedland_integrated/verdict.json"
+  ],
+  "note": "Normal complete checker mode; no batch lint options.",
+  "historical_preflight_not_current": true,
+  "superseded_by": "final_status.json"
+}

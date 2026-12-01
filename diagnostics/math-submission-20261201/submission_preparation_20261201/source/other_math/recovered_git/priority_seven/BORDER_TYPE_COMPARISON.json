@@ -1,0 +1,16 @@
+{
+  "actual_private_source": "source/other_math/upstream/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+  "upstream_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+  "comparisons": [
+    {
+      "label": "seven-nine-border-exact-link",
+      "public_border_body_equal_after_whitespace": true,
+      "file": "source/other_math/recovered_git/priority_seven/seven-nine-border-exact-link/diagnostics/SevenNineTypedComplexSurj.lean"
+    },
+    {
+      "label": "seven-fifteen-border-exact-link",
+      "public_border_body_equal_after_whitespace": true,
+      "file": "source/other_math/recovered_git/priority_seven/seven-fifteen-border-exact-link/diagnostics/SevenFifteenExactBorder.lean"
+    }
+  ]
+}

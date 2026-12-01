@@ -1,0 +1,174 @@
+﻿2026-11-28T22:50:05.7250661Z Current runner version: '2.338.2'
+2026-11-28T22:50:05.7276126Z ##[group]Runner Image Provisioner
+2026-11-28T22:50:05.7277093Z Hosted Compute Agent
+2026-11-28T22:50:05.7277652Z Version: 20261111.635
+2026-11-28T22:50:05.7278231Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T22:50:05.7278976Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T22:50:05.7279647Z Worker ID: {a55c3ae9-e038-4156-b34a-6f14a240082f}
+2026-11-28T22:50:05.7280333Z Region: centralus
+2026-11-28T22:50:05.7280869Z Cloud: Azure
+2026-11-28T22:50:05.7281378Z ##[endgroup]
+2026-11-28T22:50:05.7283232Z ##[group]Operating System
+2026-11-28T22:50:05.7283867Z Ubuntu
+2026-11-28T22:50:05.7284460Z 26.04.1
+2026-11-28T22:50:05.7285209Z LTS
+2026-11-28T22:50:05.7285706Z ##[endgroup]
+2026-11-28T22:50:05.7286264Z ##[group]Runner Image
+2026-11-28T22:50:05.7286869Z Image: ubuntu-26.04
+2026-11-28T22:50:05.7287437Z Version: 20261122.9.1
+2026-11-28T22:50:05.7288606Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T22:50:05.7289994Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T22:50:05.7290895Z ##[endgroup]
+2026-11-28T22:50:05.7291969Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T22:50:05.7294424Z Contents: read
+2026-11-28T22:50:05.7295297Z Metadata: read
+2026-11-28T22:50:05.7295853Z ##[endgroup]
+2026-11-28T22:50:05.7298256Z Secret source: Actions
+2026-11-28T22:50:05.7299109Z Cache mode: write
+2026-11-28T22:50:05.7299862Z Prepare workflow directory
+2026-11-28T22:50:05.7592660Z Prepare all required actions
+2026-11-28T22:50:05.7635867Z Getting action download info
+2026-11-28T22:50:05.9974131Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T22:50:06.0803848Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-28T22:50:06.2583394Z Complete job name: exact
+2026-11-28T22:50:06.3353410Z ##[group]Run actions/checkout@v4
+2026-11-28T22:50:06.3354323Z with:
+2026-11-28T22:50:06.3354992Z   sparse-checkout: diagnostics/certify_seven_85_border_gf11.py
+2026-11-28T22:50:06.3355650Z   sparse-checkout-cone-mode: false
+2026-11-28T22:50:06.3356185Z   repository: miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:06.3359790Z   token: ***
+2026-11-28T22:50:06.3360207Z   ssh-strict: true
+2026-11-28T22:50:06.3360605Z   ssh-user: git
+2026-11-28T22:50:06.3361011Z   persist-credentials: true
+2026-11-28T22:50:06.3361440Z   clean: true
+2026-11-28T22:50:06.3361816Z   fetch-depth: 1
+2026-11-28T22:50:06.3362191Z   fetch-tags: false
+2026-11-28T22:50:06.3362581Z   show-progress: true
+2026-11-28T22:50:06.3362981Z   lfs: false
+2026-11-28T22:50:06.3363343Z   submodules: false
+2026-11-28T22:50:06.3363737Z   set-safe-directory: true
+2026-11-28T22:50:06.3364182Z   allow-unsafe-pr-checkout: false
+2026-11-28T22:50:06.3365083Z ##[endgroup]
+2026-11-28T22:50:06.5290416Z Syncing repository: miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:06.5292999Z ##[group]Getting Git version info
+2026-11-28T22:50:06.5294125Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T22:50:06.5295965Z [command]/usr/bin/git version
+2026-11-28T22:50:06.5300668Z git version 2.56.1
+2026-11-28T22:50:06.5324574Z ##[endgroup]
+2026-11-28T22:50:06.5330991Z Temporarily overriding HOME='/home/runner/work/_temp/512fbf03-b5d0-4785-af8b-b2d3090cd075' before making global git config changes
+2026-11-28T22:50:06.5333029Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:50:06.5336828Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:50:06.5391324Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-28T22:50:06.5394021Z ##[group]Initializing the repository
+2026-11-28T22:50:06.5398953Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:50:06.5478958Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T22:50:06.5480224Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T22:50:06.5481120Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T22:50:06.5481815Z hint: call:
+2026-11-28T22:50:06.5482151Z hint:
+2026-11-28T22:50:06.5482662Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T22:50:06.5483397Z hint:
+2026-11-28T22:50:06.5484081Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T22:50:06.5485529Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T22:50:06.5486475Z hint:
+2026-11-28T22:50:06.5486907Z hint: 	git branch -m <name>
+2026-11-28T22:50:06.5487296Z hint:
+2026-11-28T22:50:06.5487809Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T22:50:06.5489149Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-28T22:50:06.5498525Z [command]/usr/bin/git remote add origin https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:06.5541068Z ##[endgroup]
+2026-11-28T22:50:06.5542064Z ##[group]Disabling automatic garbage collection
+2026-11-28T22:50:06.5544442Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T22:50:06.5583623Z ##[endgroup]
+2026-11-28T22:50:06.5585108Z ##[group]Setting up auth
+2026-11-28T22:50:06.5587251Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:50:06.5620820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:50:06.6187265Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:50:06.6223319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:50:06.6469726Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:50:06.6500793Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:50:06.6731467Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T22:50:06.6766025Z ##[endgroup]
+2026-11-28T22:50:06.6766867Z ##[group]Fetching the repository
+2026-11-28T22:50:06.6773770Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +20a2908af48a53e5ccaec9f967ae4d6813a857d2:refs/remotes/origin/research/seven-85-border-gf11-20261129
+2026-11-28T22:50:07.1125548Z From https://github.com/miracleyacchi-lab/open-math-agents
+2026-11-28T22:50:07.1126685Z  * [new ref]         20a2908af48a53e5ccaec9f967ae4d6813a857d2 -> origin/research/seven-85-border-gf11-20261129
+2026-11-28T22:50:07.1129157Z ##[endgroup]
+2026-11-28T22:50:07.1129861Z ##[group]Determining the checkout info
+2026-11-28T22:50:07.1131438Z ##[endgroup]
+2026-11-28T22:50:07.1132100Z ##[group]Setting up sparse checkout
+2026-11-28T22:50:07.1137147Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-28T22:50:07.1169895Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-28T22:50:07.1189855Z .git/info/sparse-checkout
+2026-11-28T22:50:07.1196754Z ##[endgroup]
+2026-11-28T22:50:07.1197725Z ##[group]Checking out the ref
+2026-11-28T22:50:07.1209473Z [command]/usr/bin/git checkout --progress --force -B research/seven-85-border-gf11-20261129 refs/remotes/origin/research/seven-85-border-gf11-20261129
+2026-11-28T22:50:07.3780682Z Switched to a new branch 'research/seven-85-border-gf11-20261129'
+2026-11-28T22:50:07.3782668Z branch 'research/seven-85-border-gf11-20261129' set up to track 'origin/research/seven-85-border-gf11-20261129'.
+2026-11-28T22:50:07.3789606Z ##[endgroup]
+2026-11-28T22:50:07.3833687Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T22:50:07.3858213Z 20a2908af48a53e5ccaec9f967ae4d6813a857d2
+2026-11-28T22:50:07.4168048Z ##[group]Run actions/setup-python@v5
+2026-11-28T22:50:07.4169039Z with:
+2026-11-28T22:50:07.4169756Z   python-version: 3.12
+2026-11-28T22:50:07.4170600Z   check-latest: false
+2026-11-28T22:50:07.4178697Z   token: ***
+2026-11-28T22:50:07.4179478Z   update-environment: true
+2026-11-28T22:50:07.4180377Z   allow-prereleases: false
+2026-11-28T22:50:07.4181252Z   freethreaded: false
+2026-11-28T22:50:07.4182042Z ##[endgroup]
+2026-11-28T22:50:07.5350138Z ##[group]Installed versions
+2026-11-28T22:50:07.5477008Z (node:2205) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T22:50:07.5479529Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T22:50:07.5481396Z Successfully set up CPython (3.12.16)
+2026-11-28T22:50:07.5483641Z ##[endgroup]
+2026-11-28T22:50:07.5631649Z ##[group]Run python -m pip install numpy==2.3.5
+2026-11-28T22:50:07.5633049Z [36;1mpython -m pip install numpy==2.3.5[0m
+2026-11-28T22:50:07.5681891Z shell: /usr/bin/bash -e {0}
+2026-11-28T22:50:07.5682857Z env:
+2026-11-28T22:50:07.5683831Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:07.5685753Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-28T22:50:07.5687410Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:07.5688908Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:07.5690408Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:07.5691933Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-28T22:50:07.5693242Z ##[endgroup]
+2026-11-28T22:50:08.4564584Z Collecting numpy==2.3.5
+2026-11-28T22:50:08.5137728Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-28T22:50:08.5563397Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-11-28T22:50:08.7528132Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 93.7 MB/s  0:00:00
+2026-11-28T22:50:08.8291911Z Installing collected packages: numpy
+2026-11-28T22:50:10.5003055Z Successfully installed numpy-2.3.5
+2026-11-28T22:50:10.5523355Z ##[group]Run python diagnostics/certify_seven_85_border_gf11.py
+2026-11-28T22:50:10.5523837Z [36;1mpython diagnostics/certify_seven_85_border_gf11.py[0m
+2026-11-28T22:50:10.5559139Z shell: /usr/bin/bash -e {0}
+2026-11-28T22:50:10.5559404Z env:
+2026-11-28T22:50:10.5559684Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:10.5560094Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-28T22:50:10.5560506Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:10.5560864Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:10.5561251Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:50:10.5561614Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-28T22:50:10.5561928Z ##[endgroup]
+2026-11-28T22:50:11.1081469Z QUOTIENT_RANKS (578, 578, 62, 2408)
+2026-11-28T22:50:13.1252542Z DIRECT_ORIGINAL_MATRIX (2408, 2423) 2408
+2026-11-28T22:50:13.1253268Z BORDER_85_GF11_FULL_ROW_RANK_VERIFIED
+2026-11-28T22:50:13.1506742Z Post job cleanup.
+2026-11-28T22:50:13.2559589Z (node:2244) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T22:50:13.2560627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T22:50:13.2774521Z Post job cleanup.
+2026-11-28T22:50:13.3589180Z [command]/usr/bin/git version
+2026-11-28T22:50:13.3631260Z git version 2.56.1
+2026-11-28T22:50:13.3665381Z Temporarily overriding HOME='/home/runner/work/_temp/7d44970f-c82b-4538-aa3a-ba605fd6a049' before making global git config changes
+2026-11-28T22:50:13.3666761Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T22:50:13.3669673Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-28T22:50:13.3708828Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T22:50:13.3744809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T22:50:13.4058629Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T22:50:13.4085473Z http.https://github.com/.extraheader
+2026-11-28T22:50:13.4095893Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T22:50:13.4134626Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T22:50:13.4450534Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T22:50:13.4487624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T22:50:13.4939118Z Cleaning up orphan processes
+2026-11-28T22:50:13.5269350Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

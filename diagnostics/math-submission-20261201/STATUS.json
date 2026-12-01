@@ -1,0 +1,112 @@
+{
+  "assembled_utc": "2026-12-01T03:45:07.364490+00:00",
+  "scope": "all recovered worthwhile unsubmitted mathematics, with duplicates and open obligations identified",
+  "fresh_local_proof_modules": 20,
+  "fresh_audited_theorems": 73,
+  "fresh_verified_units": [
+    {
+      "unit": "prime_ray",
+      "proof_modules": 7,
+      "audited_theorems": 32,
+      "record": "submission_preparation_20261201/lean_new/verification/20261201T023927Z/verification.json",
+      "record_sha256": "9d7d182f63ba600b4e77a4a6bbb7d1cbe1fd090b50a904f4a87d7622ad3b187a",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "friedland_aux",
+      "proof_modules": 5,
+      "audited_theorems": 10,
+      "record": "submission_preparation_20261201/lean_other/verification/20261201T020925Z/verification.json",
+      "record_sha256": "be3973db169e30636f0014be07b26e137b38b99fa2946d2daa0561cdb8f35d70",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "five_source",
+      "proof_modules": 1,
+      "audited_theorems": 9,
+      "record": "submission_preparation_20261201/verification/five_source_recheck/20261201T021851Z/verification.json",
+      "record_sha256": "b1e91b18607a49f3ec6d73b145493bbb8604fe874c245c0034cd69e78c685eeb",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "coin_arithmetic",
+      "proof_modules": 1,
+      "audited_theorems": 2,
+      "record": "submission_preparation_20261201/lean_portfolio/verification/20261201T022148Z/verification.json",
+      "record_sha256": "1e082b832489455a4d849271dd52b3e991fc235ecc0232bce9d8343aa18e8fbb",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "grid_extra",
+      "proof_modules": 2,
+      "audited_theorems": 5,
+      "record": "submission_preparation_20261201/lean_recovered_extra/verification/20261201T022436Z/verification.json",
+      "record_sha256": "f253210d77e3317a570d0f3652dea34ae1f141b3d5207e76f38d4db830356b48",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "grid_and_circuits",
+      "proof_modules": 4,
+      "audited_theorems": 15,
+      "record": "submission_preparation_20261201/lean_extended/verification/20261201T025745Z/verification.json",
+      "record_sha256": "aec277670dee51427cead3ab0aeddb015db2d762e527b9df2a2b72bfdd196cfd",
+      "local_kernel_accepted": true,
+      "official_ci_acceptance_claimed": false
+    }
+  ],
+  "historical_phase9": {
+    "proof_modules": 66,
+    "source_files": 282,
+    "source_hashes_rechecked": true,
+    "all_modules_rebuilt_this_turn": false
+  },
+  "historical_source_budget": {
+    "proof_modules": 9,
+    "axiom_reports": 29,
+    "source_and_log_hashes_rechecked": true,
+    "all_modules_rebuilt_this_turn": false,
+    "record": "submission_preparation_20261201/verification/source_budget_historical_audit.json"
+  },
+  "final_main_compatibility_record": "submission_preparation_20261201/verification/FINAL_MAIN_COMPATIBILITY.json",
+  "formal_reduction_records": [
+    "submission_preparation_20261201/submissions/erdos1052_r2/SUBMISSION.json",
+    "submission_preparation_20261201/submissions/friedland_seven_split/ELIGIBILITY.json",
+    "submission_preparation_20261201/submissions/friedland_seven_split/SUBMISSION.json"
+  ],
+  "formal_reductions": [
+    {
+      "unit": "erdos1052_r2",
+      "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "local_commit": "1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+      "local_complete_official_checker_accepted": true,
+      "verdict_record": "submission_preparation_20261201/verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+      "verdict_sha256": "4a8096187363fd8bbd12f3e5c26d1657aa1de87b5c73d9eace1584b2a271ecdc",
+      "run_record": "submission_preparation_20261201/verification/r2_integrated/attempt_03_bridge_fixed/run.json",
+      "run_sha256": "d820c681be3d2a6e458e7d3df9d1dae3c7aaa04a473919c947b2e4a21db5d3da",
+      "checked_upstream_commit": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+      "remote_pr_created": false,
+      "github_ci_acceptance_claimed": false
+    },
+    {
+      "unit": "friedland_seven_split",
+      "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "local_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "local_complete_official_checker_accepted": true,
+      "verdict_record": "submission_preparation_20261201/verification/friedland_integrated/attempt_02_warm/verdict.json",
+      "verdict_sha256": "d547ddd1c78454a40430f2bfc0bd0a85aab7128fb03abeac91af5a8c2ca2adca",
+      "run_record": "submission_preparation_20261201/verification/friedland_integrated/attempt_02_warm/run.json",
+      "run_sha256": "b208b843c16e0d1640b4e869813b3c77f97e90133034f19a663545498e9a9ca7",
+      "checked_upstream_commit": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+      "remote_pr_created": false,
+      "github_ci_acceptance_claimed": false
+    }
+  ],
+  "publication_attempt_record": "submission_preparation_20261201/verification/publication_attempt.json",
+  "upstream_original_conjectures_solved": false,
+  "runtime_and_compiled_artifacts_included": false
+}

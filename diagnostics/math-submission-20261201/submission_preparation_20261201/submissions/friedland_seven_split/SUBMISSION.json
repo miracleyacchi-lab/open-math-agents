@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-12-01",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "fork_repository": "miracleyacchi-lab/open-math-agents",
+  "base_branch": "main",
+  "observed_base_commit": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "recommended_new_branch": "reduction/friedland-seven-square-r1-20261201",
+  "recommended_new_branch_created": true,
+  "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+  "parent_target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "submission_type": "reduction",
+  "child_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "included_files": [
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean"
+  ],
+  "source_commit": "689daa75a39922e93d04f9fb0d29cf880744dbb6",
+  "source_fork_branch": "oma/Arxiv0805-seven-square-official-pr-20261129",
+  "source_fork_pr_url": "https://github.com/miracleyacchi-lab/open-math-agents/pull/16",
+  "prepared_source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "patch_file": "submission.patch",
+  "patch_sha256": "b68c81e139796e4555563dd2c48d8cead2c682504e641363a949b028efdac42b",
+  "pr_body_file": "PR_BODY.md",
+  "pr_body_sha256": "2b32477d1edfec7bf20223b79d2fe9a8b487f36ed3d6c09f3194b4c4cd097f03",
+  "proposed_draft": false,
+  "static_lint_passed": true,
+  "patch_exactly_one_added_file": true,
+  "full_integrated_kernel_status": "accepted locally by complete official tools/check.sh at 31c30ca; attempt_02_warm exit 0, submitted main and standard-axiom audit passed; GitHub CI pending",
+  "live_queue_status": "unknown; ordinary eligibility GET returned HTTP 403",
+  "remote_submission_status": "not_submitted",
+  "preparation_notes": [
+    "A fresh local branch and one-file commit were prepared at build base 31c30ca; the final e26322f Git-tree comparison preserves the exact parents, rules and free R1 slot. Remote branch and PR remain uncreated.",
+    "The old fork branch has no verified one-file diff against current main; do not push it as the new upstream submission.",
+    "Only the one reduction source belongs in the formal PR; verification/context contains ancestor copies for local inspection only.",
+    "Removing #print axioms main was the only change from the recovered source; all mathematical definitions and proof terms are unchanged.",
+    "No change of credentials or other workaround for the HTTP 403 denial was attempted.",
+    "The initial ancestor-stage failure remains recorded with unknown cause. The exact-source ancestor retry succeeded, followed by complete submitted-main kernel acceptance under the unchanged official checker."
+  ],
+  "submission_status_note": "Normal PR as authorized; complete local official-checker acceptance is recorded. Remote branch, upstream PR and GitHub CI remain uncompleted.",
+  "latest_main_compatibility_commit": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "latest_main_compatibility_record": "../../verification/FINAL_MAIN_COMPATIBILITY.json",
+  "local_branch": "reduction/friedland-seven-square-r1-20261201",
+  "local_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+  "local_commit_base": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "remote_branch_created": false,
+  "bundle_file": "submission.bundle",
+  "bundle_verification_record": "verification/local_bundle.json",
+  "patch_original_validation_base": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "remote_push_attempt": {
+    "status": "failed",
+    "exit_code": 128,
+    "reason": "no existing Git credentials; terminal prompts disabled",
+    "record": "verification/fork_push.json",
+    "remote_branch_creation_confirmed": false
+  },
+  "integrated_status_record": "verification/integrated_status.json",
+  "full_integrated_kernel_accepted": true,
+  "status_updated_utc": "2026-12-01T03:42:39.110317+00:00"
+}

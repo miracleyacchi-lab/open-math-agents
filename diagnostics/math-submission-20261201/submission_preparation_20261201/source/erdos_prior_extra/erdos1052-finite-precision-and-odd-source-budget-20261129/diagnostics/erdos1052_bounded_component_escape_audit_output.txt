@@ -1,0 +1,50 @@
+ERDOS1052: bounded-component label-escape audit
+Every displayed prime and order is certified by exact finite arithmetic.
+1. Exact source order 4q with q prime: complete local pure-2 trees
+g | q | a=2q | vertices | leaves | U | max u | F(T)
+733 | 61 | 122 | 4 | (3,) | 10 | 4 | 1024/733
+9133 | 761 | 1522 | 7 | (3, 7) | 14 | 3 | 16384/9133
+76333 | 6361 | 12722 | 7 | (3, 7) | 17 | 4 | 131072/76333
+580093 | 48341 | 96682 | 7 | (3, 7) | 20 | 8 | 1048576/580093
+15493 | 1291 | 2582 | 4 | (31, 127) | 14 | 7 | 16384/15493
+55117 | 1531 | 3062 | 4 | (7, 31, 127) | 16 | 7 | 65536/55117
+The three 7-vertex controls retain exactly the same leaves {3,7}.
+These are finite controls, not an asserted unbounded prime family.
+
+2. Same three-vertex shape and fixed leaf 31; the internal u changes
+u=7; leaf=31; x=3967; g=7933; ord=7932; F=8192/7933
+u=13; leaf=31; x=253951; g=507901; ord=507900; F=524288/507901
+Their minimal source odd parts are composite; no a=2q claim is made here.
+Conditional form: if x=2^u*31-1 and g=2x-1 are prime (u>=2),
+then g=5 mod 8 and 2^((g-1)/2)=-1 mod g; source t=1 follows.
+Infinitely many such prime pairs are NOT proved or assumed.
+Exact identity: F(T_u)=32/31+96/(31*g_u).
+If a prime subsequence with u->infinity existed, its local limit
+would be the single leaf31 with rational product32/31, not an infinite chain.
+
+3. Four-vertex parameterization with fixed leaf 3 and a=2q control
+3 -> 23 -> 367 -> 733, u-values at nonleaves: 3,4,1
+q=61, ord_733(2)=244=4q, so 733 divides 2^122+1.
+For general even u, the same formula leaves u free algebraically.
+Primality of q,x,g and the order condition are separate requirements.
+No infinite family satisfying these requirements is asserted.
+Rejected shortcut: q,2q+1,4q+1 cannot all be prime for q>3.
+
+4. All small source-compatible prime roots have bounded root u
+Prime roots <=5000 with even order checked: 471
+General proof: g=7 mod8 makes 2 a quadratic residue of odd order;
+if a is even, ord_g(2) is divisible4, so g=1 mod4 and v2(g+1)=1.
+
+5. Exact quantitative distinction: vertex count versus labels
+g=733, N=4, H=4, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+g=9133, N=7, H=3, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+g=76333, N=7, H=4, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+g=580093, N=7, H=8, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+g=15493, N=4, H=7, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+g=55117, N=4, H=7, V=0: g < 2^U*5^V <= 2^(N*H)*5^V
+Therefore bounded N and bounded V with g->infinity force max u->infinity.
+If ALL leaves are bounded, the growing u must be an internal reset.
+One bounded leaf alone does not bound the other leaf exponents.
+
+PASS: all exact finite checks passed.
+No infinite prime family, general fixed-e finiteness, or H2 proof is claimed.

@@ -1,0 +1,12 @@
+'Erdos1052Phase3.UnitaryNormalization.normalized_internalExceptions_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.UnitaryNormalization.upstream_complexity_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

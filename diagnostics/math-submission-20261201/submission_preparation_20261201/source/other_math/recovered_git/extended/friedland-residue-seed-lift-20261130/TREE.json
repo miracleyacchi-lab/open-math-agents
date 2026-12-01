@@ -1,0 +1,41 @@
+{
+  "branch": "research/friedland-residue-seed-lift-20261130",
+  "commit": "44ae8b7ae3644f69d4ada4364d2f6eef4af48be2",
+  "entries": [
+    {
+      "path": "diagnostics/FRIEDLAND_MARKED_BLOCK_OBSTRUCTION.md",
+      "sha": "0ea62d4b1a44bc4205176559f74cb3ba7b780305",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_MARK_RESIDUE_CHECKPOINT.md",
+      "sha": "1447a48def15dc91c57034db4aacfa83b8545c8a",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_RESIDUE_SEED_LIFT.md",
+      "sha": "d7b3faebdb1f3795887ecd381d3688727e8f3000",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_UNIFORM_K_PLUS_ONE_MARKS.md",
+      "sha": "f53204bab1dfc68297d0d2d40473612ff2d969a4",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/ResidueSeedThreeFive.lean",
+      "sha": "fe6df756d8579635f553439373387e487e924387",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/friedland_uniform_k_plus_one.py",
+      "sha": "02be510a4dee46c93c7803bef3fa0109b75af5e7",
+      "type": "blob"
+    },
+    {
+      "path": "diagnostics/verify_residue_seed_lift.py",
+      "sha": "10c52679a68518833393eb42a26b83c063801037",
+      "type": "blob"
+    }
+  ]
+}

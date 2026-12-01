@@ -1,0 +1,3 @@
+'Erdos1052FiveSourceExponent.parameter_envelope_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceExponent.five_source_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceExponent.five_exponent_bound_by_a' depends on axioms: [propext, Classical.choice, Quot.sound]

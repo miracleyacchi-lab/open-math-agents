@@ -1,0 +1,15 @@
+'Erdos1052Phase3.ExactData.ratio_mono_on_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.abundance_tail_explicit_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_contained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.forced_vertex_below_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.next_vertex_children_subset_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.forced_boundary_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase9.PrefixResolution.modulus_below_root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase9.PrefixResolution.source_error_le_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+{
+  "base": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "source_commit": "689daa75a39922e93d04f9fb0d29cf880744dbb6",
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "candidate_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+  "candidate_source_bytes": 2422,
+  "candidate_source_sha256": "ddbc9647ed0f89e128322212e99633739dc946902c0aac18a239f59d16c35c4b",
+  "parent_exactly_matches_current_main": true,
+  "parent_file_sha256": "93e0d7f48cf6cade05e5e7b0f1deb5df604fd31a25dabc2a75af9755299b525b",
+  "existing_direct_reductions": [],
+  "target_proof_exists": false,
+  "candidate_file_exists_in_main": false,
+  "status": "structurally eligible at observed main; live project queue and local integrated kernel verification checked separately",
+  "prepared_source_bytes": 2402,
+  "prepared_source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "source_changes": [
+    "Removed #print axioms main from submitted file because current static gate forbids #print; mathematical definitions and theorem proof unchanged."
+  ],
+  "static_lint_passed": true,
+  "initial_comparison_base": "6e235ef60c6eda226038e53a43595abe1f8640d2",
+  "final_comparison_base": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "final_comparison_record": "../../verification/FINAL_MAIN_COMPATIBILITY.json",
+  "final_structural_slot_available": true,
+  "live_queue_verified": false,
+  "local_integrated_status_record": "verification/integrated_status.json"
+}

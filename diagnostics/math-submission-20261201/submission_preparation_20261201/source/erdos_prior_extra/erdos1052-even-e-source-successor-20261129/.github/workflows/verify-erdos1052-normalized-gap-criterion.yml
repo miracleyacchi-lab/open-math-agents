@@ -1,0 +1,21 @@
+# Research-only. Exact integer arithmetic + pinned Lean auxiliary lemma audit.
+# Does NOT establish the unproved global finite-prefix gap of H2.
+name: verify-erdos1052-normalized-gap-criterion
+on:
+  push:
+    branches: ["research/erdos1052-normalized-gap-criterion-20261129"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-normalized-conditional-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact normalized gap, a<=27, and odd-a 19/25 arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -X utf8 diagnostics/erdos1052_normalized_gap_criterion.py
+          echo ERDOS1052_NORMALIZED_GAP_CONDITIONAL_ARITHMETIC_ACCEPTED

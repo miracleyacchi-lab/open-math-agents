@@ -1,0 +1,128 @@
+{
+  "created_utc": "20261201T025745Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": true,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "RectangularGridArms",
+      "source_sha256": "678af48faaf37ef94082764f74c4e3c5be3e747a30e3788227642b337b5d6129",
+      "exit_code": 0,
+      "elapsed_seconds": 40.831,
+      "log": "RectangularGridArms.log",
+      "passed": true
+    },
+    {
+      "module": "CombinedArmCircuits",
+      "source_sha256": "e9f540922693659db13c8b495ce4998e2dde502f38ca7e77d39e5033a8da5dd1",
+      "exit_code": 0,
+      "elapsed_seconds": 7.147,
+      "log": "CombinedArmCircuits.log",
+      "passed": true
+    },
+    {
+      "module": "DeficitTwoVandermonde",
+      "source_sha256": "7edf07d38d5870a7e2a711bc718042513e50c4fa00ad4bd2a408db2f10efd581",
+      "exit_code": 0,
+      "elapsed_seconds": 4.573,
+      "log": "DeficitTwoVandermonde.log",
+      "passed": true
+    },
+    {
+      "module": "MixedPencilElementary",
+      "source_sha256": "1ca26af9a424f2e45dee3c98cfd6cd45ef3bd53ed4b1f7d43ec716a84e8d7fa7",
+      "exit_code": 0,
+      "elapsed_seconds": 5.406,
+      "log": "MixedPencilElementary.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "theorem_count": 15,
+    "theorems": {
+      "OMA.RectangularGridArms.armSpan_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RectangularGridArms.extreme": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RectangularGridArms.transpose": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RectangularGridArms.base": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.RectangularGridArms.base_centre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.CombinedArmCircuits.arm_correction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.CombinedArmCircuits.complement_reconstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.CombinedArmCircuits.arm_saving_count": [
+        "propext",
+        "Quot.sound"
+      ],
+      "OMA.CombinedArmCircuits.capacity_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.DeficitTwoVandermonde.circuit_dual_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.DeficitTwoVandermonde.even_group_sums": [
+        "propext"
+      ],
+      "OMA.DeficitTwoVandermonde.odd_group_sums": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.DeficitTwoVandermonde.square_band_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandMixed.singleton_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FriedlandMixed.h3_candidates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  }
+}

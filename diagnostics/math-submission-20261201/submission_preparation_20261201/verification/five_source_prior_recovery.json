@@ -1,0 +1,40 @@
+{
+  "commit": "3151f77462fe51a63d836bc4ce7e47f1a7933cbf",
+  "files": [
+    {
+      "path": "diagnostics/ERDOS1052_FIVE_SOURCE_LEAN_VERIFIED_20261129.md",
+      "bytes": 8806,
+      "sha256": "d925d8668c9791c57421572938815bf4e0044dd0c30bade986d62638cde47e5f"
+    },
+    {
+      "path": "diagnostics/ERDOS1052_H2_DESK_HANDOFF_20261129.txt",
+      "bytes": 2031,
+      "sha256": "892b2809f40c27dba143156055be0a0deae627615f4c7f4e6ead66fc2c818a65"
+    },
+    {
+      "path": "diagnostics/Erdos1052FiveSourceBound.lean",
+      "bytes": 9471,
+      "sha256": "61fddefd691b508de3149b6b4edb0aec421432321dd224fac824576ba75e6cae"
+    },
+    {
+      "path": "diagnostics/Erdos1052FiveSourceBoundAudit.lean",
+      "bytes": 1109,
+      "sha256": "69faa536d0b385a82e8176efab90f85e0691dba231a68f85cd21e2a8b7320aec"
+    },
+    {
+      "path": "diagnostics/check_erdos1052_five_source_bound.py",
+      "bytes": 8115,
+      "sha256": "660616033e5bc138e90f5c160c29ac960d3f2a16b31b1158ca35cf03ec3dc838"
+    },
+    {
+      "path": "diagnostics/erdos1052_five_source_bound_build_output.txt",
+      "bytes": 3410,
+      "sha256": "447ce6aefae0725cd30e49be91bbea98498a3e2bd112e6e13d660a9cd42a16a2"
+    },
+    {
+      "path": "diagnostics/erdos1052_five_source_bound_verification.json",
+      "bytes": 1866,
+      "sha256": "1ae78ea56d58fef4b6bffa53e13de7924c15431f69bbad0abd949acbe270972b"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+CROSS_ROUTE_COUNTS_ACCEPTED 198
+ORIGINAL_LOCAL k=2 m=4 a=4 b=4 r=4 rank=32 cols=40 eps=1
+ORIGINAL_LOCAL k=2 m=4 a=5 b=6 r=12 rank=60 cols=68 eps=1
+ORIGINAL_LOCAL k=2 m=4 a=4 b=6 r=8 rank=48 cols=56 eps=1
+ORIGINAL_LOCAL k=2 m=5 a=5 b=5 r=5 rank=50 cols=60 eps=1
+ORIGINAL_LOCAL k=2 m=5 a=6 b=7 r=15 rank=84 cols=95 eps=1
+ORIGINAL_LOCAL k=2 m=5 a=5 b=7 r=10 rank=70 cols=80 eps=1
+ORIGINAL_LOCAL k=3 m=6 a=6 b=6 r=16 rank=108 cols=120 eps=2
+ORIGINAL_LOCAL k=3 m=6 a=7 b=8 r=30 rank=168 cols=180 eps=2
+ORIGINAL_LOCAL k=3 m=6 a=6 b=9 r=28 rank=162 cols=174 eps=2
+ORIGINAL_LOCAL k=3 m=7 a=7 b=7 r=21 rank=147 cols=161 eps=1
+ORIGINAL_LOCAL k=3 m=7 a=8 b=9 r=37 rank=216 cols=230 eps=2
+ORIGINAL_LOCAL k=3 m=7 a=7 b=10 r=35 rank=210 cols=224 eps=2
+ORIGINAL_LOCAL k=3 m=9 a=9 b=9 r=33 rank=243 cols=261 eps=2
+ORIGINAL_LOCAL k=3 m=9 a=10 b=11 r=53 rank=330 cols=348 eps=2
+ORIGINAL_LOCAL k=3 m=9 a=9 b=12 r=51 rank=324 cols=342 eps=2
+ORIGINAL_LOCAL k=3 m=10 a=10 b=10 r=40 rank=300 cols=320 eps=2
+ORIGINAL_LOCAL k=3 m=10 a=11 b=12 r=62 rank=396 cols=416 eps=2
+ORIGINAL_LOCAL k=3 m=10 a=10 b=13 r=60 rank=390 cols=410 eps=2
+ORIGINAL_LOCAL k=4 m=8 a=8 b=8 r=36 rank=256 cols=272 eps=2
+ORIGINAL_LOCAL k=4 m=8 a=9 b=10 r=56 rank=360 cols=376 eps=2
+ORIGINAL_LOCAL k=4 m=8 a=8 b=12 r=60 rank=384 cols=400 eps=2
+ORIGINAL_LOCAL k=4 m=9 a=9 b=9 r=45 rank=324 cols=342 eps=2
+ORIGINAL_LOCAL k=4 m=9 a=10 b=11 r=68 rank=440 cols=461 eps=2
+ORIGINAL_LOCAL k=4 m=9 a=9 b=13 r=72 rank=468 cols=486 eps=2
+ORIGINAL_LOCAL k=5 m=10 a=10 b=10 r=64 rank=500 cols=520 eps=2
+ORIGINAL_LOCAL k=5 m=10 a=11 b=12 r=90 rank=660 cols=680 eps=2
+ORIGINAL_LOCAL k=5 m=10 a=10 b=15 r=104 rank=750 cols=770 eps=2
+ORIGINAL_LOCAL k=5 m=11 a=11 b=11 r=77 rank=605 cols=627 eps=2
+ORIGINAL_LOCAL k=5 m=11 a=12 b=13 r=106 rank=780 cols=805 eps=2
+ORIGINAL_LOCAL k=5 m=11 a=11 b=16 r=121 rank=880 cols=902 eps=2
+ORIGINAL_LOCAL k=6 m=12 a=12 b=12 r=100 rank=864 cols=888 eps=2
+ORIGINAL_LOCAL k=6 m=12 a=13 b=14 r=132 rank=1092 cols=1116 eps=2
+ORIGINAL_LOCAL k=6 m=12 a=12 b=18 r=160 rank=1296 cols=1320 eps=2
+ORIGINAL_LOCAL k=6 m=13 a=13 b=13 r=117 rank=1014 cols=1040 eps=2
+ORIGINAL_LOCAL k=6 m=13 a=14 b=15 r=152 rank=1260 cols=1289 eps=2
+ORIGINAL_LOCAL k=6 m=13 a=13 b=19 r=182 rank=1482 cols=1508 eps=2
+FAMILY_ARITHMETIC_ACCEPTED 4999
+ALL_EXACT_GF101_CHECKS_PASSED

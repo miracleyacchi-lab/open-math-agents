@@ -1,0 +1,38 @@
+{
+  "source_module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2",
+  "source_sha256": "ef72d7e85dce4249f6ad14a3729af3f35a841638a2e0a9c7488afbaa8b2e0ce6",
+  "source_path": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean",
+  "purpose": "Reproduce the exact unchanged ancestor failure with full logs because the official checker tail omitted the first diagnostic.",
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000",
+    "-DElab.async=false",
+    "--profile"
+  ],
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": [
+    "timeout",
+    "3600",
+    "lake",
+    "--verbose",
+    "build",
+    "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures",
+  "started_utc": "2026-12-01T03:25:21.390267+00:00",
+  "status": "completed",
+  "sampling_interval_seconds": 10.0,
+  "clock_ticks_per_second": 100,
+  "exit_code": 0,
+  "elapsed_seconds": 609.257,
+  "finished_utc": "2026-12-01T03:35:30.647568+00:00",
+  "maxrss_kib": 7111628,
+  "total_child_user_cpu_seconds": 482.449308,
+  "total_child_system_cpu_seconds": 67.849669,
+  "resource_sample_count": 61,
+  "sampled_peak_sum_rss_kib": 7374820,
+  "sampled_sum_rss_note": "May double-count pages shared by concurrent processes.",
+  "source_sha256_after": "ef72d7e85dce4249f6ad14a3729af3f35a841638a2e0a9c7488afbaa8b2e0ce6",
+  "initial_fault_cause": "Unresolved: exact-source retry under unchanged resource settings succeeded. The official initial attempt retained only the final 6000 log characters."
+}

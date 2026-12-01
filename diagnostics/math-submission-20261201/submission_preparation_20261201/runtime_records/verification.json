@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "environment_ready": true,
+  "sdk": {
+    "version": "4.33.1",
+    "asset_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "asset_bytes": 570405234,
+    "compiler_root": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux",
+    "source_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "version_execution_passed": true
+  },
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "transitive_dependency_heads_all_matched": true,
+  "official_cache": {
+    "command": "PATH=<sdk>/bin:$PATH MATHLIB_CACHE_DIR=<runtime>/mathlib_cache LEAN_NUM_THREADS=2 lake exe cache get",
+    "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/mathlib",
+    "exit_code": 0,
+    "downloaded_files": 8690,
+    "decompressed_files": 8690,
+    "cache_origin": "https://lakecache.blob.core.windows.net/mathlib4-master",
+    "final_output": "Decompressed 8690 file(s)\nAlready decompressed 8690 file(s)\n"
+  },
+  "smoke": {
+    "command": [
+      "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lake",
+      "env",
+      "lean",
+      "-j1",
+      "-M7000",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/RuntimeSmoke.lean"
+    ],
+    "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/mathlib",
+    "exit_code": 0,
+    "elapsed_seconds": 105.58,
+    "maxrss_kib": 5192536,
+    "stdout": "'RuntimeRecovery.smoke_ring' depends on axioms: [propext]\n'RuntimeRecovery.smoke_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RuntimeRecovery.smoke_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "workspace_free_gib": 1.96
+  },
+  "formal_conjectures_1052_build": {
+    "command": [
+      "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lake",
+      "--wfail",
+      "build",
+      "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+    ],
+    "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures",
+    "environment_overrides": {
+      "LEAN_NUM_THREADS": "1",
+      "PATH_prefix": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin"
+    },
+    "local_resource_args": [
+      "-j1",
+      "-M7000"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 579.635,
+    "maxrss_kib": 3198448,
+    "log": "formal_conjectures_1052_build.log"
+  },
+  "formal_conjectures_modules_built": 282,
+  "resource_configuration": {
+    "project": "formal-conjectures",
+    "file": "lakefile.toml",
+    "added": "weakLeanArgs = [\"-j1\", \"-M7000\"]",
+    "sha256_before": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "sha256_after": "5bb4781b72cbeb7f8172e0ff8c97ec6e0f8ae7142e44ae1de6f47ab13ad8cd61",
+    "purpose": "Limit project module builds to one Lean worker and a 7000 MB Lean memory cap. No theorem source or dependency pin change. weakLeanArgs does not change Lake build trace."
+  },
+  "workspace_free_gib": 1.641,
+  "verification_scope": "Recovered runtime and pinned FormalConjectures base. Repaired Erdos1052 R2 and prepared Friedland seven-family split both fully accepted by the unchanged normal local official checker.",
+  "latest_upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "large_ancestor_build": {
+    "command": [
+      "timeout",
+      "3600",
+      "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin/lake",
+      "--verbose",
+      "build",
+      "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1"
+    ],
+    "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures",
+    "source_sha256": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b",
+    "source": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/formal-conjectures/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean",
+    "environment_overrides": {
+      "LEAN_NUM_THREADS": "1",
+      "PATH_prefix": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/runtime/lean-4.33.1-linux/bin"
+    },
+    "project_weak_lean_args": [
+      "-j1",
+      "-M7000",
+      "-DElab.async=false",
+      "--profile"
+    ],
+    "started_utc": "2026-12-01T02:20:36.574797+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "elapsed_seconds": 2307.07,
+    "maxrss_kib": 5417228,
+    "finished_utc": "2026-12-01T02:59:03.646087+00:00",
+    "source_sha256_after": "0ec741ce252ff123ef0a9001df9fbaa06b25b9b46366534eb39093a387d3b44b"
+  },
+  "r2_final_official_check": {
+    "run_record": "../verification/r2_integrated/attempt_03_bridge_fixed/run.json",
+    "verdict_record": "../verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+    "verdict": "accepted",
+    "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+    "open_hypotheses_remain": true,
+    "publication_or_upstream_ci_claimed": false
+  },
+  "friedland_official_check": {
+    "verdict": "accepted",
+    "run_record": "../verification/friedland_integrated/attempt_02_warm/run.json",
+    "verdict_record": "../verification/friedland_integrated/attempt_02_warm/verdict.json",
+    "history_record": "../verification/friedland_integrated/final_status.json",
+    "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+    "candidate_reached": true,
+    "open_hypotheses_remain": true,
+    "publication_or_upstream_ci_claimed": false
+  }
+}

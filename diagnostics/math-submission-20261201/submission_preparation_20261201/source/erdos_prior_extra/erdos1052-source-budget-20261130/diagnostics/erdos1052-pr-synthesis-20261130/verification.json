@@ -1,0 +1,50 @@
+{
+  "research_date_jst": "2026-11-30",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "matching_formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "official_desk_acceptance": false,
+  "original_H2_proved": false,
+  "adapter_checked": false,
+  "files": [
+    {
+      "file": "EvenSeedGrowth.lean",
+      "bytes": 11335,
+      "sha256": "f8bcd7d80baf9d7d7ccbca91edddcfe8c2629f1d446f23f6bad6d04126ff95c6",
+      "exit_code": 0,
+      "elapsed_seconds": 5.415,
+      "output": "'Erdos1052Research.even_seed_growth_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "EvenSeedGrowth.lean"
+      ]
+    },
+    {
+      "file": "TerminalExponentBound.lean",
+      "bytes": 3263,
+      "sha256": "05756da10b59305e4a5be6ae3176e2eb548c62fd11d01321904e9bd07deb9e47",
+      "exit_code": 0,
+      "elapsed_seconds": 1.717,
+      "output": "'Erdos1052TerminalExponent.terminal_exponent_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052TerminalExponent.terminal_parameter_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "TerminalExponentBound.lean"
+      ]
+    }
+  ],
+  "finite_terminal_probe": {
+    "file": "terminal_probe.py",
+    "range": "1 <= k <= 13",
+    "exit_code": 0,
+    "eligible_count": 0,
+    "all_positive_exponents_excluded_for_this_k_range": true,
+    "method": "Explicit proper divisors, complete n-1 Lucas certificates, exact orders; standard-library integer arithmetic",
+    "lean_checked": false,
+    "sha256": "01d2dd99dba73577bf436b2c25cdf75b87c8a18fcb46655aedf5e68e40d87747",
+    "output_file": "terminal_probe.check.json"
+  }
+}

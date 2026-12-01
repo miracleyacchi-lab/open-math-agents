@@ -1,0 +1,20 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_recovered_extra/UniversalGridFirstAxisArithmetic.lean:54:4: error: linarith failed to find a contradiction
+D r : ℕ
+hD : 0 < D
+hr : 0 < r
+hu : D * r ⌈/⌉ D ≤ r
+h : ¬r ≤ D * r ⌈/⌉ D
+hsmall : D * r ⌈/⌉ D ≤ r - 1
+hx : D * r ≤ D * (r - 1)
+⊢ False
+failed
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_recovered_extra/UniversalGridFirstAxisArithmetic.lean:82:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  b ≥ 0
+where
+ b := ↑(a - 5) / 2
+'OMA.GridParameters.odd_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.even_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.GridParameters.balanced_grid_ceiling' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.GridParameters.candidate_for_every_first_axis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

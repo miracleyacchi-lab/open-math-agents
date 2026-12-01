@@ -1,0 +1,5 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/DeficitTwoVandermonde.lean:49:33: error(lean.unknownIdentifier): Unknown constant `Finset.mul_sum`
+'OMA.DeficitTwoVandermonde.circuit_dual_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.DeficitTwoVandermonde.even_group_sums' depends on axioms: [propext]
+'OMA.DeficitTwoVandermonde.odd_group_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.DeficitTwoVandermonde.square_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,182 @@
+{
+  "source": {
+    "repository": "miracleyacchi-lab/open-math-agents",
+    "branch": "reduction/erdos1052-h2-r2-forest-3fcc99e",
+    "commit": "3fcc99e08f810e63d629b551344830161f348bc3",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+    "git_blob_sha": "e11608fafc0a2ca9b2f6f919fd75d593e2645994",
+    "bytes": 64805,
+    "lines": 1433,
+    "changed_files": 1,
+    "remote_bytes_and_blob_verified": true
+  },
+  "proposal": {
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+    "reduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2",
+    "H1": "Uniform bound on actual total leaves, on the literal original domain",
+    "H2": "For each fixed leaf bound, a uniform bound on actual internal exceptions, on the literal original domain",
+    "children_remain_open": true,
+    "both_exponent_parities_preserved": true,
+    "ESS_not_used": true
+  },
+  "checks": {
+    "static_linter": "passed",
+    "development_core_modules": "compiled with strict autoImplicit=false and relaxedAutoImplicit=false",
+    "source_scope_and_quantifier_audits": "passed",
+    "assembled_file_check": "not run; ancestor preparation failed twice with Lean exit137",
+    "bridge_and_main": "await complete file verification",
+    "local_accepted_verdict": false,
+    "official_ci": "not started: upstream PR was not created"
+  },
+  "publication": {
+    "fork_commit_and_branch": "created and read back exactly",
+    "upstream_pr": null,
+    "create_pr_error": {
+      "http_status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "pr_collection_readback": "empty for exact head branch",
+    "manual_compare_url": "https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:open-math-agents:reduction/erdos1052-h2-r2-forest-3fcc99e?expand=1",
+    "body_path": "diagnostics/erdos1052-reduction-r2-3fcc99e/PR_BODY.md",
+    "source_of_direct_submission_route": "https://github.com/lefttosolve2/open-math-agents/blob/e0807e95447a30fddee935b1500e5408393f354c/lib/join.ts",
+    "official_acceptance_required": true
+  },
+  "local_environment": {
+    "updated_at_utc": "2026-11-30T15:32:01.439276+00:00",
+    "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "catalog_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_tracked_status": "",
+    "fc_tracked_status": "M lakefile.toml",
+    "fc_expected_local_configuration": "OMAReductions lean_lib block prepared by root, as in official library-preparation workflow; no mathematical source edits",
+    "cache_command": "lake exe cache get",
+    "cache_exit": 0,
+    "cache_requested_downloads": 4078,
+    "cache_completed_downloads": 4078,
+    "cache_completed_decompressions": 4078,
+    "cache_already_decompressed": 8690,
+    "cache_transfer_failure_messages": 0,
+    "cache_log": "/workspace/scratch/8ae63d7eac75/reduction_pr/task3/official_cache_limited.log",
+    "cache_log_sha256": "ad8c47bf4208836bc1b10ff4599eb0ee6ef415f2bc31d04be06cb77929f1ec43",
+    "curl_wrapper": {
+      "path": "/tmp/erdos1052-rate/curl",
+      "sha256": "d973c6d0ff76fcd9869a8be70ba3c965868c5dce37a021885295ee8a92f87902",
+      "parallel_max": 3,
+      "rate": "5/s",
+      "retry": 12,
+      "retry_max_time_seconds": 180
+    },
+    "parent_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3",
+    "parent_build_status": "two_attempts_failed_with_lean_exit_137",
+    "parent_build_log": "/workspace/scratch/8ae63d7eac75/reduction_pr/task3/official_parent_single_thread.log",
+    "official_submission_check": {
+      "status": "not_run",
+      "reason": "Required exact parent build did not complete; two attempts ended with Lean exit 137 in the fourth ancestor. No full assembled-file verdict exists.",
+      "local_accepted_claim": false
+    },
+    "first_parent_build": {
+      "exit_code": 1,
+      "lean_exit_code": 137,
+      "completed_ancestor_seconds": [
+        244,
+        261,
+        447
+      ],
+      "failed_ancestor": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
+      "log": "/workspace/scratch/8ae63d7eac75/reduction_pr/task3/official_parent_build.log",
+      "sha256": "e3eaf4a3225dbcc10e9a0ff548038a3f40f05301f974f9b8ec6fc3cfcaf13221",
+      "diagnosis": "Lean was killed with code 137; no theorem/type error was emitted. OOM is plausible but not established because cgroup events are unavailable.",
+      "compiler_error_lines": [
+        "error: Lean exited with code 137",
+        "error: build failed"
+      ],
+      "source_type_error_seen": false,
+      "no_full_parent_completion": true
+    },
+    "retry_environment": {
+      "LEAN_NUM_THREADS": "1",
+      "logical_processors_visible": 9,
+      "purpose": "reduce runtime thread parallelism without changing mathematical sources, proof options, linters, or checker"
+    },
+    "resource_preparation": [
+      {
+        "operation": "root moved unused downloaded archive off tmpfs to preserve RAM",
+        "source": "/tmp/erdos1052-runtime/lean.tar.zst",
+        "destination": "/workspace/scratch/8ae63d7eac75/reduction_pr/runtime_archives/lean-4.33.1-linux.tar.zst",
+        "bytes": 570405234,
+        "runtime_binaries_paths_changed": false,
+        "mathematical_sources_changed": false
+      }
+    ],
+    "static_archive_relocation_receipt": "/workspace/scratch/8ae63d7eac75/reduction_pr/static_archive_relocation.json",
+    "sdk_data_relocation_receipt": "/workspace/scratch/8ae63d7eac75/reduction_pr/lean_data_relocation.json",
+    "active_exec_session": null,
+    "after_parent_success_command": "LEAN_NUM_THREADS=1 python3 /workspace/scratch/8ae63d7eac75/reduction_pr/run_official_check.py",
+    "checker_requires_successful_parent_build": true,
+    "second_parent_build": {
+      "exit_code": 1,
+      "lean_exit_code": 137,
+      "LEAN_NUM_THREADS": "1",
+      "failed_ancestor": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
+      "log": "/workspace/scratch/8ae63d7eac75/reduction_pr/task3/official_parent_single_thread.log",
+      "sha256": "a47c4a0f6e2c3ed6dbc8736444818c92f78e9a22722237bb10c10f8314db20c7",
+      "compiler_error_lines": [
+        "error: Lean exited with code 137",
+        "error: build failed"
+      ],
+      "source_type_error_seen": false,
+      "no_full_parent_completion": true
+    },
+    "active_compile": false,
+    "work_paused_by_parent": true,
+    "pause_reason": "Parent requested no further local build; preserve the environment and genuine successful ancestor artifacts for possible continuation. Official GitHub verification remains required.",
+    "resource_diagnosis": "Both ancestor failures are exit code 137, compatible with SIGKILL. Memory pressure was observed, but OOM is not established because cgroup event records were unavailable. Neither log contains a theorem/type error.",
+    "byte_identical_sdk_relocations": [
+      {
+        "receipt": "/workspace/scratch/8ae63d7eac75/reduction_pr/static_archive_relocation.json",
+        "receipt_sha256": "6b3a7d1994ab2b8ac21b89c59651d5807665ff2d71b6c2d263f655c9a0ce8aa8",
+        "file_count": 20,
+        "total_bytes_relocated": 416257208,
+        "original_paths_preserved_via_atomic_symlinks": true,
+        "verification_source": "Root relocation receipt: SHA256 verified before replacing each original path by an atomic symlink.",
+        "executables_shared_libraries_mathematical_sources_unchanged": true
+      },
+      {
+        "receipt": "/workspace/scratch/8ae63d7eac75/reduction_pr/lean_data_relocation.json",
+        "receipt_sha256": "2e756c6243d1032b993f8053e5b9bb47b9a11f60518eb5e788ac537ff179e374",
+        "file_count": 12419,
+        "total_bytes_relocated": 2189550513,
+        "original_paths_preserved_via_atomic_symlinks": true,
+        "verification_source": "Root relocation receipt: SHA256 verified before replacing each original path by an atomic symlink.",
+        "all_source_and_destination_sha256_matched_before_replacement": true,
+        "executables_shared_libraries_mathematical_sources_unchanged": true
+      }
+    ],
+    "resource_state_after_second_failure": {
+      "captured_at_utc": "2026-11-30T15:32:01.439276+00:00",
+      "memory": {
+        "MemTotal_bytes": 10451427328,
+        "MemFree_bytes": 8692961280,
+        "MemAvailable_bytes": 8719179776,
+        "SwapTotal_bytes": 0,
+        "Shmem_bytes": 919773184
+      },
+      "filesystems": {
+        "/tmp": {
+          "total_bytes": 5225713664,
+          "used_bytes": 458821632,
+          "free_bytes": 4766892032
+        },
+        "/workspace/scratch/8ae63d7eac75/reduction_pr": {
+          "total_bytes": 20957446144,
+          "used_bytes": 17801965568,
+          "free_bytes": 2064961536
+        }
+      }
+    },
+    "no_ancestor_mathematical_source_edits": true,
+    "no_proof_option_or_linter_weakening": true,
+    "no_fabricated_compilation_artifacts": true
+  }
+}

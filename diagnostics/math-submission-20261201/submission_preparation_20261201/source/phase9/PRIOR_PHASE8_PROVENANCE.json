@@ -1,0 +1,41 @@
+{
+  "research_date_jst": "2026-11-30",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "repository_destination": "diagnostics/erdos1052-intercept-support-forest-20261130",
+  "parent_proof_commit": "1cce877913a7feb6de4df15d19a2cc4767dd21ae",
+  "initial_ledger_commit": "287644f9f530c35fcdb5c27acb7f9e14fd6793d6",
+  "initial_ledger_blob": "b4cd1dd280c8e928a3835e36eb4cdc795f6d8367",
+  "new_lean_files": [
+    "ActualSmoothTail.lean",
+    "GrahamPenaltyTail.lean",
+    "InterceptPrimeCap.lean",
+    "InterceptSourceArithmetic.lean",
+    "PositiveMonomialRigidity.lean",
+    "SmoothGridTail.lean",
+    "SmoothLeafTail.lean",
+    "SmoothTailModulus.lean",
+    "UniformTailExclusion.lean"
+  ],
+  "frozen_parent_lean_files": 50,
+  "original_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "external_input": {
+    "ESS": {
+      "url": "https://arxiv.org/pdf/math/0409604",
+      "theorem": "1.1, printed page808",
+      "role": "Fixed-support nondegenerate ratio equations in minimal vanishing blocks; paper theorem only"
+    },
+    "Graham": {
+      "url": "https://www.fq.math.ca/Scanned/27-5/graham.pdf",
+      "role": "Historical chain-product method; new uniform-tail formalization also builds on prior package global_graham.md"
+    }
+  },
+  "scope": {
+    "bounded_leaf_fixed_intercept_support_finiteness": "paper proof, independently audited",
+    "positive_interpolation_core": "Lean kernel checked",
+    "actual_uniform_dyadic_tail": "Lean kernel checked",
+    "high_child_defect_uniform_tail": "Lean kernel checked",
+    "original_H2": "open",
+    "bounded_L_implies_bounded_K_without_extra_support": "open"
+  },
+  "no_official_submission": true
+}

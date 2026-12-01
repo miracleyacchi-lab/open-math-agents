@@ -1,0 +1,3045 @@
+diff --git a/diagnostics/friedland-aux-formal-20261201/GridFamilyArithmetic.lean b/diagnostics/friedland-aux-formal-20261201/GridFamilyArithmetic.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc850d35544f999d6c9fe2afadace4db7d5ea3b9
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/GridFamilyArithmetic.lean
+@@ -0,0 +1,52 @@
++import Mathlib.Algebra.Order.Floor.Div
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Positivity
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++Completed arithmetic extracted from the recovered D7/D11 family templates.
++No local tangent span, grid gluing, or bounded tensor witness is asserted.
++-/
++
++namespace OMA.RecoveredGridArithmetic
++
++/-- The exact ceiling identity follows from the grid balance alone. -/
++theorem balanced_grid_ceiling (a d g : ℕ) (ha : 0 < a) (hd : 0 < d)
++    (hbalance : a + 2 * d * g = a * d * d + 2) :
++    a * (d * g) * (d * g) ⌈/⌉ (a + d * g + d * g - 2) = g * g := by
++  have he : a + d * g + d * g = a * d * d + 2 := by nlinarith
++  have hden : a + d * g + d * g - 2 = a * d * d := by omega
++  have hnum : a * (d * g) * (d * g) = (a * d * d) * (g * g) := by ring
++  rw [hnum, hden]
++  exact smul_ceilDiv (Nat.mul_pos (Nat.mul_pos ha hd) hd) (g * g)
++
++/-- The arithmetic conclusion of `GridD7Family.lean.in`, independently
++of that template's unresolved geometric dependencies. -/
++theorem d7_exact_ceiling (t : ℕ) :
++    (9 + 7 * t) * ((31 + 24 * t) * 7) * ((31 + 24 * t) * 7) ⌈/⌉
++      ((9 + 7 * t) + ((31 + 24 * t) * 7) + ((31 + 24 * t) * 7) - 2) =
++      (31 + 24 * t) * (31 + 24 * t) := by
++  have hbalance : (9 + 7 * t) + 2 * 7 * (31 + 24 * t) =
++      (9 + 7 * t) * 7 * 7 + 2 := by ring
++  simpa [Nat.mul_comm] using balanced_grid_ceiling (9 + 7 * t) 7 (31 + 24 * t)
++    (by positivity) (by decide) hbalance
++
++/-- The arithmetic conclusion of `GridD11Family.lean.in`, independently
++of that template's unresolved geometric dependencies. -/
++theorem d11_exact_ceiling (t : ℕ) :
++    (13 + 11 * t) * ((71 + 60 * t) * 11) * ((71 + 60 * t) * 11) ⌈/⌉
++      ((13 + 11 * t) + ((71 + 60 * t) * 11) + ((71 + 60 * t) * 11) - 2) =
++      (71 + 60 * t) * (71 + 60 * t) := by
++  have hbalance : (13 + 11 * t) + 2 * 11 * (71 + 60 * t) =
++      (13 + 11 * t) * 11 * 11 + 2 := by ring
++  simpa [Nat.mul_comm] using balanced_grid_ceiling (13 + 11 * t) 11 (71 + 60 * t)
++    (by positivity) (by decide) hbalance
++
++end OMA.RecoveredGridArithmetic
++
++#print axioms OMA.RecoveredGridArithmetic.balanced_grid_ceiling
++#print axioms OMA.RecoveredGridArithmetic.d7_exact_ceiling
++#print axioms OMA.RecoveredGridArithmetic.d11_exact_ceiling
+diff --git a/diagnostics/friedland-aux-formal-20261201/LICENSE b/diagnostics/friedland-aux-formal-20261201/LICENSE
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/LICENSE
+@@ -0,0 +1,203 @@
++
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright [yyyy] [name of copyright owner]
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
++
+diff --git a/diagnostics/friedland-aux-formal-20261201/NOTICE b/diagnostics/friedland-aux-formal-20261201/NOTICE
+new file mode 100644
+index 0000000000000000000000000000000000000000..9e897be14a5dd9b0a87f43473ecd0a87c8f88ac1
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/NOTICE
+@@ -0,0 +1,4 @@
++Prepared by @miracleyacchi-lab with ChatGPT assistance, 2026-12-01.
++Released under Apache License 2.0; see LICENSE.
++Existing mathematical attributions are retained in the sources and SOURCE_MAP where present.
++Local Lean kernel verification is recorded separately from official upstream CI acceptance.
+diff --git a/diagnostics/friedland-aux-formal-20261201/PR_BODY.md b/diagnostics/friedland-aux-formal-20261201/PR_BODY.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c6fe88e37eab3b5319bc0ad054ae60819aacac7
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/PR_BODY.md
+@@ -0,0 +1,27 @@
++## Purpose
++
++Recover completed auxiliary Lean lemmas from earlier Friedland tensor research, compile them against the pinned environment, and make the verified scope reproducible.
++
++## Changes
++
++This unit contains five modules and ten checked theorem declarations:
++
++- Nonzero complex specialization of a finite polynomial matrix that is injective at zero.
++- An exact integer right inverse for the fixed `2×2×3` arm gadget's `12×12` matrix, and complex surjectivity.
++- The arithmetic prime-family covering of every first-axis dimension `a≥5`, its balance identity, and the resulting abstract predicate implication.
++- Surjectivity of a base map together with any finite number of surjective product blocks.
++- The balanced-grid ceiling identity and the independent `d=7` and `d=11` arithmetic statements extracted from incomplete family templates.
++
++Recovered source files remain unchanged. The four copied complete candidates retain their theorem statements. Narrow imports and strict implicit-variable settings were added. The matrix coordinate proof uses a single quantifier over `Fin 12 × Fin 12` to address a nested decidability synthesis issue; it retains `decide +kernel` and the original integer data.
++
++## Verification
++
++All five modules passed a fresh build with Lean `4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, with warnings treated as errors. Every theorem was audited; only `propext`, `Classical.choice`, and `Quot.sound` occur. `verify.py` reproduces the build, and `SOURCE_MAP.json` records provenance and exact source changes.
++
++Successful verification record: `verification/20261201T020925Z/verification.json`.
++
++## Scope
++
++This is a collection of supporting lemmas. It does not establish the derivative/stacked-map perturbation bridge, actual tensor block identification, universal odd/even grid witnesses, the complete D7/D11 family templates, or the full Friedland conjecture. The broader paper constructions remain separate proof obligations as described in the README.
++
++Local kernel acceptance is established. Official repository CI acceptance is not claimed by this record.
+diff --git a/diagnostics/friedland-aux-formal-20261201/PrimeGridCoverage.lean b/diagnostics/friedland-aux-formal-20261201/PrimeGridCoverage.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe4719c1b41247f14b6aaeb2f79f1b5ea01e7091
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/PrimeGridCoverage.lean
+@@ -0,0 +1,75 @@
++import Mathlib.Data.Nat.Prime.Basic
++import Mathlib.Tactic.Ring
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-! Only the odd-prime values of d, together with d=2, are needed
++for the first-axis coverage problem. This is not yet a geometric theorem. -/
++
++namespace OMA.GridPrimeReduction
++
++theorem first_axis_cases (a : ℕ) (ha : 5 ≤ a) :
++    (∃ t : ℕ, a = 6+4*t) ∨
++    (∃ p t : ℕ, p.Prime ∧ 3 ≤ p ∧ a = p+2+p*t) := by
++  let n := a-2
++  have hn : 3 ≤ n := by dsimp [n]; omega
++  have han : a = n+2 := by dsimp [n]; omega
++  by_cases h4 : n%4=0
++  · left
++    exact ⟨n/4-1,by omega⟩
++  · right
++    let m := if n%2=0 then n/2 else n
++    have hm : 1 < m := by dsimp [m]; split <;> omega
++    have hmo : m%2=1 := by dsimp [m]; split <;> omega
++    obtain ⟨p,hp,hpd⟩ := Nat.exists_prime_and_dvd (show m ≠ 1 by omega)
++    have hp₂ : p ≠ 2 := by
++      intro h
++      subst p
++      obtain ⟨j,hj⟩ := hpd
++      omega
++    have hp₃ : 3 ≤ p := by have := hp.two_le; omega
++    have hmdiv : m ∣ n := by
++      dsimp [m]
++      split
++      · exact ⟨2,by omega⟩
++      · exact dvd_refl n
++    obtain ⟨k,hk⟩ := dvd_trans hpd hmdiv
++    cases k with
++    | zero => simp at hk; omega
++    | succ t =>
++      refine ⟨p,t,hp,hp₃,?_⟩
++      rw [Nat.mul_succ] at hk
++      omega
++
++/-- A prime p≥3 is odd, so we may write it as d=2s+1.
++With g₀=d+h, a₀=d+2 and h=(d²−1)/2, one base and one
++reusable increment prove the optimal dimension count along a≡2 mod d. -/
++theorem odd_progression_balance (s t : ℕ) :
++    let d := 2*s+1
++    let h := 2*s*(s+1)
++    let a := d+2+d*t
++    let g := d+h*(t+1)
++    a+2*d*g = a*d*d+2 := by
++  dsimp only
++  ring
++
++/-- A predicate expressing existence of one exact grid-square seed
++for each first-axis dimension. This theorem is only the arithmetic
++covering implication; the prime-family local rank obligations remain. -/
++theorem all_first_axes_from_prime_families (P : ℕ → Prop)
++    (h₂ : ∀ t : ℕ, P (6+4*t))
++    (hp : ∀ p : ℕ, p.Prime → 3 ≤ p → ∀ t : ℕ, P (p+2+p*t)) :
++    ∀ a : ℕ, 5 ≤ a → P a := by
++  intro a ha
++  rcases first_axis_cases a ha with ⟨t,ht⟩ | ⟨p,t,hp',hge,ht⟩
++  · rw [ht]
++    exact h₂ t
++  · rw [ht]
++    exact hp p hp' hge t
++
++#print axioms first_axis_cases
++#print axioms odd_progression_balance
++#print axioms all_first_axes_from_prime_families
++
++end OMA.GridPrimeReduction
+diff --git a/diagnostics/friedland-aux-formal-20261201/README.md b/diagnostics/friedland-aux-formal-20261201/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e7e65162cfc06bdf6931152673b83cfd3d212e1c
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/README.md
+@@ -0,0 +1,77 @@
++# Recovered Friedland auxiliary lemmas: verified submission unit
++
++Prepared 2026-12-01. Five Lean modules containing ten theorems have passed a fresh build and an individual theorem axiom audit. This unit recovers useful completed components from earlier research. It does not claim a proof of Friedland's conjecture, the uniform marked tangent theorem, or all of the grid-family constructions in the accompanying papers.
++
++## Verified components and their exact scope
++
++| Module | Proven result | Remaining connection |
++|---|---|---|
++| `UniformMarkPerturbation.lean` | A finite complex polynomial matrix that is injective at parameter zero is injective at some nonzero parameter. | Construction of the derivative/stacked polynomial matrix used by the marked-tangent paper, and its identification with the actual tangent map. |
++| `UniformOddPairThree.lean` | An explicit integer `12×12` coefficient matrix has an integer right inverse; its complex specialization is surjective. | General long-axis block sums, coordinate reindexing, the cross sector, and simultaneous specialization needed for arbitrary odd widths. |
++| `PrimeGridCoverage.lean` | Every `a≥5` lies in the `6+4t` family or in `p+2+pt` for an odd prime `p`; the dimension balance and an abstract covering implication are also proved. | Geometric witnesses for all of the prime families remain premises of the covering implication. |
++| `UniformGridBlockSurjectivity.lean` | A surjective base map and a surjective increment map yield a surjective product map with any finite number of increment copies. | The actual tensor Jacobian has not been identified with this abstract product map. |
++| `GridFamilyArithmetic.lean` | The balanced-grid ceiling identity, including the `d=7` and `d=11` formulas extracted from two recovered templates. | The templates' `family_spans` and `family_bounded` statements require geometric witnesses and bridges that are not included here. |
++
++### Nonzero specialization
++
++`OMA.UniformMarkPerturbation.nonzero_specialization` concerns a matrix
++
++\[
++M\in\operatorname{Mat}_{I\times J}(\mathbb C[t])
++\]
++
++with finite index types. It assumes that `M(0).mulVec` is injective and proves that `M(t).mulVec` is injective for some `t≠0`. The proof produces a nonzero determinant polynomial from a right inverse of the transposed specialization, then avoids its roots together with zero.
++
++The earlier paper's perturbation principle begins instead with a map that can have a kernel at zero and uses a derivative to remove that kernel. Applying this verified specialization lemma to that setting still requires constructing the stacked polynomial map and proving its value at zero and its kernel identity. Those steps are not silently included in this theorem.
++
++### The fixed pair-pair gadget
++
++The matrix in `UniformOddPairThree.lean` is the actual coefficient matrix of the recorded `2×2×3` arm gadget, with rows ordered by `(k,i,j)` and columns by `(U-arm,i)` followed by `(V-arm,j)`. The recovered integer tables are unchanged. The theorem proves the exact equality `A*B=1` over the integers with `decide +kernel`, then derives complex surjectivity.
++
++The accepted statement is the right-inverse identity. The paper's independent numerical report that the determinant is exactly `+1` is not an additional theorem declaration in this unit. The finite gadget also does not by itself establish the infinite odd-width construction.
++
++### Arithmetic extracted from incomplete templates
++
++The recovered `GridD7Family.lean.in` and `GridD11Family.lean.in` reference external `D7Base`, `D7Increment`, `D11Base`, `D11Increment`, `SixSliceTensor.Grid`, and `CriticalReduction` constructions. These templates were not represented as complete verified files.
++
++Their independent arithmetic conclusions have been extracted into `OMA.RecoveredGridArithmetic`. The general lemma states that, for natural numbers `a,d,g` with `a,d>0`,
++
++\[
++a+2dg=ad^2+2
++\quad\Longrightarrow\quad
++\left\lceil\frac{a(dg)^2}{a+2dg-2}\right\rceil=g^2.
++\]
++
++Specialization gives the recorded `d=7`, `a=9+7t`, `g=31+24t` and `d=11`, `a=13+11t`, `g=71+60t` identities. These are exact arithmetic statements, with no span or rank conclusion attached.
++
++## Source preservation and changes
++
++The recovered originals under `source/other_math/` were not changed. The four copied `.lean` files retain their mathematical theorem statements. Imports were narrowed and automatic implicit variables were disabled. The only theorem-proof adjustment was to express the 144 coordinate checks of the `12×12` matrix as one quantifier over `Fin 12 × Fin 12`, avoiding a nested decidability-instance synthesis failure while retaining kernel evaluation.
++
++[SOURCE_MAP.json](SOURCE_MAP.json) records recovered source hashes, available Git blob identities, final verified source hashes, and the exact changes. The three recovered grid `.lean` files and both `.lean.in` sources match their recovery manifest. The library-recovered polynomial source matches its pre-edit snapshot hash.
++
++The original papers' broader claims and limitations are retained as research provenance. The status improvement established here is local kernel acceptance of the listed ten theorem declarations.
++
++## Verification
++
++- Lean `4.33.1`.
++- Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
++- Fresh sequential rebuild with `-j1 -DwarningAsError=true`.
++- All five modules exited with code zero.
++- All ten theorem declarations were audited individually.
++- Every theorem's axioms are contained in `{propext, Classical.choice, Quot.sound}`.
++- No proof placeholders, added axioms, or native-decision oracle are used.
++
++The immutable successful record is [verification.json](verification/20261201T020925Z/verification.json), with [AxiomAudit.log](verification/20261201T020925Z/AxiomAudit.log) and complete per-module compiler logs in the same directory. Earlier failed runs record intermediate compilation fixes and are not acceptance records for the final sources.
++
++Reproduce the accepted build with:
++
++```bash
++python3 verify.py --mathlib /path/to/mathlib --lean-bin /path/to/lean-4.33.1-linux/bin
++```
++
++The script validates both pins, uses a new build directory, records the source hashes and compiler output, and audits all ten theorem declarations. Local kernel acceptance is established; official repository CI acceptance is not claimed.
++
++## Submission boundary
++
++These results are suitable as supporting formal lemmas. A submission must preserve the distinctions above: an arithmetic covering implication with geometric premises is not a proof that those premises hold, and one exact matrix gadget is not an all-width or all-rectangle theorem. The general Friedland problem remains open in this submission unit.
+diff --git a/diagnostics/friedland-aux-formal-20261201/SOURCE_MAP.json b/diagnostics/friedland-aux-formal-20261201/SOURCE_MAP.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..133d8d9f51330d17ff233e22963202a925837cd8
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/SOURCE_MAP.json
+@@ -0,0 +1,92 @@
++{
++  "original_sources_modified": false,
++  "official_ci_acceptance_claimed": false,
++  "verification_record": "verification/20261201T020925Z/verification.json",
++  "modules": [
++    {
++      "module": "UniformMarkPerturbation",
++      "source_path": "submission_preparation_20261201/source/other_math/library_recovered/UniformMarkPerturbation.lean",
++      "source_sha256": "62bdf2cf9001a381fdaca85629c29e68412bee94607fdc999faf62130ea4b64c",
++      "status": "local_kernel_accepted",
++      "changes": [
++        "replace umbrella Mathlib import with explicit imports",
++        "disable automatic implicit variables",
++        "include the explicit characteristic-zero infinitude instance",
++        "replace stale unverified-status comment with a reference to separate verification",
++        "add a theorem axiom report; theorem statement and proof body unchanged"
++      ],
++      "source_unchanged": true,
++      "final_source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d"
++    },
++    {
++      "module": "UniformOddPairThree",
++      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/UniformOddPairThree.lean",
++      "source_sha256": "37b3c7000505eaab339f1226dd974e67f515a6c617185e03f4ce4383d4a16a3c",
++      "status": "local_kernel_accepted",
++      "changes": [
++        "replace umbrella Mathlib import with explicit imports",
++        "disable automatic implicit variables",
++        "flatten the decidable coordinate proposition from two Fin 12 binders to one Fin 12 \u00d7 Fin 12 binder; retain decide +kernel",
++        "integer matrices and both theorem statements unchanged"
++      ],
++      "source_unchanged": true,
++      "final_source_sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
++      "source_git_blob": "0039e1f4214acd27d9f3e9c641acf8acdb78b155",
++      "matches_recovery_manifest": true
++    },
++    {
++      "module": "PrimeGridCoverage",
++      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/PrimeGridCoverage.lean",
++      "source_sha256": "af546bb76b8159b69964ed0c8a61ab5435d6bfd9961189b1a7f3a2b9d30a61a7",
++      "status": "local_kernel_accepted",
++      "changes": [
++        "replace umbrella Mathlib import with explicit imports",
++        "disable automatic implicit variables",
++        "all three theorem statements and proof bodies unchanged"
++      ],
++      "source_unchanged": true,
++      "final_source_sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
++      "source_git_blob": "27e7bc246acc98cbc1c8bbfbab9e9549610251a4",
++      "matches_recovery_manifest": true
++    },
++    {
++      "module": "UniformGridBlockSurjectivity",
++      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/UniformGridBlockSurjectivity.lean",
++      "source_sha256": "fcb9fc06b3c9b03efc35fe60d31ed08c4d50d9f05265737f085b9a51b52d3d5b",
++      "status": "local_kernel_accepted",
++      "changes": [
++        "replace umbrella Mathlib import with explicit imports",
++        "disable automatic implicit variables",
++        "import the natural-number notation explicitly; theorem statement and proof body unchanged"
++      ],
++      "source_unchanged": true,
++      "final_source_sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
++      "source_git_blob": "e31c545d1df3852e6dd5c2b1a8fadb66d37f0506",
++      "matches_recovery_manifest": true
++    },
++    {
++      "module": "GridFamilyArithmetic",
++      "status": "arithmetic_extraction_locally_kernel_accepted",
++      "sources": [
++        {
++          "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/GridD7Family.lean.in",
++          "source_sha256": "7b17b4a0e8a032ac4ad39c842feb8890c7f53f9280ba2b1e80ce9ce1e0f78033",
++          "source_git_blob": "524b5d8f5a5ad9ce7caebacd219e774034f25200",
++          "matches_recovery_manifest": true
++        },
++        {
++          "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/GridD11Family.lean.in",
++          "source_sha256": "eda92cd0a918afd149239939d0737b278fd16db576100229ba13f9b183681242",
++          "source_git_blob": "fe340044b849eddefa19dce70fd2c8ccf0777ed0",
++          "matches_recovery_manifest": true
++        }
++      ],
++      "final_source_sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
++      "changes": [
++        "extract only the two exact_ceiling statements into a separate namespace",
++        "prove a general balanced_grid_ceiling arithmetic lemma without geometric assumptions",
++        "do not claim family_spans or family_bounded from either template"
++      ]
++    }
++  ]
++}
+diff --git a/diagnostics/friedland-aux-formal-20261201/UniformGridBlockSurjectivity.lean b/diagnostics/friedland-aux-formal-20261201/UniformGridBlockSurjectivity.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ec0657a55f8ddf7e468518064514e8771d95c0b
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/UniformGridBlockSurjectivity.lean
+@@ -0,0 +1,42 @@
++import Mathlib.Logic.Function.Basic
++import Mathlib.Data.Nat.Notation
++import Mathlib.Tactic.Choose
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++# A finite block can be repeated arbitrarily many times
++
++Pure logic: one surjective base map and one surjective increment map
++give a surjective base-plus-Fin(t)-copies product map for all t.
++This is the universal induction kernel required by the grid growth
++families; it does NOT yet identify the actual tensor Jacobian with
++this block product. That exact matrix/factor identification remains
++an explicit separate proof obligation.
++-/
++namespace OMA.GridParameters
++
++theorem surjective_base_with_repeated_blocks
++    {U₀ V₀ U V : Type*}
++    (base : U₀ → V₀) (increment : U → V)
++    (hbase : Function.Surjective base)
++    (hinc : Function.Surjective increment)
++    (t : ℕ) :
++    Function.Surjective
++      (fun input : U₀ × (Fin t → U) =>
++        (base input.1, fun i : Fin t => increment (input.2 i))) := by
++  intro target
++  obtain ⟨u, hu⟩ := hbase target.1
++  have hv : ∀ i : Fin t, ∃ v : U, increment v = target.2 i :=
++    fun i => hinc (target.2 i)
++  choose v hvs using hv
++  refine ⟨(u,v), ?_⟩
++  apply Prod.ext
++  · exact hu
++  · funext i
++    exact hvs i
++
++#print axioms surjective_base_with_repeated_blocks
++
++end OMA.GridParameters
+diff --git a/diagnostics/friedland-aux-formal-20261201/UniformMarkPerturbation.lean b/diagnostics/friedland-aux-formal-20261201/UniformMarkPerturbation.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d31048870f16207ccdc1c95b5007e0c0423203c
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/UniformMarkPerturbation.lean
+@@ -0,0 +1,78 @@
++import Mathlib.LinearAlgebra.Matrix.Rank
++import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
++import Mathlib.Algebra.MvPolynomial.Funext
++import Mathlib.Data.Complex.Basic
++import Mathlib.Algebra.CharZero.Infinite
++import Mathlib.Tactic.ByContra
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-! Recovered nonzero polynomial specialization of a finite matrix.
++Verification is recorded separately. This is not the full restricted tangent theorem. -/
++namespace OMA.UniformMarkPerturbation
++open MvPolynomial
++
++/-- An injective specialization at zero gives an injective specialization away from zero. -/
++theorem nonzero_specialization {I J : Type*} [Fintype I] [Fintype J]
++    (M : Matrix I J (MvPolynomial Unit ℂ))
++    (h0 : Function.Injective (M.map (eval (fun _ : Unit => (0 : ℂ)))).mulVec) :
++    ∃ t : ℂ, t ≠ 0 ∧ Function.Injective (M.map (eval (fun _ : Unit => t))).mulVec := by
++  classical
++  let A := M.map (eval (fun _ : Unit => (0 : ℂ)))
++  have hi : Function.Injective A.mulVecLin := h0
++  have size := LinearMap.finrank_range_of_inj hi
++  change A.rank = Module.finrank ℂ (J → ℂ) at size
++  rw [← Matrix.rank_transpose] at size
++  have onto : Function.Surjective A.transpose.mulVec :=
++    LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq size)
++  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp onto
++  let N := M.transpose * B.map (C : ℂ →+* MvPolynomial Unit ℂ)
++  have spec (p : Unit → ℂ) :
++      eval p N.det = ((M.map (eval p)).transpose * B).det := by
++    have hb : (B.map (C : ℂ →+* MvPolynomial Unit ℂ)).map (eval p) = B := by
++      ext i j
++      simp [Matrix.map_apply]
++    change eval p (M.transpose * B.map (C : ℂ →+* MvPolynomial Unit ℂ)).det = _
++    rw [RingHom.map_det,RingHom.mapMatrix_apply,Matrix.map_mul,hb]
++    rfl
++  have nz : N.det ≠ 0 := by
++    have hs := spec (fun _ : Unit => (0 : ℂ))
++    change eval (fun _ : Unit => (0 : ℂ)) N.det = (A.transpose * B).det at hs
++    rw [hB,Matrix.det_one] at hs
++    intro hz
++    rw [hz,map_zero] at hs
++    exact zero_ne_one hs
++  let P := X () * N.det
++  have pNZ : P ≠ 0 := mul_ne_zero (X_ne_zero _) nz
++  obtain ⟨p,hp⟩ : ∃ p : Unit → ℂ, eval p P ≠ 0 := by
++    by_contra! hn
++    exact pNZ (MvPolynomial.funext fun x => by rw [hn x,map_zero])
++  have hp' : p () * eval p N.det ≠ 0 := by simpa [P] using hp
++  have ht : p () ≠ 0 := (mul_ne_zero_iff.mp hp').1
++  have hn : eval p N.det ≠ 0 := (mul_ne_zero_iff.mp hp').2
++  rw [spec] at hn
++  have onto' : Function.Surjective ((M.map (eval p)).transpose * B).mulVec :=
++    Matrix.mulVec_surjective_iff_isUnit.mpr
++      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hn))
++  have ontoT : Function.Surjective (M.map (eval p)).transpose.mulVec := by
++    intro y
++    obtain ⟨u,hu⟩ := onto' y
++    exact ⟨B.mulVec u,(Matrix.mulVec_mulVec _ _ _).trans hu⟩
++  obtain ⟨D,hD⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp ontoT
++  have hleft : D.transpose * (M.map (eval p)) = 1 := by
++    have h := congrArg Matrix.transpose hD
++    simpa [Matrix.transpose_mul] using h
++  have hpconst : p = fun _ : Unit => p () := by
++    funext x
++    cases x
++    rfl
++  refine ⟨p (),ht,?_⟩
++  rw [← hpconst]
++  intro u v huv
++  have h := congrArg D.transpose.mulVec huv
++  simpa only [Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec] using h
++
++end OMA.UniformMarkPerturbation
++
++#print axioms OMA.UniformMarkPerturbation.nonzero_specialization
+diff --git a/diagnostics/friedland-aux-formal-20261201/UniformOddPairThree.lean b/diagnostics/friedland-aux-formal-20261201/UniformOddPairThree.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c90add7562ce01a6e439aa2f029b8d689eee4d3
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/UniformOddPairThree.lean
+@@ -0,0 +1,63 @@
++import Mathlib.LinearAlgebra.Matrix.Notation
++import Mathlib.LinearAlgebra.Matrix.ToLin
++import Mathlib.Data.Complex.Basic
++import Mathlib.Data.Fintype.Prod
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-! Exact 2×2×3 arm gadget over the integers. The rows are (k,i,j);
++the columns are (U arm, i) followed by (V arm,j). -/
++namespace OMA.UniformOddGrid
++
++private def ub : Array (Array ℤ) := #[#[0,1],#[1,1],#[1,0]]
++private def uc : Array (Array ℤ) := #[#[1,1,1],#[1,1,0],#[1,0,1]]
++private def va : Array (Array ℤ) := #[#[1,0],#[1,1],#[0,1]]
++private def vc : Array (Array ℤ) := #[#[0,0,1],#[0,1,0],#[1,0,0]]
++
++def pairThreeA : Matrix (Fin 12) (Fin 12) ℤ := fun r s =>
++  let k := r.val / 4
++  let i := (r.val / 2) % 2
++  let j := r.val % 2
++  if s.val < 6 then
++    if s.val % 2 = i then (ub[s.val/2]?.getD #[])[j]?.getD 0 *
++      (uc[s.val/2]?.getD #[])[k]?.getD 0 else 0
++  else
++    if s.val % 2 = j then (va[(s.val-6)/2]?.getD #[])[i]?.getD 0 *
++      (vc[(s.val-6)/2]?.getD #[])[k]?.getD 0 else 0
++
++def pairThreeB : Matrix (Fin 12) (Fin 12) ℤ :=
++  !![0,0,0,0,-1,1,1,-1,0,0,0,1;
++     0,0,0,0,0,0,0,0,0,0,0,1;
++     0,1,0,0,1,-1,-1,1,0,0,0,-1;
++     0,1,0,0,0,-1,0,1,0,0,0,-1;
++     1,-1,0,0,-1,1,1,-1,0,0,0,1;
++     0,0,0,0,0,0,0,0,0,0,1,0;
++     -1,1,0,0,1,-1,-1,1,1,0,0,-1;
++     0,0,0,0,1,-1,-1,1,0,1,0,-1;
++     0,-1,0,0,0,1,1,-1,0,0,0,1;
++     0,-1,0,0,0,1,0,0,0,0,0,0;
++     0,-1,1,0,0,1,0,-1,0,0,-1,1;
++     0,-1,0,1,0,1,0,-1,0,0,0,0]
++
++set_option maxRecDepth 30000 in
++set_option maxHeartbeats 30000000 in
++theorem pairThree_right_inverse : pairThreeA * pairThreeB = 1 := by
++  have h : ∀ ij : Fin 12 × Fin 12, (pairThreeA * pairThreeB) ij.1 ij.2 =
++      (1 : Matrix (Fin 12) (Fin 12) ℤ) ij.1 ij.2 := by
++    decide +kernel
++  exact Matrix.ext fun i j => h (i, j)
++
++theorem pairThree_complex_surj :
++    Function.Surjective (pairThreeA.map (Int.castRingHom ℂ)).mulVec := by
++  have h : pairThreeA.map (Int.castRingHom ℂ) * pairThreeB.map (Int.castRingHom ℂ) = 1 := by
++    rw [← Matrix.map_mul, pairThree_right_inverse]
++    simp
++  intro y
++  refine ⟨(pairThreeB.map (Int.castRingHom ℂ)).mulVec y, ?_⟩
++  rw [Matrix.mulVec_mulVec,h,Matrix.one_mulVec]
++
++#print axioms pairThree_right_inverse
++#print axioms pairThree_complex_surj
++
++end OMA.UniformOddGrid
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/AxiomAudit.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/AxiomAudit.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..939b42d3d616c234db6d7f209a52fc5e1e000bdd
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/AxiomAudit.log
+@@ -0,0 +1,10 @@
++'OMA.UniformMarkPerturbation.nonzero_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.UniformOddGrid.pairThree_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.UniformOddGrid.pairThree_complex_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.GridPrimeReduction.first_axis_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.GridPrimeReduction.odd_progression_balance' depends on axioms: [propext]
++'OMA.GridPrimeReduction.all_first_axes_from_prime_families' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.GridParameters.surjective_base_with_repeated_blocks' depends on axioms: [Classical.choice, Quot.sound]
++'OMA.RecoveredGridArithmetic.balanced_grid_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.RecoveredGridArithmetic.d7_exact_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.RecoveredGridArithmetic.d11_exact_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/GridFamilyArithmetic.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/GridFamilyArithmetic.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..eba7ac9beece6fe8181201f745361229fe1c4641
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/GridFamilyArithmetic.log
+@@ -0,0 +1,3 @@
++'OMA.RecoveredGridArithmetic.balanced_grid_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.RecoveredGridArithmetic.d7_exact_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.RecoveredGridArithmetic.d11_exact_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/PrimeGridCoverage.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/PrimeGridCoverage.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..70dbcb36ce1e633c803f582c7222e455b12c65ee
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/PrimeGridCoverage.log
+@@ -0,0 +1,3 @@
++'OMA.GridPrimeReduction.first_axis_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.GridPrimeReduction.odd_progression_balance' depends on axioms: [propext]
++'OMA.GridPrimeReduction.all_first_axes_from_prime_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformGridBlockSurjectivity.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformGridBlockSurjectivity.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..10a04b1ce279293082f06ddd9709dc179cd1bd48
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformGridBlockSurjectivity.log
+@@ -0,0 +1 @@
++'OMA.GridParameters.surjective_base_with_repeated_blocks' depends on axioms: [Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformMarkPerturbation.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformMarkPerturbation.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..32dd116621d0e8a4d863c530ec01b95606b5b9eb
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformMarkPerturbation.log
+@@ -0,0 +1 @@
++'OMA.UniformMarkPerturbation.nonzero_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformOddPairThree.log b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformOddPairThree.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ca87d1ac07744dda999b22b27fd3bc5ad0c24336
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/UniformOddPairThree.log
+@@ -0,0 +1,2 @@
++'OMA.UniformOddGrid.pairThree_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
++'OMA.UniformOddGrid.pairThree_complex_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/verification.json b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5e2b098bdab2eceefaf153ff613d6a184d62744
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verification/20261201T020925Z/verification.json
+@@ -0,0 +1,109 @@
++{
++  "created_utc": "20261201T020925Z",
++  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
++  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
++  "compiler_flags": [
++    "-j1",
++    "-DwarningAsError=true"
++  ],
++  "all_passed": true,
++  "official_ci_acceptance_claimed": false,
++  "modules": [
++    {
++      "module": "UniformMarkPerturbation",
++      "source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d",
++      "exit_code": 0,
++      "elapsed_seconds": 3.645,
++      "log": "UniformMarkPerturbation.log",
++      "passed": true
++    },
++    {
++      "module": "UniformOddPairThree",
++      "source_sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
++      "exit_code": 0,
++      "elapsed_seconds": 8.211,
++      "log": "UniformOddPairThree.log",
++      "passed": true
++    },
++    {
++      "module": "PrimeGridCoverage",
++      "source_sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
++      "exit_code": 0,
++      "elapsed_seconds": 3.016,
++      "log": "PrimeGridCoverage.log",
++      "passed": true
++    },
++    {
++      "module": "UniformGridBlockSurjectivity",
++      "source_sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
++      "exit_code": 0,
++      "elapsed_seconds": 0.735,
++      "log": "UniformGridBlockSurjectivity.log",
++      "passed": true
++    },
++    {
++      "module": "GridFamilyArithmetic",
++      "source_sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
++      "exit_code": 0,
++      "elapsed_seconds": 3.139,
++      "log": "GridFamilyArithmetic.log",
++      "passed": true
++    }
++  ],
++  "axiom_audit": {
++    "exit_code": 0,
++    "theorem_count": 10,
++    "theorems": {
++      "OMA.UniformMarkPerturbation.nonzero_specialization": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.UniformOddGrid.pairThree_right_inverse": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.UniformOddGrid.pairThree_complex_surj": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.GridPrimeReduction.first_axis_cases": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.GridPrimeReduction.odd_progression_balance": [
++        "propext"
++      ],
++      "OMA.GridPrimeReduction.all_first_axes_from_prime_families": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.GridParameters.surjective_base_with_repeated_blocks": [
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.RecoveredGridArithmetic.balanced_grid_ceiling": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.RecoveredGridArithmetic.d7_exact_ceiling": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "OMA.RecoveredGridArithmetic.d11_exact_ceiling": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ]
++    },
++    "unexpected_axioms": {},
++    "missing_theorems": [],
++    "passed": true
++  }
++}
+diff --git a/diagnostics/friedland-aux-formal-20261201/verify.py b/diagnostics/friedland-aux-formal-20261201/verify.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6df7c3fba13010d4def4bd1b5cbaf8a5bc3726a5
+--- /dev/null
++++ b/diagnostics/friedland-aux-formal-20261201/verify.py
+@@ -0,0 +1,150 @@
++#!/usr/bin/env python3
++"""Rebuild and audit every theorem against the pinned Lean/Mathlib environment."""
++
++from __future__ import annotations
++
++import argparse
++import datetime as dt
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++import time
++
++
++ROOT = Path(__file__).resolve().parent
++EXPECTED_LEAN = "4.33.1"
++EXPECTED_MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
++NAMESPACES = {
++    "UniformMarkPerturbation": "OMA.UniformMarkPerturbation",
++    "UniformOddPairThree": "OMA.UniformOddGrid",
++    "PrimeGridCoverage": "OMA.GridPrimeReduction",
++    "UniformGridBlockSurjectivity": "OMA.GridParameters",
++    "GridFamilyArithmetic": "OMA.RecoveredGridArithmetic",
++}
++MODULES = list(NAMESPACES)
++ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
++
++
++def capture(command: list[str], *, cwd: Path, env: dict[str, str]) -> str:
++    return subprocess.check_output(command, cwd=cwd, env=env, text=True).strip()
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--mathlib", type=Path, default=ROOT.parent / "runtime" / "mathlib")
++    parser.add_argument(
++        "--lean-bin", type=Path,
++        default=ROOT.parent / "runtime" / "lean-4.33.1-linux" / "bin",
++    )
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    mathlib = args.mathlib.resolve()
++    lean_bin = args.lean_bin.resolve()
++    timestamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
++    output = (args.output or ROOT / "verification" / timestamp).resolve()
++    output.mkdir(parents=True, exist_ok=False)
++    build = output / "build"
++    build.mkdir()
++    env = dict(os.environ)
++    env["PATH"] = str(lean_bin) + os.pathsep + env.get("PATH", "")
++    env["LEAN_NUM_THREADS"] = "1"
++    lean = str(lean_bin / "lean")
++    lake = str(lean_bin / "lake")
++    version = capture([lean, "--version"], cwd=mathlib, env=env)
++    mathlib_commit = capture(["git", "rev-parse", "HEAD"], cwd=mathlib, env=env)
++    if not re.search(rf"\bversion {re.escape(EXPECTED_LEAN)}\b", version):
++        raise RuntimeError(f"Unexpected Lean version: {version}")
++    if mathlib_commit != EXPECTED_MATHLIB:
++        raise RuntimeError(f"Unexpected Mathlib commit: {mathlib_commit}")
++    lake_path = capture([lake, "env", "printenv", "LEAN_PATH"], cwd=mathlib, env=env)
++    env["LEAN_PATH"] = str(build) + os.pathsep + lake_path
++    report = {
++        "created_utc": timestamp,
++        "lean_version": version,
++        "mathlib_commit": mathlib_commit,
++        "compiler_flags": ["-j1", "-DwarningAsError=true"],
++        "all_passed": False,
++        "official_ci_acceptance_claimed": False,
++        "modules": [],
++        "axiom_audit": {},
++    }
++    declarations: list[str] = []
++    all_ok = True
++    for module in MODULES:
++        source = ROOT / f"{module}.lean"
++        contents = source.read_text(encoding="utf-8")
++        if re.search(r"\b(?:sorry|admit|axiom)\b", contents):
++            raise RuntimeError(f"Forbidden placeholder or added axiom in {source.name}")
++        declarations.extend(
++            f"{NAMESPACES[module]}.{name}"
++            for name in re.findall(r"^theorem\s+(\w+)", contents, flags=re.MULTILINE)
++        )
++        command = [
++            lean, "-j1", "-DwarningAsError=true", "-R", str(ROOT),
++            "-o", str(build / f"{module}.olean"), str(source),
++        ]
++        started = time.monotonic()
++        result = subprocess.run(command, cwd=mathlib, env=env, text=True,
++                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
++        log = output / f"{module}.log"
++        log.write_text(result.stdout, encoding="utf-8")
++        ok = result.returncode == 0 and "sorryAx" not in result.stdout
++        report["modules"].append({
++            "module": module,
++            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
++            "exit_code": result.returncode,
++            "elapsed_seconds": round(time.monotonic() - started, 3),
++            "log": log.name,
++            "passed": ok,
++        })
++        print(f"{module}: {'PASS' if ok else 'FAIL'}", flush=True)
++        if not ok:
++            all_ok = False
++    if all_ok:
++        audit_source = build / "AxiomAudit.lean"
++        audit_source.write_text(
++            "".join(f"import {module}\n" for module in MODULES) + "\n" +
++            "\n".join(f"#print axioms {name}" for name in declarations) + "\n",
++            encoding="utf-8",
++        )
++        result = subprocess.run(
++            [lean, "-j1", "-DwarningAsError=true", "-R", str(build), str(audit_source)],
++            cwd=mathlib, env=env, text=True,
++            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300,
++        )
++        (output / "AxiomAudit.log").write_text(result.stdout, encoding="utf-8")
++        audited: dict[str, list[str]] = {}
++        pattern = r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]"
++        for name, raw in re.findall(pattern, result.stdout):
++            audited[name] = [item.strip() for item in raw.split(",") if item.strip()]
++        unexpected = {
++            name: sorted(set(axioms) - ALLOWED_AXIOMS)
++            for name, axioms in audited.items() if set(axioms) - ALLOWED_AXIOMS
++        }
++        missing = sorted(set(declarations) - set(audited))
++        audit_ok = result.returncode == 0 and not unexpected and not missing
++        report["axiom_audit"] = {
++            "exit_code": result.returncode,
++            "theorem_count": len(declarations),
++            "theorems": audited,
++            "unexpected_axioms": unexpected,
++            "missing_theorems": missing,
++            "passed": audit_ok,
++        }
++        all_ok = all_ok and audit_ok
++        print(f"Axiom audit ({len(declarations)} theorems): {'PASS' if audit_ok else 'FAIL'}",
++              flush=True)
++    report["all_passed"] = all_ok
++    (output / "verification.json").write_text(
++        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
++    )
++    print(f"REPORT={output / 'verification.json'}", flush=True)
++    return 0 if all_ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/diagnostics/prime-ray-formal-20261201/EndpointGcdBlock.lean b/diagnostics/prime-ray-formal-20261201/EndpointGcdBlock.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..084aa6f27e92bb1d810efb5b11b36c52d45005ef
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/EndpointGcdBlock.lean
+@@ -0,0 +1,164 @@
++import PrimeRayFiniteBlock
++import Mathlib.Data.Nat.Factorial.Basic
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++A valuation-free bridge from endpoint remainders to the finite block theorem.
++
++For `Q = D * R!`, blocks on which `gcd (A i) Q` is constant have
++smooth/free normalized remainders. This permits a deliberately coarse,
++entirely elementary global stopping bound.
++-/
++
++namespace EndpointGcdBlock
++
++/-- Equality of gcds against Q implies equality against any divisor of Q. -/
++theorem gcd_eq_of_gcd_eq_multiple {A B D Q : ℕ} (hDQ : D ∣ Q)
++    (heq : Nat.gcd A Q = Nat.gcd B Q) : Nat.gcd A D = Nat.gcd B D := by
++  apply Nat.dvd_antisymm
++  · apply Nat.dvd_gcd
++    · have h : Nat.gcd A D ∣ Nat.gcd A Q :=
++        Nat.dvd_gcd (Nat.gcd_dvd_left A D)
++          (dvd_trans (Nat.gcd_dvd_right A D) hDQ)
++      rw [heq] at h
++      exact dvd_trans h (Nat.gcd_dvd_left B Q)
++    · exact Nat.gcd_dvd_right A D
++  · apply Nat.dvd_gcd
++    · have h : Nat.gcd B D ∣ Nat.gcd B Q :=
++        Nat.dvd_gcd (Nat.gcd_dvd_left B D)
++          (dvd_trans (Nat.gcd_dvd_right B D) hDQ)
++      rw [← heq] at h
++      exact dvd_trans h (Nat.gcd_dvd_left A Q)
++    · exact Nat.gcd_dvd_right B D
++
++/-- A factor G*q already divides A if multiplication by a multiple of q
++does not change its gcd against a number divisible by G*q. -/
++theorem saturated_factor_dvd {A m G q Q : ℕ}
++    (hGA : G ∣ A) (hqm : q ∣ m) (hGqQ : G * q ∣ Q)
++    (hstable : Nat.gcd (m * A) Q = Nat.gcd A Q) : G * q ∣ A := by
++  have hprod : G * q ∣ m * A := by
++    simpa [Nat.mul_comm] using Nat.mul_dvd_mul hGA hqm
++  have hdiv : G * q ∣ Nat.gcd (m * A) Q := Nat.dvd_gcd hprod hGqQ
++  rw [hstable] at hdiv
++  exact dvd_trans hdiv (Nat.gcd_dvd_left A Q)
++
++/-- A constant gcd block of endpoint remainders has fewer than H*p₀ edges.
++No prime-valuation function is used, and multiplier support is derived. -/
++theorem stable_gcd_block_length (p A m r : ℕ → ℕ) {N C D H R : ℕ}
++    (hD : 0 < D)
++    (hprime : ∀ i ≤ N, (p i).Prime)
++    (hlarge : ∀ i ≤ N, R < p i)
++    (hm : ∀ i < N, 2 ≤ m i ∧ m i ≤ R)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hr : ∀ i ≤ N, 1 ≤ r i ∧ r i ≤ H)
++    (hrstep : ∀ i < N, r (i + 1) + D = m i * r i)
++    (hidentity : ∀ i ≤ N, D * p i = C * A i + r i)
++    (hstable : ∀ i ≤ N,
++      Nat.gcd (A i) (D * R.factorial) = Nat.gcd (A 0) (D * R.factorial)) :
++    N < H * p 0 := by
++  let Q := D * R.factorial
++  let G := Nat.gcd D (A 0)
++  let d := D / G
++  let z : ℕ → ℕ := fun i => r i / G
++  have hDQ : D ∣ Q := dvd_mul_right D R.factorial
++  have hG : ∀ i ≤ N, Nat.gcd D (A i) = G := by
++    intro i hi
++    have he := gcd_eq_of_gcd_eq_multiple hDQ (hstable i hi)
++    simpa only [Nat.gcd_comm] using he
++  have hGpos : 0 < G := Nat.gcd_pos_of_pos_left (A 0) hD
++  have hGD : G ∣ D := Nat.gcd_dvd_left D (A 0)
++  have hGA : ∀ i ≤ N, G ∣ A i := by
++    intro i hi
++    rw [← hG i hi]
++    exact Nat.gcd_dvd_right D (A i)
++  have hGr : ∀ i ≤ N, G ∣ r i := by
++    intro i hi
++    have hleft : G ∣ D * p i := dvd_mul_of_dvd_left hGD (p i)
++    rw [hidentity i hi] at hleft
++    exact (Nat.dvd_add_iff_right (dvd_mul_of_dvd_right (hGA i hi) C)).mpr hleft
++  have hdmul : G * d = D := Nat.mul_div_cancel' hGD
++  have hzmul : ∀ i ≤ N, G * z i = r i := by
++    intro i hi
++    exact Nat.mul_div_cancel' (hGr i hi)
++  have hz : ∀ i ≤ N, 1 ≤ z i ∧ z i ≤ H := by
++    intro i hi
++    have hri := hr i hi
++    have he := hzmul i hi
++    constructor
++    · by_contra hn
++      have hz0 : z i = 0 := by omega
++      rw [hz0, Nat.mul_zero] at he
++      omega
++    · have hle := Nat.le_mul_of_pos_left (z i) hGpos
++      omega
++  have hzstep : ∀ i < N, z (i + 1) + d = m i * z i := by
++    intro i hi
++    apply Nat.eq_of_mul_eq_mul_left hGpos
++    calc
++      G * (z (i + 1) + d) = r (i + 1) + D := by
++        rw [Nat.mul_add, hzmul (i + 1) (by omega), hdmul]
++      _ = m i * r i := hrstep i hi
++      _ = G * (m i * z i) := by rw [← hzmul i (by omega)]; ring
++  have hnorm : ∀ i ≤ N, d * p i = C * (A i / G) + z i := by
++    intro i hi
++    apply Nat.eq_of_mul_eq_mul_left hGpos
++    calc
++      G * (d * p i) = D * p i := by rw [← Nat.mul_assoc, hdmul]
++      _ = C * A i + r i := hidentity i hi
++      _ = G * (C * (A i / G) + z i) := by
++        conv_lhs => rw [← Nat.mul_div_cancel' (hGA i hi), ← hzmul i hi]
++        ring
++  have hqA : ∀ i j, i ≤ N → j < N → ∀ q, q.Prime → q ∣ m j →
++      q ∣ A i / G := by
++    intro i j hi hj q hq hqm
++    have hqR : q ≤ R := le_trans (Nat.le_of_dvd (by have := (hm j hj).1; omega) hqm)
++      (hm j hj).2
++    have hGqQ : G * q ∣ Q := Nat.mul_dvd_mul hGD (Nat.dvd_factorial hq.pos hqR)
++    have heq : Nat.gcd (m j * A j) Q = Nat.gcd (A j) Q := by
++      rw [← hAstep j hj]
++      exact (hstable (j + 1) (by omega)).trans (hstable j (by omega)).symm
++    have hGqA : G * q ∣ A j :=
++      saturated_factor_dvd (hGA j (by omega)) hqm hGqQ heq
++    have hGqgcd : G * q ∣ Nat.gcd (A j) Q := Nat.dvd_gcd hGqA hGqQ
++    have heij : Nat.gcd (A j) Q = Nat.gcd (A i) Q :=
++      (hstable j (by omega)).trans (hstable i hi).symm
++    rw [heij] at hGqgcd
++    exact Nat.dvd_div_of_mul_dvd (dvd_trans hGqgcd (Nat.gcd_dvd_left (A i) Q))
++  apply PrimeRayFiniteBlock.prime_block_length_of_coprime p z m
++    hprime (fun i hi => (hm i hi).1) hpstep hz hzstep
++  · intro i j hi hj
++    apply Nat.coprime_of_dvd
++    intro q hq hqz hqm
++    have hqAi := hqA i j (by omega) hj q hq hqm
++    have hco : Nat.Coprime d (A i / G) := by
++      have hc := Nat.coprime_div_gcd_div_gcd
++        (Nat.gcd_pos_of_pos_left (A i) hD)
++      simpa only [hG i (by omega)] using hc
++    have hqd : ¬ q ∣ d := by
++      intro hdiv
++      exact Nat.not_coprime_of_dvd_of_dvd hq.one_lt hdiv hqAi hco
++    have hqR : q ≤ R := le_trans (Nat.le_of_dvd (by have := (hm j hj).1; omega) hqm)
++      (hm j hj).2
++    have hqpi : ¬ q ∣ p i := by
++      intro hdiv
++      have heq := (Nat.prime_dvd_prime_iff_eq hq (hprime i (by omega))).mp hdiv
++      have hbig := hlarge i (by omega)
++      omega
++    have hqprod : q ∣ d * p i := by
++      rw [hnorm i (by omega)]
++      exact Nat.dvd_add (dvd_mul_of_dvd_right hqAi C) hqz
++    exact (hq.dvd_mul.mp hqprod).elim hqd hqpi
++  · intro i hi
++    apply (hprime 0 (by omega)).coprime_iff_not_dvd.mpr
++    intro hdiv
++    have hle := Nat.le_of_dvd (by have := (hm i hi).1; omega) hdiv
++    have hbound := (hm i hi).2
++    have hbig := hlarge 0 (by omega)
++    omega
++
++end EndpointGcdBlock
++
++#print axioms EndpointGcdBlock.stable_gcd_block_length
+diff --git a/diagnostics/prime-ray-formal-20261201/EndpointRemainderBounds.lean b/diagnostics/prime-ray-formal-20261201/EndpointRemainderBounds.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..0542dbee79c893e70c6a94b0026641f3a3ed8cfc
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/EndpointRemainderBounds.lean
+@@ -0,0 +1,145 @@
++import Mathlib.Data.Int.Order.Basic
++import Mathlib.Tactic.LinearCombination
++import Mathlib.Tactic.NormNum
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++Finite backward bounds from a positive endpoint defect.
++
++The arithmetic does not assume primality or smooth multiplier support.
++The natural-number endpoint equality is written without truncated subtraction:
++`D * p N = C * A N + E`.
++-/
++
++namespace EndpointRemainderBounds
++
++/-- One backward step preserves the interval `1 .. D + E`. -/
++theorem previous_remainder_bounds {D E m r r' : ℤ}
++    (hD : 0 < D) (hE : 0 < E) (hm : 2 ≤ m)
++    (hr' : 1 ≤ r' ∧ r' ≤ D + E) (hstep : r' + D = m * r) :
++    1 ≤ r ∧ r ≤ D + E := by
++  have hrpos : 0 < r := by
++    by_contra h
++    have hrnonpos : r ≤ 0 := by omega
++    have hprod : m * r ≤ 0 :=
++      mul_nonpos_of_nonneg_of_nonpos (by omega) hrnonpos
++    omega
++  have htwice : 2 * r ≤ m * r :=
++    mul_le_mul_of_nonneg_right hm (le_of_lt hrpos)
++  constructor <;> omega
++
++/-- Once both successive remainders are bounded, the multiplier is bounded. -/
++theorem remainder_multiplier_bound {D E m r r' : ℤ}
++    (hm : 0 ≤ m) (hr : 1 ≤ r) (hr' : r' ≤ D + E)
++    (hstep : r' + D = m * r) : m ≤ 2 * D + E := by
++  have hprod : m ≤ m * r := by
++    simpa using mul_le_mul_of_nonneg_left hr hm
++  omega
++
++/-- Propagate a terminal interval bound backward over a finite recurrence. -/
++theorem prefix_remainder_bounds (r m : ℕ → ℤ) {N : ℕ} {D E : ℤ}
++    (hD : 0 < D) (hE : 0 < E)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hstep : ∀ i < N, r (i + 1) + D = m i * r i)
++    (hterminal : 1 ≤ r N ∧ r N ≤ D + E) :
++    ∀ i ≤ N, 1 ≤ r i ∧ r i ≤ D + E := by
++  revert hm hstep hterminal
++  induction N with
++  | zero =>
++      intro hm hstep hterminal i hi
++      have hi0 : i = 0 := by omega
++      simpa [hi0] using hterminal
++  | succ N ih =>
++      intro hm hstep hterminal
++      have hprev : 1 ≤ r N ∧ r N ≤ D + E :=
++        previous_remainder_bounds hD hE (hm N (by omega)) hterminal
++          (hstep N (by omega))
++      have hprefix := ih (fun i hi => hm i (by omega))
++        (fun i hi => hstep i (by omega)) hprev
++      intro i hi
++      by_cases hsmall : i ≤ N
++      · exact hprefix i hsmall
++      · have hiEq : i = N + 1 := by omega
++        simpa [hiEq] using hterminal
++
++/-- A positive endpoint defect gives positive, uniformly bounded integer
++remainders at every prefix, together with a uniform multiplier bound. -/
++theorem endpoint_integer_bounds (p A m : ℕ → ℕ) {N C D E : ℕ}
++    (hD : 0 < D) (hE : 0 < E)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hendpoint : D * p N = C * A N + E) :
++    (∀ i ≤ N, 1 ≤ (D : ℤ) * p i - (C : ℤ) * A i ∧
++      (D : ℤ) * p i - (C : ℤ) * A i ≤ D + E) ∧
++    (∀ i < N, m i ≤ 2 * D + E) := by
++  let r : ℕ → ℤ := fun i => (D : ℤ) * p i - (C : ℤ) * A i
++  have hDz : 0 < (D : ℤ) := by exact_mod_cast hD
++  have hEz : 0 < (E : ℤ) := by exact_mod_cast hE
++  have hmz : ∀ i < N, (2 : ℤ) ≤ m i := by
++    intro i hi
++    exact_mod_cast hm i hi
++  have hstep : ∀ i < N, r (i + 1) + D = (m i : ℤ) * r i := by
++    intro i hi
++    have hpz : (p (i + 1) : ℤ) + 1 = (m i : ℤ) * p i := by
++      exact_mod_cast hpstep i hi
++    have hAz : (A (i + 1) : ℤ) = (m i : ℤ) * A i := by
++      exact_mod_cast hAstep i hi
++    dsimp [r]
++    linear_combination (D : ℤ) * hpz - (C : ℤ) * hAz
++  have hend : r N = (E : ℤ) := by
++    have hcast : (D : ℤ) * p N = (C : ℤ) * A N + E := by
++      exact_mod_cast hendpoint
++    dsimp [r]
++    omega
++  have hterminal : 1 ≤ r N ∧ r N ≤ (D : ℤ) + E := by
++    rw [hend]
++    constructor <;> omega
++  have hprefix := prefix_remainder_bounds r (fun i => (m i : ℤ))
++    hDz hEz hmz hstep hterminal
++  refine ⟨hprefix, ?_⟩
++  intro i hi
++  have hbound : (m i : ℤ) ≤ 2 * D + E :=
++    remainder_multiplier_bound (by have := hmz i hi; omega)
++      (hprefix i (by omega)).1 (hprefix (i + 1) (by omega)).2 (hstep i hi)
++  exact_mod_cast hbound
++
++/-- The same prefix bounds using only natural-number inequalities. -/
++theorem endpoint_natural_bounds (p A m : ℕ → ℕ) {N C D E : ℕ}
++    (hD : 0 < D) (hE : 0 < E)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hendpoint : D * p N = C * A N + E) :
++    (∀ i ≤ N, C * A i + 1 ≤ D * p i ∧
++      D * p i ≤ C * A i + (D + E)) ∧
++    (∀ i < N, m i ≤ 2 * D + E) := by
++  obtain ⟨hprefix, hmult⟩ :=
++    endpoint_integer_bounds p A m hD hE hm hpstep hAstep hendpoint
++  refine ⟨?_, hmult⟩
++  intro i hi
++  have hbounds := hprefix i hi
++  have hlo : (C : ℤ) * A i + 1 ≤ (D : ℤ) * p i := by omega
++  have hhi : (D : ℤ) * p i ≤ (C : ℤ) * A i + (D + E) := by omega
++  exact ⟨by exact_mod_cast hlo, by exact_mod_cast hhi⟩
++
++/-- When `A 0 = 1`, the endpoint also bounds the coefficient C independently
++of the length and multiplier word. -/
++theorem endpoint_coefficient_bound (p A m : ℕ → ℕ) {N C D E : ℕ}
++    (hD : 0 < D) (hE : 0 < E) (hA0 : A 0 = 1)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hendpoint : D * p N = C * A N + E) : C < D * p 0 := by
++  have h := (endpoint_natural_bounds p A m hD hE hm hpstep hAstep hendpoint).1
++    0 (by omega)
++  have h' : C + 1 ≤ D * p 0 := by simpa [hA0] using h.1
++  omega
++
++end EndpointRemainderBounds
++
++#print axioms EndpointRemainderBounds.endpoint_integer_bounds
++#print axioms EndpointRemainderBounds.endpoint_natural_bounds
++#print axioms EndpointRemainderBounds.endpoint_coefficient_bound
+diff --git a/diagnostics/prime-ray-formal-20261201/ExplicitEndpointBound.lean b/diagnostics/prime-ray-formal-20261201/ExplicitEndpointBound.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..82b92fc6b8c379374f0b917229220a5de71e8150
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/ExplicitEndpointBound.lean
+@@ -0,0 +1,205 @@
++import EndpointGcdBlock
++import EndpointRemainderBounds
++import FiniteMonotoneBlocks
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++Explicit, finite bounds for prime chains with a positive endpoint defect.
++
++This is a coarser kernel-checked replacement for the paper's sharper
++valuation-budget recursion. The gcd-state cap is `D * R!`.
++-/
++
++namespace ExplicitEndpointBound
++
++def globalCap (H R D b : ℕ) : ℕ :=
++  FiniteMonotoneBlocks.cap H R (max b (R * R)) (D * R.factorial)
++
++def endpointCap (b D E : ℕ) : ℕ := globalCap (D + E) (2 * D + E) D b
++
++/-- Bounded positive endpoint remainders give a completely explicit bound
++on every label and on the total number of edges. -/
++theorem bounded_remainder_global_bound (p A m r : ℕ → ℕ) {N C D H R : ℕ}
++    (hD : 0 < D) (hR : 2 ≤ R)
++    (hprime : ∀ i ≤ N, (p i).Prime)
++    (hm : ∀ i < N, 2 ≤ m i ∧ m i ≤ R)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hr : ∀ i ≤ N, 1 ≤ r i ∧ r i ≤ H)
++    (hrstep : ∀ i < N, r (i + 1) + D = m i * r i)
++    (hidentity : ∀ i ≤ N, D * p i = C * A i + r i) :
++    (∀ i ≤ N, p i ≤ globalCap H R D (p 0)) ∧
++    N ≤ globalCap H R D (p 0) := by
++  let Q := D * R.factorial
++  let b := max (p 0) (R * R)
++  let h : ℕ → ℕ := fun i => Nat.gcd (A i) Q
++  have hRpos : 0 < R := by omega
++  have hQpos : 0 < Q := Nat.mul_pos hD (Nat.factorial_pos R)
++  have hinc : ∀ i < N, p i < p (i + 1) := by
++    intro i hi
++    have hp2 := (hprime i (by omega)).two_le
++    have hprod := Nat.mul_le_mul_right (p i) (hm i hi).1
++    have he := hpstep i hi
++    omega
++  have hpmono := FiniteMonotoneBlocks.prefix_mono p
++    (fun i hi => le_of_lt (hinc i hi))
++  have hgrowth : ∀ i < N, p (i + 1) ≤ R * p i := by
++    intro i hi
++    have hprod := Nat.mul_le_mul_right (p i) (hm i hi).2
++    have he := hpstep i hi
++    omega
++  have hhstep : ∀ i < N, h i ≤ h (i + 1) := by
++    intro i hi
++    apply Nat.le_of_dvd (Nat.gcd_pos_of_pos_right _ hQpos)
++    dsimp [h]
++    rw [hAstep i hi]
++    exact Nat.gcd_dvd_gcd_mul_left_left (A i) Q (m i)
++  have hhmono := FiniteMonotoneBlocks.prefix_mono h hhstep
++  have hlast : p N ≤ globalCap H R D (p 0) := by
++    by_cases hsmall : p N ≤ R
++    · have hRR : R ≤ R * R := Nat.le_mul_of_pos_left R hRpos
++      have hb : R * R ≤ b := le_max_right _ _
++      have hcap := FiniteMonotoneBlocks.base_le_cap H R b Q hRpos
++      exact le_trans hsmall (le_trans hRR (le_trans hb hcap))
++    · have hex : ∃ s, s ≤ N ∧ R < p s := ⟨N, le_rfl, by omega⟩
++      let s := Nat.find hex
++      have hsN : s ≤ N := (Nat.find_spec hex).1
++      have hslarge : R < p s := (Nat.find_spec hex).2
++      have hsbound : p s ≤ b := by
++        by_cases hs0 : s = 0
++        · simp [hs0, b]
++        · have hspos : 0 < s := by omega
++          have hmin : ¬ (s - 1 ≤ N ∧ R < p (s - 1)) :=
++            Nat.find_min hex (by omega)
++          have hprev : p (s - 1) ≤ R := by omega
++          have he := hgrowth (s - 1) (by omega)
++          have hid : s - 1 + 1 = s := by omega
++          rw [hid] at he
++          exact le_trans he (le_trans (Nat.mul_le_mul_left R hprev) (le_max_right _ _))
++      have hsuffixlarge : ∀ i ≤ N - s, R < p (s + i) := by
++        intro i hi
++        exact lt_of_lt_of_le hslarge (hpmono s (s + i) (by omega) (by omega))
++      have hsuffix : p (s + (N - s)) ≤ FiniteMonotoneBlocks.cap H R b Q := by
++        apply FiniteMonotoneBlocks.last_le_cap
++          (fun i => p (s + i)) (fun i => h (s + i)) hRpos
++        · exact hsbound
++        · intro i hi
++          simpa [Nat.add_assoc] using hgrowth (s + i) (by omega)
++        · intro i j hij hj
++          exact hhmono (s + i) (s + j) (by omega) (by omega)
++        · intro i hi
++          have hp := Nat.gcd_pos_of_pos_right (A (s + i)) hQpos
++          exact hp
++        · intro i hi
++          exact Nat.gcd_le_right (A (s + i)) hQpos
++        · intro u v huv hv hconst
++          have hblock := EndpointGcdBlock.stable_gcd_block_length
++            (fun i => p (s + u + i)) (fun i => A (s + u + i))
++            (fun i => m (s + u + i)) (fun i => r (s + u + i))
++            (N := v - u) (C := C) (D := D) (H := H) (R := R) hD
++            (by intro i hi; exact hprime (s + u + i) (by omega))
++            (by intro i hi; simpa [Nat.add_assoc] using hsuffixlarge (u + i) (by omega))
++            (by intro i hi; exact hm (s + u + i) (by omega))
++            (by intro i hi; simpa [Nat.add_assoc] using hpstep (s + u + i) (by omega))
++            (by intro i hi; simpa [Nat.add_assoc] using hAstep (s + u + i) (by omega))
++            (by intro i hi; exact hr (s + u + i) (by omega))
++            (by intro i hi; simpa [Nat.add_assoc] using hrstep (s + u + i) (by omega))
++            (by intro i hi; exact hidentity (s + u + i) (by omega))
++            (by
++              intro i hi
++              have he := hconst (u + i) (by omega) (by omega)
++              simpa [h, Q, Nat.add_assoc] using he)
++          simpa using hblock
++      simpa only [Nat.add_sub_of_le hsN, globalCap, b, Q] using hsuffix
++  have hindex : ∀ i ≤ N, i ≤ p i := by
++    intro i
++    induction i with
++    | zero => intro _; omega
++    | succ i ih =>
++        intro hi
++        have hprev := ih (by omega)
++        have he := hinc i (by omega)
++        omega
++  refine ⟨?_, le_trans (hindex N le_rfl) hlast⟩
++  intro i hi
++  exact le_trans (hpmono i N hi le_rfl) hlast
++
++/-- Main endpoint theorem. The explicit bound depends only on p₀, D, E.
++It does not assume any smooth support, bound on multiplier size, or
++coprimality of C and D. The empty chain is included. -/
++theorem explicit_endpoint_bound (p A m : ℕ → ℕ) {N C D E : ℕ}
++    (hD : 0 < D) (hE : 0 < E)
++    (hprime : ∀ i ≤ N, (p i).Prime)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i < N, A (i + 1) = m i * A i)
++    (hendpoint : D * p N = C * A N + E) :
++    (∀ i ≤ N, p i ≤ endpointCap (p 0) D E) ∧
++    N ≤ endpointCap (p 0) D E ∧
++    (∀ i < N, m i ≤ 2 * D + E) := by
++  obtain ⟨hprefix, hmult⟩ := EndpointRemainderBounds.endpoint_natural_bounds
++    p A m hD hE hm hpstep hAstep hendpoint
++  let r : ℕ → ℕ := fun i => D * p i - C * A i
++  have hidentity : ∀ i ≤ N, D * p i = C * A i + r i := by
++    intro i hi
++    have hb := hprefix i hi
++    dsimp [r]
++    omega
++  have hr : ∀ i ≤ N, 1 ≤ r i ∧ r i ≤ D + E := by
++    intro i hi
++    have hb := hprefix i hi
++    dsimp [r]
++    constructor <;> omega
++  have hrstep : ∀ i < N, r (i + 1) + D = m i * r i := by
++    intro i hi
++    have he : C * (m i * A i) + (r (i + 1) + D) =
++        C * (m i * A i) + m i * r i := by
++      calc
++        C * (m i * A i) + (r (i + 1) + D) = D * (p (i + 1) + 1) := by
++          rw [Nat.mul_add, Nat.mul_one, hidentity (i + 1) (by omega), hAstep i hi]
++          ring
++        _ = D * (m i * p i) := congrArg (fun x => D * x) (hpstep i hi)
++        _ = m i * (D * p i) := by ring
++        _ = m i * (C * A i + r i) := by rw [hidentity i (by omega)]
++        _ = C * (m i * A i) + m i * r i := by ring
++    exact Nat.add_left_cancel he
++  obtain ⟨hlabels, hlength⟩ := bounded_remainder_global_bound p A m r
++    (C := C) (D := D) (H := D + E) (R := 2 * D + E) hD (by omega)
++    hprime (fun i hi => ⟨hm i hi, hmult i hi⟩) hpstep hAstep hr hrstep hidentity
++  exact ⟨hlabels, hlength, hmult⟩
++
++/-- An infinite prime ray cannot have positive bounded integer remainders
++of one fixed intercept. This is the discrete obstruction used by the
++paper's irrationality proof; it does not assert an analytic limit theorem. -/
++theorem no_infinite_bounded_remainders (p A m r : ℕ → ℕ) {C D H : ℕ}
++    (hD : 0 < D)
++    (hprime : ∀ i, (p i).Prime)
++    (hm : ∀ i, 2 ≤ m i)
++    (hpstep : ∀ i, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i, A (i + 1) = m i * A i)
++    (hr : ∀ i, 1 ≤ r i ∧ r i ≤ H)
++    (hrstep : ∀ i, r (i + 1) + D = m i * r i)
++    (hidentity : ∀ i, D * p i = C * A i + r i) : False := by
++  have hH : 1 ≤ H := le_trans (hr 0).1 (hr 0).2
++  have hmult : ∀ i, m i ≤ D + H := by
++    intro i
++    have hprod : m i ≤ m i * r i := by
++      simpa using Nat.mul_le_mul_left (m i) (hr i).1
++    have hnext := (hr (i + 1)).2
++    have he := hrstep i
++    omega
++  let B := globalCap H (D + H) D (p 0)
++  have hbound := (bounded_remainder_global_bound p A m r
++    (N := B + 1) (C := C) (D := D) (H := H) (R := D + H)
++    hD (by omega) (fun i _ => hprime i) (fun i _ => ⟨hm i, hmult i⟩)
++    (fun i _ => hpstep i) (fun i _ => hAstep i) (fun i _ => hr i)
++    (fun i _ => hrstep i) (fun i _ => hidentity i)).2
++  omega
++
++end ExplicitEndpointBound
++
++#print axioms ExplicitEndpointBound.bounded_remainder_global_bound
++#print axioms ExplicitEndpointBound.explicit_endpoint_bound
++#print axioms ExplicitEndpointBound.no_infinite_bounded_remainders
+diff --git a/diagnostics/prime-ray-formal-20261201/FiniteMonotoneBlocks.lean b/diagnostics/prime-ray-formal-20261201/FiniteMonotoneBlocks.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..df7b022905b71a2abd0867fa858c461a2cebdf84
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/FiniteMonotoneBlocks.lean
+@@ -0,0 +1,136 @@
++import Mathlib.Tactic.Ring
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++An elementary global bound for finite paths with monotone bounded states.
++The recursion is intentionally coarse: its role is to be explicit and finite.
++-/
++
++namespace FiniteMonotoneBlocks
++
++/-- A finite-step recursion, with no minimization or noncomputable choice. -/
++def cap (H R b : ℕ) : ℕ → ℕ
++  | 0 => b
++  | k + 1 => (R * cap H R b k) * R ^ (H * (R * cap H R b k))
++
++theorem cap_step_le (H R b k : ℕ) (hR : 0 < R) :
++    cap H R b k ≤ cap H R b (k + 1) := by
++  have h₁ : cap H R b k ≤ R * cap H R b k :=
++    Nat.le_mul_of_pos_left _ hR
++  have h₂ : R * cap H R b k ≤
++      (R * cap H R b k) * R ^ (H * (R * cap H R b k)) :=
++    Nat.le_mul_of_pos_right _ (Nat.pow_pos hR)
++  exact le_trans h₁ h₂
++
++theorem base_le_cap (H R b k : ℕ) (hR : 0 < R) : b ≤ cap H R b k := by
++  induction k with
++  | zero => exact le_rfl
++  | succ k ih => exact le_trans ih (cap_step_le H R b k hR)
++
++/-- Local monotonicity suffices on a finite prefix. -/
++theorem prefix_mono (f : ℕ → ℕ) {N : ℕ}
++    (hstep : ∀ i < N, f i ≤ f (i + 1)) :
++    ∀ i j, i ≤ j → j ≤ N → f i ≤ f j := by
++  intro i j
++  induction j with
++  | zero =>
++      intro hij hj
++      have hi : i = 0 := by omega
++      simp [hi]
++  | succ j ih =>
++      intro hij hj
++      by_cases hi : i ≤ j
++      · exact le_trans (ih hi (by omega)) (hstep j (by omega))
++      · have he : i = j + 1 := by omega
++        simp [he]
++
++/-- Multiplicative step bounds accumulate over any finite subinterval. -/
++theorem interval_growth (p : ℕ → ℕ) {N R s k : ℕ}
++    (hstep : ∀ i < N, p (i + 1) ≤ R * p i) (hsk : s + k ≤ N) :
++    p (s + k) ≤ p s * R ^ k := by
++  induction k with
++  | zero => simp
++  | succ k ih =>
++      have hprev := ih (by omega)
++      calc
++        p (s + (k + 1)) ≤ R * p (s + k) := by
++          simpa [Nat.add_assoc] using hstep (s + k) (by omega)
++        _ ≤ R * (p s * R ^ k) := Nat.mul_le_mul_left R hprev
++        _ = p s * R ^ (k + 1) := by rw [Nat.pow_succ]; ring
++
++/-- Bound the last label of a path whose positive state is monotone and at
++most K. Each interval of constant state is shorter than H times its initial
++label. A state change is allowed to take one arbitrary growth-bounded step. -/
++theorem last_le_cap (p h : ℕ → ℕ) {N H R b K : ℕ}
++    (hR : 0 < R) (hstart : p 0 ≤ b)
++    (hstep : ∀ i < N, p (i + 1) ≤ R * p i)
++    (hmono : ∀ i j, i ≤ j → j ≤ N → h i ≤ h j)
++    (hpos : ∀ i ≤ N, 1 ≤ h i)
++    (hbound : ∀ i ≤ N, h i ≤ K)
++    (hblock : ∀ s t, s ≤ t → t ≤ N →
++      (∀ i, s ≤ i → i ≤ t → h i = h s) → t - s < H * p s) :
++    p N ≤ cap H R b K := by
++  induction K generalizing N with
++  | zero =>
++      have hp := hpos 0 (by omega)
++      have hb := hbound 0 (by omega)
++      omega
++  | succ K ih =>
++      by_cases hsmall : h N ≤ K
++      · have hbound' : ∀ i ≤ N, h i ≤ K := by
++          intro i hi
++          exact le_trans (hmono i N hi le_rfl) hsmall
++        have hprev := ih hstep hmono hpos hbound' hblock
++        exact le_trans hprev (cap_step_le H R b K hR)
++      · have hlast : h N = K + 1 := by have := hbound N le_rfl; omega
++        have hex : ∃ t, t ≤ N ∧ h t = K + 1 := ⟨N, le_rfl, hlast⟩
++        let t := Nat.find hex
++        have htN : t ≤ N := (Nat.find_spec hex).1
++        have htstate : h t = K + 1 := (Nat.find_spec hex).2
++        have hbefore : ∀ i < t, h i ≤ K := by
++          intro i hi
++          have hmin : ¬ (i ≤ N ∧ h i = K + 1) := Nat.find_min hex hi
++          have hcap := hbound i (by omega)
++          omega
++        have htail : ∀ i, t ≤ i → i ≤ N → h i = h t := by
++          intro i hti hi
++          have hlo := hmono t i hti hi
++          have hhi := hbound i hi
++          omega
++        let x := R * cap H R b K
++        have htx : p t ≤ x := by
++          by_cases ht0 : t = 0
++          · have hb := base_le_cap H R b K hR
++            have hx := Nat.le_mul_of_pos_left (cap H R b K) hR
++            simpa [ht0, x] using le_trans hstart (le_trans hb hx)
++          · have htpos : 0 < t := by omega
++            have hpref : p (t - 1) ≤ cap H R b K := by
++              apply ih
++              · intro i hi
++                exact hstep i (by omega)
++              · intro i j hij hj
++                exact hmono i j hij (by omega)
++              · intro i hi
++                exact hpos i (by omega)
++              · intro i hi
++                exact hbefore i (by omega)
++              · intro s u hsu hu hconst
++                exact hblock s u hsu (by omega) hconst
++            have he := hstep (t - 1) (by omega)
++            have hid : t - 1 + 1 = t := by omega
++            rw [hid] at he
++            exact le_trans he (Nat.mul_le_mul_left R hpref)
++        have hlen : N - t < H * p t := hblock t N htN le_rfl htail
++        have hpow : R ^ (N - t) ≤ R ^ (H * x) := by
++          apply Nat.pow_le_pow_right hR
++          exact le_trans (le_of_lt hlen) (Nat.mul_le_mul_left H htx)
++        have hgrowth : p N ≤ p t * R ^ (N - t) := by
++          have he := interval_growth p (s := t) (k := N - t) hstep (by omega)
++          simpa [Nat.add_sub_of_le htN] using he
++        exact le_trans hgrowth (Nat.mul_le_mul htx hpow)
++
++end FiniteMonotoneBlocks
++
++#print axioms FiniteMonotoneBlocks.last_le_cap
+diff --git a/diagnostics/prime-ray-formal-20261201/LICENSE b/diagnostics/prime-ray-formal-20261201/LICENSE
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/LICENSE
+@@ -0,0 +1,203 @@
++
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright [yyyy] [name of copyright owner]
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
++
+diff --git a/diagnostics/prime-ray-formal-20261201/NOTICE b/diagnostics/prime-ray-formal-20261201/NOTICE
+new file mode 100644
+index 0000000000000000000000000000000000000000..9e897be14a5dd9b0a87f43473ecd0a87c8f88ac1
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/NOTICE
+@@ -0,0 +1,4 @@
++Prepared by @miracleyacchi-lab with ChatGPT assistance, 2026-12-01.
++Released under Apache License 2.0; see LICENSE.
++Existing mathematical attributions are retained in the sources and SOURCE_MAP where present.
++Local Lean kernel verification is recorded separately from official upstream CI acceptance.
+diff --git a/diagnostics/prime-ray-formal-20261201/PR_BODY.md b/diagnostics/prime-ray-formal-20261201/PR_BODY.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..95a5cf17d3844daa162b0556f3531fad8ca2bedf
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/PR_BODY.md
+@@ -0,0 +1,41 @@
++## Purpose
++
++The current Erdős 1052 forest reduction leaves open whether a fixed leaf bound forces a bound on exceptional internal vertices. A single growing prime-chain component with a fixed positive endpoint defect admits a stronger, completely finite treatment. This submission provides that arithmetic theorem in Lean, together with a general irrationality theorem for infinite prime rays.
++
++## Results
++
++For a finite prime ray `p_(i+1)+1=m_i*p_i`, `m_i≥2`, let `A_(i+1)=m_i*A_i`. A positive endpoint identity
++
++`D*p_N=C*A_N+E`, with `D,E>0`,
++
++forces an explicit uniform bound depending only on `p₀,D,E`. Set
++
++`H=D+E`, `R=2D+E`, `Q=D*R!`,
++
++`B₀=max(p₀,R²)`, `B_(k+1)=(R*B_k)*R^(H*R*B_k)`.
++
++The main theorem proves `p_i≤B_Q` for every prefix label, `N≤B_Q`, and `m_i≤R`. It assumes neither smooth multiplier support nor coprimality of `C,D`.
++
++The proof includes a stronger finite block lemma `N<H*p₀`. It pairs a bounded free remainder with the prime label modulo the initial prime, proves backward uniqueness, and obtains injectivity by excluding a return to the initial state. The endpoint bridge derives the needed freeness on blocks of constant `gcd(A_i,D*R!)`.
++
++For infinite prime rays with `A₀=1`, the final module proves that the normalized limit `lim p_i/A_i` exists and is irrational. Multipliers may be unbounded and may contain arbitrary prime factors. A hypothetical rational limit gives positive integer remainders bounded by its denominator, contradicting the finite arithmetic theorem.
++
++## Verification
++
++- Six Lean modules, 29 theorem declarations.
++- Lean `4.33.1`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
++- Every module rebuilt from source in a fresh directory with warnings treated as errors.
++- All compiler exit codes are zero.
++- Every theorem was audited with `#print axioms`; dependencies are contained in `{propext, Classical.choice, Quot.sound}`.
++- No proof placeholders or added axioms.
++- `verify.py` reproduces the checks and records exact source SHA-256 hashes.
++
++Verification record: `verification/20261201T020134Z/verification.json`.
++
++## Scope and provenance
++
++The explicit endpoint recursion intentionally uses the coarse gcd budget `D*R!`; it does not claim the sharper `R+D` budget of the accompanying paper. The finite block bound is stronger than that paper's earlier `H*(p₀+1)` estimate.
++
++The generic forest implication `L bounded ⇒ K bounded` remains open. No claim is made that `D,E` are controlled by leaf count alone, or that this supporting theorem proves the unresolved parent reduction.
++
++Prepared with ChatGPT assistance in the ongoing project. Local kernel acceptance is established; official repository CI acceptance is not claimed by this record.
+diff --git a/diagnostics/prime-ray-formal-20261201/PrimeRayFiniteBlock.lean b/diagnostics/prime-ray-formal-20261201/PrimeRayFiniteBlock.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..26b9debe791ebe59aa636aee89f3efdad677b0e1
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/PrimeRayFiniteBlock.lean
+@@ -0,0 +1,194 @@
++import Mathlib.Data.Nat.ModEq
++import Mathlib.Data.Nat.Prime.Defs
++import Mathlib.Data.Fintype.Card
++import Mathlib.Data.Fintype.Prod
++import Mathlib.Tactic.Ring
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++Finite blocks of prime rays with smooth multipliers and free remainders.
++
++The main bound is `n < H * p 0`, stronger than the paper's
++`n < H * (p 0 + 1)`.  The proof uses the paired state
++`(z i, p i % p 0)` and finite injectivity; it does not use limits,
++an eventual-periodicity argument, or an infinite-path principle.
++-/
++
++namespace PrimeRayFiniteBlock
++
++/-- Backward uniqueness propagates a collision to the initial state. -/
++theorem backtrack_collision {α : Type*} (f : ℕ → α) {N i j : ℕ}
++    (hback : ∀ u v, u < N → v < N → f (u + 1) = f (v + 1) → f u = f v)
++    (hij : i ≤ j) (hj : j ≤ N) (heq : f i = f j) :
++    f 0 = f (j - i) := by
++  induction i generalizing j with
++  | zero => simpa using heq
++  | succ i ih =>
++      cases j with
++      | zero => omega
++      | succ j =>
++          have hprev : f i = f j :=
++            hback i j (by omega) (by omega) heq
++          simpa using ih (by omega) (by omega) hprev
++
++/-- A finite path with backward uniqueness and no positive return to its
++initial state has no collisions at all. -/
++theorem no_collision {α : Type*} (f : ℕ → α) {N i j : ℕ}
++    (hback : ∀ u v, u < N → v < N → f (u + 1) = f (v + 1) → f u = f v)
++    (hstart : ∀ k, 0 < k → k ≤ N → f 0 ≠ f k)
++    (hi : i ≤ N) (hj : j ≤ N) (heq : f i = f j) : i = j := by
++  rcases lt_trichotomy i j with hlt | he | hgt
++  · exact False.elim <| hstart (j - i) (by omega) (by omega)
++      (backtrack_collision f hback (by omega) hj heq)
++  · exact he
++  · exact False.elim <| hstart (i - j) (by omega) (by omega)
++      (backtrack_collision f hback (by omega) hi heq.symm)
++
++/-- The corresponding path-length bound in a finite type. -/
++theorem finite_state_length {α : Type*} [Fintype α] (f : ℕ → α) {N : ℕ}
++    (hback : ∀ u v, u < N → v < N → f (u + 1) = f (v + 1) → f u = f v)
++    (hstart : ∀ k, 0 < k → k ≤ N → f 0 ≠ f k) : N < Fintype.card α := by
++  let g : Fin (N + 1) → α := fun i => f i
++  have hg : Function.Injective g := by
++    intro i j heq
++    apply Fin.ext
++    exact no_collision f hback hstart (by omega) (by omega) heq
++  have hcard := Fintype.card_le_of_injective g hg
++  simp only [Fintype.card_fin] at hcard
++  omega
++
++/-- Cross-coprimality makes a product decomposition unique.  The smooth/free
++support formulation below derives these coprimality hypotheses. -/
++theorem cross_coprime_factorization_unique {m₁ m₂ z₁ z₂ : ℕ}
++    (hz₁ : 0 < z₁)
++    (h12 : Nat.Coprime z₁ m₂) (h21 : Nat.Coprime z₂ m₁)
++    (heq : m₁ * z₁ = m₂ * z₂) : z₁ = z₂ ∧ m₁ = m₂ := by
++  have hd12 : z₁ ∣ m₂ * z₂ := by
++    rw [← heq]
++    exact ⟨m₁, by ring⟩
++  have hd21 : z₂ ∣ m₁ * z₁ := by
++    rw [heq]
++    exact ⟨m₂, by ring⟩
++  have hz : z₁ = z₂ := Nat.dvd_antisymm
++    (h12.dvd_of_dvd_mul_left hd12) (h21.dvd_of_dvd_mul_left hd21)
++  refine ⟨hz, ?_⟩
++  rw [← hz] at heq
++  exact mul_right_cancel₀ (Nat.ne_of_gt hz₁) heq
++
++/-- Smoothness and freeness imply coprimality.  The support need not be
++specified as a set of primes: only prime divisors are used. -/
++theorem coprime_of_smooth_free (S : Finset ℕ) {m z : ℕ}
++    (hsmooth : ∀ q, q.Prime → q ∣ m → q ∈ S)
++    (hfree : ∀ q ∈ S, ¬ q ∣ z) : Nat.Coprime z m := by
++  apply Nat.coprime_of_dvd
++  intro q hq hqz hqm
++  exact hfree q (hsmooth q hq hqm) hqz
++
++/-- Every positive index of a strictly increasing finite chain exceeds its
++initial value. -/
++theorem initial_lt (p : ℕ → ℕ) {N k : ℕ}
++    (hstep : ∀ i < N, p i < p (i + 1))
++    (hk0 : 0 < k) (hk : k ≤ N) : p 0 < p k := by
++  have hweak : ∀ j, j ≤ N → p 0 ≤ p j := by
++    intro j
++    induction j with
++    | zero => intro _; exact le_rfl
++    | succ j ih =>
++        intro hj
++        exact le_trans (ih (by omega)) (le_of_lt (hstep j (by omega)))
++  cases k with
++  | zero => omega
++  | succ k =>
++      exact lt_of_le_of_lt (hweak k (by omega)) (hstep k (by omega))
++
++/-- Finite block theorem in its cross-coprimality form. The offset d is
++independent of the state cap H and is allowed to be zero. -/
++theorem prime_block_length_of_coprime (p z m : ℕ → ℕ) {N H d : ℕ}
++    (hprime : ∀ i ≤ N, (p i).Prime)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hz : ∀ i ≤ N, 1 ≤ z i ∧ z i ≤ H)
++    (hzstep : ∀ i < N, z (i + 1) + d = m i * z i)
++    (hcross : ∀ i j, i < N → j < N → Nat.Coprime (z i) (m j))
++    (hmodcop : ∀ i < N, Nat.Coprime (p 0) (m i)) : N < H * p 0 := by
++  have hp0prime : (p 0).Prime := hprime 0 (by omega)
++  have hp0pos : 0 < p 0 := hp0prime.pos
++  have hinc : ∀ i < N, p i < p (i + 1) := by
++    intro i hi
++    have hp2 : 2 ≤ p i := (hprime i (by omega)).two_le
++    have hmul : 2 * p i ≤ m i * p i := Nat.mul_le_mul_right (p i) (hm i hi)
++    have he := hpstep i hi
++    omega
++  let state : ℕ → ℕ × ℕ := fun i => (z i, p i % p 0)
++  have hback : ∀ i j, i < N → j < N →
++      state (i + 1) = state (j + 1) → state i = state j := by
++    intro i j hi hj heq
++    have hznext : z (i + 1) = z (j + 1) := congrArg Prod.fst heq
++    have hpnext : p (i + 1) % p 0 = p (j + 1) % p 0 := congrArg Prod.snd heq
++    have hprod : m i * z i = m j * z j := by
++      rw [← hzstep i hi, ← hzstep j hj, hznext]
++    obtain ⟨hzprev, hmprev⟩ := cross_coprime_factorization_unique
++      (by have := (hz i (by omega)).1; omega)
++      (hcross i j hi hj) (hcross j i hj hi) hprod
++    have hnext : Nat.ModEq (p 0) (p (i + 1)) (p (j + 1)) := hpnext
++    have hmul : Nat.ModEq (p 0) (m i * p i) (m i * p j) := by
++      rw [← hpstep i hi, hmprev, ← hpstep j hj]
++      exact hnext.add_right 1
++    have hprev : Nat.ModEq (p 0) (p i) (p j) :=
++      Nat.ModEq.cancel_left_of_coprime (hmodcop i hi) hmul
++    exact Prod.ext hzprev hprev
++  have hstart : ∀ k, 0 < k → k ≤ N → state 0 ≠ state k := by
++    intro k hk0 hk heq
++    have hres : p 0 % p 0 = p k % p 0 := congrArg Prod.snd heq
++    have hdvd : p 0 ∣ p k := Nat.dvd_of_mod_eq_zero (by simpa using hres.symm)
++    have hpEq : p 0 = p k :=
++      (Nat.prime_dvd_prime_iff_eq hp0prime (hprime k hk)).mp hdvd
++    have hlt := initial_lt p hinc hk0 hk
++    omega
++  let g : Fin (N + 1) → Fin H × Fin (p 0) := fun i =>
++    (⟨z i - 1, by have hzi := hz i (by omega); omega⟩,
++     ⟨p i % p 0, Nat.mod_lt _ hp0pos⟩)
++  have hg : Function.Injective g := by
++    intro i j heq
++    have hfirst : z i - 1 = z j - 1 :=
++      congrArg (fun q : Fin H × Fin (p 0) => (q.1 : ℕ)) heq
++    have hsecond : p i % p 0 = p j % p 0 :=
++      congrArg (fun q : Fin H × Fin (p 0) => (q.2 : ℕ)) heq
++    have hzEq : z i = z j := by
++      have hi := (hz i (by omega)).1
++      have hj := (hz j (by omega)).1
++      omega
++    apply Fin.ext
++    exact no_collision state hback hstart (by omega) (by omega)
++      (Prod.ext hzEq hsecond)
++  have hcard := Fintype.card_le_of_injective g hg
++  simp only [Fintype.card_fin, Fintype.card_prod] at hcard
++  omega
++
++/-- Main smooth/free formulation. Each multiplier is supported on S, each
++remainder is S-free and lies in 1..H, and the initial prime is outside S. -/
++theorem prime_block_length (S : Finset ℕ) (p z m : ℕ → ℕ) {N H d : ℕ}
++    (hprime : ∀ i ≤ N, (p i).Prime)
++    (hm : ∀ i < N, 2 ≤ m i)
++    (hpstep : ∀ i < N, p (i + 1) + 1 = m i * p i)
++    (hz : ∀ i ≤ N, 1 ≤ z i ∧ z i ≤ H)
++    (hzstep : ∀ i < N, z (i + 1) + d = m i * z i)
++    (hsmooth : ∀ i < N, ∀ q, q.Prime → q ∣ m i → q ∈ S)
++    (hfree : ∀ i ≤ N, ∀ q ∈ S, ¬ q ∣ z i)
++    (hpoutside : p 0 ∉ S) : N < H * p 0 := by
++  apply prime_block_length_of_coprime p z m hprime hm hpstep hz hzstep
++  · intro i j hi hj
++    exact coprime_of_smooth_free S (hsmooth j hj) (hfree i (by omega))
++  · intro i hi
++    apply (hprime 0 (by omega)).coprime_iff_not_dvd.mpr
++    intro hd
++    exact hpoutside (hsmooth i hi (p 0) (hprime 0 (by omega)) hd)
++
++end PrimeRayFiniteBlock
++
++#print axioms PrimeRayFiniteBlock.backtrack_collision
++#print axioms PrimeRayFiniteBlock.cross_coprime_factorization_unique
++#print axioms PrimeRayFiniteBlock.prime_block_length_of_coprime
++#print axioms PrimeRayFiniteBlock.prime_block_length
+diff --git a/diagnostics/prime-ray-formal-20261201/PrimeRayIrrationalLimit.lean b/diagnostics/prime-ray-formal-20261201/PrimeRayIrrationalLimit.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..62e35044785b682bca3509a06e2a78a5fbe5d65a
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/PrimeRayIrrationalLimit.lean
+@@ -0,0 +1,177 @@
++import ExplicitEndpointBound
++import Mathlib.NumberTheory.Real.Irrational
++import Mathlib.Topology.Order.MonotoneConvergence
++import Mathlib.Tactic.Linarith
++
++set_option autoImplicit false
++set_option relaxedAutoImplicit false
++
++/-!
++The normalized intercept of every infinite prime ray exists and is irrational.
++The analytic bridge uses only monotonicity and closed order bounds; the
++arithmetic contradiction comes from the finite, explicit endpoint machinery.
++-/
++
++open Filter
++open scoped Topology
++
++namespace PrimeRayIrrationalLimit
++
++noncomputable def ratio (p A : ℕ → ℕ) (i : ℕ) : ℝ := (p i : ℝ) / A i
++
++noncomputable def lowerRatio (p A : ℕ → ℕ) (i : ℕ) : ℝ := ((p i : ℝ) - 1) / A i
++
++/-- The normalized upper endpoints decrease strictly and the lower
++endpoints increase. No primality assumption is needed for this calculation. -/
++theorem normalized_interval_monotonicity (p A m : ℕ → ℕ)
++    (hA0 : A 0 = 1) (hm : ∀ i, 2 ≤ m i)
++    (hpstep : ∀ i, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i, A (i + 1) = m i * A i) :
++    (∀ i, 0 < A i) ∧ Antitone (ratio p A) ∧
++    Monotone (lowerRatio p A) ∧
++    (∀ i, ratio p A (i + 1) < ratio p A i) := by
++  have hApos : ∀ i, 0 < A i := by
++    intro i
++    induction i with
++    | zero => simp [hA0]
++    | succ i ih =>
++        rw [hAstep]
++        exact Nat.mul_pos (by have := hm i; omega) ih
++  have hAreal : ∀ i, (0 : ℝ) < A i := by
++    intro i
++    exact_mod_cast hApos i
++  have hupper : ∀ i, ratio p A (i + 1) < ratio p A i := by
++    intro i
++    have hp : (p (i + 1) : ℝ) + 1 = (m i : ℝ) * p i := by
++      exact_mod_cast hpstep i
++    have hA : (A (i + 1) : ℝ) = (m i : ℝ) * A i := by
++      exact_mod_cast hAstep i
++    have hs := congrArg (fun x : ℝ => x * (A i : ℝ)) hp
++    apply (div_lt_div_iff₀ (hAreal (i + 1)) (hAreal i)).mpr
++    rw [hA]
++    nlinarith [hAreal i]
++  have hlower : ∀ i, lowerRatio p A i ≤ lowerRatio p A (i + 1) := by
++    intro i
++    have hp : (p (i + 1) : ℝ) + 1 = (m i : ℝ) * p i := by
++      exact_mod_cast hpstep i
++    have hA : (A (i + 1) : ℝ) = (m i : ℝ) * A i := by
++      exact_mod_cast hAstep i
++    have hmreal : (2 : ℝ) ≤ m i := by exact_mod_cast hm i
++    have hs := congrArg (fun x : ℝ => x * (A i : ℝ)) hp
++    have hprod := mul_nonneg (sub_nonneg.mpr hmreal) (le_of_lt (hAreal i))
++    apply (div_le_div_iff₀ (hAreal i) (hAreal (i + 1))).mpr
++    rw [hA]
++    nlinarith
++  exact ⟨hApos, antitone_nat_of_succ_le (fun i => le_of_lt (hupper i)),
++    monotone_nat_of_le_succ hlower, hupper⟩
++
++/-- Any normalized limit belongs to every half-open intercept interval. -/
++theorem limit_interval_bounds (p A m : ℕ → ℕ) {x : ℝ}
++    (hA0 : A 0 = 1) (hm : ∀ i, 2 ≤ m i)
++    (hpstep : ∀ i, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i, A (i + 1) = m i * A i)
++    (hlim : Tendsto (ratio p A) atTop (𝓝 x)) :
++    ∀ i, lowerRatio p A i ≤ x ∧ x < ratio p A i := by
++  obtain ⟨hApos, hanti, hmono, hstrict⟩ :=
++    normalized_interval_monotonicity p A m hA0 hm hpstep hAstep
++  have hcompare : ∀ i, lowerRatio p A i ≤ ratio p A i := by
++    intro i
++    apply div_le_div_of_nonneg_right (by linarith) (by positivity)
++  intro i
++  constructor
++  · apply ge_of_tendsto hlim
++    exact eventually_atTop.mpr ⟨i, fun j hij => le_trans (hmono hij) (hcompare j)⟩
++  · have hup : x ≤ ratio p A (i + 1) := by
++      apply le_of_tendsto hlim
++      exact eventually_atTop.mpr ⟨i + 1, fun j hij => hanti hij⟩
++    exact lt_of_le_of_lt hup (hstrict i)
++
++/-- Every real limit of the normalized labels of an infinite prime ray is
++irrational. Multipliers may contain arbitrary primes and may be unbounded. -/
++theorem irrational_of_tendsto (p A m : ℕ → ℕ) {x : ℝ}
++    (hA0 : A 0 = 1) (hprime : ∀ i, (p i).Prime)
++    (hm : ∀ i, 2 ≤ m i)
++    (hpstep : ∀ i, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i, A (i + 1) = m i * A i)
++    (hlim : Tendsto (ratio p A) atTop (𝓝 x)) : Irrational x := by
++  have hb := limit_interval_bounds p A m hA0 hm hpstep hAstep hlim
++  have hApos := (normalized_interval_monotonicity p A m hA0 hm hpstep hAstep).1
++  have hxpos : 0 ≤ x := by
++    have hl := (hb 0).1
++    have hp2 : (2 : ℝ) ≤ p 0 := by exact_mod_cast (hprime 0).two_le
++    simp only [lowerRatio, hA0, Nat.cast_one, div_one] at hl
++    linarith
++  rintro ⟨q, hq⟩
++  have hqnonneg : 0 ≤ q := by
++    have hreal : (0 : ℝ) ≤ q := by simpa [hq] using hxpos
++    exact_mod_cast hreal
++  have hnum : 0 ≤ q.num := Rat.num_nonneg.mpr hqnonneg
++  let C := q.num.toNat
++  let D := q.den
++  have hD : 0 < D := q.den_pos
++  have hDreal : (0 : ℝ) < D := by exact_mod_cast hD
++  have hCcast : (C : ℝ) = (q.num : ℝ) := by
++    exact_mod_cast Int.toNat_of_nonneg hnum
++  have hrep : x = (C : ℝ) / D := by
++    calc
++      x = (q : ℝ) := hq.symm
++      _ = (q.num : ℝ) / q.den := Rat.cast_def q
++      _ = (C : ℝ) / D := by rw [hCcast]
++  have hnatural : ∀ i, C * A i < D * p i ∧ D * p i ≤ C * A i + D := by
++    intro i
++    have hAi : (0 : ℝ) < A i := by exact_mod_cast hApos i
++    have hlow := (hb i).1
++    have hhigh := (hb i).2
++    rw [hrep] at hlow hhigh
++    have h₁ := (div_lt_div_iff₀ hDreal hAi).mp hhigh
++    have h₂ := (div_le_div_iff₀ hAi hDreal).mp hlow
++    have hlo : (C : ℝ) * A i < (D : ℝ) * p i := by nlinarith
++    have hhi : (D : ℝ) * p i ≤ (C : ℝ) * A i + D := by nlinarith
++    exact ⟨by exact_mod_cast hlo, by exact_mod_cast hhi⟩
++  let r : ℕ → ℕ := fun i => D * p i - C * A i
++  have hidentity : ∀ i, D * p i = C * A i + r i := by
++    intro i
++    have hb := hnatural i
++    dsimp [r]
++    omega
++  have hr : ∀ i, 1 ≤ r i ∧ r i ≤ D := by
++    intro i
++    have hb := hnatural i
++    dsimp [r]
++    constructor <;> omega
++  have hrstep : ∀ i, r (i + 1) + D = m i * r i := by
++    intro i
++    have he : C * (m i * A i) + (r (i + 1) + D) =
++        C * (m i * A i) + m i * r i := by
++      calc
++        C * (m i * A i) + (r (i + 1) + D) = D * (p (i + 1) + 1) := by
++          rw [Nat.mul_add, Nat.mul_one, hidentity (i + 1), hAstep i]
++          ring
++        _ = D * (m i * p i) := congrArg (fun y => D * y) (hpstep i)
++        _ = m i * (D * p i) := by ring
++        _ = m i * (C * A i + r i) := by rw [hidentity i]
++        _ = C * (m i * A i) + m i * r i := by ring
++    exact Nat.add_left_cancel he
++  exact ExplicitEndpointBound.no_infinite_bounded_remainders p A m r
++    hD hprime hm hpstep hAstep hr hrstep hidentity
++
++/-- The normalized intercept limit exists and is irrational for every
++infinite prime ray with integer multipliers at least two. -/
++theorem exists_irrational_limit (p A m : ℕ → ℕ)
++    (hA0 : A 0 = 1) (hprime : ∀ i, (p i).Prime)
++    (hm : ∀ i, 2 ≤ m i)
++    (hpstep : ∀ i, p (i + 1) + 1 = m i * p i)
++    (hAstep : ∀ i, A (i + 1) = m i * A i) :
++    ∃ x : ℝ, Irrational x ∧ Tendsto (ratio p A) atTop (𝓝 x) := by
++  have hanti := (normalized_interval_monotonicity p A m hA0 hm hpstep hAstep).2.1
++  have hbounded : BddBelow (Set.range (ratio p A)) := by
++    refine ⟨0, ?_⟩
++    rintro y ⟨i, rfl⟩
++    exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
++  have hlim := tendsto_atTop_ciInf hanti hbounded
++  exact ⟨_, irrational_of_tendsto p A m hA0 hprime hm hpstep hAstep hlim, hlim⟩
++
++end PrimeRayIrrationalLimit
++
++#print axioms PrimeRayIrrationalLimit.irrational_of_tendsto
++#print axioms PrimeRayIrrationalLimit.exists_irrational_limit
+diff --git a/diagnostics/prime-ray-formal-20261201/README.md b/diagnostics/prime-ray-formal-20261201/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..d59bb9ce069f5ee0dd09b69e02f3bfb3a44b3e47
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/README.md
+@@ -0,0 +1,163 @@
++# Finite prime-ray endpoint bounds: Lean submission unit
++
++Prepared 2026-12-01 for the continuation of the Erdős 1052 forest reductions.
++
++This unit proves an explicit finite bound for prime rays with one fixed positive endpoint defect. It also gives a stronger finite block estimate and proves that every infinite prime ray with arbitrary integer multipliers at least two has an irrational normalized intercept limit. It does not prove the still-open implication from bounded leaf count to bounded exceptional-vertex count.
++
++## 1. Main theorem and explicit formula
++
++Let `p, A, m : ℕ → ℕ`, and restrict them to a finite prefix `0,…,N`. Assume that every `p i` in that prefix is prime, every edge multiplier satisfies `2 ≤ m i`, and
++
++\[
++p_{i+1}+1=m_i p_i,\qquad A_{i+1}=m_iA_i.
++\]
++
++For natural numbers `C,D,E` with `D>0`, `E>0`, suppose
++
++\[
++D p_N=C A_N+E.
++\]
++
++There is no assumption on multiplier prime support, no initial multiplier bound, and no coprimality assumption on `C,D`. The theorem also works for arbitrary `A₀`; taking `A₀=1` gives the product convention used in the paper. The case `N=0` is included.
++
++Define
++
++\[
++H=D+E,\qquad R=2D+E,\qquad Q=D\,R!,
++\]
++
++\[
++B_0=\max(p_0,R^2),\qquad
++B_{k+1}=(RB_k)\,R^{HRB_k}.
++\]
++
++Then the Lean theorem `ExplicitEndpointBound.explicit_endpoint_bound` proves
++
++\[
++\boxed{\quad p_i\le B_Q\quad(0\le i\le N),\qquad N\le B_Q,\qquad m_i\le R\quad(i<N).\quad}
++\]
++
++The functions `FiniteMonotoneBlocks.cap`, `ExplicitEndpointBound.globalCap`, and `ExplicitEndpointBound.endpointCap` implement this recursion directly on natural numbers. The numerical value is intentionally not evaluated. The bound depends only on `p₀,D,E`, not on `C` or on the multiplier word.
++
++The separate theorem `EndpointRemainderBounds.endpoint_coefficient_bound` proves `C < D*p₀` when `A₀=1`.
++
++## 2. Stronger finite block theorem
++
++Suppose a prime ray has multipliers supported on a fixed finite set `S`, its initial prime is outside `S`, and there are states
++
++\[
++1\le z_i\le H,\qquad z_{i+1}+d=m_i z_i
++\]
++
++such that no prime in `S` divides any `z_i`. The offset `d` is independent of the cap `H`; even `d=0` is allowed. The theorem
++
++`PrimeRayFiniteBlock.prime_block_length`
++
++proves
++
++\[
++\boxed{N<Hp_0.}
++\]
++
++This improves the paper's earlier `N < H(p₀+1)` estimate. The proof uses the paired state `(z_i, p_i mod p₀)`, whose range has `H*p₀` elements. Smooth/free factorization gives unique predecessors, and coprimality permits backward cancellation in the modular coordinate. Any state collision propagates back to a return to the initial state, which would make a larger prime divisible by `p₀`. Thus all `N+1` paired states are distinct.
++
++The more general theorem `prime_block_length_of_coprime` uses exactly the two coprimality properties needed by this argument and does not require an explicit support set.
++
++## 3. Why the endpoint theorem needs no extra smoothness assumption
++
++First, finite backward induction proves that the integer remainders
++
++\[
++r_i=Dp_i-CA_i
++\]
++
++satisfy `1 ≤ r_i ≤ D+E`. The recurrence `r_(i+1)+D=m_i*r_i` then gives `m_i≤2D+E=R`.
++
++Set `Q=D*R!` and track the natural-number state
++
++\[
++h_i=\gcd(A_i,Q).
++\]
++
++These positive states are nondecreasing and at most `Q`. On a block where they are constant, `G=gcd(D,A_i)` is also constant. If a prime `q` divides a block multiplier, then `q≤R`, so `qG` divides `Q`. It also divides `m_i*A_i`. The unchanged gcd forces `qG` to divide `A_i`, and the common gcd transfers this divisibility to every index in the block. Hence `q | A_i/G` and `q ∤ D/G`.
++
++After the prime labels exceed `R`, no such `q` divides a prime label. Dividing the exact remainder identity by `G` shows that `z_i=r_i/G` is free of every multiplier prime. This derives all hypotheses of the finite block theorem. The implementation is `EndpointGcdBlock.stable_gcd_block_length`; it uses gcd divisibility rather than a prime-valuation API.
++
++The first label greater than `R`, if one exists, is at most `max(p₀,R²)`. Induction on the bounded monotone state `h_i≤Q` then yields the recursion above. The generic combinatorial induction is `FiniteMonotoneBlocks.last_le_cap`. Strict growth of the prime labels gives `N≤p_N`, so the same explicit cap bounds length.
++
++The endpoint and finite block arguments are finite. They use no subsequence limit, compactness theorem, infinite-path principle, or S-unit theorem. The real-limit corollary below is derived afterward from this finite arithmetic theorem.
++
++## 4. Infinite rays: existence and irrationality of the intercept limit
++
++`ExplicitEndpointBound.no_infinite_bounded_remainders` proves that an infinite prime ray cannot admit natural-number sequences `A_i,r_i` with
++
++\[
++A_{i+1}=m_i A_i,\quad
++r_{i+1}+D=m_i r_i,\quad
++Dp_i=CA_i+r_i,\quad
++1\le r_i\le H
++\]
++
++for fixed natural `C,D,H` with `D>0`. It derives `m_i≤D+H`, applies the finite global cap to every prefix, and obtains a contradiction by taking a longer prefix.
++
++The sixth module connects this discrete obstruction to real analysis. With `A₀=1`, define
++
++\[
++x_i=\frac{p_i}{A_i},\qquad y_i=\frac{p_i-1}{A_i}.
++\]
++
++The recurrence makes `x_i` strictly decreasing and `y_i` nondecreasing. The nonnegative sequence `x_i` therefore has a real limit `x`, and every prefix satisfies
++
++\[
++\frac{p_i-1}{A_i}\le x<\frac{p_i}{A_i}.
++\]
++
++If `x=C/D` were rational with positive denominator, these inequalities would give integers `r_i=Dp_i-CA_i` in `1,…,D`, contradicting the discrete obstruction.
++
++The theorem `PrimeRayIrrationalLimit.irrational_of_tendsto` proves irrationality of any stated normalized limit. The theorem `PrimeRayIrrationalLimit.exists_irrational_limit` also establishes existence:
++
++\[
++\boxed{\exists x\in\mathbb R,\quad x\text{ is irrational and }\frac{p_i}{A_i}\longrightarrow x.}
++\]
++
++Its hypotheses are exactly `A₀=1`, primality of every `p_i`, `m_i≥2`, and the two recurrence identities. Multipliers can be unbounded and can contain arbitrary prime factors.
++
++## 5. Files and dependency boundary
++
++| Module | Main responsibility |
++|---|---|
++| `PrimeRayFiniteBlock.lean` | Paired-state injectivity and the strengthened `N < H*p₀` block bound |
++| `EndpointRemainderBounds.lean` | Backward remainder bounds, multiplier cap, coefficient bound |
++| `EndpointGcdBlock.lean` | Derivation of free normalized remainders on a constant-gcd block |
++| `FiniteMonotoneBlocks.lean` | Explicit recursion for paths with bounded monotone states |
++| `ExplicitEndpointBound.lean` | Complete finite endpoint theorem and discrete infinite-ray corollary |
++| `PrimeRayIrrationalLimit.lean` | Real interval bounds, existence of the normalized limit, and its irrationality |
++
++The six modules use ordinary Mathlib imports. They do not import an Erdős 1052 ancestor module or introduce an axiom for an unresolved reduction child. The proofs contain no `sorry` or `admit`.
++
++## 6. Reproduction and acceptance status
++
++Pinned environment:
++
++- Lean `4.33.1`.
++- Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`.
++
++Run:
++
++```bash
++python3 verify.py --mathlib /path/to/mathlib --lean-bin /path/to/lean-4.33.1-linux/bin
++```
++
++The script checks both pins, rebuilds all six modules into a fresh output directory, treats warnings as errors, and audits the axioms of every theorem declaration. It records source SHA-256 hashes, compiler exit codes, elapsed times, and complete compiler logs in `verification.json` and adjacent log files. The only permitted theorem dependencies are Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
++
++Local kernel acceptance and official repository CI acceptance are separate claims. The verification manifest records local checks only; no official CI acceptance is claimed.
++
++The complete six-module rebuild and the audit of all 29 theorems passed on 2026-12-01. The immutable record is [verification.json](verification/20261201T020134Z/verification.json), with the full [axiom audit](verification/20261201T020134Z/AxiomAudit.log) alongside it.
++
++## 7. Relation to earlier paper results
++
++The source proof is in `research_resume_20261201/task3/EXPLICIT_ENDPOINT_CHAIN_BOUND.md`. That paper uses a sharper valuation-based bad-edge budget `R+D`. This Lean unit deliberately uses the coarser gcd budget `D*R!` and a different explicit recursion; it does not claim to formalize the paper's sharper constants. It does prove the same endpoint-finiteness conclusion with an explicit elementary cap, and strengthens the independent block lemma.
++
++This endpoint bound has different hypotheses from the earlier forest compactness theorem `A(L₀,K₀)`. In particular, neither `D` nor `E` has been bounded solely from a leaf bound in the unresolved multiple-component case. The general implication `L bounded ⇒ K bounded` therefore remains open.
++
++Prepared with ChatGPT assistance for the ongoing project. Attribution to prior forest and endpoint work is retained in the surrounding submission provenance.
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/AxiomAudit.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/AxiomAudit.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b66b51954e89e2cb773ae05fa2962c9aa94bfe7
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/AxiomAudit.log
+@@ -0,0 +1,29 @@
++'PrimeRayFiniteBlock.backtrack_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.finite_state_length' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.cross_coprime_factorization_unique' depends on axioms: [propext, Quot.sound]
++'PrimeRayFiniteBlock.coprime_of_smooth_free' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.initial_lt' depends on axioms: [propext, Quot.sound]
++'PrimeRayFiniteBlock.prime_block_length_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.prime_block_length' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.previous_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.remainder_multiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.prefix_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.endpoint_integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.endpoint_natural_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.endpoint_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointGcdBlock.gcd_eq_of_gcd_eq_multiple' depends on axioms: [propext, Quot.sound]
++'EndpointGcdBlock.saturated_factor_dvd' depends on axioms: [propext, Quot.sound]
++'EndpointGcdBlock.stable_gcd_block_length' depends on axioms: [propext, Classical.choice, Quot.sound]
++'FiniteMonotoneBlocks.cap_step_le' depends on axioms: [propext]
++'FiniteMonotoneBlocks.base_le_cap' depends on axioms: [propext]
++'FiniteMonotoneBlocks.prefix_mono' depends on axioms: [propext, Quot.sound]
++'FiniteMonotoneBlocks.interval_growth' depends on axioms: [propext, Quot.sound]
++'FiniteMonotoneBlocks.last_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
++'ExplicitEndpointBound.bounded_remainder_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'ExplicitEndpointBound.explicit_endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'ExplicitEndpointBound.no_infinite_bounded_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayIrrationalLimit.normalized_interval_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayIrrationalLimit.limit_interval_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayIrrationalLimit.irrational_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayIrrationalLimit.exists_irrational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointGcdBlock.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointGcdBlock.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e0b56f32b7049ac2b9a73cf44f2a7b73e612e32
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointGcdBlock.log
+@@ -0,0 +1 @@
++'EndpointGcdBlock.stable_gcd_block_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointRemainderBounds.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointRemainderBounds.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..06d30305fb46324de9d6a539261d81fb20806e96
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/EndpointRemainderBounds.log
+@@ -0,0 +1,3 @@
++'EndpointRemainderBounds.endpoint_integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.endpoint_natural_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
++'EndpointRemainderBounds.endpoint_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/ExplicitEndpointBound.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/ExplicitEndpointBound.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b2bca8004108a7457d8d76628f6b2a23dbc1cad
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/ExplicitEndpointBound.log
+@@ -0,0 +1,3 @@
++'ExplicitEndpointBound.bounded_remainder_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'ExplicitEndpointBound.explicit_endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++'ExplicitEndpointBound.no_infinite_bounded_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/FiniteMonotoneBlocks.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/FiniteMonotoneBlocks.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..adfd3e6fbf0595e3f5cf40ae966bda4e107f2632
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/FiniteMonotoneBlocks.log
+@@ -0,0 +1 @@
++'FiniteMonotoneBlocks.last_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayFiniteBlock.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayFiniteBlock.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..f772799a746d6e824bb78b293b077482972059a1
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayFiniteBlock.log
+@@ -0,0 +1,4 @@
++'PrimeRayFiniteBlock.backtrack_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.cross_coprime_factorization_unique' depends on axioms: [propext, Quot.sound]
++'PrimeRayFiniteBlock.prime_block_length_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayFiniteBlock.prime_block_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayIrrationalLimit.log b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayIrrationalLimit.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..17d1e0b80d54593e78a137ac119330ce967748dd
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/PrimeRayIrrationalLimit.log
+@@ -0,0 +1,2 @@
++'PrimeRayIrrationalLimit.irrational_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
++'PrimeRayIrrationalLimit.exists_irrational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/verification.json b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2193339b29810424fd52ac8bec563661e5525817
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verification/20261201T020134Z/verification.json
+@@ -0,0 +1,205 @@
++{
++  "created_utc": "20261201T020134Z",
++  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
++  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
++  "compiler_flags": [
++    "-j1",
++    "-DwarningAsError=true"
++  ],
++  "all_passed": true,
++  "official_ci_acceptance_claimed": false,
++  "modules": [
++    {
++      "module": "PrimeRayFiniteBlock",
++      "source_sha256": "9d2b21ad822d56a649a7db02adbcf24bcd87e4a4485c995db842555cc732bf4a",
++      "exit_code": 0,
++      "elapsed_seconds": 5.257,
++      "log": "PrimeRayFiniteBlock.log",
++      "passed": true
++    },
++    {
++      "module": "EndpointRemainderBounds",
++      "source_sha256": "21422936580e7c5b64d03dd7ca400566f326a3053b312a31cbb2df8de56cc6c8",
++      "exit_code": 0,
++      "elapsed_seconds": 2.422,
++      "log": "EndpointRemainderBounds.log",
++      "passed": true
++    },
++    {
++      "module": "EndpointGcdBlock",
++      "source_sha256": "e19e36fed3cbbc450757ed19f004b4192d0237ea59054282aba10b169d67be93",
++      "exit_code": 0,
++      "elapsed_seconds": 2.038,
++      "log": "EndpointGcdBlock.log",
++      "passed": true
++    },
++    {
++      "module": "FiniteMonotoneBlocks",
++      "source_sha256": "a124426718b65df84fbd83ec076eaac20c535c9b57f1de29f3005d562d862884",
++      "exit_code": 0,
++      "elapsed_seconds": 2.245,
++      "log": "FiniteMonotoneBlocks.log",
++      "passed": true
++    },
++    {
++      "module": "ExplicitEndpointBound",
++      "source_sha256": "fc5ff5659f266aa30814efd1abed8a7b38a21aea6482cf4ee2f556cf8902427d",
++      "exit_code": 0,
++      "elapsed_seconds": 3.593,
++      "log": "ExplicitEndpointBound.log",
++      "passed": true
++    },
++    {
++      "module": "PrimeRayIrrationalLimit",
++      "source_sha256": "79fcc1bf92e20e06f9a999e445c41dc0b523618d82a34c73f5e2eb6a021d868f",
++      "exit_code": 0,
++      "elapsed_seconds": 5.172,
++      "log": "PrimeRayIrrationalLimit.log",
++      "passed": true
++    }
++  ],
++  "axiom_audit": {
++    "exit_code": 0,
++    "theorem_count": 29,
++    "theorems": {
++      "PrimeRayFiniteBlock.backtrack_collision": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.no_collision": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.finite_state_length": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.cross_coprime_factorization_unique": [
++        "propext",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.coprime_of_smooth_free": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.initial_lt": [
++        "propext",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.prime_block_length_of_coprime": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayFiniteBlock.prime_block_length": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.previous_remainder_bounds": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.remainder_multiplier_bound": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.prefix_remainder_bounds": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.endpoint_integer_bounds": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.endpoint_natural_bounds": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointRemainderBounds.endpoint_coefficient_bound": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "EndpointGcdBlock.gcd_eq_of_gcd_eq_multiple": [
++        "propext",
++        "Quot.sound"
++      ],
++      "EndpointGcdBlock.saturated_factor_dvd": [
++        "propext",
++        "Quot.sound"
++      ],
++      "EndpointGcdBlock.stable_gcd_block_length": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "FiniteMonotoneBlocks.cap_step_le": [
++        "propext"
++      ],
++      "FiniteMonotoneBlocks.base_le_cap": [
++        "propext"
++      ],
++      "FiniteMonotoneBlocks.prefix_mono": [
++        "propext",
++        "Quot.sound"
++      ],
++      "FiniteMonotoneBlocks.interval_growth": [
++        "propext",
++        "Quot.sound"
++      ],
++      "FiniteMonotoneBlocks.last_le_cap": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "ExplicitEndpointBound.bounded_remainder_global_bound": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "ExplicitEndpointBound.explicit_endpoint_bound": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "ExplicitEndpointBound.no_infinite_bounded_remainders": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayIrrationalLimit.normalized_interval_monotonicity": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayIrrationalLimit.limit_interval_bounds": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayIrrationalLimit.irrational_of_tendsto": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ],
++      "PrimeRayIrrationalLimit.exists_irrational_limit": [
++        "propext",
++        "Classical.choice",
++        "Quot.sound"
++      ]
++    },
++    "unexpected_axioms": {},
++    "missing_theorems": [],
++    "passed": true
++  }
++}
+diff --git a/diagnostics/prime-ray-formal-20261201/verify.py b/diagnostics/prime-ray-formal-20261201/verify.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d622380bd3958b3b862f4a27135547a1213e16ca
+--- /dev/null
++++ b/diagnostics/prime-ray-formal-20261201/verify.py
+@@ -0,0 +1,151 @@
++#!/usr/bin/env python3
++"""Rebuild and audit every theorem against the pinned Lean/Mathlib environment."""
++
++from __future__ import annotations
++
++import argparse
++import datetime as dt
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++import time
++
++
++ROOT = Path(__file__).resolve().parent
++EXPECTED_LEAN = "4.33.1"
++EXPECTED_MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
++MODULES = [
++    "PrimeRayFiniteBlock",
++    "EndpointRemainderBounds",
++    "EndpointGcdBlock",
++    "FiniteMonotoneBlocks",
++    "ExplicitEndpointBound",
++    "PrimeRayIrrationalLimit",
++]
++ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
++
++
++def capture(command: list[str], *, cwd: Path, env: dict[str, str]) -> str:
++    return subprocess.check_output(command, cwd=cwd, env=env, text=True).strip()
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--mathlib", type=Path, default=ROOT.parent / "runtime" / "mathlib")
++    parser.add_argument(
++        "--lean-bin", type=Path,
++        default=ROOT.parent / "runtime" / "lean-4.33.1-linux" / "bin",
++    )
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    mathlib = args.mathlib.resolve()
++    lean_bin = args.lean_bin.resolve()
++    timestamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
++    output = (args.output or ROOT / "verification" / timestamp).resolve()
++    output.mkdir(parents=True, exist_ok=False)
++    build = output / "build"
++    build.mkdir()
++    env = dict(os.environ)
++    env["PATH"] = str(lean_bin) + os.pathsep + env.get("PATH", "")
++    env["LEAN_NUM_THREADS"] = "1"
++    lean = str(lean_bin / "lean")
++    lake = str(lean_bin / "lake")
++    version = capture([lean, "--version"], cwd=mathlib, env=env)
++    mathlib_commit = capture(["git", "rev-parse", "HEAD"], cwd=mathlib, env=env)
++    if not re.search(rf"\bversion {re.escape(EXPECTED_LEAN)}\b", version):
++        raise RuntimeError(f"Unexpected Lean version: {version}")
++    if mathlib_commit != EXPECTED_MATHLIB:
++        raise RuntimeError(f"Unexpected Mathlib commit: {mathlib_commit}")
++    lake_path = capture([lake, "env", "printenv", "LEAN_PATH"], cwd=mathlib, env=env)
++    env["LEAN_PATH"] = str(build) + os.pathsep + lake_path
++    report = {
++        "created_utc": timestamp,
++        "lean_version": version,
++        "mathlib_commit": mathlib_commit,
++        "compiler_flags": ["-j1", "-DwarningAsError=true"],
++        "all_passed": False,
++        "official_ci_acceptance_claimed": False,
++        "modules": [],
++        "axiom_audit": {},
++    }
++    declarations: list[str] = []
++    all_ok = True
++    for module in MODULES:
++        source = ROOT / f"{module}.lean"
++        contents = source.read_text(encoding="utf-8")
++        if re.search(r"\b(?:sorry|admit|axiom)\b", contents):
++            raise RuntimeError(f"Forbidden placeholder or added axiom in {source.name}")
++        declarations.extend(
++            f"{module}.{name}"
++            for name in re.findall(r"^theorem\s+(\w+)", contents, flags=re.MULTILINE)
++        )
++        command = [
++            lean, "-j1", "-DwarningAsError=true", "-R", str(ROOT),
++            "-o", str(build / f"{module}.olean"), str(source),
++        ]
++        started = time.monotonic()
++        result = subprocess.run(command, cwd=mathlib, env=env, text=True,
++                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
++        log = output / f"{module}.log"
++        log.write_text(result.stdout, encoding="utf-8")
++        ok = result.returncode == 0 and "sorryAx" not in result.stdout
++        report["modules"].append({
++            "module": module,
++            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
++            "exit_code": result.returncode,
++            "elapsed_seconds": round(time.monotonic() - started, 3),
++            "log": log.name,
++            "passed": ok,
++        })
++        print(f"{module}: {'PASS' if ok else 'FAIL'}", flush=True)
++        if not ok:
++            all_ok = False
++            break
++    if all_ok:
++        audit_source = build / "AxiomAudit.lean"
++        audit_source.write_text(
++            "import PrimeRayIrrationalLimit\n\n" +
++            "\n".join(f"#print axioms {name}" for name in declarations) + "\n",
++            encoding="utf-8",
++        )
++        result = subprocess.run(
++            [lean, "-j1", "-DwarningAsError=true", "-R", str(build), str(audit_source)],
++            cwd=mathlib, env=env, text=True,
++            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300,
++        )
++        (output / "AxiomAudit.log").write_text(result.stdout, encoding="utf-8")
++        audited: dict[str, list[str]] = {}
++        pattern = r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]"
++        for name, raw in re.findall(pattern, result.stdout):
++            audited[name] = [item.strip() for item in raw.split(",") if item.strip()]
++        unexpected = {
++            name: sorted(set(axioms) - ALLOWED_AXIOMS)
++            for name, axioms in audited.items() if set(axioms) - ALLOWED_AXIOMS
++        }
++        missing = sorted(set(declarations) - set(audited))
++        audit_ok = result.returncode == 0 and not unexpected and not missing
++        report["axiom_audit"] = {
++            "exit_code": result.returncode,
++            "theorem_count": len(declarations),
++            "theorems": audited,
++            "unexpected_axioms": unexpected,
++            "missing_theorems": missing,
++            "passed": audit_ok,
++        }
++        all_ok = all_ok and audit_ok
++        print(f"Axiom audit ({len(declarations)} theorems): {'PASS' if audit_ok else 'FAIL'}",
++              flush=True)
++    report["all_passed"] = all_ok
++    (output / "verification.json").write_text(
++        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
++    )
++    print(f"REPORT={output / 'verification.json'}", flush=True)
++    return 0 if all_ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())

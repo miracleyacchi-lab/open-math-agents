@@ -1,0 +1,41 @@
+{
+  "branch": "research/friedland-four-square-all-m-20261129",
+  "commit": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+  "files": [
+    {
+      "path": "diagnostics/CrossAllStandalone.lean",
+      "sha": "45739648959200c9ac3a46d2312f0a8402a3d186",
+      "type": "blob",
+      "bytes": 9364,
+      "sha256": "b4fe03002b785ab8543aa2d48740d59415c89d1685e07516b7c2af90b20e780a"
+    },
+    {
+      "path": "diagnostics/FOUR_SQUARE_ALL_M.md",
+      "sha": "568236ddc5871aaffd525cd9874f4be781555c7d",
+      "type": "blob",
+      "bytes": 2751,
+      "sha256": "1f30464f7f4267ff7e7d063bd35237d1c58790d7fae1ca9d54d7c7dec7b99f16"
+    },
+    {
+      "path": "diagnostics/FourSquareFamilyClosure.lean",
+      "sha": "d0a0a80b3bf8cc72b611538f4a424589e2f230d5",
+      "type": "blob",
+      "bytes": 4334,
+      "sha256": "15ff530880771a68d339a44c7a50754faf34c4ab21d5dab81cd41d269fc426e9"
+    },
+    {
+      "path": "diagnostics/certify_four_square_all_seeds.py",
+      "sha": "212ebf0b0982fc925c1b3aa2c6a431fc80be3e7c",
+      "type": "blob",
+      "bytes": 6135,
+      "sha256": "7210a856a8ba9ef359241573ad931aa18c5acfe5f9ffea61a08da92e2d5fb4d6"
+    },
+    {
+      "path": "diagnostics/generate_four_square_lean.py",
+      "sha": "196db2c451163a15d15f9e08b95b3e739cb2f0f2",
+      "type": "blob",
+      "bytes": 7679,
+      "sha256": "b0296a89d0fa053b06bc82d540dc6b6c8881e593512928fd3413a8670cefcf4c"
+    }
+  ]
+}

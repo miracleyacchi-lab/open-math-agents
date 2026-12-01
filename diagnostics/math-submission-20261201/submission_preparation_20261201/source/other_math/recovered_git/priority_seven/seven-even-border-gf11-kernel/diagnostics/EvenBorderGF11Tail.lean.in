@@ -1,0 +1,146 @@
+
+open Finset OMA.EvenBorderRadix
+
+private abbrev Row := Fin __N__
+private abbrev Col := Fin __P__
+private def radix : ℕ := 2^22
+private def rawA (r c : ℕ) : ℕ := (aWords[r]?.getD 0) / 128^c % 128
+private def rawB (c j : ℕ) : ℕ := (bWords[c]?.getD 0) / 16^j % 16
+private def rawQ (r j : ℕ) : ℕ := (qWords[r]?.getD 0) / (2^18)^j % 2^18
+private def wideB (c : ℕ) : ℕ := bWide[c]?.getD 0
+private def wideQ (r : ℕ) : ℕ := qWide[r]?.getD 0
+
+private def rowAction (r : ℕ) : ℕ :=
+  ((List.range __P__).map (fun c => rawA r c * wideB c)).sum
+
+private theorem list_range_sum_fin (n : ℕ) (f : ℕ → ℕ) :
+    ((List.range n).map f).sum = ∑ i : Fin n, f i.val := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [List.range_succ, List.map_append, List.sum_append]
+      simp only [List.map_singleton, List.sum_singleton]
+      rw [Fin.sum_univ_castSucc]
+      simpa only [Fin.val_castSucc, Fin.val_last, ih]
+
+-- CHECKS
+
+private def natDot (r : Row) (j : ℕ) : ℕ :=
+  ∑ c : Col, rawA r.val c.val * rawB c.val j
+
+private theorem dot_eq (r : Row) :
+    rowAction r.val = pack radix (natDot r) __N__ := by
+  rw [rowAction, list_range_sum_fin]
+  simp_rw [bWideEq]
+  simp only [pack_sum, natDot, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+  exact Finset.sum_comm
+
+private theorem dot_bound (r : Row) (j : ℕ) :
+    natDot r j < radix := by
+  calc
+    _ ≤ ∑ _ : Col, 127*15 := by
+      apply Finset.sum_le_sum
+      intro c _
+      exact Nat.mul_le_mul
+        (Nat.le_of_lt_succ (Nat.mod_lt _ (by decide : 0 < 128)))
+        (Nat.le_of_lt_succ (Nat.mod_lt _ (by decide : 0 < 16)))
+    _ < radix := by simp [radix]; decide
+
+private theorem q_bound (r : Row) (j : ℕ) :
+    11*rawQ r.val j + (if j=r.val then 1 else 0) < radix := by
+  have h : rawQ r.val j < 2^18 := Nat.mod_lt _ (by decide)
+  unfold radix
+  split <;> omega
+
+private theorem correction (r : Row) :
+    pack radix (fun j => if j = r.val then 1 else 0) __N__ = radix^r.val := by
+  rw [pack_sum]
+  simp only [← Fin.ext_iff, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true]
+
+private theorem dot_mod (r j : Row) :
+    (natDot r j.val : ZMod 11) = if r=j then 1 else 0 := by
+  have h := actionEq r
+  rw [dot_eq, qWideEq, pack_smul, ← correction r, pack_add] at h
+  have e := congrArg (fun n : ℕ => n / radix^j.val % radix) h
+  rw [digit_read (by decide) _ (fun k _ => dot_bound r k) j.isLt,
+    digit_read (by decide) _ (fun k _ => q_bound r k) j.isLt] at e
+  have hcast := congrArg (fun n : ℕ => (n : ZMod 11)) e
+  have h11 : (11 : ZMod 11) = 0 := by decide
+  rw [Nat.cast_add, Nat.cast_mul] at hcast
+  simp only [h11, zero_mul, zero_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero] at hcast
+  by_cases hr : r=j
+  · subst j
+    simpa using hcast
+  · have hj : j.val ≠ r.val := fun hv => hr (Fin.ext hv.symm)
+    simpa [hr,hj] using hcast
+
+private def A : Matrix Row Col ℤ := fun r c => (rawA r.val c.val : ℤ)
+private def B : Matrix Col Row (ZMod 11) := fun c j => (rawB c.val j.val : ZMod 11)
+
+theorem mod_right_inverse : A.map (Int.castRingHom (ZMod 11)) * B = 1 := by
+  ext r j
+  have h := dot_mod r j
+  simpa [natDot, Nat.cast_sum, Nat.cast_mul, A, B, Matrix.mul_apply, Matrix.one_apply] using h
+
+theorem packed_complex_surjective :
+    Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec :=
+  OMA.GrowthFieldLift.complex_of_mod_surj 11 A
+    (Matrix.mulVec_surjective_iff_exists_right_inverse.mpr ⟨B,mod_right_inverse⟩)
+
+private theorem exact_sum_entries (r : SumRows) (c : SumCols) :
+    OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ r c =
+      A (er r) (ec c) := by
+  have he := actualEq (er r) (ec c)
+  simpa [packedActual, A, (er r).isLt, (ec c).isLt] using he
+
+private theorem sum_complex_matrix :
+    OMA.BorderLinearBridge.tangent
+      (fun t i => (newX t i : ℂ))
+      (fun t j => (newY t j : ℂ))
+      (fun t k => (newZ t k : ℂ))
+      (fun t i => (oldX t i : ℂ))
+      (fun t j => (oldY t j : ℂ))
+      (fun t k => (oldZ t k : ℂ)) =
+      (fun r c => (A.map (Int.castRingHom ℂ)) (er r) (ec c)) := by
+  rw [OMA.BorderLinearBridge.tangent_cast]
+  ext r c
+  change ((OMA.BorderLinearBridge.tangentInt newX newY newZ oldX oldY oldZ r c : ℤ) : ℂ) =
+    (A (er r) (ec c) : ℂ)
+  rw [exact_sum_entries]
+
+private theorem sum_complex_surjective :
+    Function.Surjective (OMA.BorderLinearBridge.tangent
+      (fun t i => (newX t i : ℂ))
+      (fun t j => (newY t j : ℂ))
+      (fun t k => (newZ t k : ℂ))
+      (fun t i => (oldX t i : ℂ))
+      (fun t j => (oldY t j : ℂ))
+      (fun t k => (oldZ t k : ℂ))).mulVec := by
+  rw [sum_complex_matrix]
+  intro T
+  obtain ⟨v,hv⟩ := packed_complex_surjective (fun r => T (er.symm r))
+  refine ⟨fun c => v (ec c), ?_⟩
+  funext r
+  change (∑ c : SumCols, (A.map (Int.castRingHom ℂ)) (er r) (ec c) * v (ec c)) = T r
+  calc
+    _ = ∑ c : Col, (A.map (Int.castRingHom ℂ)) (er r) c * v c :=
+      ec.sum_comp (fun c : Col => (A.map (Int.castRingHom ℂ)) (er r) c * v c)
+    _ = T r := by
+      have h := congrFun hv (er r)
+      change (∑ c : Col, (A.map (Int.castRingHom ℂ)) (er r) c * v c) = T (er.symm (er r)) at h
+      simpa only [Equiv.symm_apply_apply] using h
+
+theorem exact_even_border : OMA.BorderLinearBridge.Border 7 __M__ 2 __R__ 7 :=
+  OMA.BorderLinearBridge.border_of_surj
+    (fun t i => (newX t i : ℂ))
+    (fun t j => (newY t j : ℂ))
+    (fun t k => (newZ t k : ℂ))
+    (fun t i => (oldX t i : ℂ))
+    (fun t j => (oldY t j : ℂ))
+    (fun t k => (oldZ t k : ℂ)) sum_complex_surjective
+
+#print axioms mod_right_inverse
+#print axioms packed_complex_surjective
+#print axioms exact_even_border
+end OMA.EvenBorderKernel

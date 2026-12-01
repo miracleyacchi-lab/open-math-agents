@@ -1,0 +1,13 @@
+'Erdos1052Phase3.ExactData.subset_ratio_eq_full_mul_inverse_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.ratio_difference_le_twice_reciprocal_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.ratio_difference_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.five_target_gap_le_tail_plus_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.two_target_gap_le_tail_plus_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

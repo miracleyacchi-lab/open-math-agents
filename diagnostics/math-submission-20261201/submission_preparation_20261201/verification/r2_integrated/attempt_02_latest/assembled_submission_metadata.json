@@ -1,0 +1,6 @@
+{
+  "checked_basename": "OMASubmission_5.lean",
+  "source_bytes": 65182,
+  "sha256": "616982be4b8045ed1091e15832d006c1f75e7bb9a4fb0461b59c53ab0a7e4021",
+  "description": "Exact generated source read after the unchanged official checker appended its root-qualified statement guard and axiom report."
+}

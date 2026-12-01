@@ -1,0 +1,20 @@
+{
+  "commit": "0c78b1496bcc116c65286d1b2b2a0d1053076027",
+  "files": [
+    {
+      "path": "diagnostics/ONE_AXIS_RECTANGULAR_OBSTRUCTION.md",
+      "git_blob": "20cc0b9977eb8e450a68019a148d8686dee05080",
+      "bytes": 2659,
+      "sha256": "883d8b6cf4fa9264da569fe7694fbb4c261fbebd362df6638241d95afc33c65d",
+      "git_blob_matches": true
+    },
+    {
+      "path": "diagnostics/OneAxisRectangularObstruction.lean",
+      "git_blob": "08c6efdb4f79726f2e816c078c8d2c413c8363ec",
+      "bytes": 2786,
+      "sha256": "a9c0e3e8e86f24892f7b95d17f23f496c2e80a21b7f9ef2e4f5a79d1f447eaf5",
+      "git_blob_matches": true
+    }
+  ],
+  "all_git_blobs_match": true
+}

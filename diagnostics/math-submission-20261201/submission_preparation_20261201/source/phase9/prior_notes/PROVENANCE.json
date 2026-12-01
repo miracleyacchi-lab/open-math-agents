@@ -1,0 +1,20 @@
+[
+  {
+    "copied_from_prior_workspace": "research_previous/multiple_rays.md",
+    "package_path": "prior_notes/multiple_rays.md",
+    "sha256": "7dc72bc3426adb2e4df4e7a9ffe4055854724a383d23293fa7f63802ac128ae4",
+    "scope": "previous research note reused for overlap review; not a new phase5 result"
+  },
+  {
+    "copied_from_prior_workspace": "research_single_solution/pr_snapshots/pr45_ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md",
+    "package_path": "prior_notes/pr45_ERDOS1052_PURE_DYADIC_ROOTS_AND_CUNNINGHAM_OBSTRUCTIONS_20261129.md",
+    "sha256": "d08773d934382bbd703fa184f48858c7477c76e0c850a1c01df6ce1af9ef0d47",
+    "scope": "previous research note reused for overlap review; not a new phase5 result"
+  },
+  {
+    "copied_from_prior_workspace": "research_single_solution/pr_snapshots/pr46_ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md",
+    "package_path": "prior_notes/pr46_ERDOS1052_COMPONENT_CONCENTRATION_AND_ESCAPE_20261129.md",
+    "sha256": "d82280635ce909224dd168f664fa15c5227c872ef09c4f4c361ba61db713a22c",
+    "scope": "previous research note reused for overlap review; not a new phase5 result"
+  }
+]

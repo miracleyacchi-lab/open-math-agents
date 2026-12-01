@@ -1,0 +1,53 @@
+{
+  "status": "complete; ready for packaging freeze",
+  "completed_utc": "2026-12-01T03:39:22.178586+00:00",
+  "checks": [
+    {
+      "submission": "erdos1052_r2",
+      "accepted_source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "prepared_and_actual_source_identical": true,
+      "verdict_record": "verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+      "run_record": "verification/r2_integrated/attempt_03_bridge_fixed/run.json",
+      "elapsed_seconds": 165.971,
+      "maxrss_kib": 5848536,
+      "source_and_checker_hashes_unchanged_during_accepted_run": true
+    },
+    {
+      "submission": "friedland_seven_split",
+      "accepted_source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "prepared_and_actual_source_identical": true,
+      "verdict_record": "verification/friedland_integrated/attempt_02_warm/verdict.json",
+      "run_record": "verification/friedland_integrated/attempt_02_warm/run.json",
+      "elapsed_seconds": 95.759,
+      "maxrss_kib": 6379592,
+      "source_and_checker_hashes_unchanged_during_accepted_run": true
+    }
+  ],
+  "preserved_original_R2_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+  "checked_upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "latest_observed_upstream_compatibility": "Root maintains the newer-main compatibility receipt separately; these actual kernel checks were run against 31c30ca.",
+  "running_jobs_launched_by_this_agent": 0,
+  "publication_or_remote_ci_claimed": false,
+  "small_runtime_records": [
+    "RUNTIME_STATUS.md",
+    "verification.json",
+    "final_handoff.json",
+    "continuation_state.json",
+    "lean_release_source.json",
+    "lean_install_verified.json",
+    "dependency_fetch.json",
+    "formal_conjectures_recovery.json",
+    "cache_result.json",
+    "runtime_smoke_result.json",
+    "runtime_smoke.log",
+    "local_resource_options.json",
+    "retry_resource_options.json",
+    "formal_conjectures_1052_build_result.json",
+    "formal_conjectures_1052_build.log",
+    "disposable_download_cleanup.json",
+    "runtime_concurrency_source.json",
+    "activate.sh",
+    "run_measured.py"
+  ],
+  "packaging_note": "Do not package runtime SDK, mathlib checkout, FormalConjectures build artifacts, or caches recursively; small receipts plus verification logs suffice."
+}

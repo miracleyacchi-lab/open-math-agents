@@ -1,0 +1,65 @@
+{
+  "created_utc": "20261201T022436Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": true,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "UniformOddCrossCoordinate",
+      "source_sha256": "fb5768f6658bda1506fdd24f2f9a414a879c76d4c314030fd2bda84b3bb5ad27",
+      "exit_code": 0,
+      "elapsed_seconds": 5.451,
+      "log": "UniformOddCrossCoordinate.log",
+      "passed": true
+    },
+    {
+      "module": "UniversalGridFirstAxisArithmetic",
+      "source_sha256": "85e4f1a049a1f839e87675515c13f08c7609fea622d612f30baddc9b0bdd5b62",
+      "exit_code": 0,
+      "elapsed_seconds": 5.248,
+      "log": "UniversalGridFirstAxisArithmetic.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "theorem_count": 5,
+    "theorems": {
+      "OMA.UniformOddGrid.cross_coordinate_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridParameters.odd_balance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridParameters.even_balance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridParameters.balanced_grid_ceiling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.GridParameters.candidate_for_every_first_axis": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  }
+}

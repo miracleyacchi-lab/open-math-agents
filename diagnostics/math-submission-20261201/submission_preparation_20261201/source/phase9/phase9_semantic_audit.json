@@ -1,0 +1,414 @@
+{
+  "status": "INDEPENDENT_SEMANTIC_AUDIT_ACCEPTED",
+  "date": "2026-11-30",
+  "auditor": "task1_s_unit",
+  "scope": "New phase9 prefix statements and fixed-support cardinality; paper and signatures read, provided compiler logs inspected; no duplicate whole build claimed",
+  "files": [
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/ExactPrefixRootProduct.lean",
+      "sha256": "ac0660bda5ec2b8f3736cb227201d74768693d8cc3f07035f54af4dded3e2035",
+      "provided_log_sha256": "02d438576fcb53e8890cc0f8338c292256892cd318863dcf9e08868c73f87db7",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 6,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_root_cancellation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_ratio_eq_root_quotient",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefixRootProduct_dvd_prefix_denominator",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_smooth_coprime_root_product",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.root_product_cancellation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.PrefixRootProduct.smoothNumerator_eq_powers",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/ExactPrefixCompletion.lean",
+      "sha256": "a3ff4e2245fa2cd761566defd20276c7cd20ef751d28216eed8d635b00b90605",
+      "provided_log_sha256": "8f65a97b6961268e3d8feeffa9c68719597130cfdeefe396af0fc96105ef9131",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 6,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase3.ExactData.allForest_roots_eq_source_factors",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_root_product_source_boundary",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_completion_equation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.mem_lowerBoundaryRoots_iff",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.lower_roots_partition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.lower_root_product_partition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/PrefixRootCertificates.lean",
+      "sha256": "ad2f8bb89b0d2c37b9576e38872007693cc4a705d437cd5341fc822432b99086",
+      "provided_log_sha256": "73cbf4e68d4f16c40db336d4c4f91569703127054079a386497a5308f4253460",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 8,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_uniform_five_root_gap",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_uniform_two_root_gap",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_gap_binary",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_gap_five",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_integer_root_gap",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.source_integer_gap_le_binary_and_five",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass_both",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/PrefixResolution.lean",
+      "sha256": "e6e293890f9eea4765d6c945dc378ec23b9aca8351c7ba14a8186fc615f7fc9c",
+      "provided_log_sha256": "31a2303d91c87a4b80bffebe81991157e79b79eb9cd61f1bb92e4842b5994afc",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 9,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase3.ExactData.ratio_mono_on_subsets",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.abundance_tail_explicit_modulus",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_contained",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_stable",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.forced_vertex_below_resolution",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.next_vertex_children_subset_boundary",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.forced_boundary_extension",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.PrefixResolution.modulus_below_root_gap",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.PrefixResolution.source_error_le_modulus",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/EXACT_PREFIX_ROOT_COMPLETION.md",
+      "sha256": "5db493e6b43009f150386d8847cc867bf258f61a09d59d5a26134a049e835c93"
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task2/verification.json",
+      "sha256": "861413553c59af75f401a418f40742f786840188da27e74a4f3eb59f66686a84"
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/root/QUANTITATIVE_FIXED_SUPPORT_COUNT.md",
+      "sha256": "735ce155cd75db786021a501e7c4c42718ef8d49f3ebf04e9b3e8b87cc9265f6"
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/root/SourceSupportUniqueness.lean",
+      "sha256": "bd6bbad029ebe1764190f09ad4be4316706156db166e88a25a196bb0d3fab1d5",
+      "provided_log_sha256": "1a692930179f921c279e08a22cef176ead61d8e2aee75b5a62391c3eeed24467",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 4,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase3.ExactData.mem_iff_complete_source_reach",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.support_unique",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.binary_component_source_unique",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.five_component_source_unique",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/root/TriangularPositiveCore.lean",
+      "sha256": "67760a65c544ff5353a3f098779ff08a311829ff226333585ef7535fda85358f",
+      "provided_log_sha256": "18bfb97cec98113b509e53f72745617a6c9b7f834a91dffcaf56cdde5d2f2953",
+      "provided_log_errors": 0,
+      "provided_log_warnings": 0,
+      "provided_log_axiom_reports": 3,
+      "provided_log_axioms": [
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_everywhere_of_nonnegative_boundary",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_slopes",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_is_monomial",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/8ae63d7eac75/phase9/task1/TRIANGULAR_INTERCEPT_CRITERION.md",
+      "sha256": "a297367cc876f54005bf4b907690612b8b6f77cf06973aefc522347e98ca63c7"
+    }
+  ],
+  "local_prime_trial_division": [
+    {
+      "prime": 109,
+      "trial_division_through": 10,
+      "divisor_count": 0
+    },
+    {
+      "prime": 11,
+      "trial_division_through": 3,
+      "divisor_count": 0
+    },
+    {
+      "prime": 3,
+      "trial_division_through": 1,
+      "divisor_count": 0
+    },
+    {
+      "prime": 63463,
+      "trial_division_through": 251,
+      "divisor_count": 0
+    },
+    {
+      "prime": 7933,
+      "trial_division_through": 89,
+      "divisor_count": 0
+    },
+    {
+      "prime": 3967,
+      "trial_division_through": 62,
+      "divisor_count": 0
+    },
+    {
+      "prime": 31,
+      "trial_division_through": 5,
+      "divisor_count": 0
+    }
+  ],
+  "new_theorem_full_Lean_checked": false,
+  "new_analytic_core_provided_Lean_checks": 3,
+  "unrestricted_bounded_L_implies_bounded_K_proved": false,
+  "audit_note": "/workspace/scratch/8ae63d7eac75/phase9/task1/PHASE9_INDEPENDENT_SEMANTIC_AUDIT.md",
+  "audit_note_sha256": "3eab6c3f75e8d660ee596be689bebb7c808b940ee623c231bdb70ef429463ac0"
+}

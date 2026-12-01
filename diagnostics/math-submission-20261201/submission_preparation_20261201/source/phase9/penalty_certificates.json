@@ -1,0 +1,66 @@
+{
+  "status": "EXACT_RATIONAL_PENALTY_CONSTANTS_ACCEPTED",
+  "leaf_potential_cap": {
+    "numerator": 1677721600,
+    "denominator": 493936569
+  },
+  "H2_target_floor": {
+    "numerator": 149011611938476562500000000000000,
+    "denominator": 74510353442747145891189575196951
+  },
+  "log_penalty_budget_strict_upper": {
+    "numerator": 53,
+    "denominator": 100
+  },
+  "exp_lower_Taylor_polynomial": {
+    "numerator": 616508555967797860667033,
+    "denominator": 362880000000000000000000
+  },
+  "root3_forced_parent13_caps": {
+    "root3_and_root7": {
+      "numerator": 6710886400,
+      "denominator": 3457555983
+    },
+    "root3_and_branch_with_child7": {
+      "numerator": 6710886400,
+      "denominator": 3457555983
+    },
+    "root3_and_five_internal_with_child7": {
+      "numerator": 16777216000,
+      "denominator": 8396921673
+    },
+    "root3_and_unary_multiplier_at_least32_with_child7": {
+      "numerator": 107374182400,
+      "denominator": 54826959159
+    }
+  },
+  "cutoff_count_bounds": [
+    {
+      "cutoff": 7,
+      "upper_counts": {
+        "roots_plus_branch_vertices": 3,
+        "unary_resets_without_five": 6,
+        "unary_vertices_with_five": 4
+      }
+    },
+    {
+      "cutoff": 10,
+      "upper_counts": {
+        "roots_plus_branch_vertices": 5,
+        "unary_resets_without_five": 9,
+        "unary_vertices_with_five": 6
+      }
+    },
+    {
+      "cutoff": 100,
+      "upper_counts": {
+        "roots_plus_branch_vertices": 52,
+        "unary_resets_without_five": 105,
+        "unary_vertices_with_five": 65
+      }
+    }
+  ],
+  "scope": "constants only; universal local proofs are in GrahamPenalties.lean",
+  "L5_ge_three_proved": false,
+  "absolute_H2_bound_proved": false
+}

@@ -1,0 +1,42 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:50:16: error(lean.unknownIdentifier): Unknown constant `Finset.sum_mul`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:49:50: error: unsolved goals
+I : Type u_1
+E : Type u_2
+W : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype E
+inst✝ : DecidableEq I
+X : I → E → ℂ
+z : I → W → ℂ
+hz : ∀ (i : I) (v : W → ℂ), ∃ c, ∀ (w : W), v w = ∑ j, if j = i then 0 else c j * z j w
+hx : ∀ (j : I) (c : I → ℂ), ∃ u, ∀ (i : I), i ≠ j → ∑ e, X i e * u e = c i
+T : E → I → W → ℂ
+P : I → W → ℂ := fun i w => ∑ j, if j = i then 0 else ∑ e, X i e * T e j w
+C : I → I → ℂ
+hC : ∀ (i : I) (w : W), P i w = ∑ j, if j = i then 0 else C i j * z j w
+U : I → E → ℂ
+hU : ∀ (j i : I), i ≠ j → ∑ e, X i e * U j e = C i j
+i : I
+w : W
+j : I
+a✝ : j ∈ Finset.univ
+h : ¬j = i
+⊢ ∑ e, X i e * (U j e * z j w) = (∑ e, X i e * U j e) * z j w
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:78:50: error(lean.unknownIdentifier): Unknown constant `Finset.mul_sum`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_extended/CombinedArmCircuits.lean:77:65: error: unsolved goals
+I : Type u_1
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+d : ℂ
+hd : d * (↑(Fintype.card I) - 1) = 1
+F : I → ℂ
+j : I
+s : ℂ := ∑ l, F l
+hs : ∑ i, (s - F i) = (↑(Fintype.card I) - 1) * s
+hdiag : ∑ i, (if i = j then 1 else 0) * (s - F i) = s - F j
+⊢ ∑ x, d * (s - F x) - ∑ x, (if x = j then 1 else 0) * (s - F x) =
+    d * (∑ x, s - ∑ x, F x) - ∑ i, (if i = j then 1 else 0) * (s - F i)
+'OMA.CombinedArmCircuits.arm_correction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CombinedArmCircuits.complement_reconstruction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CombinedArmCircuits.arm_saving_count' depends on axioms: [propext, Quot.sound]
+'OMA.CombinedArmCircuits.capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

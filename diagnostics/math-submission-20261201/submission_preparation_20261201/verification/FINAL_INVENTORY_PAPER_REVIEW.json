@@ -1,0 +1,61 @@
+{
+  "checked_utc": "2026-12-01T03:44:47.081271+00:00",
+  "documents": [
+    {
+      "path": "inventory/ERDOS_SUBMISSION_INVENTORY.md",
+      "sha256": "97a893164a5d88d57568592963516c037472723d682814e86a20d7d3f62c1de7",
+      "bytes": 39635
+    },
+    {
+      "path": "inventory/OTHER_MATH_SUBMISSION_INVENTORY.md",
+      "sha256": "6385b72267b88f0352fd364cdee3fab1d5e1b9ba5d24ecf977e0d6b2fbf62764",
+      "bytes": 36331
+    },
+    {
+      "path": "papers/ADDITIONAL_RESULTS_ENTRY_POINTS.md",
+      "sha256": "9be303ba17a914fb5c0fdc0527754b02f86323299781dfd9fe1f9a795bb31698",
+      "bytes": 30603
+    },
+    {
+      "path": "papers/ERDOS_PRIOR_RESULTS_SUBMISSION.md",
+      "sha256": "bcd21d67d031e9597138b8e59bf0570a6f97b1ca19023ff7ec461e284d7678be",
+      "bytes": 22007
+    },
+    {
+      "path": "papers/FRIEDLAND_GRID_SUBMISSION.md",
+      "sha256": "edcedee5139d4cda43db8cdf7b8b4ae25d79ef54b98a0c267e54fad453c2938c",
+      "bytes": 15899
+    },
+    {
+      "path": "papers/FRIEDLAND_MARKED_RESIDUE_SUBMISSION.md",
+      "sha256": "56e2ce879c86a25b9a39b9e39b2e9cf485aeecca14dd8c8c9a4898bd48cd792d",
+      "bytes": 17343
+    },
+    {
+      "path": "papers/SEVEN_SLICE_CERTIFICATE_SUBMISSION.md",
+      "sha256": "f4f5673eb050d181b5eccd1b7a36f2d14aa4b99fcedc6393ef4e2de6c54e7caf",
+      "bytes": 21407
+    },
+    {
+      "path": "submissions/friedland_seven_split/README.md",
+      "sha256": "427f864e2284e88b85cf7f32e0c9764b0af83244e2d3142af9b6138ca203f602",
+      "bytes": 7570
+    },
+    {
+      "path": "submissions/friedland_seven_split/PR_BODY.md",
+      "sha256": "2b32477d1edfec7bf20223b79d2fe9a8b487f36ed3d6c09f3194b4c4cd097f03",
+      "bytes": 4346
+    }
+  ],
+  "local_link_count": 235,
+  "missing_local_links": [],
+  "all_local_links_exist": true,
+  "friedland_body_sha256": "2b32477d1edfec7bf20223b79d2fe9a8b487f36ed3d6c09f3194b4c4cd097f03",
+  "friedland_local_integrated_kernel_accepted": true,
+  "friedland_remote_branch_created": false,
+  "fresh_counts_unchanged": "20 modules / 73 distinct public names",
+  "final_queue_fresh_kernel_claim": false,
+  "final_queue_source_hashes_match": true,
+  "latest_main_compatibility": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "release_directory_edited": false
+}

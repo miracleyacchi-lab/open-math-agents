@@ -1,0 +1,232 @@
+{
+  "reviewed_utc": "2026-12-01T02:32:19.539296+00:00",
+  "review_kind": "read-only source/type/scope review; not kernel validation of assembled R2",
+  "snapshots": {
+    "release/RESEARCH_RESULTS.md": "a15cb7281a95a7205bcc33948b9a236fc205b983690e40153cf0b512a19c14a4",
+    "release/SUBMISSION_GUIDE.md": "c12fc6c8f21ef4953b3b4b6cf04f52fad5d4ab33fc4f9c0c003c90724d652162",
+    "inventory/ERDOS_SUBMISSION_INVENTORY.md": "f2fe686d546f06ffaeb0af533a1529679b59669606fa9a57236fd8c9c50ad9d6",
+    "source/fork_recovery/r2.lean": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+    "upstream/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+    "upstream/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef"
+  },
+  "r2": {
+    "same_parent_assumptions_in_H1": true,
+    "same_parent_assumptions_in_H2": true,
+    "H1_uniform_prefix_correct": true,
+    "H2_uniform_prefix_correct": true,
+    "parent_common_assumptions": "Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 5) → 41 ≤ n.factorization 5 →\n    (Odd (n.factorization 5) → n.factorization 5 % 6 = 1) →\n    (∀ d ∈ ({5, 6, 7, 8, 10, 12, 13, 14, 16, 19, 20, 22, 26, 28, 29, 31, 32, 34, 37, 38} : Finset ℕ),\n      n.factorization 5 % (2 * d) ≠ d) →\n    padicValNat 2 n % 6 ≠ 3 → padicValNat 2 n % 6 ≠ 5 → padicValNat 2 n % 10 ≠ 5 →\n    padicValNat 2 n % 14 ≠ 7 →\n    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),\n      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →\n    (¬ 8 ∣ n.factorization 5) →\n    (∀ l ∈ ({11497, 18013, 11071} : Finset ℕ), ¬ l ∣ n.factorization 5) →",
+    "parent_conclusion": "padicValNat 2 n ≤ A",
+    "main_target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.H2",
+    "bridge_ancestor": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.kernel_balance_one",
+    "bridge_ancestor_statement_present": true,
+    "source_matches_upstream_local_copy_at_initial_review_only": true,
+    "kernel_acceptance_claimed_at_initial_review": false
+  },
+  "fresh_records": [
+    {
+      "unit": "prime_ray",
+      "proof_modules": 6,
+      "audited_public_declarations": 29,
+      "all_passed": true,
+      "record": "lean_new/verification/20261201T020134Z/verification.json"
+    },
+    {
+      "unit": "friedland_aux",
+      "proof_modules": 5,
+      "audited_public_declarations": 10,
+      "all_passed": true,
+      "record": "lean_other/verification/20261201T020925Z/verification.json"
+    },
+    {
+      "unit": "five_source",
+      "proof_modules": 1,
+      "audited_public_declarations": 9,
+      "all_passed": true,
+      "record": "verification/five_source_recheck/20261201T021851Z/verification.json"
+    },
+    {
+      "unit": "coin",
+      "proof_modules": 1,
+      "audited_public_declarations": 2,
+      "all_passed": true,
+      "record": "lean_portfolio/verification/20261201T022148Z/verification.json"
+    },
+    {
+      "unit": "grid_extra",
+      "proof_modules": 2,
+      "audited_public_declarations": 5,
+      "all_passed": true,
+      "record": "lean_recovered_extra/verification/20261201T022436Z/verification.json"
+    }
+  ],
+  "fresh_proof_modules": 15,
+  "fresh_audited_public_declarations": 55,
+  "distinct_fresh_audited_declaration_names": 55,
+  "historical_phase9_modules": 66,
+  "historical_phase9_not_recompiled_in_review": true,
+  "subsequent_verified_addition": {
+    "recorded_utc": "2026-12-01T02:46:26.719744+00:00",
+    "record": "lean_new/verification/20261201T023927Z/verification.json",
+    "prime_ray_proof_modules": 7,
+    "prime_ray_audited_public_declarations": 32,
+    "latest_fresh_proof_modules": 16,
+    "latest_fresh_distinct_audited_public_declarations": 58,
+    "prior_six_prime_ray_sources_unchanged": true,
+    "ordered_Euler_product_corollary_now_Lean_checked": true,
+    "multiple_ray_forest_bridge_Lean_checked": false,
+    "new_source": "lean_new/PrimeRayEulerProduct.lean"
+  },
+  "final_frozen_auxiliary_review": {
+    "recorded_utc": "2026-12-01T03:04:30.936438+00:00",
+    "source_integrity_record": "verification/FRESH_RELEASE_SOURCE_AUDIT.json",
+    "source_integrity_record_sha256": "5db23b613f8b794a894a714898e5d239e5ef690bafdd97fc4eaa749c497a4f75",
+    "reproduce": "python3 verification/check_fresh_release.py",
+    "recompilation_performed_in_this_integrity_review": false,
+    "all_passed": true,
+    "packages": 6,
+    "proof_modules": 20,
+    "individually_audited_public_declarations": 73,
+    "distinct_audited_fully_qualified_names": 73,
+    "duplicate_audited_names": {},
+    "all_current_source_hashes_match_accepted_records": true,
+    "all_four_extended_originals_unchanged": true,
+    "all_fifteen_extended_public_statements_exactly_preserved": true,
+    "record_list": [
+      {
+        "unit": "prime_ray",
+        "proof_modules": 7,
+        "audited_public_declarations": 32,
+        "record": "lean_new/verification/20261201T023927Z/verification.json"
+      },
+      {
+        "unit": "friedland_aux",
+        "proof_modules": 5,
+        "audited_public_declarations": 10,
+        "record": "lean_other/verification/20261201T020925Z/verification.json"
+      },
+      {
+        "unit": "five_source",
+        "proof_modules": 1,
+        "audited_public_declarations": 9,
+        "record": "verification/five_source_recheck/20261201T021851Z/verification.json"
+      },
+      {
+        "unit": "coin",
+        "proof_modules": 1,
+        "audited_public_declarations": 2,
+        "record": "lean_portfolio/verification/20261201T022148Z/verification.json"
+      },
+      {
+        "unit": "grid_extra",
+        "proof_modules": 2,
+        "audited_public_declarations": 5,
+        "record": "lean_recovered_extra/verification/20261201T022436Z/verification.json"
+      },
+      {
+        "unit": "grid_extended",
+        "proof_modules": 4,
+        "audited_public_declarations": 15,
+        "record": "lean_extended/verification/20261201T025745Z/verification.json"
+      }
+    ],
+    "excluded": [
+      "R2 assembled submission and ancestor builds",
+      "historical phase9 modules",
+      "audit driver modules",
+      "mixed-pencil variable_blocks integration",
+      "general geometric rank connections"
+    ],
+    "latest_extended_verification_record": "lean_extended/verification/20261201T025745Z/verification.json"
+  },
+  "initial_review_snapshots_are_pre_correction": true,
+  "r2_bridge_annotation_correction": {
+    "independent_review": "verification/R2_BRIDGE_ANNOTATION_REVIEW.json",
+    "independent_review_sha256": "9355d5167b52ede82f24e5902802cb5fc01b5d6d55cb51ee76cb822ebbbbf9e1",
+    "reviewed_utc": "2026-12-01T03:09:35.929238+00:00",
+    "raw_source_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+    "prepared_source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+    "all_source_checks_passed": true,
+    "checks": {
+      "exactly_one_expression_replaced": true,
+      "prepared_and_upstream_byte_identical": true,
+      "forest_core_before_bridge_byte_identical": true,
+      "H1_definition_byte_identical": true,
+      "H2_definition_byte_identical": true,
+      "main_byte_identical": true,
+      "bridge_proof_and_all_following_source_byte_identical": true,
+      "actual_parent_source_unchanged": true,
+      "same_parent_premises_in_H1": true,
+      "same_parent_premises_in_H2": true
+    },
+    "changed_lines": [
+      {
+        "line": 1345,
+        "original": "        (∏ p ∈ (n.primeFactors.erase 2).erase 5, p+1) =",
+        "prepared": "        (Finset.prod ((n.primeFactors.erase 2).erase 5) (fun p : ℕ => p + 1)) ="
+      }
+    ],
+    "original_full_check_verdict": "rejected: does not compile",
+    "original_full_check_record": "verification/r2_integrated/attempt_02_latest/verdict.json",
+    "original_annotation_error_detected_by_initial_source_only_review": false,
+    "fixed_attempt": "verification/r2_integrated/attempt_03_bridge_fixed",
+    "auxiliary_package_totals_unchanged": {
+      "packages": 6,
+      "proof_modules": 20,
+      "distinct_audited_public_declarations": 73
+    },
+    "fixed_kernel_acceptance_claimed_at_initial_diff_review": false,
+    "fixed_attempt_status_at_initial_diff_review": "running; verdict pending",
+    "completed_checker_review": {
+      "reviewed_utc": "2026-12-01T03:12:33.363833+00:00",
+      "verdict_record": "verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+      "verdict_record_sha256": "4a8096187363fd8bbd12f3e5c26d1657aa1de87b5c73d9eace1584b2a271ecdc",
+      "run_record": "verification/r2_integrated/attempt_03_bridge_fixed/run.json",
+      "run_record_sha256": "c72a3a79c0f60b3fb8fcc8f46fc10c90b18b4cb91646d5dd149b908c31a7dbcc",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "exit_code": 0,
+      "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3_H2_R2.main",
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H3_R3.H2",
+      "remaining_open_children": 2,
+      "elapsed_seconds": 165.971,
+      "finished_utc": "2026-12-01T03:11:16.401582+00:00",
+      "local_normal_official_checker_acceptance": true,
+      "remote_GitHub_CI_acceptance_claimed": false,
+      "raw_original_source_acceptance_claimed": false,
+      "remaining_log_warning": "More than one module docstring; accepted checker log retains this style warning.",
+      "main_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "parser_cause": {
+      "primary_sources": [
+        {
+          "path": "runtime/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+          "sha256": "2f39541f66288cb9ae9f77d97fd3656825a1dd1a4b5ca6a156f938d8fa1678a8",
+          "declaration": "syntax (name := bigprod) \"∏ \" bigOpBinders BigOpWith ? \", \" term:67 : term"
+        },
+        {
+          "path": "runtime/lean-4.33.1-linux/src/lean/Init/Notation.lean",
+          "sha256": "0a064de7925f6bb8f28ee9e6874076c59fb11f4f507dafd730187596843ce4d0",
+          "declaration": "@[inherit_doc] infixl:65 \" + \"   => HAdd.hAdd"
+        }
+      ],
+      "original_expression_parses_as": "(Finset.prod P (fun p => p)) + 1",
+      "corrected_expression": "Finset.prod P (fun p : ℕ => p + 1)",
+      "product_body_precedence": 67,
+      "addition_precedence": 65,
+      "correction_is_semantic_type_repair_not_only_formatting": true
+    }
+  },
+  "current_R2_status": {
+    "local_normal_official_checker_verdict": "accepted",
+    "accepted_source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+    "verdict_record": "verification/r2_integrated/attempt_03_bridge_fixed/verdict.json",
+    "remaining_open_children": 2,
+    "remote_GitHub_CI_acceptance_claimed": false,
+    "raw_original_source_verdict": "rejected: does not compile"
+  }
+}

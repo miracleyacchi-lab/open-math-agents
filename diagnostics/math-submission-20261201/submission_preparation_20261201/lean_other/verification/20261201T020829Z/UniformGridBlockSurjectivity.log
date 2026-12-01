@@ -1,0 +1,7 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_other/UniformGridBlockSurjectivity.lean:24:9: error(lean.unknownIdentifier): Unknown identifier `ℕ`
+
+Note: It is not possible to treat `ℕ` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+
+Hint: Perhaps you meant `Nat` in place of `ℕ`:
+  [apply] `Nat`
+'OMA.GridParameters.surjective_base_with_repeated_blocks' depends on axioms: [sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,35 @@
+{
+  "status": "accepted",
+  "accepted_attempt": "attempt_02_warm",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "ancestors_source_unchanged": true,
+  "resource_settings_unchanged_between_attempts": true,
+  "history": [
+    {
+      "stage": "attempt_01",
+      "result": "Fault in imported second ancestor; Lean exited with code 1; submission not reached",
+      "cause": "Not determined; official log preserved only the last 6000 characters and omitted the first diagnostic"
+    },
+    {
+      "stage": "ancestor_full_log",
+      "result": "Exact unchanged ancestor succeeded with the same resource settings, exit code 0",
+      "elapsed_seconds": 609.257,
+      "maxrss_kib": 7111628
+    },
+    {
+      "stage": "attempt_02_warm",
+      "result": "Normal complete unchanged official checker accepted",
+      "elapsed_seconds": 95.759,
+      "maxrss_kib": 6379592
+    }
+  ],
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "both_children_open": true,
+  "publication_or_upstream_ci_claimed": false
+}

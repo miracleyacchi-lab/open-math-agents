@@ -1,0 +1,32 @@
+[
+  {
+    "file": "r2.lean",
+    "ref": "3fcc99e08f810e63d629b551344830161f348bc3",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "r2_PR_BODY.md",
+    "ref": "1abde2a31db68567917c0e27c890a3879e32ba09",
+    "path": "diagnostics/erdos1052-reduction-r2-3fcc99e/PR_BODY.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "r2_verification_status.json",
+    "ref": "1abde2a31db68567917c0e27c890a3879e32ba09",
+    "path": "diagnostics/erdos1052-reduction-r2-3fcc99e/verification_status.json",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "ERDOS1052_SHARED_LEDGER_latest.md",
+    "ref": "8a3201b9070bbc8e295bf13d97077ed24ef1b1a5",
+    "path": "diagnostics/ERDOS1052_SHARED_LEDGER.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "file": "phase9_README.md",
+    "ref": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+    "path": "diagnostics/erdos1052-triangular-boundary-20261130/README.md",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

@@ -1,0 +1,1941 @@
+{
+  "catalogue_kind": "exact selected theorem source catalogue",
+  "source_directory": "source/phase9",
+  "historical_verification": "source/phase9/verification.json",
+  "historical_status": "TRIANGULAR_INTERCEPT_AND_BOUNDARY_ROOT_FRESH_LEAN_ACCEPTED",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "historical_module_count": 66,
+  "historical_axiom_report_count": 295,
+  "historical_unique_audited_declarations": 293,
+  "all_historical_source_hashes_match_recovered_files": true,
+  "recompiled_phase9_in_this_catalogue_step": false,
+  "source_modified": false,
+  "official_ci_acceptance_claimed": false,
+  "signature_note": "Exact source headers; inherited variable/open declarations are provided per file. This is not a new elaborator printout.",
+  "external_theorems_not_formalized": [
+    "Evertse–Schlickewei–Schmidt S-unit finiteness theorem",
+    "Full fixed-support or triangular-intercept forest finiteness argument",
+    "External two-base digit-change theorem"
+  ],
+  "unproved_structural_conclusions": [
+    "Bounded leaves imply bounded exceptional internal vertices",
+    "Unconditional bound on all leaves",
+    "Absolute H2 exponent bound"
+  ],
+  "fresh_five_source_check": "verification/five_source_recheck/20261201T021851Z/verification.json",
+  "files": {
+    "SourceFiveCap.lean": {
+      "source_path": "source/phase9/SourceFiveCap.lean",
+      "sha256": "53d7cb414091c6fb07223c35bd43d73ef9b352c38db86669fb2d6d4fcbc40591",
+      "historical_compilation": {
+        "file": "SourceFiveCap.lean",
+        "exit_code": 0,
+        "seconds": 1.169
+      },
+      "imports": [
+        "BinarySource",
+        "Mathlib.Algebra.BigOperators.Associated",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "FiveSourceBound.lean": {
+      "source_path": "source/phase9/FiveSourceBound.lean",
+      "sha256": "b023054d65c7e83e45e36301b7779dfb2ce5847cbb79b0d6561f3ba7059b5507",
+      "historical_compilation": {
+        "file": "FiveSourceBound.lean",
+        "exit_code": 0,
+        "seconds": 1.471
+      },
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Associated",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "TwoLeafClassification.lean": {
+      "source_path": "source/phase9/TwoLeafClassification.lean",
+      "sha256": "b3dc6975d68044c4e51aca583e31214655879ed737a19636c528a51c416b6d2c",
+      "historical_compilation": {
+        "file": "TwoLeafClassification.lean",
+        "exit_code": 0,
+        "seconds": 1.628
+      },
+      "imports": [
+        "AurifeuilleSource",
+        "OddSource",
+        "FourDivSource"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "BinarySourceWitnesses.lean": {
+      "source_path": "source/phase9/BinarySourceWitnesses.lean",
+      "sha256": "27bb2ebf377db90b4892626c99b823849d73322785425c2e5af3bf4eb5d6e211",
+      "historical_compilation": {
+        "file": "BinarySourceWitnesses.lean",
+        "exit_code": 0,
+        "seconds": 1.891
+      },
+      "imports": [
+        "TwoLeafClassification"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Forest"
+      ]
+    },
+    "H2BinaryLeaves.lean": {
+      "source_path": "source/phase9/H2BinaryLeaves.lean",
+      "sha256": "0df46ceb2557c289ad98c709e7a06193abb1d16f0ba1d6877b592a2a2d8d8cf0",
+      "historical_compilation": {
+        "file": "H2BinaryLeaves.lean",
+        "exit_code": 0,
+        "seconds": 1.361
+      },
+      "imports": [
+        "ExactBinaryForest",
+        "SmallExponentExclusion",
+        "BinarySourceWitnesses"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": []
+    },
+    "ExactFiveForest.lean": {
+      "source_path": "source/phase9/ExactFiveForest.lean",
+      "sha256": "9e8c256f18387fd0c0631fae2f7a5027a74c8396881b76e54e665cd58acf456c",
+      "historical_compilation": {
+        "file": "ExactFiveForest.lean",
+        "exit_code": 0,
+        "seconds": 1.699
+      },
+      "imports": [
+        "H2BinaryLeaves"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Forest"
+      ]
+    },
+    "SmallBinaryLowerBound.lean": {
+      "source_path": "source/phase9/SmallBinaryLowerBound.lean",
+      "sha256": "8c7e3be49890f4c2076a85046ed8bfbaaf1fddba27b1e376784bf45078cb9f15",
+      "historical_compilation": {
+        "file": "SmallBinaryLowerBound.lean",
+        "exit_code": 0,
+        "seconds": 2.166
+      },
+      "imports": [
+        "SmallExponentExclusion",
+        "UnitaryNormalization",
+        "Mathlib.Tactic.NormNum.Prime"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open Erdos1052Phase3",
+        "open Erdos1052Phase3.UnitaryNormalization"
+      ]
+    },
+    "UnitaryNormalization.lean": {
+      "source_path": "source/phase9/UnitaryNormalization.lean",
+      "sha256": "353aa07ff7a5e68baeac157b66260ee72887908ff3943f5f4c65f3eddedb27a0",
+      "historical_compilation": {
+        "file": "UnitaryNormalization.lean",
+        "exit_code": 0,
+        "seconds": 3.466
+      },
+      "imports": [
+        "UpstreamDefinitions",
+        "ExactFiveForest",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Finset",
+        "open scoped BigOperators"
+      ]
+    },
+    "FiveDivisorCount.lean": {
+      "source_path": "source/phase9/FiveDivisorCount.lean",
+      "sha256": "ccaa9198c62badc5c9f79d50d73fd9610263c763e651cc827f62b336f575990d",
+      "historical_compilation": {
+        "file": "FiveDivisorCount.lean",
+        "exit_code": 0,
+        "seconds": 1.988
+      },
+      "imports": [
+        "CyclotomicPackets",
+        "ExactFiveForest",
+        "Mathlib.Data.Fintype.Card"
+      ],
+      "variable_declarations": [
+        "variable {a e b v : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase3",
+        "open Erdos1052Phase4"
+      ]
+    },
+    "FiveLeafResidual.lean": {
+      "source_path": "source/phase9/FiveLeafResidual.lean",
+      "sha256": "df5817f1ddd892e3a7a502bceb7e66acdd2500b3eba290d37fdcbdd1a684be23",
+      "historical_compilation": {
+        "file": "FiveLeafResidual.lean",
+        "exit_code": 0,
+        "seconds": 2.051
+      },
+      "imports": [
+        "FiveDivisorCount"
+      ],
+      "variable_declarations": [
+        "variable {a e v s : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open Erdos1052Phase4"
+      ]
+    },
+    "CompletePureFiveObstruction.lean": {
+      "source_path": "source/phase9/CompletePureFiveObstruction.lean",
+      "sha256": "51f795ee7162a6226e045cad56a828b7f5e9aafe9adeb479468a057566e2f575",
+      "historical_compilation": {
+        "file": "CompletePureFiveObstruction.lean",
+        "exit_code": 0,
+        "seconds": 1.633
+      },
+      "imports": [
+        "PureFiveChainObstruction"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Phase4.PureFiveChain"
+      ]
+    },
+    "CompleteQuotientPureObstruction.lean": {
+      "source_path": "source/phase9/CompleteQuotientPureObstruction.lean",
+      "sha256": "2b68c7a1fe442d725a5121517546a41b5682fff734d7b18412baa968182dd810",
+      "historical_compilation": {
+        "file": "CompleteQuotientPureObstruction.lean",
+        "exit_code": 0,
+        "seconds": 2.884
+      },
+      "imports": [
+        "CompletePureFiveObstruction"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Phase4.PureFiveChain"
+      ]
+    },
+    "PureForestQuotientObstruction.lean": {
+      "source_path": "source/phase9/PureForestQuotientObstruction.lean",
+      "sha256": "123b8d35d23e67867e365ddd8e283b68c76fec2fa2b618552cce1969a49eef15",
+      "historical_compilation": {
+        "file": "PureForestQuotientObstruction.lean",
+        "exit_code": 0,
+        "seconds": 1.777
+      },
+      "imports": [
+        "CompleteQuotientPureObstruction",
+        "ExactFiveForest"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Forest Erdos1052Phase3"
+      ]
+    },
+    "MultiplierTwoSourceObstruction.lean": {
+      "source_path": "source/phase9/MultiplierTwoSourceObstruction.lean",
+      "sha256": "52e3a636ccdfe138286c02843eb10263b32133fd6f83176e5031132db0da1e8a",
+      "historical_compilation": {
+        "file": "MultiplierTwoSourceObstruction.lean",
+        "exit_code": 0,
+        "seconds": 1.573
+      },
+      "imports": [
+        "PureForestQuotientObstruction"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Forest Erdos1052Phase3"
+      ]
+    },
+    "FiniteCunninghamSegments.lean": {
+      "source_path": "source/phase9/FiniteCunninghamSegments.lean",
+      "sha256": "acb3a08a004f78aaf1aeefd1b572fa24bca1a0e577b5c9d631f965e90fce7919",
+      "historical_compilation": {
+        "file": "FiniteCunninghamSegments.lean",
+        "exit_code": 0,
+        "seconds": 1.979
+      },
+      "imports": [
+        "CunninghamRayObstruction"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Phase5.CunninghamRay"
+      ]
+    },
+    "ExactExplicitBound.lean": {
+      "source_path": "source/phase9/ExactExplicitBound.lean",
+      "sha256": "9805fff3e1db8bbc4e2aac2a7fe4f931dbb661a5748d869918fc26ccd174da1a",
+      "historical_compilation": {
+        "file": "ExactExplicitBound.lean",
+        "exit_code": 0,
+        "seconds": 1.674
+      },
+      "imports": [
+        "FiniteCutoffNumerics",
+        "ExactProductTail",
+        "ForestReciprocalTail"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Phase7.FiniteThreshold"
+      ]
+    },
+    "ExactForestCutoff.lean": {
+      "source_path": "source/phase9/ExactForestCutoff.lean",
+      "sha256": "103721eba705b5a9cd565d415dbbc5129b017c4b01b9c2286c2fd7d17004e475",
+      "historical_compilation": {
+        "file": "ExactForestCutoff.lean",
+        "exit_code": 0,
+        "seconds": 1.832
+      },
+      "imports": [
+        "ExactFiveForest",
+        "FiniteCunninghamSegments",
+        "ForestCharges"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Forest"
+      ]
+    },
+    "UpstreamExplicitBound.lean": {
+      "source_path": "source/phase9/UpstreamExplicitBound.lean",
+      "sha256": "3c37d9a3bb9308edb568f87456f5721eeed9d94f52c589b30df49bd1bf55b501",
+      "historical_compilation": {
+        "file": "UpstreamExplicitBound.lean",
+        "exit_code": 0,
+        "seconds": 1.9
+      },
+      "imports": [
+        "ExactExplicitBound",
+        "UnitaryNormalization"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Phase3",
+        "open Erdos1052Phase7.FiniteThreshold"
+      ]
+    },
+    "ForestReciprocalTail.lean": {
+      "source_path": "source/phase9/ForestReciprocalTail.lean",
+      "sha256": "9cc4bc076057360369b51aafa3193e7d42383ed0bb952ff80b96c421756af249",
+      "historical_compilation": {
+        "file": "ForestReciprocalTail.lean",
+        "exit_code": 0,
+        "seconds": 1.927
+      },
+      "imports": [
+        "ExactForestCutoff",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "ActualSmoothTail.lean": {
+      "source_path": "source/phase9/ActualSmoothTail.lean",
+      "sha256": "46b9a60be8097eda9b9e8bbd7e3d229549a6a448e1281238c9ecef23d63fcdfe",
+      "historical_compilation": {
+        "file": "ActualSmoothTail.lean",
+        "exit_code": 0,
+        "seconds": 1.936
+      },
+      "imports": [
+        "SmoothGridTail",
+        "ExactProductTail"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase8.SmoothGridTail",
+        "open Erdos1052Phase7.ExactAbundance"
+      ]
+    },
+    "GrahamPenaltyTail.lean": {
+      "source_path": "source/phase9/GrahamPenaltyTail.lean",
+      "sha256": "b8949b22630b70a19834d850eeb188c9218084f7c16bf2dc359b7e0d2ad0e941",
+      "historical_compilation": {
+        "file": "GrahamPenaltyTail.lean",
+        "exit_code": 0,
+        "seconds": 2.058
+      },
+      "imports": [
+        "ActualSmoothTail",
+        "BranchDefectAggregation"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "SmoothTailModulus.lean": {
+      "source_path": "source/phase9/SmoothTailModulus.lean",
+      "sha256": "89e0e8357e648b45446f8afa083ded23f67fe870cb576a1434ee8e92c073ba3f",
+      "historical_compilation": {
+        "file": "SmoothTailModulus.lean",
+        "exit_code": 0,
+        "seconds": 1.583
+      },
+      "imports": [
+        "GrahamPenaltyTail"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase8.SmoothGridTail",
+        "open Erdos1052Phase7.ExactAbundance"
+      ]
+    },
+    "PrefixResolution.lean": {
+      "source_path": "source/phase9/PrefixResolution.lean",
+      "sha256": "e6e293890f9eea4765d6c945dc378ec23b9aca8351c7ba14a8186fc615f7fc9c",
+      "historical_compilation": {
+        "file": "PrefixResolution.lean",
+        "exit_code": 0,
+        "seconds": 2.003
+      },
+      "imports": [
+        "PrefixRootCertificates",
+        "ExactPrefixCompletion",
+        "SmoothTailModulus"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Phase8.SmoothGridTail",
+        "open Erdos1052Phase9.PrefixResolution"
+      ]
+    },
+    "UniformTailExclusion.lean": {
+      "source_path": "source/phase9/UniformTailExclusion.lean",
+      "sha256": "7fb063f73af06c5be66fa434c881b8ac57d0c84dc7c5f51617c59356a38431e5",
+      "historical_compilation": {
+        "file": "UniformTailExclusion.lean",
+        "exit_code": 0,
+        "seconds": 1.832
+      },
+      "imports": [
+        "ActualSmoothTail",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Phase8.UniformTailExclusion"
+      ]
+    },
+    "ExactPrefixRootProduct.lean": {
+      "source_path": "source/phase9/ExactPrefixRootProduct.lean",
+      "sha256": "ac0660bda5ec2b8f3736cb227201d74768693d8cc3f07035f54af4dded3e2035",
+      "historical_compilation": {
+        "file": "ExactPrefixRootProduct.lean",
+        "exit_code": 0,
+        "seconds": 1.57
+      },
+      "imports": [
+        "UniformTailExclusion",
+        "Mathlib.Data.Nat.GCD.BigOperators"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Forest",
+        "open Erdos1052Phase9.PrefixRootProduct"
+      ]
+    },
+    "ExactPrefixCompletion.lean": {
+      "source_path": "source/phase9/ExactPrefixCompletion.lean",
+      "sha256": "a3ff4e2245fa2cd761566defd20276c7cd20ef751d28216eed8d635b00b90605",
+      "historical_compilation": {
+        "file": "ExactPrefixCompletion.lean",
+        "exit_code": 0,
+        "seconds": 1.691
+      },
+      "imports": [
+        "ExactPrefixRootProduct"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Phase9.PrefixRootProduct",
+        "open Erdos1052Forest"
+      ]
+    },
+    "PrefixRootCertificates.lean": {
+      "source_path": "source/phase9/PrefixRootCertificates.lean",
+      "sha256": "ad2f8bb89b0d2c37b9576e38872007693cc4a705d437cd5341fc822432b99086",
+      "historical_compilation": {
+        "file": "PrefixRootCertificates.lean",
+        "exit_code": 0,
+        "seconds": 2.077
+      },
+      "imports": [
+        "ExactPrefixRootProduct"
+      ],
+      "variable_declarations": [
+        "variable {a e : ℕ} {P : Finset ℕ}"
+      ],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase7.ExactAbundance",
+        "open Erdos1052Phase8.UniformTailExclusion",
+        "open Erdos1052Phase9.PrefixRootProduct"
+      ]
+    },
+    "ForestCharges.lean": {
+      "source_path": "source/phase9/ForestCharges.lean",
+      "sha256": "e576681abd743d7d47d171ccfeb45de2164f27c1cad7baec3e8c6c7ee59264bc",
+      "historical_compilation": {
+        "file": "ForestCharges.lean",
+        "exit_code": 0,
+        "seconds": 1.191
+      },
+      "imports": [
+        "ForestCore"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "GrahamPenalties.lean": {
+      "source_path": "source/phase9/GrahamPenalties.lean",
+      "sha256": "eb2f43316aab52d010691e74ea238008ec0135ae556aa2ee65ea7699a7ceaf74",
+      "historical_compilation": {
+        "file": "GrahamPenalties.lean",
+        "exit_code": 0,
+        "seconds": 1.517
+      },
+      "imports": [
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "MultiChildGraham.lean": {
+      "source_path": "source/phase9/MultiChildGraham.lean",
+      "sha256": "f427134e8df1cd87190c19662d54dfe9c1dab845dd729e66dd8d0c9854f67b7f",
+      "historical_compilation": {
+        "file": "MultiChildGraham.lean",
+        "exit_code": 0,
+        "seconds": 1.376
+      },
+      "imports": [
+        "GrahamPenalties",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open Erdos1052Phase4.GrahamPenalties"
+      ]
+    },
+    "BranchDefectAggregation.lean": {
+      "source_path": "source/phase9/BranchDefectAggregation.lean",
+      "sha256": "ced540118dac4ce12ff269308f003923fbe3597fd70754f39ebf84df9a0024b1",
+      "historical_compilation": {
+        "file": "BranchDefectAggregation.lean",
+        "exit_code": 0,
+        "seconds": 1.737
+      },
+      "imports": [
+        "MultiChildGraham",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "UnarySegmentLoss.lean": {
+      "source_path": "source/phase9/UnarySegmentLoss.lean",
+      "sha256": "df5d13751c8014b0ac6523c63c38cbf3bcc736c733576b91075d84e34e98f0bd",
+      "historical_compilation": {
+        "file": "UnarySegmentLoss.lean",
+        "exit_code": 0,
+        "seconds": 1.409
+      },
+      "imports": [
+        "GrahamPenalties",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase4.GrahamPenalties"
+      ]
+    },
+    "DyadicChainDigits.lean": {
+      "source_path": "source/phase9/DyadicChainDigits.lean",
+      "sha256": "3af093801583266da7018149fffc94334f7d8c2ff1c9e47bd50c361c4387c646",
+      "historical_compilation": {
+        "file": "DyadicChainDigits.lean",
+        "exit_code": 0,
+        "seconds": 1.391
+      },
+      "imports": [
+        "Mathlib.Data.Nat.BitIndices",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "DoublingSignedSums.lean": {
+      "source_path": "source/phase9/DoublingSignedSums.lean",
+      "sha256": "fde012f9a8bdc345edccedbcd7c40dfae1eaa1d910311b468c84640d2ad1004a",
+      "historical_compilation": {
+        "file": "DoublingSignedSums.lean",
+        "exit_code": 0,
+        "seconds": 1.097
+      },
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Int.Order.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "InterceptSupport.lean": {
+      "source_path": "source/phase9/InterceptSupport.lean",
+      "sha256": "8f46451777eb9e11dc1db2b4d70e8edc4abfa9aceb7f928b6bec14a0c407c3fb",
+      "historical_compilation": {
+        "file": "InterceptSupport.lean",
+        "exit_code": 0,
+        "seconds": 1.764
+      },
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "InterceptPrimeCap.lean": {
+      "source_path": "source/phase9/InterceptPrimeCap.lean",
+      "sha256": "0a56d1a08804d90ad7ecf4f9906c672fcb3999788577ee668d17e6a5d73210bf",
+      "historical_compilation": {
+        "file": "InterceptPrimeCap.lean",
+        "exit_code": 0,
+        "seconds": 1.25
+      },
+      "imports": [
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "InterceptSourceArithmetic.lean": {
+      "source_path": "source/phase9/InterceptSourceArithmetic.lean",
+      "sha256": "41a072effb123da4dcbb98de118cba6771ce50f20713c98ab852f9b7acaec72d",
+      "historical_compilation": {
+        "file": "InterceptSourceArithmetic.lean",
+        "exit_code": 0,
+        "seconds": 2.333
+      },
+      "imports": [
+        "BalanceCore",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.NormNum.Prime",
+        "Mathlib.Tactic.Ring"
+      ],
+      "variable_declarations": [],
+      "open_declarations": []
+    },
+    "PositiveMonomialRigidity.lean": {
+      "source_path": "source/phase9/PositiveMonomialRigidity.lean",
+      "sha256": "59c2f1c2c79a5d64a05c2abe638789fffab1dfae2ced358cc724e3141b47e69f",
+      "historical_compilation": {
+        "file": "PositiveMonomialRigidity.lean",
+        "exit_code": 0,
+        "seconds": 1.531
+      },
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Topology.Order.IntermediateValue",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators"
+      ]
+    },
+    "TriangularPositiveCore.lean": {
+      "source_path": "source/phase9/TriangularPositiveCore.lean",
+      "sha256": "67760a65c544ff5353a3f098779ff08a311829ff226333585ef7535fda85358f",
+      "historical_compilation": {
+        "file": "TriangularPositiveCore.lean",
+        "exit_code": 0,
+        "seconds": 1.613
+      },
+      "imports": [
+        "PositiveMonomialRigidity",
+        "Mathlib.Topology.Connected.Clopen"
+      ],
+      "variable_declarations": [],
+      "open_declarations": [
+        "open scoped BigOperators",
+        "open Erdos1052Phase8.PositiveMonomialRigidity"
+      ]
+    },
+    "SourceSupportUniqueness.lean": {
+      "source_path": "source/phase9/SourceSupportUniqueness.lean",
+      "sha256": "bd6bbad029ebe1764190f09ad4be4316706156db166e88a25a196bb0d3fab1d5",
+      "historical_compilation": {
+        "file": "SourceSupportUniqueness.lean",
+        "exit_code": 0,
+        "seconds": 1.719
+      },
+      "imports": [
+        "ExactFiveForest"
+      ],
+      "variable_declarations": [
+        "variable {a a' e e' : ℕ} {P Q : Finset ℕ}"
+      ],
+      "open_declarations": []
+    }
+  },
+  "groups": [
+    {
+      "id": "source_five_cap",
+      "title": "Absolute five-adic source cap",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.BinarySource.not_125_dvd_source",
+          "file": "SourceFiveCap.lean",
+          "exact_source_signature": "theorem not_125_dvd_source {a : ℕ} (F : BinarySource a) :\n    ¬ 125 ∣ 2^a+1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.BinarySource.five_source_exponent_le_two",
+          "file": "SourceFiveCap.lean",
+          "exact_source_signature": "theorem five_source_exponent_le_two {a : ℕ} (F : BinarySource a) : F.c ≤ 2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052FiveSourceBound.source_41_101_collision",
+          "file": "FiveSourceBound.lean",
+          "exact_source_signature": "theorem source_41_101_collision {a e : ℕ} {P : Finset ℕ}\n    (hP : ∀ p ∈ P, p.Prime)\n    (E : (2^a+1)*(5^e+1)*(∏ p ∈ P, (p+1)) =\n      2^(a+1)*5^e*∏ p ∈ P, p)\n    (h41 : 41 ∣ 2^a+1) (h101 : 101 ∣ 2^a+1) : False",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        },
+        {
+          "name": "Erdos1052FiveSourceBound.not_dvd_125_of_balance",
+          "file": "FiveSourceBound.lean",
+          "exact_source_signature": "theorem not_dvd_125_of_balance {a e : ℕ} {P : Finset ℕ}\n    (hP : ∀ p ∈ P, p.Prime)\n    (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * (∏ p ∈ P, (p + 1)) =\n      2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :\n    ¬ 125 ∣ 2 ^ a + 1",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        },
+        {
+          "name": "Erdos1052FiveSourceBound.source_factorization_five_le_two",
+          "file": "FiveSourceBound.lean",
+          "exact_source_signature": "theorem source_factorization_five_le_two {a e : ℕ} {P : Finset ℕ}\n    (hP : ∀ p ∈ P, p.Prime)\n    (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * (∏ p ∈ P, (p + 1)) =\n      2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :\n    (2 ^ a + 1).factorization 5 ≤ 2",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        },
+        {
+          "name": "Erdos1052FiveSourceBound.source_padicValNat_five_le_two",
+          "file": "FiveSourceBound.lean",
+          "exact_source_signature": "theorem source_padicValNat_five_le_two {a e : ℕ} {P : Finset ℕ}\n    (hP : ∀ p ∈ P, p.Prime)\n    (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * (∏ p ∈ P, (p + 1)) =\n      2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :\n    padicValNat 5 (2 ^ a + 1) ≤ 2",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        }
+      ]
+    },
+    {
+      "id": "two_binary_leaves",
+      "title": "Exact classification of binary sources with at most two leaves",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.BinarySource.two_leaf_classification",
+          "file": "TwoLeafClassification.lean",
+          "exact_source_signature": "theorem two_leaf_classification {a : ℕ} (F : BinarySource a)\n    (ha : 0 < a) (hleaves : F.leaves.card ≤ 2) :\n    a = 1 ∨ a = 2 ∨ a = 6 ∨ a = 10",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.BinarySource.exists_two_leaf_source_iff",
+          "file": "BinarySourceWitnesses.lean",
+          "exact_source_signature": "theorem exists_two_leaf_source_iff {a : ℕ} (ha : 0 < a) :\n    (∃ F : BinarySource a, F.leaves.card ≤ 2) ↔\n      a = 1 ∨ a = 2 ∨ a = 6 ∨ a = 10",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actual_leaf_lower_bounds",
+      "title": "Actual forest and exponent lower bounds",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.ExactData.three_le_binary_leaves",
+          "file": "H2BinaryLeaves.lean",
+          "exact_source_signature": "theorem three_le_binary_leaves (E : ExactData a e P)\n    (ha : 0 < a) (he : 2 ≤ e) (h8 : ¬ 8 ∣ e) : 3 ≤ E.L2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.H2_three_le_binary_leaves",
+          "file": "H2BinaryLeaves.lean",
+          "exact_source_signature": "theorem H2_three_le_binary_leaves (E : ExactData a e P)\n    (ha : 0 < a) (he : 41 ≤ e) (h8 : ¬ 8 ∣ e) : 3 ≤ E.L2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.two_le_five_leaves",
+          "file": "ExactFiveForest.lean",
+          "exact_source_signature": "theorem two_le_five_leaves (E : ExactData a e P) (he : 5 ≤ e)\n    (h8 : ¬ 8 ∣ e) : 2 ≤ E.L5",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.total_leaves_eq_binary_add_five",
+          "file": "ExactFiveForest.lean",
+          "exact_source_signature": "theorem total_leaves_eq_binary_add_five (E : ExactData a e P) :\n    E.Ltotal = E.L2 + E.L5",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.five_le_total_leaves",
+          "file": "ExactFiveForest.lean",
+          "exact_source_signature": "theorem five_le_total_leaves (E : ExactData a e P) (ha : 0 < a)\n    (he : 5 ≤ e) (h8 : ¬ 8 ∣ e) : 5 ≤ E.Ltotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.H2_five_le_total_leaves",
+          "file": "ExactFiveForest.lean",
+          "exact_source_signature": "theorem H2_five_le_total_leaves (E : ExactData a e P) (ha : 0 < a)\n    (he : 41 ≤ e) (h8 : ¬ 8 ∣ e) : 5 ≤ E.Ltotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.fourteen_le_binary_exponent",
+          "file": "SmallBinaryLowerBound.lean",
+          "exact_source_signature": "theorem fourteen_le_binary_exponent (E : ExactData a e P)\n    (ha : 0 < a) (he : 2 ≤ e) (h8 : ¬ 8 ∣ e) : 14 ≤ a",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.SmallBinaryLowerBound.upstream_H2_fourteen_le_binary_exponent",
+          "file": "SmallBinaryLowerBound.lean",
+          "exact_source_signature": "theorem upstream_H2_fourteen_le_binary_exponent {n : ℕ}\n    (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (he : 41 ≤ n.factorization 5) (h8 : ¬ 8 ∣ n.factorization 5) :\n    14 ≤ padicValNat 2 n",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_three_le_binary_leaves",
+          "file": "UnitaryNormalization.lean",
+          "exact_source_signature": "theorem upstream_H2_three_le_binary_leaves {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (he : 41 ≤ n.factorization 5) (h8 : ¬ 8 ∣ n.factorization 5) :\n    3 ≤ (actualBinaryLeaves n).card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_two_le_five_leaves",
+          "file": "UnitaryNormalization.lean",
+          "exact_source_signature": "theorem upstream_H2_two_le_five_leaves {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (he : 41 ≤ n.factorization 5) (h8 : ¬ 8 ∣ n.factorization 5) :\n    2 ≤ (actualFiveLeaves n).card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.UnitaryNormalization.upstream_H2_five_le_total_leaves",
+          "file": "UnitaryNormalization.lean",
+          "exact_source_signature": "theorem upstream_H2_five_le_total_leaves {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (he : 41 ≤ n.factorization 5) (h8 : ¬ 8 ∣ n.factorization 5) :\n    5 ≤ (actualLeaves n).card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five_divisor_count",
+      "title": "Odd-part divisor count and five-source leaves",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.ExactData.odd_divisor_count_le_five_roots",
+          "file": "FiveDivisorCount.lean",
+          "exact_source_signature": "theorem odd_divisor_count_le_five_roots (E : ExactData a e P)\n    (hb : 0 < b) (hv : Odd v) (he : e = b*v) :\n    v.divisors.card ≤ E.fiveForest.roots.card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.odd_divisor_count_le_five_leaves",
+          "file": "FiveDivisorCount.lean",
+          "exact_source_signature": "theorem odd_divisor_count_le_five_leaves (E : ExactData a e P)\n    (hb : 0 < b) (hv : Odd v) (he : e = b*v) : v.divisors.card ≤ E.L5",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_roots",
+          "file": "FiveDivisorCount.lean",
+          "exact_source_signature": "theorem odd_part_divisor_count_le_five_roots (E : ExactData a e P)\n    {s : ℕ} (hv : Odd v) (he : e = 2^s*v) :\n    v.divisors.card ≤ E.fiveForest.roots.card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.odd_part_divisor_count_le_five_leaves",
+          "file": "FiveDivisorCount.lean",
+          "exact_source_signature": "theorem odd_part_divisor_count_le_five_leaves (E : ExactData a e P)\n    {s : ℕ} (hv : Odd v) (he : e = 2^s*v) : v.divisors.card ≤ E.L5",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.three_add_odd_part_divisor_count_le_total_leaves",
+          "file": "FiveDivisorCount.lean",
+          "exact_source_signature": "theorem three_add_odd_part_divisor_count_le_total_leaves (E : ExactData a e P)\n    (ha : 0 < a) (he2 : 2 ≤ e) (h8 : ¬ 8 ∣ e)\n    {s : ℕ} (hv : Odd v) (he : e = 2^s*v) :\n    3 + v.divisors.card ≤ E.Ltotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prime_odd_part_of_five_leaves_le_two",
+          "file": "FiveLeafResidual.lean",
+          "exact_source_signature": "theorem prime_odd_part_of_five_leaves_le_two (E : ExactData a e P)\n    (hL : E.L5 ≤ 2) (hv : Odd v) (hv1 : 1 < v) (he : e = 2^s*v) :\n    Nat.Prime v",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.three_le_five_leaves_of_composite_odd_part",
+          "file": "FiveLeafResidual.lean",
+          "exact_source_signature": "theorem three_le_five_leaves_of_composite_odd_part (E : ExactData a e P)\n    (hv : Odd v) (hv1 : 1 < v) (hnp : ¬ Nat.Prime v) (he : e = 2^s*v) :\n    3 ≤ E.L5",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.six_le_total_leaves_of_composite_odd_part",
+          "file": "FiveLeafResidual.lean",
+          "exact_source_signature": "theorem six_le_total_leaves_of_composite_odd_part (E : ExactData a e P)\n    (ha : 0 < a) (he2 : 2 ≤ e) (h8 : ¬ 8 ∣ e)\n    (hv : Odd v) (hv1 : 1 < v) (hnp : ¬ Nat.Prime v) (he : e = 2^s*v) :\n    6 ≤ E.Ltotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complete_five_quotient",
+      "title": "Complete five-source quotient and pure-chain obstructions",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase5.PureFiveChain.no_pure_equation",
+          "file": "CompletePureFiveObstruction.lean",
+          "exact_source_signature": "theorem no_pure_equation {b h R N : ℕ}\n    (hb : b = 1 ∨ b = 2 ∨ b = 4) (hNeven : Even N) (hN : 0 < N) :\n    ¬ PureEquation b h R N",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase5.PureFiveChain.no_complete_quotient_pure_tail",
+          "file": "CompleteQuotientPureObstruction.lean",
+          "exact_source_signature": "theorem no_complete_quotient_pure_tail {b p Q h R : ℕ}\n    (hb : b = 1 ∨ b = 2 ∨ b = 4) (hpodd : Odd p) (hp : 1 < p)\n    (hquot : Q*(5^b+1) = 5^(b*p)+1) :\n    Q-1 ≠ 2^h*(2^R-1)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase5.PureFiveChain.pure_component_normal_form",
+          "file": "PureForestQuotientObstruction.lean",
+          "exact_source_signature": "theorem pure_component_normal_form (F : NatForest) {Q : ℕ}\n    (hQ : Q ∈ F.nodes)\n    (hpositive : ∀ p, F.Desc Q p → 1 ≤ p)\n    (hpure : PureMultiplierTwoComponent F Q) :\n    ∃ h R : ℕ, Q-1 = 2^h*(2^R-1)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase5.PureFiveChain.actual_complete_quotient_not_pure",
+          "file": "PureForestQuotientObstruction.lean",
+          "exact_source_signature": "theorem actual_complete_quotient_not_pure {a e b p Q : ℕ} {P : Finset ℕ}\n    (E : ExactData a e P) (hb : b = 1 ∨ b = 2 ∨ b = 4)\n    (hpodd : Odd p) (hp : 1 < p) (he : e = b*p)\n    (hquot : Q*(5^b+1) = 5^(b*p)+1) (hQo : Ordinary Q) :\n    ¬ PureMultiplierTwoComponent E.fiveForest Q",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase5.PureFiveChain.actual_complete_quotient_has_non_two_edge",
+          "file": "MultiplierTwoSourceObstruction.lean",
+          "exact_source_signature": "theorem actual_complete_quotient_has_non_two_edge {a e b p Q : ℕ}\n    {P : Finset ℕ} (E : ExactData a e P)\n    (hb : b = 1 ∨ b = 2 ∨ b = 4) (hpodd : Odd p) (hp : 1 < p)\n    (he : e = b*p) (hquot : Q*(5^b+1) = 5^(b*p)+1) (hQo : Ordinary Q) :\n    ∃ q, E.fiveForest.Desc Q q ∧\n      ∃ z ∈ E.fiveForest.children q, q+1 ≠ 2*z",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finite_explicit_bound",
+      "title": "Finite Cunningham obstruction and explicit complexity bound",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase6.FiniteCunningham.finite_prime_segment_length_le",
+          "file": "FiniteCunninghamSegments.lean",
+          "exact_source_signature": "theorem finite_prime_segment_length_le {f : ℕ → ℕ} {m : ℕ}\n    (hprime : ∀ i ≤ m, (f i).Prime) (hodd : f 0 ≠ 2)\n    (hstep : ∀ i < m, f (i+1)+1 = 2*f i) :\n    m ≤ f 0-2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase6.FiniteCunningham.finite_prime_segment_endpoint_le",
+          "file": "FiniteCunninghamSegments.lean",
+          "exact_source_signature": "theorem finite_prime_segment_endpoint_le {f : ℕ → ℕ} {m H : ℕ}\n    (hprime : ∀ i ≤ m, (f i).Prime) (hodd : f 0 ≠ 2)\n    (hstep : ∀ i < m, f (i+1)+1 = 2*f i) (hstart : f 0 ≤ H) :\n    f m ≤ H*2^H",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.critical_interval_of_large_exponent",
+          "file": "ExactExplicitBound.lean",
+          "exact_source_signature": "theorem critical_interval_of_large_exponent (E : ExactData a e P)\n    {L0 H : ℕ} (hL : E.Ltotal ≤ L0) (hH : 2 ≤ H)\n    (hx : 2*(chainCap H)^2+5 ≤ max a e) :\n    ∃ q ∈ E.criticalVertices, H < q ∧ q ≤ nextCutoff L0 H",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.explicit_max_bound",
+          "file": "ExactExplicitBound.lean",
+          "exact_source_signature": "theorem explicit_max_bound (E : ExactData a e P)\n    {L0 K0 : ℕ} (hL : E.Ltotal ≤ L0) (hK : E.Ktotal ≤ K0) :\n    max a e ≤ exponentCap L0 K0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.complexity_escape_of_large_exponent",
+          "file": "ExactExplicitBound.lean",
+          "exact_source_signature": "theorem complexity_escape_of_large_exponent (E : ExactData a e P)\n    {L0 K0 : ℕ} (hx : exponentCap L0 K0 < max a e) :\n    L0 < E.Ltotal ∨ K0 < E.Ktotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.criticalVertices_card_le",
+          "file": "ExactForestCutoff.lean",
+          "exact_source_signature": "theorem criticalVertices_card_le (E : ExactData a e P) :\n    E.criticalVertices.card ≤ 2*E.Ltotal+E.Ktotal",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.UnitaryNormalization.upstream_bounded_complexity_exponents",
+          "file": "UpstreamExplicitBound.lean",
+          "exact_source_signature": "theorem upstream_bounded_complexity_exponents {n L0 K0 : ℕ}\n    (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (hL : (actualLeaves n).card ≤ L0)\n    (hK : (actualInternalExceptions n).card ≤ K0) :\n    max (padicValNat 2 n) (padicValNat 5 n) ≤ exponentCap L0 K0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.UnitaryNormalization.upstream_complexity_escape",
+          "file": "UpstreamExplicitBound.lean",
+          "exact_source_signature": "theorem upstream_complexity_escape {n L0 K0 : ℕ}\n    (hn : Erdos1052.IsUnitaryPerfect n)\n    (hr : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 5)\n    (hx : exponentCap L0 K0 < max (padicValNat 2 n) (padicValNat 5 n)) :\n    L0 < (actualLeaves n).card ∨ K0 < (actualInternalExceptions n).card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uniform_tail",
+      "title": "Actual reciprocal, abundance, and high-child tails",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.ExactData.reciprocal_tail_le_of_leaves_le",
+          "file": "ForestReciprocalTail.lean",
+          "exact_source_signature": "theorem reciprocal_tail_le_of_leaves_le (E : ExactData a e P)\n    {T L0 : ℕ} (hT : 0 < T) (hL : E.Ltotal ≤ L0) :\n    (∑ p ∈ P.filter (fun p => T < p), (1:ℚ)/(p:ℚ)) ≤\n      2*(L0:ℚ)/(T:ℚ)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.reciprocal_tail_le_uniform_dyadic",
+          "file": "ActualSmoothTail.lean",
+          "exact_source_signature": "theorem reciprocal_tail_le_uniform_dyadic (E : ExactData a e P) (m : ℕ) :\n    (∑ p ∈ P.filter (fun p => 2^m < p), (1:ℚ)/(p:ℚ)) ≤\n      (2*((m+1:ℕ):ℚ)^2+4)/(2:ℚ)^m",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.abundance_tail_le_uniform_dyadic",
+          "file": "ActualSmoothTail.lean",
+          "exact_source_signature": "theorem abundance_tail_le_uniform_dyadic (E : ExactData a e P) (m : ℕ) :\n    ratio P - ratio (P.filter (fun p => p ≤ 2^m)) ≤\n      (4*((m+1:ℕ):ℚ)^2+8)/(2:ℚ)^m",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.high_child_defect_sum_le_uniform_dyadic",
+          "file": "GrahamPenaltyTail.lean",
+          "exact_source_signature": "theorem high_child_defect_sum_le_uniform_dyadic (E : ExactData a e P)\n    (J : Finset ℕ) (hJ : J ⊆ P) (m : ℕ)\n    (hlarge : ∀ p ∈ J, ∀ q ∈ E.allForest.children p, 2^m < q) :\n    (∑ p ∈ J, E.allForest.grahamDefect p) ≤\n      (2*((m+1:ℕ):ℚ)^2+4)/(2:ℚ)^m",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.reciprocal_tail_explicit_modulus",
+          "file": "SmoothTailModulus.lean",
+          "exact_source_signature": "theorem reciprocal_tail_explicit_modulus (E : ExactData a e P) (n : ℕ) :\n    (∑ p ∈ P.filter (fun p => 2^(2*n+8) < p), (1:ℚ)/(p:ℚ)) ≤\n      1/(2:ℚ)^n",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.high_child_defect_explicit_modulus",
+          "file": "SmoothTailModulus.lean",
+          "exact_source_signature": "theorem high_child_defect_explicit_modulus (E : ExactData a e P)\n    (J : Finset ℕ) (hJ : J ⊆ P) (n : ℕ)\n    (hlarge : ∀ p ∈ J, ∀ q ∈ E.allForest.children p, 2^(2*n+8) < q) :\n    (∑ p ∈ J, E.allForest.grahamDefect p) ≤ 1/(2:ℚ)^n",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.abundance_tail_explicit_modulus",
+          "file": "PrefixResolution.lean",
+          "exact_source_signature": "theorem abundance_tail_explicit_modulus (E : ExactData a e P) (n : ℕ) :\n    ratio P-ratio (P.filter (fun p => p ≤ 2^(2*n+8))) ≤ 2/(2:ℚ)^n",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_mass",
+          "file": "UniformTailExclusion.lean",
+          "exact_source_signature": "theorem uniform_prefix_mass (E : ExactData a e P) {m : ℕ}\n    (hm : m ≤ max a e) :\n    (2:ℚ)^m ≤ (16*((m+1:ℕ):ℚ)^2+40) *\n      (denominator (P.filter (fun p => p ≤ 2^m)):ℚ)^2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefix_roots",
+      "title": "Reduced prefix denominator, completion equation, and forced extension",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_ratio_eq_root_quotient",
+          "file": "ExactPrefixRootProduct.lean",
+          "exact_source_signature": "theorem prefix_ratio_eq_root_quotient (E : ExactData a e P) (T : ℕ) :\n    ratio (P.filter (fun p => p ≤ T)) =\n      (smoothNumerator (P.filter (fun p => p ≤ T)):ℚ) /\n        (E.prefixRootProduct T:ℚ)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_smooth_coprime_root_product",
+          "file": "ExactPrefixRootProduct.lean",
+          "exact_source_signature": "theorem prefix_smooth_coprime_root_product (E : ExactData a e P) (T : ℕ) :\n    (smoothNumerator (P.filter (fun p => p ≤ T))).Coprime (E.prefixRootProduct T)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_completion_equation",
+          "file": "ExactPrefixCompletion.lean",
+          "exact_source_signature": "theorem prefix_completion_equation (E : ExactData a e P) (T : ℕ) :\n    (2^a+1)*(5^e+1) * smoothNumerator (P.filter (fun p => p ≤ T)) *\n        numerator (P \\ P.filter (fun p => p ≤ T)) =\n      2^(a+1)*5^e * E.prefixRootProduct T *\n        denominator (P \\ P.filter (fun p => p ≤ T))",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_integer_root_gap",
+          "file": "PrefixRootCertificates.lean",
+          "exact_source_signature": "theorem prefix_integer_root_gap (E : ExactData a e P) (T : ℕ) :\n    (1:ℚ)/(E.prefixRootProduct T:ℚ) ≤\n      2-ratio (P.filter (fun p => p ≤ T))",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.prefix_uniform_five_root_gap",
+          "file": "PrefixRootCertificates.lean",
+          "exact_source_signature": "theorem prefix_uniform_five_root_gap (E : ExactData a e P) (T : ℕ) :\n    (1:ℚ)/(4*(E.prefixRootProduct T:ℚ)^2) ≤\n      sourceTarget 5 e-ratio (P.filter (fun p => p ≤ T))",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass",
+          "file": "PrefixRootCertificates.lean",
+          "exact_source_signature": "theorem uniform_prefix_root_mass (E : ExactData a e P) {m : ℕ}\n    (hm : m ≤ max a e) :\n    (2:ℚ)^m ≤ (16*((m+1:ℕ):ℚ)^2+40) * (E.prefixRootProduct (2^m):ℚ)^2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.uniform_prefix_root_mass_both",
+          "file": "PrefixRootCertificates.lean",
+          "exact_source_signature": "theorem uniform_prefix_root_mass_both (E : ExactData a e P) {m : ℕ}\n    (hma : m ≤ a) (hme : m ≤ e) :\n    (2:ℚ)^m ≤ (4*((m+1:ℕ):ℚ)^2+12) * (E.prefixRootProduct (2^m):ℚ)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.source_exponents_lt_resolution_of_prefix_contained",
+          "file": "PrefixResolution.lean",
+          "exact_source_signature": "theorem source_exponents_lt_resolution_of_prefix_contained\n    (E : ExactData a e P) (H : ℕ)\n    (hcontained : P.filter (fun p => p ≤ resolutionCutoff (E.prefixRootProduct H)) ⊆\n      P.filter (fun p => p ≤ H)) :\n    max a e < resolutionExponent (E.prefixRootProduct H)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.forced_boundary_extension",
+          "file": "PrefixResolution.lean",
+          "exact_source_signature": "theorem forced_boundary_extension (E : ExactData a e P) (H : ℕ)\n    (hsource : resolutionExponent (E.prefixRootProduct H) ≤ max a e) :\n    ∃ p ∈ P, H < p ∧ p ≤ resolutionCutoff (E.prefixRootProduct H) ∧\n      E.allForest.children p ⊆ E.allForest.lowerBoundaryRoots H",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "penalty",
+      "title": "Exact unary and branch penalties, including all extra-child aggregation",
+      "theorems": [
+        {
+          "name": "Erdos1052Forest.NatForest.sum_extra_children_add_card_roots",
+          "file": "ForestCharges.lean",
+          "exact_source_signature": "theorem sum_extra_children_add_card_roots (F : NatForest) :\n    (∑ p ∈ F.nonLeaves, ((F.children p).card - 1)) + F.roots.card =\n      F.leaves.card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.extraChildren_card",
+          "file": "ForestCharges.lean",
+          "exact_source_signature": "theorem extraChildren_card (F : NatForest) (select : ℕ → ℕ)\n    (hselect : ∀ p ∈ F.nonLeaves, select p ∈ F.children p) :\n    (F.extraChildren select).card =\n      ∑ p ∈ F.nonLeaves, ((F.children p).card - 1)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.chargedVertices_card",
+          "file": "ForestCharges.lean",
+          "exact_source_signature": "theorem chargedVertices_card (F : NatForest) (select : ℕ → ℕ)\n    (hselect : ∀ p ∈ F.nonLeaves, select p ∈ F.children p) :\n    (F.chargedVertices select).card = F.leaves.card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Forest.NatForest.cutVertices_card",
+          "file": "ForestCharges.lean",
+          "exact_source_signature": "theorem cutVertices_card (F : NatForest) (marked : Finset ℕ)\n    (hmarked : marked ⊆ F.nonLeaves)\n    (hunary : ∀ p ∈ F.nonLeaves, p ∉ marked → (F.children p).card = 1) :\n    (F.cutVertices marked).card = F.leaves.card + marked.card",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.unary_defect_eq",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem unary_defect_eq {M q : ℚ} (hd : M*q-2 ≠ 0) :\n    1-unaryRho M q = (M-2)/(M*q-2)",
+          "historical_individual_axiom_report_found": false,
+          "historical_axioms": null
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.unary_reset_penalty",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem unary_reset_penalty {M q : ℚ} (hM : 4 ≤ M) (hq : 1 < q) :\n    1/(2*q-1) ≤ 1-unaryRho M q",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.unary_five_penalty",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem unary_five_penalty {M q : ℚ} (hM : 10 ≤ M) (hq : 1 < q) :\n    4/(5*q-1) ≤ 1-unaryRho M q",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.general_branch_penalty",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem general_branch_penalty {M C Q R q r : ℚ}\n    (hM : 2 ≤ M) (hC : 1 ≤ C) (hq : 1 < q) (hr : 1 < r)\n    (hQ : Q=q*r*C) (hR : R ≤ (q-1)*(r-1)*C) :\n    (q+r-2)/(q*r-1) ≤ 1-rho M Q R",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.branch_penalty_gt_reciprocal",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem branch_penalty_gt_reciprocal {K q r : ℚ}\n    (hK : 2 ≤ K) (hq : 1 < q) (hr : 1 < r) :\n    1/q < 1-rho K (q*r) ((q-1)*(r-1))",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase4.GrahamPenalties.leaf_defect_negative",
+          "file": "GrahamPenalties.lean",
+          "exact_source_signature": "theorem leaf_defect_negative {M : ℚ} (hM : 2 < M) :\n    1-rho M 1 1 = -2/(M-2) ∧ 1-rho M 1 1 < 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase6.MultiChildGraham.rho_split_finset",
+          "file": "MultiChildGraham.lean",
+          "exact_source_signature": "theorem rho_split_finset {s : Finset ℕ} {q : ℕ} {M : ℚ}\n    (hq : q ∈ s)\n    (hC : (∏ r ∈ s.erase q, (r : ℚ)) ≠ 0)\n    (hd : M*(∏ r ∈ s, (r : ℚ))-2 ≠ 0) :\n    rho M (∏ r ∈ s, (r : ℚ)) (∏ r ∈ s, ((r : ℚ)-1)) =\n      (∏ r ∈ s.erase q, (((r : ℚ)-1)/(r : ℚ))) *\n      unaryRho (M*(∏ r ∈ s.erase q, (r : ℚ))) (q : ℚ)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase6.MultiChildGraham.rho_lt_unselected_product",
+          "file": "MultiChildGraham.lean",
+          "exact_source_signature": "theorem rho_lt_unselected_product {M C R q : ℚ}\n    (hM : 2 ≤ M) (hC : 1 < C) (hR : 0 < R) (hq : 1 < q) :\n    rho M (q*C) ((q-1)*R) < R/C",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.BranchDefectAggregation.all_extra_children_defect_bound",
+          "file": "BranchDefectAggregation.lean",
+          "exact_source_signature": "theorem all_extra_children_defect_bound {ι : Type*} [DecidableEq ι]\n    (branches : Finset ι) (children : ι → Finset ℕ) (rho : ι → ℚ)\n    (hne : branches.Nonempty)\n    (hdisjoint : (branches : Set ι).PairwiseDisjoint children)\n    (hchild : ∀ p ∈ branches, ∀ q ∈ children p, 1 < (q : ℚ))\n    (hrho : ∀ p ∈ branches, rho p < ∏ q ∈ children p, (1 - 1 / (q : ℚ))) :\n    1 - ∏ q ∈ branches.biUnion children, (1 - 1 / (q : ℚ)) <\n      ∑ p ∈ branches, (1 - rho p)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.BranchDefectAggregation.cutoff_branch_defect_bound",
+          "file": "BranchDefectAggregation.lean",
+          "exact_source_signature": "theorem cutoff_branch_defect_bound {ι : Type*} [DecidableEq ι]\n    (branches : Finset ι) (children : ι → Finset ℕ) (rho : ι → ℚ)\n    (hne : branches.Nonempty)\n    (hdisjoint : (branches : Set ι).PairwiseDisjoint children)\n    (hchild : ∀ p ∈ branches, ∀ q ∈ children p, 1 < (q : ℚ))\n    (hrho : ∀ p ∈ branches, rho p < ∏ q ∈ children p, (1 - 1 / (q : ℚ)))\n    {B : ℚ} (hB : 1 < B) :\n    1 - (1 - 1 / B) ^\n        ((branches.biUnion children).filter (fun q : ℕ => (q : ℚ) ≤ B)).card <\n      ∑ p ∈ branches, (1 - rho p)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.BranchDefectAggregation.rational_cutoff_branch_defect_bound",
+          "file": "BranchDefectAggregation.lean",
+          "exact_source_signature": "theorem rational_cutoff_branch_defect_bound {ι : Type*} [DecidableEq ι]\n    (branches : Finset ι) (children : ι → Finset ℕ) (rho : ι → ℚ)\n    (hne : branches.Nonempty)\n    (hdisjoint : (branches : Set ι).PairwiseDisjoint children)\n    (hchild : ∀ p ∈ branches, ∀ q ∈ children p, 1 < (q : ℚ))\n    (hrho : ∀ p ∈ branches, rho p < ∏ q ∈ children p, (1 - 1 / (q : ℚ)))\n    {B : ℚ} (hB : 1 < B) :\n    let n := ((branches.biUnion children).filter (fun q : ℕ => (q : ℚ) ≤ B)).card\n    (n : ℚ) / (B + n) < ∑ p ∈ branches, (1 - rho p)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_sum_le",
+          "file": "UnarySegmentLoss.lean",
+          "exact_source_signature": "theorem unary_segment_sum_le {M q : ℕ → ℚ} :\n    ∀ n, (∀ i ≤ n, 3 ≤ q i) → (∀ i < n, 2 ≤ M i) →\n      (∀ i < n, q (i+1)+1 = M i*q i) →\n      (∑ i ∈ Finset.range n, (1-unaryRho (M i) (q i))) ≤\n        1/(q 0-1)-1/(q n-1)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase6.UnarySegmentLoss.unary_segment_product_defect_lt",
+          "file": "UnarySegmentLoss.lean",
+          "exact_source_signature": "theorem unary_segment_product_defect_lt {M q : ℕ → ℚ} {n : ℕ}\n    (hq : ∀ i ≤ n, 3 ≤ q i) (hM : ∀ i < n, 2 ≤ M i)\n    (hstep : ∀ i < n, q (i+1)+1 = M i*q i) :\n    1-(∏ i ∈ Finset.range n, unaryRho (M i) (q i)) < 1/q 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary_digits",
+      "title": "Exact dyadic intercept digits and reset gaps",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase9.DyadicChainDigits.path_binary_defect",
+          "file": "DyadicChainDigits.lean",
+          "exact_source_signature": "theorem path_binary_defect {hs : List ℕ} {q z r : ℕ}\n    (hp : Path hs q z) (hleaf : z + 1 = 2^r) :\n    q + ((offsets hs).map (fun s => 2^s)).sum = 2^(hs.sum + r)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.DyadicChainDigits.defect_bitIndices",
+          "file": "DyadicChainDigits.lean",
+          "exact_source_signature": "theorem defect_bitIndices {hs : List ℕ} {q z r : ℕ}\n    (hpos : ∀ h ∈ hs, 1 ≤ h) (hp : Path hs q z)\n    (hleaf : z + 1 = 2^r) :\n    (2^(hs.sum + r) - q).bitIndices = offsets hs",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.DyadicChainDigits.exceptions_eq_defect_gaps",
+          "file": "DyadicChainDigits.lean",
+          "exact_source_signature": "theorem exceptions_eq_defect_gaps {hs : List ℕ} {q z r : ℕ}\n    (hpos : ∀ h ∈ hs, 1 ≤ h) (hp : Path hs q z)\n    (hleaf : z + 1 = 2^r) :\n    exceptions hs = gapCount (2^(hs.sum + r) - q).bitIndices",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intercepts_nondegeneracy",
+      "title": "Intercept arithmetic and elementary nondegeneracy",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase5.DoublingSignedSums.signed_subsum_ne_zero",
+          "file": "DoublingSignedSums.lean",
+          "exact_source_signature": "theorem signed_subsum_ne_zero {w : ℕ → ℕ} {S : Finset ℕ} {ε : ℕ → ℤ}\n    (hS : S.Nonempty) (hzero : 0 < w 0)\n    (hstep : ∀ i < S.max' hS, 2*w i ≤ w (i+1))\n    (hsign : ∀ i ∈ S, ε i = 1 ∨ ε i = -1) :\n    (∑ i ∈ S, ε i * (w i : ℤ)) ≠ 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.InterceptSupport.four_pow_exception_le_intercept",
+          "file": "InterceptSupport.lean",
+          "exact_source_signature": "theorem four_pow_exception_le_intercept : ∀ ms : List ℕ,\n    (∀ m ∈ ms, m = 2 ∨ 4 ≤ m) →\n      4 ^ exceptionCount ms ≤ 3 * intercept ms + 1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.InterceptSupport.quotient_four_term_identity",
+          "file": "InterceptSupport.lean",
+          "exact_source_signature": "theorem quotient_four_term_identity {D A W β E : ℚ}\n    (hsource : D*(A*(W-1)-β) = E+1) :\n    (∑ i, fourTerms D A W β E i) = 1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase7.InterceptSupport.quotient_four_term_nondegenerate",
+          "file": "InterceptSupport.lean",
+          "exact_source_signature": "theorem quotient_four_term_nondegenerate {D A W β E : ℚ}\n    (hD : 0 < D) (hA : 0 < A) (hβ : 0 < β) (hE : 0 < E)\n    (hsource : D*(A*(W-1)-β) = E+1)\n    (s : Finset (Fin 4)) (hs : s.Nonempty) :\n    (∑ i ∈ s, fourTerms D A W β E i) ≠ 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptPrimeCap.intercept_divisor_le_five_cap",
+          "file": "InterceptPrimeCap.lean",
+          "exact_source_signature": "theorem intercept_divisor_le_five_cap {a e B A β z q r : ℕ}\n    (ha : a ≤ B) (he : e ≤ B)\n    (hβpos : 0 < β) (hβ : β < A) (hz : 3 ≤ z)\n    (hsegment : q+β = A*z)\n    (hq : q ≤ max (2^a+1) (5^e+1)) (hr : r ∣ β) :\n    r ≤ 5^B+1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptSourceArithmetic.component_five_budget_strict",
+          "file": "InterceptSourceArithmetic.lean",
+          "exact_source_signature": "theorem component_five_budget_strict {Q H T r u b e β : ℕ}\n    (hr : 1 ≤ r) (hW : 4 ≤ 2^r*5^u)\n    (hβ : β < 2^H*5^T)\n    (haff : Q+β = (2^H*5^T)*(2^r*5^u-1))\n    (he : b < e) (hsource : (5^b+1)*Q = 5^e+1) : T+u+b < e",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptSourceArithmetic.intercept_five_valuation_identity",
+          "file": "InterceptSourceArithmetic.lean",
+          "exact_source_signature": "theorem intercept_five_valuation_identity {Q H T z β b e : ℕ}\n    (hb : 0 < b) (hT : T < e) (hz : ¬ 5 ∣ z)\n    (haff : Q+β = (2^H*5^T)*z)\n    (hsource : (5^b+1)*Q = 5^e+1) :\n    ((5^b+1)*β+1).factorization 5 = T",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptSourceArithmetic.first_reset_intercept_two_valuation",
+          "file": "InterceptSourceArithmetic.lean",
+          "exact_source_signature": "theorem first_reset_intercept_two_valuation {m h γ β : ℕ}\n    (hh : 2 ≤ h) (hβ : β+1 = 2^m*(2+2^h*γ)) :\n    (β+1).factorization 2 = m+1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptSourceArithmetic.control_exactData",
+          "file": "InterceptSourceArithmetic.lean",
+          "exact_source_signature": "theorem control_exactData : Erdos1052Phase3.ExactData 18 4 controlSupport",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.InterceptSourceArithmetic.actual_internal_intercept_control",
+          "file": "InterceptSourceArithmetic.lean",
+          "exact_source_signature": "theorem actual_internal_intercept_control :\n    109+1 = 10*11 ∧ 11+1 = 4*3 ∧ 3+1 = 4 ∧\n    109+11 = 40*3 ∧ 11 ∈ controlSupport ∧\n    ¬ 11 ∣ 2^18+1 ∧ ¬ 11 ∣ 5^4+1",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditional_analytic_cores",
+      "title": "Positive exponential rigidity cores, without formalized ESS",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.continuous_positive_of_nonzero",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem continuous_positive_of_nonzero {f : ℝ → ℝ}\n    (hf : Continuous f) (hf0 : 0 < f 0) (hne : ∀ t, f t ≠ 0) :\n    ∀ t, 0 < f t",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.factors_positive_of_nonzero_product",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem factors_positive_of_nonzero_product {ι : Type*} (S : Finset ι)\n    {f : ι → ℝ → ℝ}\n    (hc : ∀ i ∈ S, Continuous (f i))\n    (h0 : ∀ i ∈ S, 0 < f i 0)\n    (hp : ∀ t : ℝ, (∏ i ∈ S, f i t) ≠ 0) :\n    ∀ i ∈ S, ∀ t : ℝ, 0 < f i t",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.positive_difference_slopes_equal",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem positive_difference_slopes_equal {A B u v : ℝ}\n    (hA : 0 < A) (hB : 0 < B)\n    (hpos : ∀ t : ℝ, 0 < A * Real.exp (u*t) - B * Real.exp (v*t)) :\n    u = v",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.positive_unary_difference_is_monomial",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem positive_unary_difference_is_monomial {A B u v : ℝ}\n    (hA : 0 < A) (hB : 0 < B)\n    (hpos : ∀ t : ℝ, 0 < A * Real.exp (u*t) - B * Real.exp (v*t)) :\n    u = v ∧ 0 < A-B ∧\n      ∀ t : ℝ, A * Real.exp (u*t) - B * Real.exp (v*t) =\n        (A-B) * Real.exp (u*t)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.source_monomial_slopes_zero",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem source_monomial_slopes_zero {A B C u v : ℝ}\n    (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)\n    (heq : ∀ t : ℝ, A * Real.exp (u*t) = B * Real.exp (v*t) + C) :\n    u = 0 ∧ v = 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase8.PositiveMonomialRigidity.zero_sum_block_preserved",
+          "file": "PositiveMonomialRigidity.lean",
+          "exact_source_signature": "theorem zero_sum_block_preserved {ι : Type*} (S : Finset ι)\n    (c u : ι → ℝ) (z : ℝ)\n    (hslope : ∀ i ∈ S, u i = z)\n    (hzero : ∑ i ∈ S, c i = 0) :\n    ∀ t : ℝ, ∑ i ∈ S, c i * Real.exp (u i*t) = 0",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_everywhere_of_nonnegative_boundary",
+          "file": "TriangularPositiveCore.lean",
+          "exact_source_signature": "theorem positive_everywhere_of_nonnegative_boundary\n    {ι : Type*} [Finite ι] {f : ι → ℝ → ℝ}\n    (hc : ∀ i, Continuous (f i))\n    (h0 : ∀ i, 0 < f i 0)\n    (hboundary : ∀ t : ℝ, (∀ i, 0 ≤ f i t) → ∀ i, 0 < f i t) :\n    ∀ t : ℝ, ∀ i, 0 < f i t",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_slopes",
+          "file": "TriangularPositiveCore.lean",
+          "exact_source_signature": "theorem positive_monomial_minus_sum_slopes\n    {ι : Type*} (S : Finset ι) {A u : ℝ} (B v : ι → ℝ)\n    (hA : 0 < A) (hB : ∀ i ∈ S, 0 < B i)\n    (hpos : ∀ t : ℝ,\n      0 < A * Real.exp (u*t) - ∑ i ∈ S, B i * Real.exp (v i*t)) :\n    ∀ i ∈ S, v i = u",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase9.TriangularPositiveCore.positive_monomial_minus_sum_is_monomial",
+          "file": "TriangularPositiveCore.lean",
+          "exact_source_signature": "theorem positive_monomial_minus_sum_is_monomial\n    {ι : Type*} (S : Finset ι) {A u : ℝ} (B v : ι → ℝ)\n    (hA : 0 < A) (hB : ∀ i ∈ S, 0 < B i)\n    (hpos : ∀ t : ℝ,\n      0 < A * Real.exp (u*t) - ∑ i ∈ S, B i * Real.exp (v i*t)) :\n    (∀ i ∈ S, v i = u) ∧ 0 < A-∑ i ∈ S, B i ∧\n      ∀ t : ℝ,\n        A * Real.exp (u*t) - ∑ i ∈ S, B i * Real.exp (v i*t) =\n        (A-∑ i ∈ S, B i) * Real.exp (u*t)",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source_support_uniqueness",
+      "title": "Fixed source exponents determine actual support",
+      "theorems": [
+        {
+          "name": "Erdos1052Phase3.ExactData.mem_iff_complete_source_reach",
+          "file": "SourceSupportUniqueness.lean",
+          "exact_source_signature": "theorem mem_iff_complete_source_reach (E : ExactData a e P) {p : ℕ} :\n    p ∈ P ↔ SourceReach a p ∨ FiveReach e p",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.support_unique",
+          "file": "SourceSupportUniqueness.lean",
+          "exact_source_signature": "theorem support_unique (E : ExactData a e P) (E' : ExactData a e Q) :\n    P = Q",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.binary_component_source_unique",
+          "file": "SourceSupportUniqueness.lean",
+          "exact_source_signature": "theorem binary_component_source_unique\n    (E : ExactData a e P) (E' : ExactData a e' Q) : E.D2 = E'.D2",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Erdos1052Phase3.ExactData.five_component_source_unique",
+          "file": "SourceSupportUniqueness.lean",
+          "exact_source_signature": "theorem five_component_source_unique\n    (E : ExactData a e P) (E' : ExactData a' e Q) : E.D5 = E'.D5",
+          "historical_individual_axiom_report_found": true,
+          "historical_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_theorem_count": 100,
+  "selected_source_file_count": 40,
+  "selected_individually_audited_count": 94
+}

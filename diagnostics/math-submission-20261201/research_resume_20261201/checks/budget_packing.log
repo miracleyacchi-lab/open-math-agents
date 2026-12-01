@@ -1,0 +1,36 @@
+{
+  "status": "FINITE_ARITHMETIC_AUDIT_ACCEPTED",
+  "packing_values_checked": 10404,
+  "deficit_formulas_checked": 200,
+  "actual_exact_examples": [
+    {
+      "a": 2,
+      "e": 1,
+      "P": [
+        3
+      ],
+      "L": 1,
+      "I": 0,
+      "K": 0,
+      "t": 1,
+      "source_cost": 2,
+      "lower_bound": 2
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "P": [
+        3,
+        7,
+        13
+      ],
+      "L": 2,
+      "I": 1,
+      "K": 0,
+      "t": 1,
+      "source_cost": 6,
+      "lower_bound": 6
+    }
+  ],
+  "note": "General proof is in SOURCE_BUDGET_PACKING.md; no Lean claim."
+}

@@ -1,0 +1,53 @@
+{
+  "addition": "Ordered Euler-product identity and positive irrational limit",
+  "prior_verified_record": "verification/20261201T020134Z/verification.json",
+  "new_verified_record": "verification/20261201T023927Z/verification.json",
+  "preserved_sources": [
+    {
+      "module": "PrimeRayFiniteBlock",
+      "sha256": "9d2b21ad822d56a649a7db02adbcf24bcd87e4a4485c995db842555cc732bf4a",
+      "unchanged_from_prior_verified_source": true
+    },
+    {
+      "module": "EndpointRemainderBounds",
+      "sha256": "21422936580e7c5b64d03dd7ca400566f326a3053b312a31cbb2df8de56cc6c8",
+      "unchanged_from_prior_verified_source": true
+    },
+    {
+      "module": "EndpointGcdBlock",
+      "sha256": "e19e36fed3cbbc450757ed19f004b4192d0237ea59054282aba10b169d67be93",
+      "unchanged_from_prior_verified_source": true
+    },
+    {
+      "module": "FiniteMonotoneBlocks",
+      "sha256": "a124426718b65df84fbd83ec076eaac20c535c9b57f1de29f3005d562d862884",
+      "unchanged_from_prior_verified_source": true
+    },
+    {
+      "module": "ExplicitEndpointBound",
+      "sha256": "fc5ff5659f266aa30814efd1abed8a7b38a21aea6482cf4ee2f556cf8902427d",
+      "unchanged_from_prior_verified_source": true
+    },
+    {
+      "module": "PrimeRayIrrationalLimit",
+      "sha256": "79fcc1bf92e20e06f9a999e445c41dc0b523618d82a34c73f5e2eb6a021d868f",
+      "unchanged_from_prior_verified_source": true
+    }
+  ],
+  "added_source": {
+    "file": "PrimeRayEulerProduct.lean",
+    "sha256": "c94f0158f7c47656d9c8d1c4e74441b13dcc591754c10aa8be5235fc0a140f91",
+    "public_theorems": [
+      "partialProduct_eq_normalized",
+      "positive_ordered_product_limit",
+      "exists_positive_irrational_product_limit"
+    ]
+  },
+  "all_passed": true,
+  "proof_modules": 7,
+  "audited_public_declarations": 32,
+  "ordered_finite_product_Tendsto_proved": true,
+  "separate_HasProd_or_tprod_statement_claimed": false,
+  "general_multiple_ray_forest_connection_proved": false,
+  "official_ci_acceptance_claimed": false
+}

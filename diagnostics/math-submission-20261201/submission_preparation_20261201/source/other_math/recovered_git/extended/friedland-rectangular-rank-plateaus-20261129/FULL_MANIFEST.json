@@ -1,0 +1,62 @@
+{
+  "branch": "research/friedland-rectangular-rank-plateaus-20261129",
+  "commit": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+  "files": [
+    {
+      "path": "diagnostics/CRITICAL_RANK_PLATEAU_INVERSION.md",
+      "sha": "cae9b3a2461a8ce50ee440e203f725cc192ad8a0",
+      "type": "blob",
+      "bytes": 2364,
+      "sha256": "d8757829b0a452641b388cf44c7edca3035a661c87e613e87015a0a59c2004a7"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_COMPLETE_PROOF_FLOW.md",
+      "sha": "2084fdbcc448477aaf18e2df87ae86ded9a587a0",
+      "type": "blob",
+      "bytes": 6428,
+      "sha256": "4b0731787a281d438e377aa6b6a488a1d748e2a841fd4fb40f946cf2a750fa3f"
+    },
+    {
+      "path": "diagnostics/FriedlandCriticalRankStaircase.lean",
+      "sha": "0be5f80f9bbbb3f4ee46a8a295cf44f07f59960c",
+      "type": "blob",
+      "bytes": 2859,
+      "sha256": "3f7ba7e9253c264e6ce6546baa790999a3db3c2dadf4f28d89e9b1c3c1966f94"
+    },
+    {
+      "path": "diagnostics/FriedlandPlateauInversion.lean",
+      "sha": "b6388c4fe5d5ba91ef1fe998f871852d17e1a7b8",
+      "type": "blob",
+      "bytes": 3058,
+      "sha256": "067d5be2df8429cf5906c605a2c18318c84dd5d43b32bc290fae66766455febb"
+    },
+    {
+      "path": "diagnostics/RECTANGULAR_PLATEAU_REDUCTION.md",
+      "sha": "8df7a321490b5c6a5fe7f0464f5889113c7fb58a",
+      "type": "blob",
+      "bytes": 3037,
+      "sha256": "006bce2dca3cbfc4ece6a6bae5b2c9ca1c0b8430177a2f2c11005142e568a5b3"
+    },
+    {
+      "path": "diagnostics/TangentTruncationPlateau.lean",
+      "sha": "188b98b704b249bcf350594ec73903b006433b64",
+      "type": "blob",
+      "bytes": 3349,
+      "sha256": "6be342c7192c4f3a8459b190e53548244394feccd7b3b3f839f53ebdfab81ec6"
+    },
+    {
+      "path": "diagnostics/friedland_rank_plateaus.py",
+      "sha": "c458288cf388877019879f2113ec0bbfb7cbfddb",
+      "type": "blob",
+      "bytes": 2574,
+      "sha256": "70f5da78f23dfb66e42247545e05829b4d3f16b2f9ca4637dd6997ff493029de"
+    },
+    {
+      "path": "diagnostics/plateau_anchors_by_formula.py",
+      "sha": "1204f5249a037d58f8fc72cc7de0324ca097f637",
+      "type": "blob",
+      "bytes": 2625,
+      "sha256": "b99cca4c4e786b5840dbe3cc4a18770174c64f41a62ed14a290d1f827a7f0891"
+    }
+  ]
+}

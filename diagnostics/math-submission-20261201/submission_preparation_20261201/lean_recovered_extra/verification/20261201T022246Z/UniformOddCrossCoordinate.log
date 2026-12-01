@@ -1,0 +1,1 @@
+'OMA.UniformOddGrid.cross_coordinate_action' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+{
+  "branch": "research/friedland-coordinatewise-plateau-20261129",
+  "commit": "245eda3356ca426f937761908db244929642b5cb",
+  "files": [
+    {
+      "path": "diagnostics/COORDINATEWISE_RANK_PLATEAUS.md",
+      "sha": "eb51d147c170e5aabcd56d60f4c974287d890fb6",
+      "type": "blob",
+      "bytes": 2484,
+      "sha256": "18c7eb1f18e5f225cecbc69e1b6a4ef251ac99725b123b14607ae7d918c64849"
+    },
+    {
+      "path": "diagnostics/TangentCoordinatewisePlateau.lean",
+      "sha": "cd85a4acb7565aee5bf346f6af93c9d9cf59044c",
+      "type": "blob",
+      "bytes": 2564,
+      "sha256": "4c68965fabd91b4a21cbca72c075028c1bb3c098b46a66419e910255582b383a"
+    },
+    {
+      "path": "diagnostics/pareto_rank_anchors.py",
+      "sha": "05b3c9dd48634c62e8c0ebca41112194b93d6a39",
+      "type": "blob",
+      "bytes": 2518,
+      "sha256": "3b08e4ace45e74c326f758585a28a9a72bca569ea28e5b23571bfd20ac40b161"
+    }
+  ]
+}

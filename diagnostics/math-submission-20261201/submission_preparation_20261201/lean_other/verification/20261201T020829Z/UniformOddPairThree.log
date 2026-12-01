@@ -1,0 +1,14 @@
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_other/UniformOddPairThree.lean:45:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/lean_other/UniformOddPairThree.lean:49:4: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) declaration has free variables 'OMA.UniformOddGrid.pairThree_right_inverse._proof_1_1', expression: 
+    of_decide_eq_true (id (Eq.refl true))
+'OMA.UniformOddGrid.pairThree_right_inverse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.UniformOddGrid.pairThree_complex_surj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

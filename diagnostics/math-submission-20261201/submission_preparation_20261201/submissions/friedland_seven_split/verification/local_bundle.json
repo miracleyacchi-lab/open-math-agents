@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-01T02:50:12.010047+00:00",
+  "base_commit": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "local_branch": "reduction/friedland-seven-square-r1-20261201",
+  "local_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+  "tree": "31dfe991d7294e5b1b912cf2bd6360ef377a4bc3",
+  "source_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "source_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+  "exact_diff": "A\treductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "bundle": "submission.bundle",
+  "bundle_bytes": 1593,
+  "bundle_sha256": "37827d13b8d2b49e1ae1fe569bc4235ab3e2b881f36d53391b79c76f700342c5",
+  "bundle_verify_exit": 0,
+  "remote_branch_created": false,
+  "remote_pr_created": false
+}

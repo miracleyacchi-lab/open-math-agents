@@ -1,0 +1,16 @@
+{
+  "source_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000",
+    "-DElab.async=false",
+    "--profile"
+  ],
+  "mode": "normal complete official checker; no batch lint flags",
+  "source_preparation": "Only the original diagnostic #print axioms main was removed before submission; mathematical content unchanged."
+}

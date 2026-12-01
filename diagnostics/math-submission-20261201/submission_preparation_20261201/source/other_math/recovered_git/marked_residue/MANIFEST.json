@@ -1,0 +1,26 @@
+{
+  "commit": "42c2dfcbd8e2c46994cea38e1d798b30fda65739",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_MARK_RESIDUE_CHECKPOINT.md",
+      "sha": "1447a48def15dc91c57034db4aacfa83b8545c8a",
+      "type": "blob",
+      "bytes": 3335,
+      "sha256": "2e4d9037d47c9c36e2f453a36005cda4798ebbf843408558085d7b9dd735b1a0"
+    },
+    {
+      "path": "diagnostics/FRIEDLAND_UNIFORM_K_PLUS_ONE_MARKS.md",
+      "sha": "f53204bab1dfc68297d0d2d40473612ff2d969a4",
+      "type": "blob",
+      "bytes": 7415,
+      "sha256": "889863cdbed0386d878d4dab775f3f58ba7bffcfce62be087eb4f2c4f917c977"
+    },
+    {
+      "path": "diagnostics/friedland_uniform_k_plus_one.py",
+      "sha": "02be510a4dee46c93c7803bef3fa0109b75af5e7",
+      "type": "blob",
+      "bytes": 5206,
+      "sha256": "7d0fdbe2df017efcab9faed313cdb1ff22e2740c0d2d3e544320ab0fed0ec766"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "branch": "research/friedland-three-even-squares-20261129",
+  "commit": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+  "files": [
+    {
+      "path": "diagnostics/THREE_EVEN_SQUARE_FAMILY.md",
+      "sha": "39ea63fd01996ade5aba1c4bfbc638c5202b9867",
+      "type": "blob",
+      "bytes": 1667,
+      "sha256": "06e3a892b93abe00dce16ff585a228bf74ac69279df3026690179d25acfccc40"
+    }
+  ]
+}

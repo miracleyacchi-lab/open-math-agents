@@ -1,0 +1,39 @@
+{
+  "source_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+  "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "upstream_head": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "formal_conjectures_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "project_weak_lean_args": [
+    "-j1",
+    "-M7000",
+    "-DElab.async=false",
+    "--profile"
+  ],
+  "mode": "normal complete official checker; no batch lint flags",
+  "source_preparation": "Only the original diagnostic #print axioms main was removed before submission; mathematical content unchanged.",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+    "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/verification/friedland_integrated/verdict.json"
+  ],
+  "cwd": "/workspace/scratch/8ae63d7eac75/submission_preparation_20261201/upstream",
+  "started_utc": "2026-12-01T03:13:10.844861+00:00",
+  "status": "completed",
+  "sampling_interval_seconds": 10.0,
+  "clock_ticks_per_second": 100,
+  "exit_code": 2,
+  "elapsed_seconds": 682.77,
+  "finished_utc": "2026-12-01T03:24:33.615047+00:00",
+  "maxrss_kib": 7170244,
+  "total_child_user_cpu_seconds": 559.679473,
+  "total_child_system_cpu_seconds": 88.547693,
+  "resource_sample_count": 69,
+  "sampled_peak_sum_rss_kib": 7425076,
+  "sampled_sum_rss_note": "May double-count pages shared by concurrent processes.",
+  "source_sha256_after": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "checker_sha256_after": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115",
+  "diagnostic_limitation": "Official checker preserves only the final 6000 characters; the first ancestor error was omitted from that tail."
+}

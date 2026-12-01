@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-01T03:42:39.110317+00:00",
+  "prepared_source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+  "build_base": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+  "final_compatible_main": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "final_compatibility_record": "../../../verification/FINAL_MAIN_COMPATIBILITY.json",
+  "latest_completed_official_checker_attempt": {
+    "name": "attempt_02_warm",
+    "run": "../../../verification/friedland_integrated/attempt_02_warm/run.json",
+    "verdict_record": "../../../verification/friedland_integrated/attempt_02_warm/verdict.json",
+    "checker_exit_code": 0,
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "elapsed_seconds": 95.759,
+    "maxrss_kib": 6379592,
+    "submitted_main_compilation_reached": true,
+    "submitted_main_axiom_audit_reached": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_hash_unchanged": true,
+    "checker_hash_unchanged": true,
+    "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+    "checker_sha256": "6c797d8d6116a0fde8088d99aff05cc52e65e2a31f9d0727dec272ddd6060115"
+  },
+  "followup_ancestor_full_log": {
+    "record": "../../../verification/friedland_integrated/ancestor_full_log/run.json",
+    "status_at_this_update": "completed",
+    "exit_code": 0,
+    "elapsed_seconds": 609.257,
+    "maxrss_kib": 7111628,
+    "source_and_pins_changed": false,
+    "initial_fault_cause": "not established",
+    "purpose": "Unchanged imported-ancestor replay; final acceptance is established by the subsequent complete official checker, not this replay alone."
+  },
+  "full_integrated_kernel_accepted": true,
+  "official_CI_acceptance_claimed": false,
+  "update_rule": "Local full acceptance is established by the complete attempt_02_warm verdict. Keep the initial fault and exact-source ancestor retry as history. Remote submission and GitHub CI are separately uncompleted.",
+  "historical_first_attempt": {
+    "name": "attempt_01",
+    "run": "../../../verification/friedland_integrated/attempt_01/run.json",
+    "verdict_record": "../../../verification/friedland_integrated/attempt_01/verdict.json",
+    "checker_exit_code": 2,
+    "verdict": "fault",
+    "reason": "could not build imported module OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+    "failed_ancestor": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2",
+    "ancestor_source_lines": 4291,
+    "ancestor_lean_exit_code": 1,
+    "submitted_main_compilation_reached": false,
+    "submitted_main_axiom_audit_reached": false,
+    "root_cause": "not established; first diagnostic omitted by official checker tail",
+    "source_hash_unchanged": true,
+    "checker_hash_unchanged": true
+  }
+}

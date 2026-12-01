@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-12-01T03:01:23.773986+00:00",
+  "source": "source/erdos_prior_extra/erdos1052-e67-pratt-correction/diagnostics/erdos1052_e67_pratt_certificate.py",
+  "source_commit": "068ac3507d602927f880837edb18393651c52ea9",
+  "source_sha256": "889fcc339942c8b81c323e04aa54a0f90c67d43c22ae2e0bf0e87f63d69d861f",
+  "exit_code": 0,
+  "elapsed_seconds": 0.03,
+  "accepted_marker_present": true,
+  "recursively_certified_primes": 31,
+  "verification_kind": "exact standard-library integer Lucas/Pratt certificate; all n-1 factors recursively certified",
+  "lean_kernel_acceptance_claimed": false,
+  "original_H2_solved": false
+}

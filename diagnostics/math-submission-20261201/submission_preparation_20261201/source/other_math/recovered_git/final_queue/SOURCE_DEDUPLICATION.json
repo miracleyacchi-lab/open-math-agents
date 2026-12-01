@@ -1,0 +1,153 @@
+{
+  "files": [
+    {
+      "head": "generic-square-tail",
+      "path": "diagnostics/CrossAllStandalone.lean",
+      "sha256": "b4fe03002b785ab8543aa2d48740d59415c89d1685e07516b7c2af90b20e780a",
+      "matching_prior_recovered_paths": [
+        "recovered_git/priority_seven/seven-fifteen-growth/diagnostics/CrossAllStandalone.lean",
+        "recovered_git/priority_seven/seven-nine-unconditional-growth/diagnostics/CrossAllStandalone.lean",
+        "recovered_git/extended/friedland-three-even-squares-20261129/diagnostics/CrossAllStandalone.lean",
+        "recovered_git/extended/friedland-four-square-all-m-20261129/diagnostics/CrossAllStandalone.lean",
+        "recovered_git/seven_family/diagnostics/CrossAllStandalone.lean"
+      ]
+    },
+    {
+      "head": "generic-square-tail",
+      "path": "diagnostics/GENERIC_SQUARE_TAIL_STATUS.md",
+      "sha256": "c7d3ff548b049d58b042c98cdcda34bb897ea793d51f6277ecd0b477298c0ef4",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "generic-square-tail",
+      "path": "diagnostics/GenericSquareTail.lean",
+      "sha256": "3dc02090287be59a8aaac2852e8f1a8fa967563af06f8b1a27b942b8dfb7f61e",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "generic-square-tail",
+      "path": "diagnostics/SevenCriticalCeilingGeneral.lean",
+      "sha256": "139801d1ff1a0594f70097bb629d31a15126b3230a5c69c27a12103d6b941bbe",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/DeficitOneCircuit.lean",
+      "sha256": "b0e89f5c7b625a67dd6ead3cf95fc5e202e616fdf22ff9b91d5c519e4c5a7c87",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/DeficitOneCircuit.lean"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/DeficitOnePerturbation.lean",
+      "sha256": "6eca75c937d86e3b67a0e8400ad3951e8c39dd1853214d6f2ce54426b535c63a",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md",
+      "sha256": "559e99e56508a8dee2f683fade2989265c03db00852ca4eb59b90be5dbeb99ae",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/FRIEDLAND_DEFICIT_ONE_CIRCUIT.md"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/FRIEDLAND_DEFICIT_ONE_FULL_BAND.md",
+      "sha256": "390c9131dbfcab05276e4f399a48b43e8223ea4e140d2a65bd098c02a6a4e9c7",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md",
+      "sha256": "e2701c1fe861d9b27e5bbaf8c169bcb44448724252f4943c31c6d5ddfeebe725",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/FRIEDLAND_RECTANGULAR_GRID_EXTREMES.md"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/RectangularGridArms.lean",
+      "sha256": "1ee388ebcdbe5651299e06f251dddd23c53e4f9234ebe9d9d4d8a892ece6c15a",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/RectangularGridArms.lean"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/RectangularGridGlue.lean.in",
+      "sha256": "e51454091ea2aeebe0ceae2c932a612e5590c8c26da156686b06e4cdd037c2b3",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/RectangularGridGlue.lean.in"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/verify_deficit_one_circuit.py",
+      "sha256": "ec47a3563083caee8fffd0e943ae43e3d5d6fe96696dda1244e55f707902e780",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/verify_deficit_one_circuit.py"
+      ]
+    },
+    {
+      "head": "deficit-one-full-band",
+      "path": "diagnostics/verify_rectangular_grid_extremes.py",
+      "sha256": "b05ff70759f1d7e5aeb23d0774ec534d2170503a4220e724de8d5ef2e3ebfcf8",
+      "matching_prior_recovered_paths": [
+        "recovered_git/extended/friedland-deficit-one-circuit-20261129/diagnostics/verify_rectangular_grid_extremes.py"
+      ]
+    },
+    {
+      "head": "parametric-grid-d5",
+      "path": "diagnostics/PARAMETRIC_GRID_GROWTH_D5.md",
+      "sha256": "554093c0e595242fa6ee8137bf98f72e18d29f7dfd121187bd8d7193db1aa554",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "parametric-grid-d5",
+      "path": "diagnostics/certify_parametric_grid_growth_d5.py",
+      "sha256": "def0aa2146504d62f352f0f2217a03294f9c6864ff1382edff949288ff7593a5",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "oneaxis-rectangular-obstruction",
+      "path": "diagnostics/ONE_AXIS_RECTANGULAR_OBSTRUCTION.md",
+      "sha256": "883d8b6cf4fa9264da569fe7694fbb4c261fbebd362df6638241d95afc33c65d",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "oneaxis-rectangular-obstruction",
+      "path": "diagnostics/OneAxisRectangularObstruction.lean",
+      "sha256": "a9c0e3e8e86f24892f7b95d17f23f496c2e80a21b7f9ef2e4f5a79d1f447eaf5",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "uniform-modp-to-rank",
+      "path": "diagnostics/IntegerMatrixModpToComplex.lean",
+      "sha256": "0d1dfd45881ab8bec85ee4896fb9c7d0f56cac1e27be428c7d420ae9aaecc90e",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "uniform-modp-to-rank",
+      "path": "diagnostics/ModpReindexSurj.lean",
+      "sha256": "8428d1c4f527ee5683500096b1100616eb9b789637da3de12f125398f6981c53",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "uniform-modp-to-rank",
+      "path": "diagnostics/UNIFORM_TANGENT_CERTIFICATE_STATUS.md",
+      "sha256": "05f9adf8eeae93b8c45a85381101715370b9968f7573e2222e6cb1ae3d08a3c9",
+      "matching_prior_recovered_paths": []
+    },
+    {
+      "head": "uniform-modp-to-rank",
+      "path": "diagnostics/UniformTangentCertificate.lean",
+      "sha256": "bbe645f25423dbd30d43b62180a4b5268e8cb544ba822320fb6ae6af0da09791",
+      "matching_prior_recovered_paths": []
+    }
+  ],
+  "matching_prior_file_count": 8,
+  "new_content_file_count": 13,
+  "note": "Byte identity only; mathematical inclusion is audited separately."
+}

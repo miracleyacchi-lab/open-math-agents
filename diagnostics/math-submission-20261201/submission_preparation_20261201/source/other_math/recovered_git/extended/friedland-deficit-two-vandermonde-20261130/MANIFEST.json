@@ -1,0 +1,20 @@
+{
+  "branch": "research/friedland-deficit-two-vandermonde-20261130",
+  "commit": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+  "files": [
+    {
+      "path": "diagnostics/FRIEDLAND_DEFICIT_TWO_VANDERMONDE.md",
+      "sha": "41b0cab15dd82f66c52f0cb22b43113602bcd262",
+      "type": "blob",
+      "bytes": 9613,
+      "sha256": "9dbde94c5c2db77d2a249742365523174deba502a2061846583d808661acba5a"
+    },
+    {
+      "path": "diagnostics/deficit_two_vandermonde_results.txt",
+      "sha": "2ac4cd8ee2a7fc64c0644676ffb5aea44bb1f9fd",
+      "type": "blob",
+      "bytes": 1359,
+      "sha256": "56569cccd5b9224609550345685b4c18180bc9b89b6eefc222a0c59a5b7253e5"
+    }
+  ]
+}

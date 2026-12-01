@@ -1,0 +1,92 @@
+{
+  "original_sources_modified": false,
+  "official_ci_acceptance_claimed": false,
+  "verification_record": "verification/20261201T020925Z/verification.json",
+  "modules": [
+    {
+      "module": "UniformMarkPerturbation",
+      "source_path": "submission_preparation_20261201/source/other_math/library_recovered/UniformMarkPerturbation.lean",
+      "source_sha256": "62bdf2cf9001a381fdaca85629c29e68412bee94607fdc999faf62130ea4b64c",
+      "status": "local_kernel_accepted",
+      "changes": [
+        "replace umbrella Mathlib import with explicit imports",
+        "disable automatic implicit variables",
+        "include the explicit characteristic-zero infinitude instance",
+        "replace stale unverified-status comment with a reference to separate verification",
+        "add a theorem axiom report; theorem statement and proof body unchanged"
+      ],
+      "source_unchanged": true,
+      "final_source_sha256": "bb53469227a4b1832f429a4d1625bae1f3ee1b32557ee0abce0a3c4b74881f7d"
+    },
+    {
+      "module": "UniformOddPairThree",
+      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/UniformOddPairThree.lean",
+      "source_sha256": "37b3c7000505eaab339f1226dd974e67f515a6c617185e03f4ce4383d4a16a3c",
+      "status": "local_kernel_accepted",
+      "changes": [
+        "replace umbrella Mathlib import with explicit imports",
+        "disable automatic implicit variables",
+        "flatten the decidable coordinate proposition from two Fin 12 binders to one Fin 12 \u00d7 Fin 12 binder; retain decide +kernel",
+        "integer matrices and both theorem statements unchanged"
+      ],
+      "source_unchanged": true,
+      "final_source_sha256": "38f6e5ee943e9a6174f72f9225d6cedbc3370086d22a2e9046b3233ca90fe2bd",
+      "source_git_blob": "0039e1f4214acd27d9f3e9c641acf8acdb78b155",
+      "matches_recovery_manifest": true
+    },
+    {
+      "module": "PrimeGridCoverage",
+      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/PrimeGridCoverage.lean",
+      "source_sha256": "af546bb76b8159b69964ed0c8a61ab5435d6bfd9961189b1a7f3a2b9d30a61a7",
+      "status": "local_kernel_accepted",
+      "changes": [
+        "replace umbrella Mathlib import with explicit imports",
+        "disable automatic implicit variables",
+        "all three theorem statements and proof bodies unchanged"
+      ],
+      "source_unchanged": true,
+      "final_source_sha256": "a4b9b75fa4113a8709071d49eba05d05084575ed7f0cb8ea716632524e87f26b",
+      "source_git_blob": "27e7bc246acc98cbc1c8bbfbab9e9549610251a4",
+      "matches_recovery_manifest": true
+    },
+    {
+      "module": "UniformGridBlockSurjectivity",
+      "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/UniformGridBlockSurjectivity.lean",
+      "source_sha256": "fcb9fc06b3c9b03efc35fe60d31ed08c4d50d9f05265737f085b9a51b52d3d5b",
+      "status": "local_kernel_accepted",
+      "changes": [
+        "replace umbrella Mathlib import with explicit imports",
+        "disable automatic implicit variables",
+        "import the natural-number notation explicitly; theorem statement and proof body unchanged"
+      ],
+      "source_unchanged": true,
+      "final_source_sha256": "1a52d8c6b68a25995b12bec6af7e642c55a6f74389b26b268fcd894d760d56bd",
+      "source_git_blob": "e31c545d1df3852e6dd5c2b1a8fadb66d37f0506",
+      "matches_recovery_manifest": true
+    },
+    {
+      "module": "GridFamilyArithmetic",
+      "status": "arithmetic_extraction_locally_kernel_accepted",
+      "sources": [
+        {
+          "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/GridD7Family.lean.in",
+          "source_sha256": "7b17b4a0e8a032ac4ad39c842feb8890c7f53f9280ba2b1e80ce9ce1e0f78033",
+          "source_git_blob": "524b5d8f5a5ad9ce7caebacd219e774034f25200",
+          "matches_recovery_manifest": true
+        },
+        {
+          "source_path": "submission_preparation_20261201/source/other_math/friedland_even_cauchy/GridD11Family.lean.in",
+          "source_sha256": "eda92cd0a918afd149239939d0737b278fd16db576100229ba13f9b183681242",
+          "source_git_blob": "fe340044b849eddefa19dce70fd2c8ccf0777ed0",
+          "matches_recovery_manifest": true
+        }
+      ],
+      "final_source_sha256": "207f74b80f97546fa16ed5cd1e41bcd7003edcbf355c5c90af8ee98f20b46236",
+      "changes": [
+        "extract only the two exact_ceiling statements into a separate namespace",
+        "prove a general balanced_grid_ceiling arithmetic lemma without geometric assumptions",
+        "do not claim family_spans or family_bounded from either template"
+      ]
+    }
+  ]
+}

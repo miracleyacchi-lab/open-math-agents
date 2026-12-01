@@ -1,0 +1,29 @@
+{
+  "status": "PAPER_AND_EXACT_ARITHMETIC_COMPLETED",
+  "lean_kernel_run": false,
+  "original_H2_proved": false,
+  "scope": "New budget and branch-potential inequalities; independent recovery of known odd-e small structure; source cap remains above two.",
+  "checks": {
+    "budget": "budget_packing_check.json",
+    "finite_leaf_cap": "branch_forcing_certificate.json",
+    "branch_charge": "floor_branch_charge_check.json",
+    "full_root_potential_independent": "exact_forest_independent_check.json",
+    "full_root_potential_replay": "exact_forest_replay.json"
+  },
+  "artifacts": {
+    "EXACT_FOREST_POTENTIAL_INDEPENDENT_AUDIT.md": "e3427df03538807c7b483f7ef556bbeced186e9a1cb5a27aad653f0d2b5d3d2f",
+    "FLOORED_POTENTIAL_BRANCH_AUDIT.md": "f26ddcb35daa87d36a7788fb18deb112ce512ca6501df75abfa24f3f3d305e18",
+    "SOURCE_BUDGET_PACKING.md": "0021ef1bba7ba7e469a3616d9f43c114a235f7afd0197c7db47eda530b96f651",
+    "THETA_BRANCH_FORCING.md": "4987c6f307c6d146ff823b7c18eeea75d4f204aa47392f145426b669d72ce5c6",
+    "branch_forcing_certificate.json": "8ccf8e5646537e445ae1933209a9077ef201779544b82300ba2ef703f0bf3ba2",
+    "branch_forcing_certificate.py": "0e4fade92d7ac79c07c4334827c9ab73656bf379aa8d4facee43c1079f649abc",
+    "budget_packing_check.json": "a91749b7564b4a951855d33826009038b760b03a05da02aa81614962e6b3bda3",
+    "budget_packing_check.py": "aa68865ecfd11d7084e4d969fe0b6bd2f5070c402278c6819cd9007e58676cf1",
+    "exact_forest_independent_check.json": "9412bae3c24d815981dc5bbe56ae52e38dfe926de45c497cda6d046110e0b27e",
+    "exact_forest_independent_check.py": "9d96191e8a674ad30c1cfa72f3bc8879992b93147e9cfc01e1b387d81426f72d",
+    "exact_forest_replay.json": "9aa314b8a8af26ebbf53dece19bde2f2180290b2f0b31304dfa85fb704430c04",
+    "exact_forest_replay.log": "a8d15448c92c4e0becc72d3db618de4277be7ee6cf30ea8ff69c91921c0f7654",
+    "floor_branch_charge_check.json": "02cf39f9b6fffdd181bfd47273f6410e2c06f5d33ca96fc3ea59eb60c536565a",
+    "floor_branch_charge_check.py": "820540d4f5d40522418818a7d5192c19b717c2abaf87a2d7bb5ec8ce69fe1240"
+  }
+}

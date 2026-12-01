@@ -1,0 +1,177 @@
+{
+  "created_utc": "20261201T015626Z",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "all_passed": true,
+  "official_ci_acceptance_claimed": false,
+  "modules": [
+    {
+      "module": "PrimeRayFiniteBlock",
+      "source_sha256": "9d2b21ad822d56a649a7db02adbcf24bcd87e4a4485c995db842555cc732bf4a",
+      "exit_code": 0,
+      "elapsed_seconds": 2.935,
+      "log": "PrimeRayFiniteBlock.log",
+      "passed": true
+    },
+    {
+      "module": "EndpointRemainderBounds",
+      "source_sha256": "21422936580e7c5b64d03dd7ca400566f326a3053b312a31cbb2df8de56cc6c8",
+      "exit_code": 0,
+      "elapsed_seconds": 2.084,
+      "log": "EndpointRemainderBounds.log",
+      "passed": true
+    },
+    {
+      "module": "EndpointGcdBlock",
+      "source_sha256": "e19e36fed3cbbc450757ed19f004b4192d0237ea59054282aba10b169d67be93",
+      "exit_code": 0,
+      "elapsed_seconds": 1.874,
+      "log": "EndpointGcdBlock.log",
+      "passed": true
+    },
+    {
+      "module": "FiniteMonotoneBlocks",
+      "source_sha256": "a124426718b65df84fbd83ec076eaac20c535c9b57f1de29f3005d562d862884",
+      "exit_code": 0,
+      "elapsed_seconds": 2.064,
+      "log": "FiniteMonotoneBlocks.log",
+      "passed": true
+    },
+    {
+      "module": "ExplicitEndpointBound",
+      "source_sha256": "fc5ff5659f266aa30814efd1abed8a7b38a21aea6482cf4ee2f556cf8902427d",
+      "exit_code": 0,
+      "elapsed_seconds": 2.865,
+      "log": "ExplicitEndpointBound.log",
+      "passed": true
+    }
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "theorem_count": 25,
+    "theorems": {
+      "PrimeRayFiniteBlock.backtrack_collision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.no_collision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.finite_state_length": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.cross_coprime_factorization_unique": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.coprime_of_smooth_free": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.initial_lt": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.prime_block_length_of_coprime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PrimeRayFiniteBlock.prime_block_length": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.previous_remainder_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.remainder_multiplier_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.prefix_remainder_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.endpoint_integer_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.endpoint_natural_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointRemainderBounds.endpoint_coefficient_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "EndpointGcdBlock.gcd_eq_of_gcd_eq_multiple": [
+        "propext",
+        "Quot.sound"
+      ],
+      "EndpointGcdBlock.saturated_factor_dvd": [
+        "propext",
+        "Quot.sound"
+      ],
+      "EndpointGcdBlock.stable_gcd_block_length": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FiniteMonotoneBlocks.cap_step_le": [
+        "propext"
+      ],
+      "FiniteMonotoneBlocks.base_le_cap": [
+        "propext"
+      ],
+      "FiniteMonotoneBlocks.prefix_mono": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FiniteMonotoneBlocks.interval_growth": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FiniteMonotoneBlocks.last_le_cap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ExplicitEndpointBound.bounded_remainder_global_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ExplicitEndpointBound.explicit_endpoint_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ExplicitEndpointBound.no_infinite_bounded_remainders": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {},
+    "missing_theorems": [],
+    "passed": true
+  }
+}

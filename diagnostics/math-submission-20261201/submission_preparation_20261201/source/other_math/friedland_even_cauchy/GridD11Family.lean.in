@@ -1,0 +1,41 @@
+namespace SixSliceCertificate.D11Family
+open SixSliceTensor
+
+theorem family_spans (t : ℕ) :
+    Spans (13+11*t) ((71+60*t)*11) ((71+60*t)*11) ((71+60*t)*(71+60*t)) := by
+  simpa [Nat.mul_comm] using
+    (SixSliceTensor.Grid.spans_of_base_and_increment
+      D11Base.center_a D11Base.center_b D11Base.center_long
+      D11Base.arms D11Increment.arms t)
+
+theorem exact_ceiling (t : ℕ) :
+    (13+11*t)*((71+60*t)*11)*((71+60*t)*11) ⌈/⌉ ((13+11*t)+((71+60*t)*11)+((71+60*t)*11)-2) = ((71+60*t)*(71+60*t)) := by
+  have hh : (13+11*t)+2*11*(71+60*t) = (13+11*t)*11*11+2 := by ring
+  simpa [Nat.mul_comm] using
+    (OMA.GridParameters.balanced_grid_ceiling (13+11*t) 11 (71+60*t)
+      (by positivity) (by decide) (by positivity) hh)
+
+/-- Same bounded integer witness as the H1 of the original reduction,
+on the stated infinite subfamily of square formats. -/
+theorem family_bounded (t : ℕ) :
+    let a := (13+11*t)
+    let m := ((71+60*t)*11)
+    let r := a*m*m ⌈/⌉ (a+m+m-2)
+    let D := 2*(a*m*m)+1
+    ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin m → Fin D,
+      ∃ z : Fin r → Fin m → Fin D,
+      ∀ T : Fin a → Fin m → Fin m → ℂ, ∃ u : Fin r → Fin a → ℂ,
+        ∃ v : Fin r → Fin m → ℂ, ∃ w : Fin r → Fin m → ℂ,
+        ∀ i j k,
+          T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k)) := by
+  dsimp only
+  rw [exact_ceiling t]
+  exact CriticalReduction.bounded_of_witness (family_spans t)
+
+#print axioms family_spans
+#print axioms exact_ceiling
+#print axioms family_bounded
+
+end SixSliceCertificate.D11Family

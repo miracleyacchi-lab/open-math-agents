@@ -1,0 +1,57 @@
+{
+  "status": "accepted",
+  "checked_at_utc": "2026-11-29T14:47:03.522332+00:00",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "61fddefd691b508de3149b6b4edb0aec421432321dd224fac824576ba75e6cae",
+  "olean_sha256": "71b7622fcb636b345f2f79814bf363a0fb36f0dd913582864425d643b8f5a646",
+  "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "lake_build_exit_code": 0,
+  "warnings_as_errors": true,
+  "axioms": {
+    "Erdos1052FiveSourceBound.exists_odd_mul_fifty_of_125_dvd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.forty_one_and_one_hundred_one_dvd_of_125_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.not_dvd_125_of_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.source_41_101_collision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.source_factorization_five_le_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.source_padicValNat_five_le_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.two_pow_fifty_add_one_dvd_of_125_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.two_pow_mod_125": [
+      "propext"
+    ],
+    "Erdos1052FiveSourceBound.unitary_balance_source_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

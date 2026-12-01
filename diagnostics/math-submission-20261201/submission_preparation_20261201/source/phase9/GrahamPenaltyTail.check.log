@@ -1,0 +1,10 @@
+'Erdos1052Forest.NatForest.grahamDefect_le_children_reciprocals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Forest.NatForest.grahamDefect_sum_le_reciprocal_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Phase3.ExactData.grahamDefect_eq_multiplier_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Phase3.ExactData.high_child_defect_sum_le_uniform_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

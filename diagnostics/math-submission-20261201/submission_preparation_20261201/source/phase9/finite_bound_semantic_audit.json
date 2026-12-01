@@ -1,0 +1,32 @@
+{
+  "status": "CONDITIONAL_EXPLICIT_BOUND_SEMANTIC_AUDIT_ACCEPTED",
+  "reviewed_sources_sha256": {
+    "FiniteThresholdRecurrence.lean": "1a40619f5155978dc386c2452a1f537d2cad90c37b56107842ca9ab865677bae",
+    "FiniteCutoffNumerics.lean": "a3027a457c7de231013df94fb6d8cd0eff6a334419d811cd8f3f483775210777",
+    "ExactProductTail.lean": "b8c1ac0a6942c0ceec01d2ac189233fc3bc407392d30ca38b5a2f4d1a50789c9",
+    "ExactExplicitBound.lean": "9805fff3e1db8bbc4e2aac2a7fe4f931dbb661a5748d869918fc26ccd174da1a",
+    "ExactForestCutoff.lean": "103721eba705b5a9cd565d415dbbc5129b017c4b01b9c2286c2fd7d17004e475",
+    "ExactAbundanceGap.lean": "dd63ade82e087b3550d78c63130399023b24559253160df0962dd1456ae8650f",
+    "ForestReciprocalTail.lean": "9cc4bc076057360369b51aafa3193e7d42383ed0bb952ff80b96c421756af249"
+  },
+  "input_structure": "ExactData a e P = ordinary-prime condition plus original exact balance",
+  "additional_final_hypotheses": [
+    "E.Ltotal <= L0",
+    "E.Ktotal <= K0"
+  ],
+  "conclusion": "max a e <= exponentCap L0 K0",
+  "cutoff_forcing_discharged": true,
+  "reciprocal_tail_discharged": true,
+  "moving_source_gap_discharged": true,
+  "K_definition_preserved": true,
+  "full_conditional_formal_theorem": true,
+  "unconditional_H2_bound": false,
+  "bounded_L_implies_bounded_K": false,
+  "semantic_review_independent": true,
+  "execution_evidence": "Root agent fresh combined build; final compiler axiom report inspected by reviewer",
+  "final_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

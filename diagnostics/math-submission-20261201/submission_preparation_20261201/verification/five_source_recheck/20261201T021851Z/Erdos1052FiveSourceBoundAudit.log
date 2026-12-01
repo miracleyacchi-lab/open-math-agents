@@ -1,0 +1,29 @@
+Erdos1052FiveSourceBound.exists_odd_mul_fifty_of_125_dvd {a : ℕ} (h125 : 125 ∣ 2 ^ a + 1) : ∃ u, a = 50 * u ∧ Odd u
+Erdos1052FiveSourceBound.two_pow_fifty_add_one_dvd_of_125_dvd {a : ℕ} (h125 : 125 ∣ 2 ^ a + 1) : 2 ^ 50 + 1 ∣ 2 ^ a + 1
+Erdos1052FiveSourceBound.forty_one_and_one_hundred_one_dvd_of_125_dvd {a : ℕ} (h125 : 125 ∣ 2 ^ a + 1) :
+  41 ∣ 2 ^ a + 1 ∧ 101 ∣ 2 ^ a + 1
+Erdos1052FiveSourceBound.not_dvd_125_of_balance {a e : ℕ} {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
+  (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * ∏ p ∈ P, (p + 1) = 2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) : ¬125 ∣ 2 ^ a + 1
+Erdos1052FiveSourceBound.source_factorization_five_le_two {a e : ℕ} {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
+  (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * ∏ p ∈ P, (p + 1) = 2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :
+  (2 ^ a + 1).factorization 5 ≤ 2
+Erdos1052FiveSourceBound.source_padicValNat_five_le_two {a e : ℕ} {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
+  (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * ∏ p ∈ P, (p + 1) = 2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :
+  padicValNat 5 (2 ^ a + 1) ≤ 2
+Erdos1052FiveSourceBound.unitary_balance_source_bound {a e : ℕ} {P : Finset ℕ} (_ha : 1 ≤ a)
+  (hP : ∀ p ∈ P, Nat.Prime p ∧ p ≠ 2 ∧ p ≠ 5)
+  (hbalance : (2 ^ a + 1) * (5 ^ e + 1) * ∏ p ∈ P, (p + 1) = 2 ^ (a + 1) * 5 ^ e * ∏ p ∈ P, p) :
+  padicValNat 5 (2 ^ a + 1) ≤ 2
+'Erdos1052FiveSourceBound.two_pow_mod_125' depends on axioms: [propext]
+'Erdos1052FiveSourceBound.exists_odd_mul_fifty_of_125_dvd' depends on axioms: [propext, Quot.sound]
+'Erdos1052FiveSourceBound.two_pow_fifty_add_one_dvd_of_125_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052FiveSourceBound.forty_one_and_one_hundred_one_dvd_of_125_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052FiveSourceBound.source_41_101_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceBound.not_dvd_125_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceBound.source_factorization_five_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceBound.source_padicValNat_five_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052FiveSourceBound.unitary_balance_source_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

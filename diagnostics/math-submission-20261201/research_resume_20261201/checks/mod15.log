@@ -1,0 +1,6 @@
+MOD15_POTENTIAL_EXACT_AUDIT_ACCEPTED
+minimal_transitions 16
+zero_transitions [(1, 2, 1), (2, 2, 3), (3, 8, 3), (3, 14, 1), (4, 2, 2)]
+minimum_positive_slack 15/14
+finite_relaxed_paths 2556
+No Lean execution; no assertion of primality of the relaxed paths.

@@ -1,0 +1,124 @@
+{
+  "units": [
+    {
+      "branch": "research/friedland-combined-arm-circuits-20261130",
+      "commit": "6466f556f168b080546d45c62e49c53f7dd8992b",
+      "files": 8,
+      "bytes": 36506,
+      "lean": 2,
+      "templates": 0,
+      "manifest": "extended/friedland-combined-arm-circuits-20261130/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-coordinatewise-plateau-20261129",
+      "commit": "245eda3356ca426f937761908db244929642b5cb",
+      "files": 3,
+      "bytes": 7566,
+      "lean": 1,
+      "templates": 0,
+      "manifest": "extended/friedland-coordinatewise-plateau-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-deficit-one-circuit-20261129",
+      "commit": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+      "files": 7,
+      "bytes": 45871,
+      "lean": 2,
+      "templates": 1,
+      "manifest": "extended/friedland-deficit-one-circuit-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-deficit-two-vandermonde-20261130",
+      "commit": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+      "files": 4,
+      "bytes": 18684,
+      "lean": 1,
+      "templates": 0,
+      "manifest": "extended/friedland-deficit-two-vandermonde-20261130/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-five-five-all-rectangles-20261129",
+      "commit": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+      "files": 4,
+      "bytes": 14155,
+      "lean": 2,
+      "templates": 0,
+      "manifest": "extended/friedland-five-five-all-rectangles-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-four-square-all-m-20261129",
+      "commit": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+      "files": 5,
+      "bytes": 30263,
+      "lean": 2,
+      "templates": 0,
+      "manifest": "extended/friedland-four-square-all-m-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-mixed-pencil-blocks-20261130",
+      "commit": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+      "files": 4,
+      "bytes": 16113,
+      "lean": 1,
+      "templates": 0,
+      "manifest": "extended/friedland-mixed-pencil-blocks-20261130/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-multi-relation-partition-20261130",
+      "commit": "e39c111876be753b13ff9a2b21328c1560373344",
+      "files": 3,
+      "bytes": 9997,
+      "lean": 0,
+      "templates": 1,
+      "manifest": "extended/friedland-multi-relation-partition-20261130/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-near-critical-band-20261129",
+      "commit": "8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d",
+      "files": 5,
+      "bytes": 12574,
+      "lean": 3,
+      "templates": 0,
+      "manifest": "extended/friedland-near-critical-band-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-rectangular-rank-plateaus-20261129",
+      "commit": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+      "files": 8,
+      "bytes": 26294,
+      "lean": 3,
+      "templates": 0,
+      "manifest": "extended/friedland-rectangular-rank-plateaus-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-residue-seed-lift-20261130",
+      "commit": "44ae8b7ae3644f69d4ada4364d2f6eef4af48be2",
+      "files": 7,
+      "bytes": 35055,
+      "lean": 1,
+      "templates": 0,
+      "manifest": "extended/friedland-residue-seed-lift-20261130/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-seven-nine-rectangular-strip-20261129",
+      "commit": "992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b",
+      "files": 3,
+      "bytes": 9573,
+      "lean": 0,
+      "templates": 0,
+      "manifest": "extended/friedland-seven-nine-rectangular-strip-20261129/FULL_MANIFEST.json"
+    },
+    {
+      "branch": "research/friedland-three-even-squares-20261129",
+      "commit": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+      "files": 5,
+      "bytes": 26422,
+      "lean": 2,
+      "templates": 0,
+      "manifest": "extended/friedland-three-even-squares-20261129/FULL_MANIFEST.json"
+    }
+  ],
+  "total_files": 66,
+  "total_bytes": 289073,
+  "note": "Same-file overlap across research heads is preserved as provenance; total is not a count of independent mathematical results."
+}
