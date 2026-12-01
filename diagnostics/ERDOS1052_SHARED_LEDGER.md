@@ -826,3 +826,27 @@ C：500奇数d、1000符号付き因子、1000円分因子、4220整除、403平
 - [単独再現コード](erdos1052-research/reports/charged_half_20261202/reproduce.py) commit 269cc03c89c9e50e234d1404ec0d6b9b1828c61c、公開blob c7c21ee319b7ed093254fb32509bad9d7c2463ab は実行版と一致、SHA256 2ebf8651b36a7454bcbe5427224bff47b4c483f52e2fdfba35fb9165344cf809。python reproduce.py、C++17 compiler c++（CXXで変更可）。
 - ローカルZIP erdos1052_charged_half_20261202.zip：全証明、periods.cpp、audit.py、verify.py、全候補の証明書result.json、verification.json、Lean候補、RUN.sh、SHA256SUMS、台帳差分。元result SHA256 f370966b5dfddf95e3d2813adc459e4fe09435032e3bfc372920ca73bd67f01a、verification 2e7318e00ec1705b456eaa11bd175f7ef802f52d18387cbe4f48ca7bb3a76911。全原本のGitHubアップロードとは区別する。
 - **P/O** Lean/lakeなし、算術候補2件未コンパイル・公理未監査。原H2/R2両子、一般多葉成分・可変Xの制御はO。既存宣言数、公式提出、担当、lease、beat/note変更なし。
+
+
+<!-- erdos1052-transfer-prefix-20261202 -->
+## 自動研究追加：完全五進森の適応prefix全探索による移送量下界 X≥16（2026-12-02）
+
+**M/C**：原H2を変更せず、正a,eのexact balance (E)、完全通常素数二源森D2,D5、e≥41、8∤eのみを使用。X=v5(2^a+1)+Σ_D2 v5(p+1)、Y=Σ_D5 v2(p+1)、2^Y<5^X<2^(Y+1)、Y≤a。F(D5)=2^(Y+1)/(5^X(1+5^-e))。b=2^v2(e)∈{1,2,4}。基底源5^b+1の既知完全森は{3}、{13,7}、{313,157,79}、h0=2,4,6、F0=4/3,16/13,320/313。残余商は奇数>1で5と互いに素、完全森は基底と非空・素因数供給が互いに素。b=1では3の重複供給禁止から残余素数は1 mod3、b=2,4では合同制約なし。
+
+X=x固定、y=bit_length(5^x)-1、T=2^(y+1)/(5^x F0)、L=T·5^41/(5^41+1)。残余F_final∈[L,T)、全二進予算y-h0。増加順のprefixで未親付け根集合R、最終ラベルm、残予算H、積Fを保持。次の頂点pはp=2^h5^t∏_(q∈C)q−1、C⊆R、1≤h≤H、t≥0。基底の再使用を禁止し根を(R\C)∪{p}へ更新。H>0,F<Lの場合、F(1+1/p)<TとF_final≤F(1+1/p)^H≤F/(1−H/p) (p>H)から
+
+    max(m+1,floor(F/(T−F))+1) ≤ p ≤ floor(H L/(L−F)).
+
+p≤Hも上界は自動成立。したがって既知prefixごとに真に必要な有限次頂点区間を全列挙でき、最初から指数や全素数の最大値を仮定しない。H=0で5^e=F/(T−F)の整数冪と分岐条件を検査。F≥L,H>0または資源制限ではOPEN扱い。素数候補は真の素数が必ず通過する試し割り/強合同合成数証明でのみ除外（通過ラベルの素数性は主張しない）。全45行 x=1..15,b=1,2,4でOPENなし、全範囲排除。ゆえに **X≥16、Y≥37、a≥37**。任意葉数・両奇偶、R2圧縮仮定不要。旧L5=2条件付き下界の再計上ではない。絶対a上界は未解決。
+
+**C（実行済み）**：167472 prefix、99929展開、43413空区間、24130終端、806027候補、638582合成数証明拒否、167445通過候補。最大必要次頂点cap 43329734923413、最大通過ラベル12207031249999。資源制限・未処理枝0。独立実装（反復部分集合列挙、直接べき剰余、整数交差積）で全行・個数・最大値一致、90生成対照、JSON再実行一致。再現 python audit.py > result.json; python verify.py result.json > verification.json。RUN.shで再現済み。**P** Lean算術候補2件、Lean/lakeなし、カーネル未受理・公理未監査、既存監査宣言加算なし。原H2・R2両子O、担当変更・公式提出・beat/noteなし。
+
+- [証明・詳細](erdos1052-research/reports/transfer_prefix_20261202/README.md) commit 9c092f61e63cc30832c0fef1664d61820bf2d52a、blob 2ce332eaa048e7fb6d6ba615feebd55f44cf8c89（公開版はローカルREADMEの要約）。
+- [実行コード](erdos1052-research/reports/transfer_prefix_20261202/audit.py) commit 3058f05e2f0bbd4abfc92f1cc4575a44321dc115、blob 91c5a262f8ca2b5f087cf188a11d7adde85b0f13。
+- [独立検証器](erdos1052-research/reports/transfer_prefix_20261202/verify.py) commit fa5046a762c32f2b9c555dd064ad2d85662324cd、blob d826ae039c17e2f8c02d7e77dc9d2b47910c1946。
+- [検証ログ](erdos1052-research/reports/transfer_prefix_20261202/verification.json) commit 92eaf099b558098fa1fbd0761f4adc4b9920262e、blob bf6a586d37f964d4d5cdc581abac225c641e27a4。
+- [Lean候補](erdos1052-research/reports/transfer_prefix_20261202/Erdos1052TransferPrefix.lean) commit e8075459bb0d82541b21dffd40ebf88fa33e2b91、blob b3b686c61af78bcf4c338adbb0130e296fe76bdf。上記コード2件・ログ・Leanの4blobを実行/作成原本と読戻し照合済み。詳細result.jsonはローカル原本（SHA256 5be075a330857688a2fb4ce711696309d676ab4f2babdcbe5e99cbc9af9bddd7）で、公開コードから再生成可能。原本ZIP erdos1052_transfer_prefix_20261202.zip、SHA256SUMS同梱。
+- 開始時台帳a06dfa0447aac0b7880b965ac459ee53a148d35d、索引767ae5a501c00e6b6d3e83548d645cf2962ed5c3、統合target b4cacd7f1dd8fc29de375938c713eb77fdb3a623、verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b取得。親 #42923 merged、R2 #169273 open/unmergedを再確認。
+- 前回手動側の[原始半因子研究報告](erdos1052-research/reports/primitive_halves_20261201/README.md) はcommit e2f806f31732125fc3c1f9df0616a4573bad9598の公開README（blob a369e420d3f7847e8016839632088ca96e6f57ecを前回読戻し）。ローカル primitive_halves ZIP SHA256 a201a6f3b2e66b253d764c5ca1990921c669754fb3ff9a78e8daa73e0b605716 と charged_half_20261202 ZIP a4a01cc04e1ef8f3daee8850c538eb92c64c1833230bca0e34cf4c0c2f5f448d の原本チェックサムを照合し研究内容を確認。後者の公開は今回未確認、原本の全件公開と取り違えない。既存のanchored binary cutの一般非退化結果を前回の旧例外評価より優先。旧成果の検証数は再加算しない。
+
+次：残予算別のtailを精密化してX≥16以降を探索し、Xまたはaの構造的絶対上界へ接続する。単なる有限指数合同篩いではないが、今回も全称a上界には未到達。
