@@ -7,7 +7,7 @@ All 25 literal factor arrays are taken from the JSON archive.
 """
 from pathlib import Path
 import json
-DATA=Path(__file__).with_name('friedland_eight_8_to_32_gf2_certificates.json')
+DATA=Path(__file__).with_name('finite_certificates_8_to_32.json')
 
 def independent_rank(m, triples):
     a=8;stride=a+2*m;pivots={}
@@ -32,6 +32,7 @@ def main():
     rec=raw['records']
     assert raw['a']==8 and raw['p']==2 and [z['m'] for z in rec]==list(range(8,33))
     for z in rec:
+        if z['m'] >= 28:continue  # large widths use verify_larger_independent.py
         m=z['m'];r=(8*m*m+8+2*m-3)//(8+2*m-2)
         assert len(z['factors'])==r==z['r']
         assert all(0<x<256 and 0<y<1<<m and 0<q<1<<m for x,y,q in z['factors'])
@@ -39,6 +40,6 @@ def main():
         rank=independent_rank(m,z['factors'])
         assert rank==z['rows']==z['rank'],(m,rank,z['rows'])
         print(f'EIGHT_SQUARE_INDEPENDENT_LSB_GF2 m={m} r={r} rows={z["rows"]} cols={z["cols"]} rank={rank}',flush=True)
-    print('TWENTY_FIVE_LITERAL_A8_FINITE_CERTIFICATES_INDEPENDENTLY_VERIFIED',flush=True)
+    print('TWENTY_SMALL_WIDTHS_A8_LSB_VERIFIED_8_TO_27',flush=True)
     print('GROWTH_TAIL_AND_LEAN_STILL_REQUIRE_SEPARATE_JUSTIFICATION',flush=True)
 if __name__=='__main__':main()
