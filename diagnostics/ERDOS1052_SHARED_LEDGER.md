@@ -850,3 +850,18 @@ p≤Hも上界は自動成立。したがって既知prefixごとに真に必要
 - 前回手動側の[原始半因子研究報告](erdos1052-research/reports/primitive_halves_20261201/README.md) はcommit e2f806f31732125fc3c1f9df0616a4573bad9598の公開README（blob a369e420d3f7847e8016839632088ca96e6f57ecを前回読戻し）。ローカル primitive_halves ZIP SHA256 a201a6f3b2e66b253d764c5ca1990921c669754fb3ff9a78e8daa73e0b605716 と charged_half_20261202 ZIP a4a01cc04e1ef8f3daee8850c538eb92c64c1833230bca0e34cf4c0c2f5f448d の原本チェックサムを照合し研究内容を確認。後者の公開は今回未確認、原本の全件公開と取り違えない。既存のanchored binary cutの一般非退化結果を前回の旧例外評価より優先。旧成果の検証数は再加算しない。
 
 次：残予算別のtailを精密化してX≥16以降を探索し、Xまたはaの構造的絶対上界へ接続する。単なる有限指数合同篩いではないが、今回も全称a上界には未到達。
+
+
+<!-- erdos1052-gap-automaton-20261202 -->
+## 自動研究：偶数長1-run言語と区間分割による周期上界（2026-12-02）
+
+開始台帳 c1afebdcb53889ae366875408f7f3088174d3a85、統合2e097d213e8b7e4447bcde38f84bdfc2da48dc40のverification ee24362a12ed5cbbbe79c43cde056f109b5d0f9bを取得。公式還元PR #169273 open/merged=false/mergeable=false を取得。公式受理とは区別。前回charged_halfの全称capを利用、既存監査宣言・前回428候補の再計上なし。
+
+**M**：元(E)、奇数e、a=2s,s奇数≥7,5∤s。5で割れる半因子が一葉の場合の前回cap s≤2[K+20+Σ_(T=2)^W0(g_T−1)]−1、W0≥W、K=bit_length(2·5^W0)。非充電側は2葉以上かつW_u≥1、X=W+W_u。D=5^T,T≥2、χ(x)=±1は5法二次指標、bad=偶数単元xでx≠χ(x) mod3、g_T=2倍単元周期のbad間最大距離。x_(i+1)=2x_i−Db_i,b_i∈{0,1}、x_(i+1)≡b_i mod2、χ(x_(i+1))=−χ(x_i)。z_i=x_iχ(x_i) mod3ならz_(i+1)=z_i+Db_iχ(x_i)。非bad偶数状態のz=1なので、非bad状態列の連続する0キャリーの間の1-runは偶数長（初末の1-runは例外）。長さkのこの言語の語数はF_(k+3)−1（最初の0以降は0/11タイル、末尾1も可、F_0=0,F_1=1）。k=bit_length(D)でkビットのキャリーはfloor(2^k x/D)を符号化し、整数初期値に関して単射。最大非bad列g_T−1中のmax(g_T−1−k,0)個の窓が相異なる許容語なので g_T≤k+F_(k+3)。任意正kなら g_T≤k+1+ceil(D/2^k)(F_(k+3)−1)。φ=黄金比、α=log₂φよりg_T≤k+φ³D^α。従って一葉充電半因子の全称s上界をO(5^W)からO(5^(αW))=O(3.0567102507…^W)へ改善、W≥log(s)/(αlog5)−O(1)。L₂=3ならa=O(5^(αX))。g_T=O(T)、Xの絶対上界、一般多葉・偶数eは未証明。
+
+**C**：C++17 generatorは初期整数区間+mod30 mask、独立verifierは現在値の等差数列(差30の倍数)を分割して全初期単元を厳密被覆。T=2..12の最大gapを再現、T=13..16の新最大gap=90,96,102,110、達成開始値=230017759,380678659,23808212791,123945023327。全周期サイズ合計152587890620は暗黙被覆であり個別全走査ではない。generator区間ノード66363147/直接開始88555125、verifier等差数列ノード43436064/直接開始242116298。独立language_auditで全524287語(length0..18)、小T全390620遷移、43411良好0端点対、15gap上界・達成値照合。W0=16,K=39,Σ(g_T−1)=883よりs≤1883。752候補(奇数s≥7,5∤s)の強制算術鎖938頂点、421 mod3、330真の約数排除、局所生存1(s=11,W=3,[397,199])。前回428は包含、今回追加324候補。前回a=22の完全D2とX=4,Y=9、F5上界211681280/136550757<512/315を独立再確認し大域生存0。有限上界の外も前回capにより排除。従って奇数eの原H2で充電一葉⇒W≥17、L₂=3⇒X≥18、X≤17⇒L₂≥4。一般H2の絶対上界ではない。
+
+- [証明と検証範囲](erdos1052-research/reports/gap_automaton_20261202/README.md) commit 63e51d8e9925c13371d00716bf34777b899c5499、読戻しblob 420c759e4934dc1e6c7677aa5db988fb2b743cdd。
+- [単独再現コード](erdos1052-research/reports/gap_automaton_20261202/reproduce.py) commit 4ab865ef5c956ef7f244d44133fb13282a9f38ae、読戻しblob 2d3a3f5389dc6563fd084d8980fa915cf0c22681 は実行版一致、SHA256 c7c28e594a21e4560ad6eb4c4ededabda659b0feb6ddeefc445251d95985dbc2、実行結果SHA256 1fbf5d1cfacdd2f9261f3387bedd58de673ab25b2eba741f35a3a8c4e0fe8974。python reproduce.py（C++17 g++）。
+- ローカル原本 erdos1052_gap_automaton_20261202.zip：gap.cpp,verify_gap.cpp,audit.py,verify.py,language_audit.py,両TSV,全候補result.json,検証JSON,README,再現コード,RUN.sh,Lean候補,台帳差分,SHA256SUMS。bash RUN.sh実行 ALL_EVEN_RUN_GAP_CERTIFICATES_REPRODUCED、単独再現も成功。初回verify.pyの旧5列tuple unpackingエラーは6列に修正し再実行成功。全原本のGitHubアップロードとは区別。
+- **P/O** Lean/lakeなし、normalized_update/zero_carry_even の2算術候補未コンパイル・公理未監査。新規Kゼロ。原H2、R2両子、一般L₂/L₅/X上界は未証明。公式提出・担当・lease・beat/note変更なし。次は多葉半因子や可変Xへの制約と、周期間隔のより強い理論上界。
