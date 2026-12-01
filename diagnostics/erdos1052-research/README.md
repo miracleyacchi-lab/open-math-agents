@@ -136,3 +136,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明](reports/rational_ray_20261202/README.md)：純一子無限素数経路の積極限が無理数、任意の固定H,Wで高域単一路の偶分母有理目標からの正有理分離。固定Xの発散aではD2に任意cutoff超の比較不能2頂点、a≡2 mod4では各半因子に2頂点（計4）。X絶対上界・原H2は未証明。
 - [実行コード](reports/rational_ray_20261202/audit.py)、[独立検証器](reports/rational_ray_20261202/verify.py)、[周期監査](reports/rational_ray_20261202/periodic_audit.py)、[全140行検証ログ](reports/rational_ray_20261202/verification.json)、[周期ログ](reports/rational_ray_20261202/periodic_verification.json)。14690状態、6104辺、10530復帰証明書。全5実行コード/ログblob読戻し一致。原本ZIPには詳細証明・全行結果・未コンパイルLean候補・再現手順。
 - 共同台帳追記commit fe55b9e967818bf81ef13e7e6df5932b5e09da09、blob 4ed99d236990bbe6e13347c9a63492de610e17bd。新規Lean受理なし。公式提出ブランチと分離。
+
+
+<!-- erdos1052-even-packet-digits-20261202-index -->
+### 偶数五進指数の全円分成分に対する二進付値下界（2026-12-02）
+
+- [証明全文（公開圧縮版）](reports/even_packet_digits_20261202/README.md)：偶数 e=b u、u奇数、d>1,d|u の各円分成分の完全森で、二進付値総和 H_d≥5 を全指数について紙上証明。原H2の b=2,4 なら Y≥h0+5(τ(u)−1)、h0=4,6。X/a絶対上界は未証明。終端の複数根の最小付値逆算、二根の代数候補高々4も導出。
+- [単独再現プログラム](reports/even_packet_digits_20261202/reproduce.py)・[実行ログ](reports/even_packet_digits_20261202/public_verification.json)：2069546緩和付値ベクトルの低予算検証、X=20,b=2 の全分岐厳密排除（6261状態、41700候補、独立計数一致）。b=1,4は未完了。コードとログの公開blobは実行原本一致。
+- 共同台帳追記commit 90a1157516afba96389a519bfb077cddf31d37e2、blob 8a2c6f982eb402586fa21aef3e7227034cbfb007。原本ZIPは erdos1052_even_packet_digits_20261202.zip。Lean候補3未コンパイル、既存監査宣言数増分なし。原H2未証明。
