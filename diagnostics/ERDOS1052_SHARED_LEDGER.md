@@ -743,3 +743,14 @@ A_Tを根から切断を越えずに見える保持頂点集合とする。T≤a
 - [Lean候補](erdos1052-research/reports/anchored_binary_cut_20261201/Erdos1052AnchoredBinaryCut.lean) commit 087dc7daa7ef1ee067652d8340bb53bb0cd6c7c1、blob 7c92b827be10ccb676a4e28b6546ba3833281053。
 - コード・ログ・Lean候補はGitHubから読み戻し、上記3blobがローカル実行/作成版と全件一致。再現: python audit.py > verification.json。ローカルZIP erdos1052_anchored_binary_cut_20261201.zip、SHA256一覧同梱。GitHubのREADMEは同一数学内容の公開版（ローカルREADMEとのバイト一致は主張しない）。
 - **O**：原H2の絶対a上界、R2両子、X,N,rの一様上界。次は付値多重度分布と円分源の完全供給条件を連結する。担当変更・公式提出・beat/noteなし。
+
+<!-- erdos1052-pr-169273-confirmed-20261201 -->
+## 2026-12-01 公式還元PR #169273 投稿成功（実機GitHub CLI・公開readback）
+
+- 利用者の Windows/MSYS2 UCRT64 環境から `bash /c/m/resume.sh` を実行。`SHA256SUMS` の全ファイルOK、3 bundle `git bundle verify` 成功。GitHub push 後 `git ls-remote` で確認したコミット：Erdős 還元 `1a2101e6b3a825c81fa03d9e12a48ce3e400ed95`、Friedland 還元 `8d17c3c15051e77a943e28d1aa026e2736fbb73d`、研究アーカイブ `078ab5cfc52c38535e9bb9a0a14c1abdbf241382`。`ALL_THREE_PUSHES_VERIFIED`。上記3 SHAをGitHub Git refs APIでも再取得し一致を確認。
+- **[左 to solve 上流 PR #169273](https://github.com/lefttosolve2/open-math-agents/pull/169273)**：`gh pr create` の実機結果URLと、GitHub connectorによる PR `open`・`draft=false`・source SHA=1a2101e・差分1ファイルを確認。タイトルは `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2`。差分は正確に `reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean` の追加1433行のみ。
+- 修正版Leanソースの公開 blob SHA は `f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6`、事前チェック済のローカル修正版と一致。元のR2両子は未証明、PRは**reduction**であり原H2のDONEではない。
+- 確認時、公式PR `mergeable` の生 REST 応答は `null` / `mergeable_state=unknown`。これを conflict 確定と呼ばない。上流コネクタで PRコミットに対応するworkflow runsは0件、commit combined statusも空。CI最終acceptance・mergeの証拠なし。
+- Friedland 対象ブランチもGitHubに公開済・SHA一致。上流の同head PR一覧は空、従って提出・CIは未確認。研究成果一括ブランチはforkの研究アーカイブで、上流の正式一文件reduction PRと混同しない。
+- 残る操作：Friedland用 `/c/m/friedland.md` で GitHub CLI から上流PRを作成する。既存 Erlös PRは再作成しない。公式チェックを読戻す。原H2とR2両子、Friedlandの未証明子命題は未解決。
+
