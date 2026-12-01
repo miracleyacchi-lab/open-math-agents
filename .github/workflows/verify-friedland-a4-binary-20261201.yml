@@ -1,0 +1,16 @@
+name: Friedland a4 binary finite certificate
+on:
+  push:
+    branches:
+      - research/friedland-a4-explicit-linear-20261201
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-finite-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify binary base and coefficient polynomial over integers
+        run: python3 diagnostics/friedland-a4-binary-explicit-20261201/verify_certificate.py
