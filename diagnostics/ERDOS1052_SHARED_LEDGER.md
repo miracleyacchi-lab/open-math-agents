@@ -711,3 +711,12 @@ L=|{p∈P:C(p)=∅}|、K=|{p∈P:C(p)≠∅ ∧ M(p)≠2}|。葉と倍率2の分
 
 **O（残課題）**：有限個の極めて大きい源素因数を持つ系列の排除、L有界⇒K有界、aの全称絶対上界。還元ブランチの修正コミット `1a2101e6b3a825c81fa03d9e12a48ce3e400ed95` は公開先頭を別途照合し、台帳報告と公式PR受理を混同しない。
 
+<!-- erdos1052-r2-branch-repair-verified-20261201 -->
+## 19. 提出ブランチの修正版公開を実測確認（2026-12-01）
+
+- 既存 `reduction/erdos1052-h2-r2-forest-3fcc99e` が `3fcc99e08f810e63d629b551344830161f348bc3` から **`1a2101e6b3a825c81fa03d9e12a48ce3e400ed95`** に移動したことを GitHub refs API で読戻し確認（`update_ref` の操作応答はGraphQL errorを返したが、読み戻しは成功）。これは fast-forward、親コミットは3fcc99e。
+- 修正 reduction のソース Git blob SHA `f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6` をGitHub Contentsで読み戻し、以前の実際の修正済みZIPソースの `git hash-object` 値と一致。ZIPの同ファイルSHA256は `7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33`。
+- 上流 lefttosolve2/open-math-agents に対するこの head の pull 一覧は空。GitHub統合による create_pull_request は403 `Resource not accessible by integration` のため、**公式PR未作成、上流CI未実行**。GitHubユーザー端末で `gh pr create` 等の手順が別途必要。
+- `reduction/friedland-seven-square-r1-20261201` と `research/math-results-submission-20261201` はref APIで404、予定ローカルコミット `8d17c3c...` と `078ab5c...` もfork Git objects APIで404。両bundleのpushは依然未完了。
+- 原H2、R2新H1/H2、正式な数学的解決は引き続き未証明。台帳と手動研究報告のGitHub保存成功をPR作成成功と混同しない。
+
