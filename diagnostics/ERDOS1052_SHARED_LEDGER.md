@@ -775,3 +775,21 @@ A_Tを根から切断を越えずに見える保持頂点集合とする。T≤a
 - [Lean候補](erdos1052-research/reports/forest_expansion_gap_20261201/Erdos1052ForestExpansionGap.lean) commit 46aa4687824873484051d73528f6b19cd7b3d819、blob 7ba5cb34d9d4dfa543d2764b966cdd418d22a2c9。
 - 上の4ファイルを読戻し確認、コード・JSON・Leanの3blobはローカル版と一致。READMEは同じ数学内容の公開版。ローカルZIP erdos1052_forest_expansion_gap_20261201.zip はSHA256照合とzip整合性検査済み。再現: python audit.py > verification.json。
 - 次：全ideal数ではなく実際に可能な指数支持Dの大きさを完全円分供給と結び、両源収支から絶対上界を探索。一般原H2の解決や新たな全枝閉鎖は未達。
+
+
+<!-- erdos1052-one-leaf-binary-periodic-20261201 -->
+## 自動研究追加：一葉二進商の周期的合成数障害（2026-12-01）
+
+**M**：正指数完全収支(E)と一意通常素数供給を仮定。C≥3奇数、Q=(2^E+1)/Cが二進源を割り、その完全通常素数森が一葉ならQ=5^w p0、p_i+1=2^h_i5^t_i p_(i+1)、末端1。W=w+Σt_i、H_i=Σ_{j<i}h_j、T_i=w+Σ_{j<i}t_j、M_i=2^H_i5^T_i、S_i=Σ_{j<i}M_j、D_i=C5^T_i。M_i p_i=Q+S_i、S_i≤M_i−5^w。n=E−H_i>0でD_i p_i=2^n+R_i、R_i=(1+CS_i)/2^H_i∈(0,D_i)、R_i=(-2^n) mod D_i。通常素数頂点ではR_i奇数、従ってp_i=ceil(2^n/D_i)。2^n>2D_iならh_i=v₂(R_i+D_i)<n、0<j<h_iの残余(-2^(n-j)) mod D_iは偶数。t_i>0で次状態のDが変わる場合も同じ。
+
+各T=0..W、D=C5^Tについて奇数r>1と2^P≡1 mod Drの周期を選び、s mod Pでx=2^s mod Dr、R=(-x) mod D奇数かつDr|(x+R)をbadとする。bad候補は2^n>Drならrの真の倍数で合成。非空bad周期は常に存在（d=ord_D(2), s=d+1, R=D−2, r=(2^(d+1)+D−2)/D≥3奇数, P=ord_(Dr)(2)）。g_Tをbadの最大巡回gap、K=max bit_length(D_T max(2,r_T))とする。n>Kの各遷移の整数区間max(K,n−h_i)<n'≤nは現在のTのbadを含まない（開始頂点は素数、飛ばす残余は偶数）。Tは非減少なので各Tの割当区間は連続で長さ≤g_T−1。末端1はn>Kを持てず、全区間を分割して
+
+    E ≤ K + Σ_(T=0)^W (g_T−1).
+
+E=Bq,C=2^B+1,q≥3奇数（合成も可）、a/(Bq)奇数整数の商に適用可能。固定B,Wでqの有効上界を与えるが、B,W可変・多葉の全H2を解決しない。
+
+**C（実行済）**：B=1,2,4,8,16、W≤8、証明付きq上界305,161,77,43,25。範囲内全303奇数q候補を強制算術鎖で検査。45周期・8,594,978残余・1,432,362 bad・45 cap・22,488鎖頂点。240合成証明書、59予算超過、4局所素数鎖、有限候補の未解決0。逆向き周期走査・位数確認、商の別再帰・試し割りで独立照合、生成2回JSON一致。局所素数鎖はB=1のq=3 [3],5 [11,3],7 [43,11,3]、B=2のq=3 [13,7]、すべてW=0。B=1は基底3との供給衝突で実balanceから排除。B=2,q≥5はQ>25、既存v₅源cap≤2から非空、従ってL_Q≥2又はW≥9。a=2s,s奇数,k=ω(s),c=1_(3|s)なら異なる奇素数q|sの商は普通供給森が互いに素、基底5を引いて予算合計≤X−1、L₂≥2k−c−min(k−c,floor((X−1)/9))。奇数aならL₂≥1+2ω(a)−min(ω(a),floor(X/9))。B=4,8,16は親の既排除層で新規H2指数除外と数えない。
+
+開始台帳blob 6afb2185e4eedb774f346618bcdf54ec23b4b5a6、統合原型b4cacd7f1dd8fc29de375938c713eb77fdb3a623、検証ee24362a12ed5cbbbe79c43cde056f109b5d0f9b取得。上流R2 PR #169273 open/未マージを取得。直近anchored-cut/forest-expansion 2研究はローカルSHA256と再実行JSONの一致確認。**P**：Lean/lakeなし、算術候補2件は未コンパイル・公理未監査。既存監査数を加算せず、担当変更・公式提出・beat/noteなし。原H2とR2両子はO。
+
+原本 erdos1052_one_leaf_binary_periodic_20261201.zip（README.md,audit.py,verify.py,result.json,verification.json,Erdos1052PeriodicQuotient.lean,SHA256SUMS,LEDGER_PENDING.md）。SHA256 audit.py dd5a4ddbccf5d534c63e271382e9db79966f9287feef71ac7485abc9001b5d6e、verify.py bdb13750877d42c65744296de556204e27196e1c6cef76c658734eb10c27c8e0、result.json dcad14337130a0cad74570dcf8d966d408261ad8954bf65fd03ee33d255df6de、verification.json e7e607dafef09c39bef5af8bae3a6ddbc209b3953c988910ae7f4a073206ff1a。再現 python audit.py > result.json; python verify.py result.json > verification.json。研究報告のGitHub create_file はReadTimeout、直後読戻し404のため原本公開未確認。原本と台帳差分はローカル保持し、今後の同期で既存記録を削除しない。次は多葉成分・可変予算への拡張。
