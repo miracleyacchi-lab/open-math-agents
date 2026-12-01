@@ -94,3 +94,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [実行コード](reports/transfer_prefix_20261202/audit.py)、[独立検証器](reports/transfer_prefix_20261202/verify.py)、[検証ログ](reports/transfer_prefix_20261202/verification.json)、[未コンパイルLean候補](reports/transfer_prefix_20261202/Erdos1052TransferPrefix.lean)。45行・167472prefix全排除、読戻し4blob一致。詳細result.jsonは公開コードで再生成できる（原本ZIPにも保持）。
 - 台帳追記commit 77860e6db9cceeabcc07df3ef4ec85e9178fa5ac、blob 2295e70c7bcad5ec9205be95cbd3ac1c6ca9f5f1。既存Lean監査宣言数の増分なし。
 - 前回の[符号付き原始半因子報告](reports/primitive_halves_20261201/README.md)も参照。原本ZIPとcharged_half報告はローカル照合済み、全ファイル公開とは区別する。最新公式R2は #169273 open/unmerged（2026-12-02確認）、修正head 1a2101e の経過は台帳参照。
+
+
+<!-- erdos1052-gap-automaton-20261202-index -->
+### 偶数長1-run言語・周期ギャップ（2026-12-02）
+
+- [数学的証明・検証記録](reports/gap_automaton_20261202/README.md)：任意Tのフィボナッチ上界、奇数e・一葉充電半因子のs=O(5^(αW)), α=log₂φ。W≤16の全候補排除からL2=3⇒X≥18。
+- [単独再現プログラム](reports/gap_automaton_20261202/reproduce.py)：二つの区間分割法で検証した最大gapと752候補の独立再現。公開ソースは実行版と同一blob。ローカルZIP原本には全証明書・両分割コード・検査ログを収録。
+- [共同台帳](../ERDOS1052_SHARED_LEDGER.md) 追記commit 2288ed5785e4c4727b9c6e5772d91588463a0de2。新規Leanカーネル受理なし、原H2未証明。
