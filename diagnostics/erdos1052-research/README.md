@@ -85,3 +85,12 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明と全称上界](reports/charged_half_20261202/README.md)：奇数eの原H2で L2=3 ⇒ X≥14、X≤13 ⇒ L2≥4。固定X・三葉なら計算可能なa上界。原H2は未証明。
 - [再現可能な検証プログラム](reports/charged_half_20261202/reproduce.py)：Python 3.8+、C++17。順逆各244140620周期残余・428指数候補を全検査、局所生存a=22を完全収支で排除。公開コードのblobは実行版一致。
 - [共同台帳追記](../ERDOS1052_SHARED_LEDGER.md) commit 3b3f4856286aca41f106b14cba396c6a7017a4fd。原本ZIPはローカル保全、Lean候補2未コンパイル、K増加なし。
+
+
+<!-- erdos1052-transfer-prefix-20261202-index -->
+## 2026-12-02 完全五進源の移送量下界
+
+- [全素数サイズを覆う適応prefix列挙](reports/transfer_prefix_20261202/README.md)：原H2の完全収支・e≥41・8∤eから X≥16、Y≥37、a≥37。奇数・偶数e、任意葉数。M/C、原H2の絶対上界は未証明。
+- [実行コード](reports/transfer_prefix_20261202/audit.py)、[独立検証器](reports/transfer_prefix_20261202/verify.py)、[検証ログ](reports/transfer_prefix_20261202/verification.json)、[未コンパイルLean候補](reports/transfer_prefix_20261202/Erdos1052TransferPrefix.lean)。45行・167472prefix全排除、読戻し4blob一致。詳細result.jsonは公開コードで再生成できる（原本ZIPにも保持）。
+- 台帳追記commit 77860e6db9cceeabcc07df3ef4ec85e9178fa5ac、blob 2295e70c7bcad5ec9205be95cbd3ac1c6ca9f5f1。既存Lean監査宣言数の増分なし。
+- 前回の[符号付き原始半因子報告](reports/primitive_halves_20261201/README.md)も参照。原本ZIPとcharged_half報告はローカル照合済み、全ファイル公開とは区別する。最新公式R2は #169273 open/unmerged（2026-12-02確認）、修正head 1a2101e の経過は台帳参照。
