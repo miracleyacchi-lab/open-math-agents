@@ -720,3 +720,26 @@ L=|{p∈P:C(p)=∅}|、K=|{p∈P:C(p)≠∅ ∧ M(p)≠2}|。葉と倍率2の分
 - `reduction/friedland-seven-square-r1-20261201` と `research/math-results-submission-20261201` はref APIで404、予定ローカルコミット `8d17c3c...` と `078ab5c...` もfork Git objects APIで404。両bundleのpushは依然未完了。
 - 原H2、R2新H1/H2、正式な数学的解決は引き続き未証明。台帳と手動研究報告のGitHub保存成功をPR作成成功と混同しない。
 
+
+
+<!-- erdos1052-anchored-binary-cut-20261201 -->
+## 自動研究追加：素数3による二進符号付き切断の非退化性と付値多重度評価（2026-12-01）
+
+**M（紙上証明）**。対象H2・正指数の完全収支(E)・通常素数の供給一意性に基づく完全二源森 D2,D5。既存の X=v5(2^a+1)+Σ_D2 v5(p+1), Y=Σ_D5 v2(p+1), 2^Y<5^X<2^(Y+1), Σ_D2 v2(p+1)=a−Y を使用する。N=|D2|、h_p=v2(p+1)、w=v5(2^a+1)。先行ローカルbinary_signed_cut_20261201の偶数a,w=0における見かけの例外を解消。閾値T≥3でh_p≥Tの倍率を0にして符号付き値−1に置換した根積R_Tを考える。w>0なら5^w R_T≠1。w=0,a奇数なら3は二進源の根、w=0,a偶数なら全根p≡1 mod4(h_p=1)で根積≡2 mod3だから少なくとも一つの根が3を直接の子に持つ。3はh=2,t=0の葉なのでT≥3で保持され、保持祖先の絶対値は3以上（子の絶対値≥3なら親の絶対値≥5）。全符号付き値は奇数非零。従って例外なく5^w R_T≠1。R_2=1の可能性は残るがT≤2では次の評価を直接満たす。
+
+A_Tを根から切断を越えずに見える保持頂点集合とする。T≤aなら2^T|5^w R_T−1、|R_T|≤∏_A(M_p+1)≤2^(Σ_A h+|A|)5^(Σ_A t)よりT≤Y+1+Σ_A h+|A|。相異なるhをd_1<...<d_r、その多重度m_j、S_j=Σ_{i≤j}m_i d_i、K_j=Σ_{i≤j}m_iとするとd_j≤Y+1+S_(j−1)+K_(j−1)。B_j=S_j+K_j+Y+2≤(m_j+1)B_(j−1)。従って
+
+    a+N+2 ≤ (Y+2)∏_j(m_j+1) ≤ (Y+2)2^N.
+
+空D2も等式で含む。r≥1なら相加相乗平均でN≥r[((a+2)/(Y+2))^(1/r)−1]。固定X（従って固定Y）ならN≥log2(a)−O(1)、さらに固定rならN=Ω(a^(1/r))。X≤a^(1−δ)ならN≥δ log2(a)−O(1)。追加のL,K上界や超越数論入力なし。ただしY,N,rの一様上界は未証明であり、原H2未証明。Nのみ固定の先行Matveev上界を置換するものではない。
+
+**C（今回実行）**：Python標準ライブラリによる厳密計算、2回出力byte-identical。1≤a≤32の試し割り・完全下降閉包で供給一意な6源、59切断、必要transfer適合5源（実解とは限らない）。実balance対照(a,e)=(2,1),(6,1),(18,4)はH2範囲外。初回テストのN>0という余計な前提を(2,1)で検出し修正。28,000合成森切断を再帰と反復で独立比較、10,000多重度漸化式の試験、うち9,825で2^N上界を厳密に改善。数値試験は全称定理の証明そのものではない。
+
+**P**：Lean算術候補2宣言 signed_anchor_step, grouped_step。Lean/lakeなし、核受理・公理監査なし、既存293監査宣言に加算しない。開始時台帳blob de4a62e07ca6dffc0adb5ddf8107cd00671411db、統合target blob b4cacd7f1dd8fc29de375938c713eb77fdb3a623、統合verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b、phase9 verification d7e84331fd984b7d8a7dbba8f046acd7cce6102aを取得。別チャット§18を確認。
+
+- [証明全文・検証範囲](erdos1052-research/reports/anchored_binary_cut_20261201/README.md) commit ac8db36dc59b08248351215fc9ccf4cdfab21704。
+- [実行コード](erdos1052-research/reports/anchored_binary_cut_20261201/audit.py) commit d3a7b4b672bb6d0f7a469a54d222369850d0fe9d、公開blob 2808ed79176b78617860608c54adeed5e6210ff1。
+- [検証ログ](erdos1052-research/reports/anchored_binary_cut_20261201/verification.json) commit d87bd4c61c009a4eae6f616ec703523a80ce9010、blob 0590bf9d2ecf2c21a4191be1c7a6f60de05a1071。
+- [Lean候補](erdos1052-research/reports/anchored_binary_cut_20261201/Erdos1052AnchoredBinaryCut.lean) commit 087dc7daa7ef1ee067652d8340bb53bb0cd6c7c1、blob 7c92b827be10ccb676a4e28b6546ba3833281053。
+- コード・ログ・Lean候補はGitHubから読み戻し、上記3blobがローカル実行/作成版と全件一致。再現: python audit.py > verification.json。ローカルZIP erdos1052_anchored_binary_cut_20261201.zip、SHA256一覧同梱。GitHubのREADMEは同一数学内容の公開版（ローカルREADMEとのバイト一致は主張しない）。
+- **O**：原H2の絶対a上界、R2両子、X,N,rの一様上界。次は付値多重度分布と円分源の完全供給条件を連結する。担当変更・公式提出・beat/noteなし。
