@@ -76,6 +76,6 @@ def check(path,cpp):
 
 if __name__=='__main__':
  parser=argparse.ArgumentParser()
- parser.add_argument('--data',type=pathlib.Path,default=pathlib.Path(__file__).with_name('friedland_a8b8_critical_band_24_anchors.json'))
- parser.add_argument('--cpp',type=pathlib.Path,default=pathlib.Path(__file__).with_name('friedland_a8b8_42_gf5_independent.cpp'))
+ parser.add_argument('--data',type=pathlib.Path,default=pathlib.Path(__file__).with_name('certificates_24_anchors.json'))
+ parser.add_argument('--cpp',type=pathlib.Path,default=pathlib.Path(__file__).with_name('verify_c42_gf5_independent.cpp'))
  a=parser.parse_args();check(a.data,a.cpp)
