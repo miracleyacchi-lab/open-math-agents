@@ -59,3 +59,15 @@
 | F-014 | q=2 二行Gale丸め | M/P、先行依存未回収 |
 
 Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧を取得できたが diagnostics は存在せず、研究資料の場所は未確認。還元用の4件目はLean本体を別途確認済。今後、他の検索語に該当する研究と全資料の検証を回収する。全14項目は独立な証明数ではない。元予想および7-slice H1は未解決。
+
+
+## 2026-12-02 手動研究の追加（共通台帳 §7）
+
+最新の実数値と証明書の監査は[共通台帳 F-015〜F-018](../FRIEDLAND_SHARED_LEDGER.md)を参照。分野と元問題の証明を区別する。
+
+- **F-015 (M/C, Lean P)**: [4×m×mの二値基底・明示帰納](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-a4-explicit-linear-20261201/diagnostics/friedland-a4-binary-explicit-20261201)。文献既知範囲の整数証人。
+- **F-016 (M/C, Lean P)**: [7×9×cの39内部幅、GF(2)/GF(3)](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-seven-nine-critical-strip-20261201/diagnostics/friedland-seven-nine-critical-strip-20261201)。
+- **F-017 (M/C, Lean P)**: [8×m×m 全正方形幅の数学的構成](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-square-all-m-20261201/diagnostics/friedland-eight-square-all-m-20261201)。25有限幅、33/34基底・境界・Crossを再監査。
+- **F-018 (新規 M/C, Lean P)**: [8×8×c、8≤c≤49の全臨界帯](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-eight-critical-band-20261202/diagnostics/friedland-a8b8-critical-20261202)。24区間端の係数・数学的射影証明・独立verifier・ログあり。幅42 GF(5) 2688/2688。新証明書SHA256は台帳記載。
+
+上記すべて新規Lean核検証なし、**Friedland元予想と7-slice H1は未解決**。自動研究の担当・実行頻度を変更しない。
