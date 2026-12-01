@@ -1,0 +1,11 @@
+{
+  "exact_gap_checks": 5,
+  "low_transfer_extensions": 8,
+  "low_transfer_prefixes": 11,
+  "low_transfer_rows": 12,
+  "rational_approximations": 3,
+  "record_checks": 50000,
+  "small_binary_checks": 6,
+  "small_charged_checks": 11,
+  "status": "INDEPENDENT_NO_CARRY_AND_PURE_CHARGED_CERTIFICATES_ACCEPTED"
+}
