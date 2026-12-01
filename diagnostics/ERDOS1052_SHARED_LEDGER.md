@@ -916,3 +916,27 @@ b≥2, q奇素数,q^j|uのpacket、M=b q^(j−1)偶数、x=2^M。純ならF=(1+1
 - [公開README](erdos1052-research/reports/prime_power_budget_20261202/README.md) commit 0a5a8a06e3bfcc734bab1a5ebf9c7cee30dd086f、blob 337e14192100397bb40bacfb9515b8969cf0e82c。
 - [単独再現コード](erdos1052-research/reports/prime_power_budget_20261202/reproduce.py) commit d64c5925df7b2158a1764666e57c259e1f7b845b、blob e355f2ae61235c1367e1108d610503e4a144399b、読戻し実行版一致。python reproduce.py。ローカル原本ZIP erdos1052_prime_power_budget_20261202.zip、SHA256 e019a38e768f5dd940f7eaee4e017f6cfe52d33ec0c9a2dc34b29a9ccf9385ea に詳細証明・全コード・JSON・Lean候補・SHA256SUMS。全原本のGitHub公開とは区別。
 - 次：有界Xでなお残る巨大素因数とv2(a)無界の場合を排除する。重複回数の上界だけでは全称a上界に達しない。
+
+<!-- erdos1052-pending-report-readback-20261202 -->
+## 先行未反映原本の確認（2026-12-02）
+
+今回、[離散移送量の報告](https://github.com/miracleyacchi-lab/open-math-agents/blob/c94988abe9fd5429b215b0ce5b15b5e3c392cd05/diagnostics/erdos1052-research/reports/discrete_transfer_prefix_20261202/README.md) をblob 6726b18b774e28d05c9b7ca95770c9b64de0f6fe、[二アンカー付値併合の報告](https://github.com/miracleyacchi-lab/open-math-agents/blob/2b661a5bfec318d738db1f6513bd71e441e87ed2/diagnostics/erdos1052-research/reports/anchored_valuation_merge_20261202/README.md) をblob 130b75038d59f703022ef4f4e9d721e1902744de として取得成功。先行の固定Xでの五進源有限性、X17,18の排除、固定X,L2でa=O(N2^L2) (w>0) は再計上しない。今回は公開READMEの確認のみで全コード・ログの公開照合ではない。先行group_no_carryの公開未確認も維持。原本3件と個別台帳差分をローカル保全：group_no_carry ZIP SHA256 9f4fbca973995f3641bb75802146f82e9365aba6f59dc19a20b1d46eeb0a0474、discrete_transfer_prefix ZIP e6e2cfbb1d8689c20ce0f526835ce10233c06a45054615833fda420da3ab01a8、anchored_valuation_merge ZIP e631dfe4952f6f3c94e43430f3a591a57cc5af86e82611a2f5e30c8a66f55185。個別差分の完全反映・全原本公開とは区別する。
+
+<!-- erdos1052-rational-ray-20261202 -->
+## 自動研究：純一子素数経路の極限無理性と高域一経路の有効排除（2026-12-02）
+
+開始台帳 db71640befedbbf84919622bc5cb1e246fe66c18、索引 e2eb1fd0977660536859b35816ed6d56addc8e08、統合2e097d2のtarget b4cacd7f1dd8fc29de375938c713eb77fdb3a623 とverification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b 取得。#42923 merged、#169273 open/unmerged。既存K25一様尾部・no-carryを利用し旧K/Cを加算しない。
+
+**M1**：純一子無限素数経路 p_i=2^h_i p_(i-1)−1,h_i≥1、B_i=Σh_j なら p_i/2^B_i=p0−Σ2^(-B_j)、積F_i=2^B_i p0/p_i。極限F=p0/(p0−S)、S=Σ2^(-B_j)∈(0,1]。F有理ならSの二進語は最終周期（dyadicのall-ones表現も含む）。無限に1があるので周期中の1の直後から一周期の写像 x↦2^k x−C が固定。開始奇素数p法で置換、0に高々p回で復帰し後続の大きい素数がpの倍数、矛盾。hの値や種類の有限性を仮定しない。
+
+**M2**：H≥3,W≥0固定、T>0既約分母偶数。完全一意供給普通素数森SでΣt≤W、H超頂点が祖先順で全て比較可能（一つの連続経路または空）なら、計算可能な正有理δ(H,W,T)で |F(S)−T|≥δ。全低域prefix・未親付け根・残t予算を列挙。各node F!=T（Fの既約分母奇数）、d=|T−F|/2。F>Tなら停止。F<Tで誤差<dの継続の次頂点qは経路積≤(q+1)/(q−1)から q≤1+4F/(T−F)。有限範囲の素数とsmooth multiplier/子部分集合を全列挙、既存高域頂点があれば必ず子に含む。無限枝ならq→∞によりF→T、正tの頂点と低域根の付加は有限、最終純一子となりM1矛盾。Königにより探索木有限。全node dの最小がδ。資源制限はOPEN。葉数・h値・代表数の追加上界なし。
+
+**M3**：元(E)・二源森のX,Yで T_X=5^X/2^Y∈(1,2), Y=floor(log2(5^X)), F(D2)=T_X/(1+2^-a)。固定H,X0に対し十分大きいaかつX≤X0ならD2にH超の比較不能2頂点が必須（全a/e奇偶、w=0も可）。a=2s=4m+2では既存no-carry W±≥1,W++W−=X、F±=T_(W±)/(1±2^-m+2^-s) から誤差<4·2^-m。各半因子独立にM2を適用、固定H,X0・十分大aで両半因子各2頂点、計4頂点が互いに比較不能かつH超。単なる葉数下界ではない。K25による対角極限では各半因子は無限葉または異なる無限上方経路≥2（有限葉なら有限本の経路の合併、一経路の高域ならM1矛盾、有限森は分母奇数）。多経路の無理数積が有理にならないとは言えない。
+
+**C**：H=3,7,13,19,31,43,61、W=1..20の全140行CLOSED。14690 nodes、6104 edges、最大次素数cap 865780166、深さ6。独立低集合全列挙・素因数分解・BFS・整数交差積で全行、δ、件数、最大値一致。m閾値最大30、従って原H2でa≡2 mod4,X≤21,a≥122なら各半因子に61超比較不能2頂点。全a/e奇偶でX≤20,a≥30ならD2に61超比較不能2頂点。新規X排除なし。周期監査2106語、10530復帰証明、526204再帰step、最大周期100・復帰17。bash RUN.sh -> ALL_RATIONAL_RAY_CERTIFICATES_REPRODUCED、JSON byte一致。**P** Lean/lakeなし、1算術候補未コンパイル、公理未監査、新規Kゼロ。原H2、R2両子、X/a絶対上界O。公式担当・lease・beat/note・提出変更なし。
+
+- [証明・再現手順](erdos1052-research/reports/rational_ray_20261202/README.md) commit b922a20a6044e15afb0a3d9935abbe92e3e2d498、読戻しblob 6e218a4ec214a26da2767bd352637e591aed6e03（ローカル全文の要約）。
+- [実行コード](erdos1052-research/reports/rational_ray_20261202/audit.py) commit 5a8a568f0baa505049d41d5fe52c3b9022538a28、blob f0e1fb550c961e28106316c0c376e08d5704e6c1。
+- [独立検証器](erdos1052-research/reports/rational_ray_20261202/verify.py) commit c28544c92b38302bbf06835c587780d3fe1efee1、blob cded47537882839603387c5644e4186cf95346b1。
+- [周期監査](erdos1052-research/reports/rational_ray_20261202/periodic_audit.py) commit bf01c65db382a0b946764d7753bd7c4ebfc18ca7、blob 23462563879af56e281989570c739b86a7b2cbf8。
+- [独立検証ログ](erdos1052-research/reports/rational_ray_20261202/verification.json) blob 81ff3a6de8e9420064f5110a4f607d813b1b44e4、[周期ログ](erdos1052-research/reports/rational_ray_20261202/periodic_verification.json) blob 08d1d4dd16672452b4721b188e2ac2e58304cae4。5コード/ログblobをローカル実行版と照合。再現 python audit.py > result.json; python verify.py result.json; python periodic_audit.py。result.json SHA256 d1eaa84636dacf5816cc59bf20345c803d43f29bad6c3bae6aa966bf0eff7c81。全原本ZIP erdos1052_rational_ray_20261202.zip、全公開とは区別。次：複数純経路の積の有理性、移送量X無界を制御。
