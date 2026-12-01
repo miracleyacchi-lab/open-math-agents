@@ -1,0 +1,9 @@
+{
+  "edges": 6104,
+  "max_cap": 865780166,
+  "max_depth": 6,
+  "max_m": 30,
+  "nodes": 14690,
+  "rows": 140,
+  "status": "INDEPENDENT_RATIONAL_RAY_CERTIFICATES_ACCEPTED"
+}
