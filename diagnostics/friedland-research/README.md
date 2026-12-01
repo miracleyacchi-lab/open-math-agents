@@ -71,3 +71,13 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 - **F-018 (新規 M/C, Lean P)**: [8×8×c、8≤c≤49の全臨界帯](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-eight-critical-band-20261202/diagnostics/friedland-a8b8-critical-20261202)。24区間端の係数・数学的射影証明・独立verifier・ログあり。幅42 GF(5) 2688/2688。新証明書SHA256は台帳記載。
 
 上記すべて新規Lean核検証なし、**Friedland元予想と7-slice H1は未解決**。自動研究の担当・実行頻度を変更しない。
+
+
+## 2026-12-02 F-023 / F-024 : 今回の手動一般化研究
+
+[共通研究チェックポイント F-023/F-024](F023_F024_CHECKPOINT_20261202.md)（commit `6f943d9b12b60d43f402f9e3243d3ca2c76f986b`）、[共通台帳 §9](../FRIEDLAND_SHARED_LEDGER.md#9-2026-12-02-手動研究正方形上位3ランク帯と二パラメータ長方形f-023-f-024)。
+
+- **F-023（M/C, Lean P）**: 全 `n≥3` の `(n+1,n+1,c)` における期待ランク `n²+1,n²,n²−1` の連続した3帯。森／閉路の一階摂動、標識点の一階摂動とZariski開集合を使用。n=3..15の局所正確有限体計算、原本Jacobianの複数幅検証。既存deficit-one/deficit-two研究と重複。
+- **F-024（M/C, Lean P）**: 全 `n≥3,t≥1` の厳密な長方形も含む `(n+1,1+nt,n(n−1)t)`、ランク `(n²−1)t` の局所arm構成を再展開し、GF(101)で28形式を検証。既存uniform `(k+1)`-marked研究の同一無限族に当たるため独立成果件数へは加算しない。
+
+正確な個別仮定、証明、境界算術、検証コード名、検証範囲、失敗例、Lean未受理の事実はリンク先参照。全予想は未解決。公式提出PR #169348は変更していない。
