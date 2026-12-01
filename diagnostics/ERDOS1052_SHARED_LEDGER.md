@@ -865,3 +865,22 @@ p≤Hも上界は自動成立。したがって既知prefixごとに真に必要
 - [単独再現コード](erdos1052-research/reports/gap_automaton_20261202/reproduce.py) commit 4ab865ef5c956ef7f244d44133fb13282a9f38ae、読戻しblob 2d3a3f5389dc6563fd084d8980fa915cf0c22681 は実行版一致、SHA256 c7c28e594a21e4560ad6eb4c4ededabda659b0feb6ddeefc445251d95985dbc2、実行結果SHA256 1fbf5d1cfacdd2f9261f3387bedd58de673ab25b2eba741f35a3a8c4e0fe8974。python reproduce.py（C++17 g++）。
 - ローカル原本 erdos1052_gap_automaton_20261202.zip：gap.cpp,verify_gap.cpp,audit.py,verify.py,language_audit.py,両TSV,全候補result.json,検証JSON,README,再現コード,RUN.sh,Lean候補,台帳差分,SHA256SUMS。bash RUN.sh実行 ALL_EVEN_RUN_GAP_CERTIFICATES_REPRODUCED、単独再現も成功。初回verify.pyの旧5列tuple unpackingエラーは6列に修正し再実行成功。全原本のGitHubアップロードとは区別。
 - **P/O** Lean/lakeなし、normalized_update/zero_carry_even の2算術候補未コンパイル・公理未監査。新規Kゼロ。原H2、R2両子、一般L₂/L₅/X上界は未証明。公式提出・担当・lease・beat/note変更なし。次は多葉半因子や可変Xへの制約と、周期間隔のより強い理論上界。
+
+
+<!-- erdos1052-no-carry-20261202 -->
+## 自動研究：二進半因子の移送量無繰上げ定理・純二進半因子ギャップ（2026-12-02）
+
+開始台帳 a64e9a7172ad8fff70358d34982fbbcc2bf7e59d、索引2fc67640c0391a84fd898e0c352604f87f082548、統合2e097d2のtarget b4cacd7f1dd8fc29de375938c713eb77fdb3a623、verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b、先行X下界の検証bf6a586d37f964d4d5cdc581abac225c641e27a4を読取り。既存監査宣言数を増加させない。
+
+**M/C（両e奇偶・a≡2 mod4）**：正指数a,e、元の完全収支(E)、一意供給完全二源森D₂,D₅、源5付値≤2、e≥41、8∤e。X=v5(2^a+1)+Σ_D₂ t、Y=Σ_D₅ h=floor(X log₂5)、2X≤Y≤a、T₂=5^X/2^Y∈(1,2)。a=2s=4m+2,s=2m+1、互いに素なA±=2^s±2^(m+1)+1。W±=v5(A±)+各半因子完全森のΣt、H±=Σh、R±=A±/2^s、U±=2^(H±−s)5^W±=R±F±、U+U-=T₂、U+>1。U−<1ならm≥3のとき1/2<U−=5^w/2^j<1、1≤w≤X、1≤j≤3X、δ=1−U−<2^−m。Matveev（DOI 10.1016/j.jnt.2020.05.005 Theorem2.1、10.1007/s11139-025-01306-0 Theorem1）2対数・次数1、C=2^33の安全定数でm<C(1+bitlength(3X))。2X≤aよりX<2^40,a<2^41。厳密対数区間から有理近似4332386572582/1865857337323,339/146,65/28を順次使いa≤170,38,26、X≤85,19,13へ縮小。w≤13でδ≥3/128、m≤5,a≤22。小さいa=2,6,10,14,18,22の閉包を完全試し割りし、一意供給ならX≤4。X=1..4,b=1,2,4の独立完全prefix12行を整数試し割りとsmooth-subset生成で再確認し、H2のe≥41で全除外（既存X≥16の一部再検証であり新規排除と数えない）。従ってH2でU−≥1。W+=0ならU+≥2で矛盾。W−=0ならU−=1,H−=s、既存Lean no_unary_uncharged_half（UnaryArithmetic.lean blob cd9a2c6d7deea2813e68b4f448edbfcddf981b19）により5-free半因子森は2葉以上。純Mersenne葉のh≥m+1よりH−≥2m+2>s、矛盾。両W≥1、両U∈(1,2)。y(k)=floor(k log₂5), f(k)={k log₂5}とするとH±=s−y(W±)、X=W++W−、y(X)=y(W+)+y(W−)、f(X)=f(W+)+f(W−)。正の無繰上げ分割の存在は「ある1≤k<Xについてf(k)<f(X)」と同値。したがってfの全厳密下方記録Xを排除。無理数性と鳩の巣原理で記録は無限。a≡2 mod4ならe偶奇もL,Kも制限不要、奇数eは既存K01でこの枝。既存X≥16と合わせX≥17,Y≥39,a≥42。これは全Xの一様上界ではない。
+
+**M/C（奇数e・任意葉数）**：5-divisible側予算Wc、他方Wu。両正でT₂<3/2（D₅に3）。無繰上げ定理でWc=2,3の規格化25/16,125/64を排除。Wc=1なら全通常頂点t=0、3法でh奇数。葉7,31,127以外はh≥13（511,2047合成）、全高葉の経路上界V=3072/3071。m≥16では必要F_c=(5/4)/R_c∈[2147483648/1718013133,16384/13107]。子一つ選択で上向き経路分割、各継続の最小p≥rなら積≤(r+1)/(r−1)。13無し、13と31、103と127、103有127無、103無の5場合について実際の子の一意供給、奇数hの最小親、Mersenne葉寄与でF_cをこの区間から厳密分離。5有理比較と強制合成因子を独立照合。m=3..15,5∤sの11半因子を試し割り閉包しWc=1を排除。ゆえに奇数eの原H2で任意葉数に **Wc≥4,Wu≥1**。先行充電一葉Wc≥17と三葉L₂=3⇒X≥18はより狭い仮定での別結果として維持。
+
+**C**：audit.py 2回JSON byte一致。3有理近似を2独立対数区間、250992緩和借入算術対、50000記録、1999000順序付き分割（999730無繰上げ）、6小さい二進源、12低X行、165直接整数候補走査、11prefix、8素数拡張、5純半因子ギャップ、11小さい充電半因子を検査。verify.pyは独立対数級数・固定整数区間・素数sieve・交差積・smooth-subsetによる再検証。bash RUN.shでALL_NO_CARRY_CERTIFICATES_REPRODUCED。厳密下方記録X≤50000は1,4,7,10,13,16,19,22,25,28,87,146,789,1432,2075,2718,3361,4004,12655,33961。証明はこの範囲に限定されない。先行12行再検証を新規成果数に加えない。
+
+- [証明・適用範囲](erdos1052-research/reports/transfer_no_carry_20261202/README.md) commit d957adc80df5490bff0d0b6f62e6e4de5e1c1db1、公開blob 1bb239ece43c3507da45bb6c6c0d7215daa50cb1（ローカル完全版の要約）。
+- [実行コード](erdos1052-research/reports/transfer_no_carry_20261202/audit.py) commit 6292e2f58b0685263333870edc4a7255e130e435、blob 8ae202ae264ba5353f102faac97fb94530d7b7b6。
+- [独立検証器](erdos1052-research/reports/transfer_no_carry_20261202/verify.py) commit 48607fb66d5e8e0e10eb1f9d745b99382079ec49、blob 09cd268f4241d6497ea3262250c21db9c79ccdb3。
+- [検証ログ](erdos1052-research/reports/transfer_no_carry_20261202/verification.json) commit b20edea8dd261e214f4b2d9778cebb46338be06f、blob 13c3c72be0bef402f57e33547246695ab3a0ef9b。
+- [Lean候補](erdos1052-research/reports/transfer_no_carry_20261202/Erdos1052NoCarry.lean) commit 4d937ac04e2da3cccb066887ca4dcb82c4bf3262、blob 727a8dbe9886a82e4c4b58910c04a81a5f6b4c9a。4コード/ログblobをローカル版と読戻し一致。python audit.py > result.json; python verify.py result.json > verification.json。result.json SHA256 f7d0bd497cede827960889ed18ff24af120a6387fb62d63aae57ce7db4454869。全原本ZIPはローカル保全、ZIP全体の公開とは区別。
+- **P/O** Lean/lake無し、床和と5数値不等式の6候補は未コンパイル・公理未監査。Matveevは外部紙上入力。原H2、R2両子、全X/aの絶対上界、a奇数と4|aの枝は未証明。無繰上げ可能なXも無限にあるので、記録排除を有限性と誤認しない。次：両半因子の規格化移送量が同時に互いに素な通常素数森で実現可能かを制御。担当・lease・beat/note・公式提出変更なし。
