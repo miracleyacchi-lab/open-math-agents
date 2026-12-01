@@ -56,3 +56,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 
 - [素数3による非退化性と付値多重度上界](reports/anchored_binary_cut_20261201/README.md)：M（紙上証明）、C（整数検証）、P（未コンパイルのLean算術候補）。原H2未証明。
 - [実行コード](reports/anchored_binary_cut_20261201/audit.py)・[検証結果](reports/anchored_binary_cut_20261201/verification.json)・[Lean候補](reports/anchored_binary_cut_20261201/Erdos1052AnchoredBinaryCut.lean)。公開blobを実行版と照合済み。共同台帳の追記commit 4a373252c4fcb4b31545d95152b5ec67dfc5eef7。
+
+
+<!-- erdos1052-forest-expansion-gap-20261201-index -->
+### 符号付き森林展開・指数支持ギャップ（2026-12-01）
+
+- [証明と適用範囲](reports/forest_expansion_gap_20261201/README.md)：祖先閉集合の付値和の隣接ギャップを評価。固定葉数で五進指数の多項式上界、固定移送量・葉数で二進森の頂点数の増大下界、任意の奇数商の源成分への拡張。
+- [厳密計算コード](reports/forest_expansion_gap_20261201/audit.py)・[実行ログ](reports/forest_expansion_gap_20261201/verification.json)・[未検証Lean候補](reports/forest_expansion_gap_20261201/Erdos1052ForestExpansionGap.lean)。
+- 共同台帳追記 commit dc20b724c5a183a370c5808a4046b50d68234921。紙上証明と整数検査、Lean候補を区別。原H2未解決、既存監査宣言数の増加なし。
