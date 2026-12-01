@@ -1,0 +1,39 @@
+# Erdős 1052 — 研究成果の入口 / Research index
+
+**2026-12-01 JST｜原 H2 未証明。** 自動・手動研究の共通の閲覧場所。このディレクトリは研究資料用であり、上流の公式提出ブランチとは分離する。
+
+## まず読むもの
+
+- [共同研究台帳（全経過・厳密な仮定・証明・検証区分）](../ERDOS1052_SHARED_LEDGER.md)
+- [原H2の正確な型](https://github.com/miracleyacchi-lab/open-math-agents/blob/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130/target_H2.txt)
+- [マージ済み上流親還元 PR #42923](https://github.com/lefttosolve2/open-math-agents/pull/42923)
+- [担当問題（変更なし）](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2)
+
+## 形式検証と主要成果の参照
+
+| 段階 | 公開証拠 | 内容 |
+|---|---|---|
+| phase4 | [2e097d2](https://github.com/miracleyacchi-lab/open-math-agents/tree/2e097d213e8b7e4447bcde38f84bdfc2da48dc40/diagnostics/erdos1052-leaf-integration-20261130) | 実際の完全数から二源森、葉数 L2>=3,L5>=2、22モジュール・72監査宣言 |
+| phase5 | [ea0bc1d](https://github.com/miracleyacchi-lab/open-math-agents/tree/ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c/diagnostics/erdos1052-five-divisors-forcing-20261130) | 円分群、五進二葉残余、29モジュール・96宣言 |
+| phase6 | [4e083ca](https://github.com/miracleyacchi-lab/open-math-agents/tree/4e083ca04741753b332511a8abee0e0e41d2d3cf/diagnostics/erdos1052-bounded-exception-integration-20261130) | 純経路停止、S-unit条件付き有限性、35モジュール・115宣言 |
+| phase7 | [1cce877](https://github.com/miracleyacchi-lab/open-math-agents/tree/1cce877913a7feb6de4df15d19a2cc4767dd21ae/diagnostics/erdos1052-explicit-forest-bound-20261130) | L,K有界から明示的指数上界、50モジュール・200宣言 |
+| phase8 | [26c29e8](https://github.com/miracleyacchi-lab/open-math-agents/tree/26c29e860ecabbe4c17f503d67c9d5a238317887/diagnostics/erdos1052-intercept-support-forest-20261130) | 一様尾部、intercept support、59モジュール・246宣言 |
+| phase9 | [378456c](https://github.com/miracleyacchi-lab/open-math-agents/tree/378456cea23de1fc2c0374bb6c5925e84e9a35de/diagnostics/erdos1052-triangular-boundary-20261130) | 既約根積、正S-unit加法長、66モジュール・293相異なる監査宣言 |
+| R2 | [提出用ブランチ](https://github.com/miracleyacchi-lab/open-math-agents/tree/reduction/erdos1052-h2-r2-forest-3fcc99e) | 原H2をL,K上界へ還元。2026-12-01再取得した公開先頭は3fcc99e。別チャットの修正1a2101eローカルaccepted報告は公開・公式CI確認とは区別する。 |
+| 自動研究 | [台帳§13–16](../ERDOS1052_SHARED_LEDGER.md) | 付値ギャップ、重要頂点強制、倍率変化、合同グラフ。条件付き69枝は全H2ではない。 |
+
+数字は各段階の累計監査宣言数であり、合算しない。紙上証明の全てがLeanで受理済みという意味ではない。
+
+## 2026-12-01の未反映研究の回収
+
+- [2026-12-01 自動研究の回収記録](RECOVERY_20261201.md)（作成・公開確認後に利用）
+- 研究資料の原本（ZIP、コード、全証明、厳密計算結果、SHA256、検証ログ）の一括格納先はこのディレクトリの `archive/`。索引だけの公開を原本全件公開と取り違えないこと。GitHubへの直接git通信が利用できない環境では、回収用パッケージをUCRT64から非破壊で反映する。
+- 未反映研究は原本と記録を照合し、検証状態を明記する。以前の報告は査読済み・カーネル受理済みと自動的に認定しない。
+
+## 分担と今後の更新
+
+手動研究：R2のL上界・L有界からK上界、形式証明と公式検証。自動研究：完全源・円分因子・指数方程式・付値収支による独立した直接的アプローチ。共通成果は利用するが同一の作業を重複計上しない。
+
+全研究チャットは開始時に親還元と最新版台帳、ここから参照する新規記録を確認する。終了時は成果を `diagnostics/erdos1052-research/` に追加（大きな既存ブランチはコミット固定リンクで参照）、台帳に仮定・結論・証明範囲・公理監査・SHA・再現コマンド・未解決点を追記し、この索引を更新する。既存ファイルを削除しない。競合時は最新版を再取得。失敗時は未反映差分を保存。公式One-fileの提出ブランチと混ぜない。
+
+K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決。原H2の一様なa上界はO。一般のL上界、L有界⇒K有界、一般L5>=3もO。担当・リースを変更しない。
