@@ -10,9 +10,9 @@
 
 ## Strict verification scope
 
-The local archive **friedland_linear_grid_20261201.zip** (SHA256 `298b7caac74e774628edd425d4d9bd1bb9ba36bfb3aae27e247705ae48999609`) contains all three full proof notes, `verify_general_grid.py`, `verify_a4_robust.py`, `construct_a4_induction.py`, result JSON, logs and SHA256SUMS. The ZIP was tested for corruption and every file hash was verified. Its interior filenames are <=25 characters.
+The local archive **friedland_linear_grid_20261201.zip** (SHA256 `6aba4526f96e8b90090b9a3f3d3ba019f96e003e5539dc141fbc7d3151a05318`) contains all three full proof notes, `verify_general_grid.py`, `verify_a4_robust.py`, `construct_a4_induction.py`, result JSON, logs and SHA256SUMS. The ZIP was tested for corruption and every file hash was verified. Its interior filenames are <=25 characters.
 
-Local exact finite-field checks under 101: (4,m,m) m=3..9 and (7,m,m) m=7..9 have full-rank small-grid tangent witnesses; (4,m,m) m=3..11 also have full-rank *and rank-two projection normal* small-grid witnesses. The effective 4×m×m recursive construction was run for m=3..9 (least successful epsilon=2,3,4,5,6,7), verifying rank at every stage. These tests support the proof, but do not prove the all-m statement by finite sampling.
+Local exact finite-field checks under 101: (4,m,m) m=3..9 and (7,m,m) m=7..9 have full-rank small-grid tangent witnesses; (4,m,m) m=3..11 also have full-rank *and rank-two projection normal* small-grid witnesses. The effective 4×m×m recursive construction was run for m=3..9 (least successful epsilon=2,3,4,5,6,7; the h=0 full-rank induction lemma was independently checked at each tested step), verifying rank at every stage. These tests support the proof, but do not prove the all-m statement by finite sampling.
 
 Original a=4 proof and original numeric base certificates: [a4-square source](../friedland-h2-a4-square-20261201/THEOREM.md). Submitted parent reduction: [upstream #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348).
 
