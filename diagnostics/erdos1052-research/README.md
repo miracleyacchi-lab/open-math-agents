@@ -64,3 +64,10 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [証明と適用範囲](reports/forest_expansion_gap_20261201/README.md)：祖先閉集合の付値和の隣接ギャップを評価。固定葉数で五進指数の多項式上界、固定移送量・葉数で二進森の頂点数の増大下界、任意の奇数商の源成分への拡張。
 - [厳密計算コード](reports/forest_expansion_gap_20261201/audit.py)・[実行ログ](reports/forest_expansion_gap_20261201/verification.json)・[未検証Lean候補](reports/forest_expansion_gap_20261201/Erdos1052ForestExpansionGap.lean)。
 - 共同台帳追記 commit dc20b724c5a183a370c5808a4046b50d68234921。紙上証明と整数検査、Lean候補を区別。原H2未解決、既存監査宣言数の増加なし。
+
+
+<!-- erdos1052-one-leaf-binary-periodic-20261201-index -->
+### 一葉二進商の周期的合成数障害（2026-12-01）
+
+- [共同台帳の数学的証明・厳密計算記録](../ERDOS1052_SHARED_LEDGER.md)：固定基底指数B・五進予算Wにおける一葉商の有効指数上界、B=1,2,4,8,16・W≤8の全候補分類。45周期・303候補の独立検証完了。
+- 台帳追記commit 3b01cffb7b4d4777749f48bb1a3f0b088b1feec7。原本ZIP erdos1052_one_leaf_binary_periodic_20261201.zip はローカル保全済み、個別研究ファイルのGitHub公開は未確認。Lean候補2件は未コンパイル。原H2未解決。
