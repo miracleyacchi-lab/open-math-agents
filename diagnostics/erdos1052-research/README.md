@@ -49,3 +49,10 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 
 原H2は未証明。過去の形式検証数の重複加算なし。
 
+
+
+<!-- erdos1052-anchored-binary-cut-index-20261201 -->
+## 追加成果：二進符号付き切断の例外解消（2026-12-01）
+
+- [素数3による非退化性と付値多重度上界](reports/anchored_binary_cut_20261201/README.md)：M（紙上証明）、C（整数検証）、P（未コンパイルのLean算術候補）。原H2未証明。
+- [実行コード](reports/anchored_binary_cut_20261201/audit.py)・[検証結果](reports/anchored_binary_cut_20261201/verification.json)・[Lean候補](reports/anchored_binary_cut_20261201/Erdos1052AnchoredBinaryCut.lean)。公開blobを実行版と照合済み。共同台帳の追記commit 4a373252c4fcb4b31545d95152b5ec67dfc5eef7。
