@@ -83,10 +83,10 @@ A_{(i,j,k),(t,\mathrm dw_{k'})}=\delta_{kk'}x_{t,i}y_{t,j}.
 
 ## 5. 再現・検証の範囲
 
-- [24件の全係数](friedland_a8b8_critical_band_24_anchors.json)：SHA-256 `18b3c3a16b65799b1b6bb3e23a68d8a8e3c396f0cc7ae2ce3943566d9c51a5b8`。
-- `python friedland_a8b8_verify_24_anchors.py`：標準ライブラリGF(3) bitset逆方向消去＋C++ GF(5)行消去（`g++ -O3`）。24件すべて全階数。GF(3)の発見時のMSBピボットとは異なるLSBピボットを使い、行順も変更。
-- `friedland_a8b8_42_gf5_independent.cpp` は因子配列を外部入力して、探索時の「右側列から行を基底登録する」方法とは逆の「左側列から前進消去する」方式。両方で2688/2688。
-- `friedland_a8b8_24_anchors_final.log`：全24件の再計算ログ。
+- [24件の全係数](certificates_24_anchors.json)：SHA-256 `18b3c3a16b65799b1b6bb3e23a68d8a8e3c396f0cc7ae2ce3943566d9c51a5b8`。
+- `python verify_24_anchors.py`：標準ライブラリGF(3) bitset逆方向消去＋C++ GF(5)行消去（`g++ -O3`）。24件すべて全階数。GF(3)の発見時のMSBピボットとは異なるLSBピボットを使い、行順も変更。
+- `verify_c42_gf5_independent.cpp` は因子配列を外部入力して、探索時の「右側列から行を基底登録する」方法とは逆の「左側列から前進消去する」方式。両方で2688/2688。
+- `verification.log`：全24件の再計算ログ。
 - 生成した因子には不確定の乱数パラメータは残らず、全値をJSONへ固定。浮動小数点ランク判定は不使用。
 - **未実施**：これら24件の大きな証明書を、正式なLeanカーネルに統合し、元の分割・祖先の定義と型が一致することの形式検査。GitHub公式PR承認も未確認。
 
