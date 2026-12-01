@@ -1,0 +1,81 @@
+{
+  "independent_counts": {
+    "admitted_labels": 6260,
+    "composite_witnesses": 35440,
+    "empty_interval": 1322,
+    "expanded": 4003,
+    "nodes": 6261,
+    "raised_lower_exponent": 5325,
+    "terminal": 936,
+    "tested_labels": 41700
+  },
+  "low_budget_rows": [
+    {
+      "H": 1,
+      "T": 16,
+      "counts": {
+        "relaxed_forests": 7,
+        "topology_weight_controls": 1,
+        "valuation_vector_controls": 17
+      },
+      "first_relaxed_survivors": []
+    },
+    {
+      "H": 2,
+      "T": 16,
+      "counts": {
+        "even_exact_valuation_pass": 42,
+        "mod5_pass": 42,
+        "relaxed_forests": 105,
+        "topology_weight_controls": 2,
+        "valuation_vector_controls": 578
+      },
+      "first_relaxed_survivors": []
+    },
+    {
+      "H": 3,
+      "T": 16,
+      "counts": {
+        "even_exact_valuation_pass": 1050,
+        "mod5_pass": 1050,
+        "relaxed_forests": 2377,
+        "topology_weight_controls": 7,
+        "valuation_vector_controls": 29767
+      },
+      "first_relaxed_survivors": []
+    },
+    {
+      "H": 4,
+      "T": 16,
+      "counts": {
+        "even_exact_valuation_pass": 30282,
+        "mod5_pass": 30562,
+        "relaxed_forests": 68477,
+        "topology_weight_controls": 32,
+        "valuation_vector_controls": 2039184
+      },
+      "first_relaxed_survivors": []
+    }
+  ],
+  "status": "EVEN_PACKET_LOW_BUDGET_AND_X20_B2_ACCEPTED",
+  "x20b2": {
+    "Y": 46,
+    "b": 2,
+    "counts": {
+      "admitted_labels": 6260,
+      "composite_witnesses": 35440,
+      "empty_interval": 1322,
+      "expanded": 4003,
+      "nodes": 6261,
+      "raised_lower_exponent": 5325,
+      "terminal": 936,
+      "tested_labels": 41700
+    },
+    "excluded": true,
+    "max_lower_exp": 70,
+    "maxcap": "8269187261",
+    "maxlabel": "7812249799",
+    "unresolved": null,
+    "x": 20
+  }
+}
