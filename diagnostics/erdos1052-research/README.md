@@ -110,3 +110,17 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明](reports/transfer_no_carry_20261202/README.md)：a≡2 mod4の全H2で両半因子の正予算W±が無繰上げ分割を構成。{X log₂5}の厳密下方記録をすべて排除（無限集合）。奇数・偶数e、任意葉数。さらに奇数eで5-divisible側Wc≥4、他方Wu≥1（任意葉数）。全X/a上界は未証明。
 - [実行コード](reports/transfer_no_carry_20261202/audit.py)・[独立検証器](reports/transfer_no_carry_20261202/verify.py)・[検証ログ](reports/transfer_no_carry_20261202/verification.json)・[Lean候補](reports/transfer_no_carry_20261202/Erdos1052NoCarry.lean)。4公開blobがローカル版と一致、数学的証明はMatveev紙上入力を使用。新規Lean受理なし。
 - [共同台帳](../ERDOS1052_SHARED_LEDGER.md) 追記commit e19caf5f5c1cf5ae3b866f88d9fc88f3b58d37db。既存の先行低X証明再検証を新規成果数に加えない。
+
+
+<!-- erdos1052-binary-representative-cap-20261202-index -->
+### 二進代表付値の例外数と明示上界（2026-12-02、回収）
+
+- [条件付き上界の証明](reports/binary_representative_cap_20261202/README.md)・[独立検証器](reports/binary_representative_cap_20261202/verify.py)：X+B≤Qならa≤floor(log₂(H_(18Q+61)−1))、Bは代表から外れる純葉/一子頂点数。Qの絶対上界は未証明。公開2ファイルの読み戻しと原本再現済み、Lean候補未コンパイル。
+
+
+<!-- erdos1052-prime-power-budget-20261202-index -->
+### 純二進森の一様ギャップと指数素因数の重複回数（2026-12-02）
+
+- [数学的証明](reports/prime_power_budget_20261202/README.md)：3-free純二進森の約数和比≤767725404160/576249850323<4/3。奇数aではτ(a)−1≤X, Ω(a)≤X。奇数eではa=2s, Ω(s)≤2X。全偶数層a=b uには明示D_bでΩ(u)≤D_b(X+1)+1。最大素因数・X・bを条件とするa上界、絶対H2上界は未証明。
+- [単独再現プログラム](reports/prime_power_budget_20261202/reproduce.py)：独立整数検証、78000重複回数検査、17981純根候補、1005円分成分など。実行版との公開blob一致。全証明・両検証器・JSON・Lean候補はローカル原本ZIP erdos1052_prime_power_budget_20261202.zip。
+- 共同台帳追記commit 2a7bf96a2be82401fda030a1ff2d6671b9eb2388。新規Lean受理なし、原H2未解決。
