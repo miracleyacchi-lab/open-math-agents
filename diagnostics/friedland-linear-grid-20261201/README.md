@@ -6,6 +6,7 @@
 
 - [General coordinate-compression / finite-field equivalence theorem](THEOREM_GENERAL.md): conditional on complex tangent surjectivity in an arbitrary a×b×c format, nonnegative integer coordinates up to max(a+b,a+c,b+c) suffice. With any prime p>max(abc!,a+b,a+c,b+c), a full-rank F_p certificate also exists (and conversely). This does not establish surjectivity of any open format.
 - [Bounded robust a=4 witnesses](A4_ROBUST.md): simultaneously enforce tangent fullness and both rank-two projected annihilators, with all integer coordinates <=2m+6.
+- [Deterministic polynomial-time a=4 algorithm](ALGORITHM.md): uses at most 4(m+1)+1 exact rank tests per width and coordinates <=4m+1. Independently documented complexity proof.
 - [Effective a=4 induction](A4_CONSTRUCTIVE.md): from the 4×3×3 exact integer minor, adjoin two points and scan 4(m+1)+1 positive integer choices of one parameter; this preserves the projected annihilators and tangent rank, with integer coordinates <=4m+1. Uses no Zariski-open intersection step. Paper proof, not Lean checked.
 
 ## Strict verification scope
