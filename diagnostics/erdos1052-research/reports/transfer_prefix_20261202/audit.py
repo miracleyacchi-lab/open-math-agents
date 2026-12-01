@@ -27,6 +27,7 @@ def filter_label(p):
     return True
 
 def floor(q):return q.numerator//q.denominator
+
 def run(x,b,min_e=41,cap_limit=10**80,node_limit=2_000_000):
     y=5**x; y=y.bit_length()-1
     base,h0,f0=BASE[b]
