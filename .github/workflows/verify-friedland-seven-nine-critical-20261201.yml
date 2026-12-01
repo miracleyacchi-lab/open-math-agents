@@ -1,0 +1,16 @@
+name: Friedland seven-nine finite certificates
+on:
+  push:
+    branches:
+      - research/friedland-seven-nine-critical-strip-20261201
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-finite-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all GF(3) tangent matrices for widths 26 through 47
+        run: python3 diagnostics/friedland-seven-nine-critical-strip-20261201/verify_certificate.py
