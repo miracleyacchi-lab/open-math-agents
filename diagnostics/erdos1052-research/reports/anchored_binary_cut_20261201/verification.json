@@ -1,0 +1,49 @@
+{
+  "actual_balance_controls": [
+    {
+      "N": 0,
+      "X": 1,
+      "Y": 2,
+      "a": 2,
+      "compatible": true,
+      "cuts": 2,
+      "e": 1,
+      "group_product": 1,
+      "w": 1
+    },
+    {
+      "N": 2,
+      "X": 1,
+      "Y": 2,
+      "a": 6,
+      "compatible": true,
+      "cuts": 6,
+      "e": 1,
+      "group_product": 4,
+      "w": 1
+    },
+    {
+      "N": 7,
+      "X": 3,
+      "Y": 6,
+      "a": 18,
+      "compatible": true,
+      "cuts": 18,
+      "e": 4,
+      "group_product": 32,
+      "w": 1
+    }
+  ],
+  "recurrence": {
+    "group_recurrences": 10000,
+    "strict_improvements": 9825
+  },
+  "source_exponents_tested": 32,
+  "source_only_cuts": 59,
+  "status": "ANCHORED_BINARY_CUT_EXACT_CONTROLS_ACCEPTED",
+  "synthetic": {
+    "anchor_cuts": 28000
+  },
+  "transfer_compatible_sources": 5,
+  "unique_supply_sources": 6
+}
