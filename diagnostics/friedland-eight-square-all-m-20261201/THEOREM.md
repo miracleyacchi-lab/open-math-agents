@@ -18,7 +18,7 @@ The proof combines 25 **exact finite GF(2) tangent certificates**, four **exact 
 
 ## I. Exact binary certificates for every 8<=m<=32
 
-The complete 25 literal factor arrays are saved in [friedland_eight_8_to_32_gf2_certificates.json](./friedland_eight_8_to_32_gf2_certificates.json). For each m:
+The complete 25 literal factor arrays are saved in [finite_certificates_8_to_32.json](./finite_certificates_8_to_32.json). For each m:
 
 1. Let `r=ceil(8m²/(2m+6))`.
 2. For every tensor output coordinate `(i,j,k)`, construct a row of length `r(8+2m)` containing exactly the three derivative coefficient types
@@ -81,9 +81,9 @@ The source of these fixed factors and block-supported border configurations is t
 - [eight-33-grid-gf3-20261129](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/eight-33-grid-gf3-20261129), for the 21 local factors;
 - [structured-borders-seven-eight-20261129](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/structured-borders-seven-eight-20261129), for the two GF(11) borders and the GF(2) 34-width base.
 
-The complete independent reconstruction is in `friedland_eight_tail_independent.py`, using exact modular reduction only; no floating point. The borders use the old-coefficient blocks and the two new coordinates **exactly** as written in the private `Border` definition in upstream `reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean`. In particular, the border old factor arrays need not equal the arrays used for the base `Spans` witnesses: the private `grow` theorem has **separate existential hypotheses** and handles their simultaneous parameter choice in its proof.
+The complete independent reconstruction is in `verify_tail_seeds_borders.py`, using exact modular reduction only; no floating point. The borders use the old-coefficient blocks and the two new coordinates **exactly** as written in the private `Border` definition in upstream `reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean`. In particular, the border old factor arrays need not equal the arrays used for the base `Spans` witnesses: the private `grow` theorem has **separate existential hypotheses** and handles their simultaneous parameter choice in its proof.
 
-For the auxiliary `Cross 8 2 8`, there is already a general previous Lean-checked theorem `OMA.CrossSmall.crossAll`. In addition, an independent 32×32 GF(11) tangent-map certificate with eight literal factor quadruples was found with deterministic seed 20261201 (`friedland_eight_cross_gf11.json`). Thus the three growth prerequisites are mathematically nonempty.
+For the auxiliary `Cross 8 2 8`, there is already a general previous Lean-checked theorem `OMA.CrossSmall.crossAll`. In addition, an independent 32×32 GF(11) tangent-map certificate with eight literal factor quadruples was found with deterministic seed 20261201 (`cross8_2_8_gf11.json`). Thus the three growth prerequisites are mathematically nonempty.
 
 The `8×33` local grid and `Grid.spans_of_cell` give `Spans 8 33 33 121` (11×11 global grid points). The direct 8×34 full tangent gives `Spans 8 34 34 125`. The two borders and `Cross 8 2 8` then permit repeated application of `grow`:
 
@@ -126,10 +126,10 @@ For the finite range m=8..32 the literal binary factors themselves already satis
 
 ## Reproduction files
 
-- `friedland_eight_8_to_32_gf2_certificates.json`: all 25 literal GF2 factor triples.
-- `friedland_eight_finite_verify_independent.py`: exact alternate row-construction / LSB-rank checker (small widths).
-- `friedland_eight_28_32_independent_msb.py`: independent large-width checker.
-- `friedland_eight_tail_independent.py`: exact local 72×74 grid, direct 8×34 seed and two GF11 borders.
-- `friedland_eight_cross_gf11.json`: literal Cross 8 2 8 factors.
+- `finite_certificates_8_to_32.json`: all 25 literal GF2 factor triples.
+- `verify_finite_independent.py`: exact alternate row-construction / LSB-rank checker (small widths).
+- `verify_larger_independent.py`: independent large-width checker.
+- `verify_tail_seeds_borders.py`: exact local 72×74 grid, direct 8×34 seed and two GF11 borders.
+- `cross8_2_8_gf11.json`: literal Cross 8 2 8 factors.
 
 The statement is a paper/computer-assisted theorem conditional only on standard finite-field-to-characteristic-zero algebra and previously formalized implications, not an official resolution of Friedland.
