@@ -793,3 +793,36 @@ E=Bq,C=2^B+1,q≥3奇数（合成も可）、a/(Bq)奇数整数の商に適用�
 開始台帳blob 6afb2185e4eedb774f346618bcdf54ec23b4b5a6、統合原型b4cacd7f1dd8fc29de375938c713eb77fdb3a623、検証ee24362a12ed5cbbbe79c43cde056f109b5d0f9b取得。上流R2 PR #169273 open/未マージを取得。直近anchored-cut/forest-expansion 2研究はローカルSHA256と再実行JSONの一致確認。**P**：Lean/lakeなし、算術候補2件は未コンパイル・公理未監査。既存監査数を加算せず、担当変更・公式提出・beat/noteなし。原H2とR2両子はO。
 
 原本 erdos1052_one_leaf_binary_periodic_20261201.zip（README.md,audit.py,verify.py,result.json,verification.json,Erdos1052PeriodicQuotient.lean,SHA256SUMS,LEDGER_PENDING.md）。SHA256 audit.py dd5a4ddbccf5d534c63e271382e9db79966f9287feef71ac7485abc9001b5d6e、verify.py bdb13750877d42c65744296de556204e27196e1c6cef76c658734eb10c27c8e0、result.json dcad14337130a0cad74570dcf8d966d408261ad8954bf65fd03ee33d255df6de、verification.json e7e607dafef09c39bef5af8bae3a6ddbc209b3953c988910ae7f4a073206ff1a。再現 python audit.py > result.json; python verify.py result.json > verification.json。研究報告のGitHub create_file はReadTimeout、直後読戻し404のため原本公開未確認。原本と台帳差分はローカル保持し、今後の同期で既存記録を削除しない。次は多葉成分・可変予算への拡張。
+
+
+<!-- erdos1052-primitive-halves-20261201 -->
+## 自動研究：符号付き原始円分因子と二進根数の下界（2026-12-01、12-02回収）
+
+前回の公開報告[primitive_halves](erdos1052-research/reports/primitive_halves_20261201/README.md) commit e2f806f31732125fc3c1f9df0616a4573bad9598 を今回は blob a369e420d3f7847e8016839632088ca96e6f57ec として読戻し確認。ローカル原本ZIPのSHA256SUMS全件とaudit.pyの再実行JSON一致を今回確認。前回のK件数・成果は新規に数えない。前回audit.pyの公開は未確認。「nonunit residue」は「nontrivial unit residue」が正しい（3はmod8の単元）。
+
+M：奇数aの平方自由d|a,d>1のQ_d=Phi_(2d)(2)は3 mod8。単一根ならh=2,t奇数、Q_d=-1 mod5が必要。その可能性はdが異なる2つの3 mod4素数の積である場合だけ、しかもXを1以上消費。k=ω(a),k3=#相異なる3 mod4素因数として L2≥R2≥τ(a)+2^k−1−min(X,binom(k3,2))。元の完全収支と一意供給に限定。a=2s,s奇数についてA_d^ε=2^d+ε2^((d+1)/2)+1、χ(m)=(-1)^((m²−1)/8)、B_d^ε=∏_(f|d)(A_f^(εχ(d/f)))^μ(d/f)。符号付き整除性、LTE・μ畳み込みからB両符号は互いに素な正整数、積Phi_(4d)(2)、2^φ(d)/10<B_d^ε<10·2^φ(d)。v5(B)=1はd=1又は5の正冪、ε=χ(d)のみ。既存源capで25∤s、d≥7は両符号5-freeの非自明因子。従ってL2≥R2≥2(τ(s)−1)−1_(3|s)−1_(5|s)。奇数eなら5∤s。一般偶数aや絶対a上界ではない。
+
+C：500奇数d、1000符号付き因子、1000円分因子、4220整除、403平方自由合同、2046剰余パターンの元JSONを再現。原本 erdos1052_primitive_halves_20261201.zip。P：Lean候補4未コンパイル・公理監査なし。原H2/R2両子未証明。
+
+
+<!-- erdos1052-charged-half-20261202 -->
+## 自動研究：充電半因子の周期上界と三葉分岐の制約（2026-12-02）
+
+開始台帳 a06dfa0447aac0b7880b965ac459ee53a148d35d、前回primitive-halves公開blob a369e420d3f7847e8016839632088ca96e6f57ec、統合2e097d2 UnaryArithmetic.lean blob cd9a2c6d7deea2813e68b4f448edbfcddf981b19を取得。公式還元PR #169273 open/merged=false（取得時mergeable=false）。既存no_unary_uncharged_halfを利用し、新規K加算なし。
+
+**M**：元の完全収支(E)、e奇数、既存a=2s,s奇数,5∤s,3∈D5、全他通常素数1 mod3。s≥7は既存L2≥3とs=1,3の二進閉包から従う。m=(s−1)/2、A_s^±=2^s±2^(m+1)+1。5を1回含む側の五進付値予算W=1+Σt、他方W_u=Σt、X=W+W_u。既存UnaryArithmetic.no_unary_uncharged_halfにより非充電側は2葉以上。さらにW_u=0ならF_u=2^H/A_s<3/2、plusではH≥s+1で矛盾、minusではH=s、全純Mersenne葉h≥m+1で2葉ならΣh>sとなり矛盾。従ってW_u≥1。
+
+充電側が一葉の場合、A=2^m+ε、p0=(A2^(m+1)+1)/5、下降鎖p_i+1=2^h_i5^t_i p_(i+1)、末端1。H_i=Σ以前h、T_i=1+Σ以前t、M_i=2^H_i5^T_i、S_i=Σ以前M_i≤M_i−5。n=m+1−H_i>0、D=5^T_iならDp_i=A2^n+R、R=(1+S_i)/2^H_i∈(0,D)、x=A2^n modD、R=D−x。2^n>2Dではh_i=v2(R+D)<n、飛ばす中間残余(R+D)/2^jは偶数。初期A2^(m+1)≡1 mod3、x≡4 mod5、以後2倍で両者の符号反転によりA2^n≡χ5(x) mod3（χ5は5法二次指標）。p_i≡1 mod3ならx偶数かつx≡χ5(x) mod3。T≥2のbad集合（偶数xで合同不成立）はx=6を含む。ord_(5^T)(2)=4·5^(T−1)（LTE）。g_Tは全単元の2倍周期上bad最大巡回gap。T=1ではA2^n≡19 mod25が周期20、x=4,R=1,h=1,t>0を強制するので割当区間長≤20。K=bit_length(2·5^W0), W0≥W、n>Kの下降区間をTに割当、各Tは連続でT≥2長さ≤g_T−1。従って
+
+    s≤2[K+20+Σ_(T=2)^W0(g_T−1)]−1≤2[5^W0+K+16−W0]−1.
+
+任意の固定W0に対する全指数上界（多葉、可変Wの一様上界ではない）。g_T=O(T)は未証明。
+
+**C**：C++17順/逆2倍走査T=2..12、各244140620残余、全11周期一致。W0=12でs≤1075。範囲内の奇数s≥7,5∤s全428候補：238 mod3排除、189真の約数証明、局所生存s=11の[397,199] W=3のみ、528鎖頂点。別Python検証器で全件照合、JSON再生成一致。bash RUN.shを実行してALL_CHARGED_HALF_CERTIFICATES_REPRODUCED、さらに単独再現プログラムも実行成功。
+
+**M/C（局所生存の完全収支排除）**：s=11(a=22)は2^22+1=5·397·2113、D2={397,199,2113,7,151,19}の完全因数分解でX=4,Y=9。D5は3(h=2)と高々7頂点、7,19と13を除く1 mod6素数。F5≤(4/3)∏_(i=0)^6(32+6i)/(31+6i)=211681280/136550757<512/315≤2^10/[625(1+5^(−e))] (e≥3)。最後の局所生存も排除。従って奇数eの原H2では充電一葉⇒W≥13、L2=3⇒X≥14、X≤13⇒L2≥4。L2=3ならW0=X−1でa≤4[5^(X−1)+bit_length(2·5^(X−1))+17−X]−2。絶対a上界未証明、固定X・三葉だけの結果。
+
+- [証明・完全な検査範囲](erdos1052-research/reports/charged_half_20261202/README.md) commit 5652d5e91617deb1a4651df91dd7dafb1201dde0、読戻しblob 27222782ba77ffe02924a6ab033a8458bdaa9ffa。
+- [単独再現コード](erdos1052-research/reports/charged_half_20261202/reproduce.py) commit 269cc03c89c9e50e234d1404ec0d6b9b1828c61c、公開blob c7c21ee319b7ed093254fb32509bad9d7c2463ab は実行版と一致、SHA256 2ebf8651b36a7454bcbe5427224bff47b4c483f52e2fdfba35fb9165344cf809。python reproduce.py、C++17 compiler c++（CXXで変更可）。
+- ローカルZIP erdos1052_charged_half_20261202.zip：全証明、periods.cpp、audit.py、verify.py、全候補の証明書result.json、verification.json、Lean候補、RUN.sh、SHA256SUMS、台帳差分。元result SHA256 f370966b5dfddf95e3d2813adc459e4fe09435032e3bfc372920ca73bd67f01a、verification 2e7318e00ec1705b456eaa11bd175f7ef802f52d18387cbe4f48ca7bb3a76911。全原本のGitHubアップロードとは区別する。
+- **P/O** Lean/lakeなし、算術候補2件未コンパイル・公理未監査。原H2/R2両子、一般多葉成分・可変Xの制御はO。既存宣言数、公式提出、担当、lease、beat/note変更なし。
