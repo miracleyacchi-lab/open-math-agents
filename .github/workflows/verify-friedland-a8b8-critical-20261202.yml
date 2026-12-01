@@ -1,0 +1,19 @@
+name: Friedland 8x8 critical-width finite certificates
+on:
+  push:
+    branches:
+      - research/friedland-eight-eight-critical-band-20261202
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 23 GF3 certificates and 1 GF5 certificate
+        run: |
+          cd diagnostics/friedland-a8b8-critical-20261202
+          python3 verify_24_anchors.py | tee verification-new.log
+          grep ALL_24_ANCHORS_EXACTLY_VERIFIED verification-new.log
