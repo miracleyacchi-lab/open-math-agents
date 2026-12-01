@@ -940,3 +940,26 @@ b≥2, q奇素数,q^j|uのpacket、M=b q^(j−1)偶数、x=2^M。純ならF=(1+1
 - [独立検証器](erdos1052-research/reports/rational_ray_20261202/verify.py) commit c28544c92b38302bbf06835c587780d3fe1efee1、blob cded47537882839603387c5644e4186cf95346b1。
 - [周期監査](erdos1052-research/reports/rational_ray_20261202/periodic_audit.py) commit bf01c65db382a0b946764d7753bd7c4ebfc18ca7、blob 23462563879af56e281989570c739b86a7b2cbf8。
 - [独立検証ログ](erdos1052-research/reports/rational_ray_20261202/verification.json) blob 81ff3a6de8e9420064f5110a4f607d813b1b44e4、[周期ログ](erdos1052-research/reports/rational_ray_20261202/periodic_verification.json) blob 08d1d4dd16672452b4721b188e2ac2e58304cae4。5コード/ログblobをローカル実行版と照合。再現 python audit.py > result.json; python verify.py result.json; python periodic_audit.py。result.json SHA256 d1eaa84636dacf5816cc59bf20345c803d43f29bad6c3bae6aa966bf0eff7c81。全原本ZIP erdos1052_rational_ray_20261202.zip、全公開とは区別。次：複数純経路の積の有理性、移送量X無界を制御。
+
+
+<!-- erdos1052-even-packet-digits-20261202 -->
+## 自動研究：偶数五進指数の全円分成分に対する二進付値下界（2026-12-02）
+
+開始索引f2984440e677a63b4fa861a7659303bedc4fc32c、台帳4ed99d236990bbe6e13347c9a63492de610e17bd、統合2e097d2 target b4cacd7f1dd8fc29de375938c713eb77fdb3a623、verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b取得。親#42923 merged、公式R2 #169273 open/unmerged、head 1a2101e6b3a825c81fa03d9e12a48ce3e400ed95（1 changed file）。既存K11の根/葉数下界tau(u)、K25、先行離散prefix・rational-ray・付値併合を照合し旧K/Cを加算しない。
+
+**M（全称紙上証明）**：元(E)、一意供給完全二源森、e=b u偶数、b=2^v2(e)>=2、u奇数。各d>1,d|uのQ_d=Phi_(2bd)(5)の完全森でH_d=Σh。根は全てh=1（ord_p(5)=2bd）。c=d/rad(d), k=bc偶数>=2, eps=mu(rad(d))=±1。Mobius積の最小非零添字c、他は>=3cより Q_d≡1+eps*5^k (mod 5^(k+2)), v5(Q_d−1)=k。h=1葉はL(t)=2*5^t−1でt偶数>=4、h=2葉は3または4*5^s−1(s正奇数)。H<=4なら最大4頂点。全1〜4頂点・全根数・全h配分・鎖/分岐形状を分類し、mod5の不一致、初項係数±2/±8、または最初の2桁の規格化係数4,6,−4,−6,16,−44 (mod25)で排除。同じラベルを要求する場合も供給一意性で排除。全指数、任意葉数、任意素数サイズに対し **H_d>=5**。H2ではb=2,4の基底予算h0=4,6、全packet森の互いに素性から
+
+    Y >= h0+5*(tau(u)-1),
+    tau(u) <= 1+floor((Y-h0)/5),
+    Omega(u) <= floor((Y-h0)/5).
+
+Y=floor(log2(5^X))<=a。X/aの絶対上界ではない。さらに最小根tは根数奇なら0、偶なら<=k。平方自由dではk=b<=4なので最小根は内部頂点（小h=1葉9,49,249は合成、1249はord_1249(5)=624で2-part不一致）。5|d又はord_d(5)>kでも最小根は内部。H_d>=5の証明はこの最後の補助条件不要。
+
+**M（終端逆算）**：B素数、A>0,B|A、J>1とm_i>1はB-unit、p_i=m_i B^t_i−1>1でB-free、J prod p_i=A B^Σt+1。min t<=v_B(J(-1)^r−1)、最小が一意なら等号。最小群を代入してJ,Aを更新、残りに再帰。相異なるtは固定順序ごと高々一解、全体r!候補。二根では異なるtはv_B(J−1)を最小とし他方を一次方程式で、等しいtはD z²−J(m1+m2)z+J−1=0で逆算、合計高々4代数候補。旧鎖逆算と合わせH=2終端に統合。一般r根をH>2探索へ統合したとは主張しない。
+
+**C**：H=1..4,t=0..16の2069546緩和整数付値ベクトルで二桁条件生存0（全称証明とは別）。1002円分modular検査、764位数例、7小packet試し割り。終端9129例（6329植込み）、857125独立総当たり、2801二根旧新照合。新規 **X=20,b=2排除**：従来prefix6261状態、41700ラベル、35440合成証明、936終端、maxcap8269187261、未処理0。独立Fraction/部分集合/べき剰余/指数二分探索で全件・最大値一致。改良終端4949状態、31693ラベル、26745合成証明、951二根終端状態、352572割当で同じ分岐全排除。X20,b=1,4は35001状態でOPEN、X20全排除ではない。旧X18,b4の再検証は新規排除に数えない。H5の有限緩和生存あり、H>=6を主張しない。RUN.shで全主要JSON再現、ALL_EVEN_FIVE_PACKET_AND_TERMINAL_CERTIFICATES_REPRODUCED。**P/O** Lean/lakeなし、算術候補3未コンパイル・公理未監査、K増分0。原H2、R2両子、X/a絶対上界O、公式提出/担当/lease/beat/note変更なし。
+
+- [証明](erdos1052-research/reports/even_packet_digits_20261202/README.md) commit f0f16daf405d85283c46b8892f0f63df89a6e894、読戻しblob 200b8870f963ce0355adafe20e8f6ac459cdca41（ローカル全文の圧縮版）。
+- [単独再現プログラム](erdos1052-research/reports/even_packet_digits_20261202/reproduce.py) commit 86acfd94280f42b9fac5c0148cc4ba26670d6e00、blob c064fdaa6403ac2d58fcd993605e564cf6f710c3（実行版一致）、SHA256 e5442e7024b96f1a3810429138117ccb1dca3159e51263701b70373e294c6810。
+- [検証ログ](erdos1052-research/reports/even_packet_digits_20261202/public_verification.json) commit 48952d84643fbe256fa72a1706c073587aa6be0e、blob a474f01de487727b40cf53e922b7f069ba62bdd4（実行版一致）、SHA256 80b5109b699c7548809e02d7a4acff57d8805888e1c001a8cd68c25bddd48604。python reproduce.py > public_verification.json。
+- ローカル原本 erdos1052_even_packet_digits_20261202.zip に全文・終端ソルバ・旧新探索・全実行ログ・Lean候補・RUN.sh・SHA256SUMS・差分を保存。全文README SHA256 bd80dbe6004fb9a0c678776c00d510dbe2dafe45617079752287df53d678d94a。原本ZIP全体の公開とは区別する。次：H=5残余の完全分類とより高い5進桁の制約、二進源との合計付値収支への接続。
