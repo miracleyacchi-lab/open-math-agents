@@ -124,3 +124,15 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明](reports/prime_power_budget_20261202/README.md)：3-free純二進森の約数和比≤767725404160/576249850323<4/3。奇数aではτ(a)−1≤X, Ω(a)≤X。奇数eではa=2s, Ω(s)≤2X。全偶数層a=b uには明示D_bでΩ(u)≤D_b(X+1)+1。最大素因数・X・bを条件とするa上界、絶対H2上界は未証明。
 - [単独再現プログラム](reports/prime_power_budget_20261202/reproduce.py)：独立整数検証、78000重複回数検査、17981純根候補、1005円分成分など。実行版との公開blob一致。全証明・両検証器・JSON・Lean候補はローカル原本ZIP erdos1052_prime_power_budget_20261202.zip。
 - 共同台帳追記commit 2a7bf96a2be82401fda030a1ff2d6671b9eb2388。新規Lean受理なし、原H2未解決。
+
+<!-- erdos1052-pending-report-readback-20261202-index -->
+### 先行未反映報告の確認（2026-12-02）
+
+- [離散移送量・固定Xの五進源有限性](https://github.com/miracleyacchi-lab/open-math-agents/blob/c94988abe9fd5429b215b0ce5b15b5e3c392cd05/diagnostics/erdos1052-research/reports/discrete_transfer_prefix_20261202/README.md)、[二アンカー付値併合](https://github.com/miracleyacchi-lab/open-math-agents/blob/2b661a5bfec318d738db1f6513bd71e441e87ed2/diagnostics/erdos1052-research/reports/anchored_valuation_merge_20261202/README.md)：両公開README読戻し成功。全コード・原本公開や完全台帳差分反映は未確認。group-no-carry原本もローカル保全。
+
+<!-- erdos1052-rational-ray-20261202-index -->
+### 無限純一子素数経路の極限無理性・高域単一路の有効排除（2026-12-02）
+
+- [数学的証明](reports/rational_ray_20261202/README.md)：純一子無限素数経路の積極限が無理数、任意の固定H,Wで高域単一路の偶分母有理目標からの正有理分離。固定Xの発散aではD2に任意cutoff超の比較不能2頂点、a≡2 mod4では各半因子に2頂点（計4）。X絶対上界・原H2は未証明。
+- [実行コード](reports/rational_ray_20261202/audit.py)、[独立検証器](reports/rational_ray_20261202/verify.py)、[周期監査](reports/rational_ray_20261202/periodic_audit.py)、[全140行検証ログ](reports/rational_ray_20261202/verification.json)、[周期ログ](reports/rational_ray_20261202/periodic_verification.json)。14690状態、6104辺、10530復帰証明書。全5実行コード/ログblob読戻し一致。原本ZIPには詳細証明・全行結果・未コンパイルLean候補・再現手順。
+- 共同台帳追記commit fe55b9e967818bf81ef13e7e6df5932b5e09da09、blob 4ed99d236990bbe6e13347c9a63492de610e17bd。新規Lean受理なし。公式提出ブランチと分離。
