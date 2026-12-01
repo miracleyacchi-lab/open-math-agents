@@ -1,0 +1,21 @@
+Executed 2026-12-02 JST: python verify_friedland_mark_seed_reduction.py --max-n 8
+GF1009 exact integer Numba Gaussian elimination; each seed attempt=1.
+n=2: 4 seeds, max rank 0
+n=3: 6 seeds, max rank 20
+n=4: 8 seeds, max rank 84
+n=5: 10 seeds, max rank 216
+n=6: 12 seeds, max rank 440
+n=7: 14 seeds, max rank 780
+n=8: 16 seeds, max rank 1260
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=2
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=3
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=4
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=5
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=6
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=7
+ALL_MARK_COUNTS_AND_EXTERNAL_WIDTHS_REDUCED n=8
+ALL_70_FINITE_SEEDS_PASS
+SEED C n=8 m=15 p=1009 attempt=1 shape=1264x1260 rank=1260 prefix=1256 sha256=1b3cc29b012a46d2863100c9fd65db8de264ca9b2cb738cf46935eacbb946927
+SEED X n=8 m=15 p=1009 attempt=1 shape=720x720 rank=720 prefix=720 sha256=0779ceeecaf1d0958f06a6632351cad710cb172363ff92eecead5a9418441e5b
+Full original seed log SHA256 c915fd4f8fc700a447457a536e7ab503396eb9f72f7d213e69764ae1b0e51dd9.
+This is a compact excerpt and summary of the actual log, not a full copy.
