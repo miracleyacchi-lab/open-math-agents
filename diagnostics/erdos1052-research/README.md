@@ -71,3 +71,17 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 
 - [共同台帳の数学的証明・厳密計算記録](../ERDOS1052_SHARED_LEDGER.md)：固定基底指数B・五進予算Wにおける一葉商の有効指数上界、B=1,2,4,8,16・W≤8の全候補分類。45周期・303候補の独立検証完了。
 - 台帳追記commit 3b01cffb7b4d4777749f48bb1a3f0b088b1feec7。原本ZIP erdos1052_one_leaf_binary_periodic_20261201.zip はローカル保全済み、個別研究ファイルのGitHub公開は未確認。Lean候補2件は未コンパイル。原H2未解決。
+
+
+<!-- erdos1052-primitive-halves-20261201-index -->
+### 符号付き原始円分因子（2026-12-01、12-02回収）
+
+- [研究報告](reports/primitive_halves_20261201/README.md)：奇数aの平方自由円分成分、a=2sの符号付き原始因子と根数下界。公開README読戻し成功。ローカル原本のハッシュと計算の再現確認済み、個別コードの公開未確認。Lean候補4は未コンパイル。
+
+
+<!-- erdos1052-charged-half-20261202-index -->
+### 充電半因子の周期上界と三葉分岐（2026-12-02）
+
+- [数学的証明と全称上界](reports/charged_half_20261202/README.md)：奇数eの原H2で L2=3 ⇒ X≥14、X≤13 ⇒ L2≥4。固定X・三葉なら計算可能なa上界。原H2は未証明。
+- [再現可能な検証プログラム](reports/charged_half_20261202/reproduce.py)：Python 3.8+、C++17。順逆各244140620周期残余・428指数候補を全検査、局所生存a=22を完全収支で排除。公開コードのblobは実行版一致。
+- [共同台帳追記](../ERDOS1052_SHARED_LEDGER.md) commit 3b3f4856286aca41f106b14cba396c6a7017a4fd。原本ZIPはローカル保全、Lean候補2未コンパイル、K増加なし。
