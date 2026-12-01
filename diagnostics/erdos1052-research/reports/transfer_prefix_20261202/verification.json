@@ -1,0 +1,17 @@
+{
+  "brute_candidate_generation_controls": 90,
+  "claim": "Under exact balance, e>=41, 8 not dividing e: X>=16 and Y>=37. No primality claimed for admitted labels.",
+  "counts": {
+    "admitted_labels": 167445,
+    "base_budget": 6,
+    "base_ratio": 12,
+    "composite_witnesses": 638582,
+    "empty_interval": 43413,
+    "expanded": 99929,
+    "nodes": 167472,
+    "terminal": 24130,
+    "tested_labels": 806027
+  },
+  "rows": 45,
+  "status": "INDEPENDENT_TRANSFER_PREFIX_EXCLUSION_ACCEPTED"
+}
