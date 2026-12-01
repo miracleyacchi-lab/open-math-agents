@@ -1,0 +1,8 @@
+{
+  "max_period": 100,
+  "max_return": 17,
+  "returns": 10530,
+  "status": "PERIODIC_BINARY_AFFINE_RETURN_ACCEPTED",
+  "steps": 526204,
+  "words": 2106
+}
