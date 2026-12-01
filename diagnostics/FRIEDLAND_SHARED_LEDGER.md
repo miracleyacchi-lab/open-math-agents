@@ -109,3 +109,27 @@ PR #169348 は 2026-12-01 時点で open, merged=false。提出 commit 8d17c3c15
 [証明全文・係数・検証コード・ログ](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-eight-critical-band-20261202/diagnostics/friedland-a8b8-critical-20261202)。8≤c≤49で grank_C(8,8,c)=ceil(64c/(c+14)) の数学的証明。内部41幅8..48をr(c)が一定の24極大区間に分割し、各区間最大幅の24有限接行列を23件GF(3)、幅42のみGF(5)で全行階数まで厳密確認。幅42は2688×2784、階数2688；探索時のC++右端行消去に加え別のC++左端列消去で再現。23件GF3は発見時MSB順とは異なるLSBピボット・行順で全件再検算。各区間の残りの幅は第3軸射影の全射性で証明し、c=49は元の臨界境界定理。係数0..4は bounded integer の許容域に収まる。**正方形だけの現在のH2とは異なる長方形の別ターゲット**なので、上流の元問題へ接続するLean proofを今後作る必要がある。新規GitHubブランチ最終研究commit `34bc92712a6f445f99f2b0accb5ca2abdbb40e1f`、リポジトリに文字通りの全係数JSON、標準Python+ C++17 verifier とログを保存。正準JSON SHA-256 `18b3c3a16b65799b1b6bb3e23a68d8a8e3c396f0cc7ae2ce3943566d9c51a5b8`。再現: cd diagnostics/friedland-a8b8-critical-20261202 && python3 verify_24_anchors.py。成功表示: ALL_24_ANCHORS_EXACTLY_VERIFIED。Actionsの取得結果は0 runsでCI成功の根拠にならない。Lean未受理、原予想未解決。
 
 **継続課題**：7-slice H1の12個の有限仮定→原Lean定義の完全接続、8-slice全幅の正式カーネル証明、a≥9および任意a≤b≤cの帰納的な非欠損証明、長方形帯の上流の正確な対象への接続。単なる有限探索の延長では無限のFriedland予想は閉じない。すべての成果でM/CとK/L/Uを区別する。
+
+## 8. 2026-12-02 手動研究：任意の第一・第二軸に通用する明示的証明と全次元障害
+
+**元予想は引き続き未解決。** 既存F-013の境界プラトーおよび既存Gale q=2資料と重複を除いて整理する。今回の新一般構成・数学的証明・計算コードは [研究ブランチ](https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-uniform-explicit-20261202/diagnostics/friedland-uniform-explicit-20261202) の `THEOREMS.md` （blob `2d501c6079bf60c97eeac0be340ffb724a2b51fb`）、最終研究コミット `31962e8499a2a9cf0ac04c1d264d64db651914e7`。原private定義は未変更。
+
+### F-019 — 任意 a,b の明示的整数接空間証人 (M / C, Lean P)
+
+**主張：** a,b≥2、B=(a−1)(b−1)、1≤c≤B+1 に対し、r=B+1 点の接空間が **Q^(a*b*c)** 全体を張る。x0=e0,y0=f0,z0=0（c=B+1では z0=g_B）、1≤i≤a−1、1≤j≤b−1 に対し xij=e_i+j e0、yij=f_j+i f0、zij=g_((i−1)(b−1)+j−1)（座標が存在するとき。残り0）。係数非負整数 ≤max(a−1,b−1)。商空間 Mat(a,b)/span{x_t y_t} の基底 E_i,F_j に対し微分が (s−l)E_l−tF_t、−sE_s+(t−j)F_j を生成するため、**全 a,b にわたり計算探索なしで証明**。各スライスの独立変分を合成。c≤B で最後の `L=ceil(B/(a+b−1))` 幅、すなわち b≤c≤B と B−L+1≤c に対して `r0=B+1` となり、原命題の bounded witness を直接与える。**ランク帯自体は以前のF-013でも知られた範囲**であり、今回の新たな成果は小座標の実際の証人と一様な線形代数証明。有限検算: GF101/GF103 の実接行列、および66個の局所商行列の全階数、成功。復元: `python3 diagnostics/friedland-uniform-explicit-20261202/verify_explicit_boundary.py`。Lean形式化未実施、受理公理の新規監査なし。
+
+### F-020 — 全 a,b,c の線形整数格子への変換強化 (M、Lean P)
+
+**条件付き命題:** a,b,c,r≥1、複素数体上のr項接空間全域性を仮定すれば、整数因子を 0≤x≤b+c−1、0≤y≤a+c−1、0≤z≤a+b−1 と選び直して同じ全域性を得る。非零最大小行列式の変数次数を、各点の Euler 関係 `Σ x X=Σ y Y=Σ z Z` により三方向で1ずつ改善した。非零多項式の格子上非零評価で結論。従前の `THEOREM_GENERAL.md` の上界より各方向で1改善。**非欠損性そのものを仮定から導く結果ではない。**
+
+### F-021 — 全 n≥4 におけるゼロ埋め一軸拡張の不可能性 (M / C)
+
+古いr点の第三因子を新座標で全て0にし、k点だけを追加する方式の新スライス接行列階数は、任意 a,b,c に対し **≤r+k(a+b−1)**。一般の線形代数による厳密な必要条件。特に n≥4、r=ceil(n³/(3n−2))、k=ceil(n²(n+1)/(3n−1))−r とすると r+k(2n−1)<n²。n=4,…,9は整数表、n≥10は正の多項式 `n²(n−10)+9n−2` による有理不等式で全 n を証明。**予想の反例ではなく、この具体的な方法への無限次元障害**。有限の回帰検算 n=4..10000 と符号の証明は `THEOREMS.md` および `verify_universal_arithmetic.py`。
+
+### F-022 — q=2 境界の1パラメータ系列と新しい有限証明書 (C / M-conditional / Lean P)
+
+a=n、b=n+2、c=n²−n−1、r=n²−2、n≥4 のとき r(a+b+c−2)−abc=2、`r0=r`、q=(ab−r)−(a+b−2)=2。既存のVandermonde局所回路上界 `c≤r−ceil(r/a)` を**ちょうど幅1だけ越える**。従来の [Gale q=2丸め原稿](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-gale-two-row-rounding-20261201/diagnostics/FRIEDLAND_GALE_TWO_ROW_ROUNDING.md) は a≥5 についてこの種の形式の一般成立を主張するが、先行q-plane direct-sumとGale接続の独立カーネル検証が未完。従って全 n の「新規独立証明」扱いはしない。
+
+**今回新しく確定した有限例:** n=4、(a,b,c)=(4,6,11)、r=14。14個のGF3係数の実接行列 **264×294、rank264**。探索実装とは別のNumPy稠密Gauss–Jordanで**右逆行列の 264²=69,696 成分 A*B=I** を検証。さらに別のJavaScriptビット並列GF3消去でも階数264一致。係数は `finite_4_6_11_gf3.json`（blob `3136408c22645f8b30b0a3a54bce4636274f327b`）、コード `verify_4_6_11_right_inverse.py`（blob `bacc88970a749ea8913cec8f2895db6dcefb5790`）。ローカル原データSHA256 `9d276f5b97434d5ae7966dcf7febc33a60cd2579b847535f9c01b83f21303bda`（GitHub上の整形済みJSONとは別バイト列）。この有限形式の複素接空間全域性は厳密なmod3非零小行列式から従うが、無限 n は従わない。
+
+**総括・次の課題:** 今回の完全な数学的証明は「任意の a,b に対する境界付近の明示的因子」と「一般の整数証人格子」「一軸ゼロ埋め障害」。原予想のさらに内側では r=B+1 から B または B−1 へ**項数を減らす一様機構**が必要。先行Gale q-plane direct-sumの原定義・前提・接続の証明を独立に監査し、今回の明示的基底式のLean形式化と、q=2（さらにはq≥3）の幾何学的帰納を優先する。元予想の証明完了、上流PR受理、Leanカーネル受理のいずれも新たには主張しない。
