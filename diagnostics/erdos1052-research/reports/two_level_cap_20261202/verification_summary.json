@@ -1,0 +1,47 @@
+{
+  "status": "TWO_LEVEL_CAP_FINITE_CERTIFICATES_ACCEPTED",
+  "reproduction": "TWO_LEVEL_CAP_CERTIFICATES_REPRODUCED",
+  "H": 91,
+  "L": 45,
+  "conditional_cap": 2026,
+  "odd_seed_rows": 13,
+  "even_closure_rows": 11,
+  "dfs_bfs_agreement": 11,
+  "collision_rows": 6,
+  "unique_closure_a_X": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      18,
+      3
+    ],
+    [
+      22,
+      4
+    ]
+  ],
+  "new_Lean_kernel_acceptances": 0,
+  "prior_inputs": [
+    "signed primitive half theorem",
+    "source-five cap",
+    "transfer-prefix X>=16"
+  ],
+  "prior_inputs_rerun": false,
+  "scope": "C_91 only; original H2 open",
+  "original_sha256": {
+    "README": "f6339a02fa4ea0f07eb00c9f5b10433ca8c4a81bfe4b25b964ea6577e0b24723",
+    "audit": "53f1bb023881eb4dab36d1355f7ff714a75983ce8dd53d34366962fcc1b7ec0f",
+    "verification": "eee44ecc213f6c1d39ef7addbe15015b2f0b2047e41ce53f79243b7051c1a0e8",
+    "lean": "7e85a86f74172d5ac5b6cb64490180ec3575dfa9d93aa13f623b7c787248ac1a"
+  }
+}
