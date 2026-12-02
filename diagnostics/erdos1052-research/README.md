@@ -202,3 +202,10 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [証明](reports/anchor103_cap_20261202/README.md)：全正指数完全収支で R2(X)=2 ⇒ 103∉D2。固定X・e奇偶・葉数・根数の仮定なし。仮定からX≤38、a≤38を導出し、残る10小指数を完全閉包で排除。奇数eのH2では既存103強制から103∈D5、T(X)<309/256、X20の全奇数e分岐を閉鎖。原H2の絶対上界は未証明。
 - [実行コード](reports/anchor103_cap_20261202/audit.py)・[検証要約](reports/anchor103_cap_20261202/verification_summary.json)：146784整数分割、10小指数のDFS/BFS、厳密分数評価。再実行完全一致、公開コードblobは実行版一致。完全JSONと全文はローカル原本。新規Lean受理0。
 - 台帳追記commit eaf0b75fd58cfcb6f753f314af3716749fe212c4。先行103強制・X≥20・偶数eの旧分岐排除を重複計上しない。
+
+
+<!-- erdos1052-transfer20-b4-20261202 -->-index
+### 2026-12-02：X20の全分岐閉鎖とR2=2の全X偶奇制約
+
+- [証明と検証範囲](reports/transfer20_b4_20261202/README.md)：X20,e=4 mod8の全5源完成を両実装で排除。先行成果と統合しX≥21。また全Xに対しR2(X)=2ならa≡2 mod4,3∈D5。絶対a上界は未証明。
+- [主実行コード](reports/transfer20_b4_20261202/search.py)・[検証要約](reports/transfer20_b4_20261202/verification_summary.json)：主2911671状態、独立2923302状態、全枝生存0。主コード公開blobは実行原本と一致。独立コード/全ログ/完全README/再現スクリプトはローカルZIPに保全。Lean新規受理0。
