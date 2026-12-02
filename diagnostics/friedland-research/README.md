@@ -113,3 +113,10 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 - 検証27ファイルZIP SHA256 `2d8148ec4e046587a373cc51a65200ae89a6a8656835bfafd520fd95b76f5524`。新規公式PR・本流マージ・Leanチェックの成功は主張しない。
 
 残存：`C(n,n+j),X(n,n+j)` (1≤j<n) の一様証明、F031/F032のLean形式化、元Friedland予想の全依存。
+
+
+## 2026-12-02 F-033：C(n,n+1) を2n×2nの同値条件に縮約
+
+- **[F-033 数学的証明・検証](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-c-n-nplus1-residual-20261202/diagnostics/friedland-f033-c-nplus1/THEOREM.md)**（M=一般の核同値およびgamma係数不変性、C=有限整数剰余検証、全n非零性O）。第三軸n、標識数n+1の中核`C(n,n+1)`を、各許容疎Vandermondeの厳密2次元核からなる2n×2n行列`K_n`の可逆性と同値にした。`K_n(gamma)=K_n(1)diag(gamma_p I_2)` が全nで成立。
+- GF1009/GF1013の`n=3..17`合計30/30の小行列全階数、元テンソル`n=3..8`の6件全階数、元の右逆`n=3..6`ではAB=Iの131140成分を完全検算。ZIP16ファイルSHA256 `21dfd5fa9733a7f82c35d6093774ab32517a335ddeec3b06341674200b02b2b2`。
+- **任意nのdet K_n(1)≠0はまだ証明されていない**。先行F-032の無条件`C(n,n),X(n,n)`とは区別する。公式Lean新規受理なし、元予想未解決。詳細は[共通台帳§14](../FRIEDLAND_SHARED_LEDGER.md)。
