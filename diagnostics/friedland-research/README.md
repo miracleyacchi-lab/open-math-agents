@@ -156,3 +156,11 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - 互いに素な空き長方形を持つ全体格子のr点接空間を、2パラメータによる四式消去で大域的に張る。均一群 `a=kA,b=kB,r=k(k−1)AB,c≤(k−1)(k(A+B)−2)`、非均一の均衡シフト `c≤min_g(2+(r−a)/A_g+(r−b)/B_g)`。全t≥1の厳密長方形系列 (30t+12,30t+18,750t²+665t+139) で r=900t²+828t+180。局所定理に依存しない。
 - 元Jacobianの4形式全行階数、非均一(12,12,77)の4個の472次余核全可逆、旧2失敗形式の別軸・random z再検算も記録（有限、一般不可能性ではない）。disjoint-hole幾何の制約を明記。ZIP SHA256 `a1da1282985db1d8f8f357e43ae093c226d0266bd9cd0fd079ab434813ab99ab`。
 - 全形式の証明・Lean未完。詳細[共通台帳§18](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-037-global — 一次摂動の全支持障害を越える無限族（手動）
+
+[F-037-global証明](F037_GLOBAL_OBSTRUCTION_AND_GROWTH_20261202.md)（commit `0cfd9891d561cbcf9aace0d5e314c83b42c63871`、blob `09d3df66246587e66d54a23c52e2144a2358938f`）。M+C、Lean P、元予想O。
+- F035の指定一次摂動系は任意支持・全係数で核≥max(0,ΣG(e_j))。短い2軸の向きで旧失敗例(5,15,35)≥50、(6,18,49)≥45、無限の近傍形式も一般証明。別構成・高次摂動・Friedlandそのものの不可能性ではない。
+- 同一標識因子に対する有限基底と反復幅増分を用い、全t≥2の grank(5,3t,6t+6)=10t、全k≥0の grank(6,18+66k,50+150k)=75+275k および等階数plateauを元テンソル全体で証明。以前の2失敗形式を数学的に解決。
+- GF1009の基底・増分3組、2小例の元行列を直接検証、同一係数のGF1013縮約検算も成立。ローカル証明・literal係数・コード・ログZIP SHA256 `5b1b1840a0a5586a185a6f034456539dd836833cbe612b21f84f9aa4682c58fe`。公式Lean受理なし、全形式の証明未完。[共通台帳§19](../FRIEDLAND_SHARED_LEDGER.md)。
