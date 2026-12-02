@@ -1065,3 +1065,24 @@ C: H=91,L=45でa≤2026。4|aはb≥2^20に矛盾。奇数aの全13指数素因�
 - [実行コード](erdos1052-research/reports/divisor_chain_cap_20261202/audit.py) commit 97626b0e57f769586ee1a9babbe9b907db8c8f71、blob 43d4da6ccadfedbadba627c40b1476bc6eb112c0、SHA256 7cad0c27de89070d11d8476cc8ccf87cda591a9d31079c02046d50b645277819。
 - [実行結果](erdos1052-research/reports/divisor_chain_cap_20261202/verification.json) commit 3333f762e92fa4a7530c33ee6955bb32f0f70633、blob 1e74680c1d86b998314f5a3442d554b02f9017ef、SHA256 922b07a1939f196b4ec10c5d22179f852fc50341554a716776bd0a5958151ff3。両公開blobと実行版一致。python audit.py。
 - 原本ZIP erdos1052_divisor_chain_cap_20261202.zip（全証明・コード・ログ・RUN.sh・SHA256SUMS・台帳差分）。原H2/R2両子O。次：巨大単一素因数の高域多経路の排除、及びR2とXが共に変動する場合の絶対上界。新規下界だけの研究は優先しない。
+
+
+<!-- erdos1052-anchor103-cap-20261202 -->
+## 自動研究：103の二進所属と無繰上げ最大長2の全域排除（2026-12-02）
+
+開始台帳9fed01fa785c8e030f72ac0f86789bca13c47ea7、索引8981763f00646a8d0f063b1a77acaee6914574c2。統合2e097d213e8b7e4447bcde38f84bdfc2da48dc40のtarget b4cacd7f1dd8fc29de375938c713eb77fdb3a623、UnaryArithmetic cd9a2c6d7deea2813e68b4f448edbfcddf981b19、verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9bを読戻し。既存奇数eの103強制は4e083caのauto_integration_audit.md §6、blob 6f986825d8fb9010c25737aefcfdad93c008b667を再取得して利用。既存のGraham証明書そのものは再実行していない。原H2の型・担当変更なし。
+
+**M/C（全正指数完全収支、両e奇偶）**：X=v5(2^a+1)+Σ_D2 t、Y=Σ_D5 h、l(w)=floor(log₂(5^w))、T(w)=5^w/2^l(w)、R=R2(X)を無繰上げ正分割最大長。完全収支でT(X)=(1+2^-a)F2、2/T(X)=(1+5^-e)F5、1<T<2。R=2ならT≤25/16（X>2,T>25/16なら1,1,X−2で三分割）。103∈D2は7,13,103の完全閉包A=128/103を強制。3∈D2ならT>(4/3)A>25/16、矛盾。従って3-free D2、奇数aまたは4|aなら二進源から3強制のためa=4m+2。全p∈D2は1 mod3でh+t奇数。T(19)^2<A<TからX>38なら19,19,X−38の三分割矛盾、X≤38を導出（仮定しない）。
+
+m≥10と仮定。半因子A±=2^s±2^(m+1)+1,s=2m+1、正規化R±=1±x+x²/2,x=2^-m≤ε=1/1024。W±=v5(A±)+各森Σt、H±=Σh、U±=R±F±=2^(H±−s)5^W±、積T(X)。U>1−ε、0≤W≤38で1直下の格子gap min(1−T(W)/2)=65753609792252635571/4722366482869645213696>ε、U≥1。U<T/(1−ε)≤1600/1023<2。plus W=0は不可、minus W=0ならU=1,H=s、5-free半因子の既存no_unary_uncharged_halfから2葉以上、各純Mersenne葉h>mなのでH≥2m+2>sと矛盾。両W正、U=T(W)、無繰上げ分割。今回この部分はMatveevなし。X≤38,R=2,T>Aの全10候補2,5,8,11,14,17,20,23,26,29と全正分割を整数DP・整数分割全列挙で照合。103を含む半因子のF≥Aを可能にする予算はW=1だけ。必要F∈[2621440/2099201,1280/1023]。
+
+W=1なら混合頂点は高々一つでt=1。19,31,79,127が同半因子にあればF>上端。上向き経路分割で7→13→103の次親は、純一子h=1で205合成、h≥3で≥823、分岐または混合h偶数≥2も≥823。従って経路積≤A*(824/822)。他の純Mersenne葉h奇数≥13の全寄与≤3072/3071、唯一あり得る混合葉はh偶数≥8,p≥1279（19,79不可,319合成）で経路積≤1280/1278。よって任意頂点数でF≤335544320/268844553<2621440/2099201、矛盾。m≥10排除、**a≤38**。この後だけ小a=2,6,10,14,18,22,26,30,34,38を完全試し割り閉包：5 valid a=2,6,10,18,22は103無し、他5は二重供給。従って **正指数完全収支で R2(X)=2 ⇒ 103∉D2**、全a/e奇偶、固定X・葉数・根数・頂点数・指数下界不要。原H2の全称a上界とは区別する。
+
+**H2への帰結**：既存の奇数eの103強制と3∈D5から、R=2なら103∈D5、T(X)<309/256。X=20は奇数eの全分岐で排除（R2(20)=2）。既存X≥20の下で奇数e,R=2はX≥35。別に3∈D2,R=2ならT>4/3、同じ19の議論でX≤38、DPでX=20のみ。先行e=2 mod4,X20排除と併合すればX20はe=4 mod8の枝に限定。ただしR=2以外のXは別。巨大単一素数s、X≥35,R=2、R無界の枝と原H2はO。
+
+**C**：実行audit.pyを2回実行しbyte一致。146784個の非減少整数分割(1≤X≤38)とDPの独立照合、10小指数の完全試し割りとDFS/BFS一致、厳密Fraction比較。新しい全称部分は上記数学的証明であり数値検査から外挿しない。Lean/lakeが現環境にないため新規形式証明K=0、公理監査なし。既存の形式受理補題を引用、Graham強制は紙上/計算既存入力。公式提出・lease・beat/note・担当変更なし。
+
+- [公開証明](erdos1052-research/reports/anchor103_cap_20261202/README.md) commit 03a012d0a170ca4ec2beeabaaeffc7c73068e9a1、readback blob 7f9c3826aaa946f9b9e11df4fc92b7e103d44614（ローカル全文の要約）。
+- [実行コード](erdos1052-research/reports/anchor103_cap_20261202/audit.py) commit d98886039bed8113a4396e091989bf1360c19d46、blob 6b89d32f9bee55a1e6ad2a8a50a535d496e4d12b 実行原本一致、SHA256 c6af4d3f9b232730ef8d8fcb11f16d3620c831fc80d26b5a6956a5c9bfe349a0。python audit.py > verification.json。
+- [検証要約](erdos1052-research/reports/anchor103_cap_20261202/verification_summary.json) commit 1ab436f0057be863441cac7bd27627c281f8d053。ローカル完全JSON SHA256 d659bf56e4f1947fd0a4e7373297ea34d9df5245ddc0b1d24aab909fa5887d53、blob 1a2ecf966e50d0af659e556570d06e6cb21d9f57。要約と原本を区別。
+- 次：X20残余e=4 mod8を二源の完全性で排除するか、R=2,T→1,F5→2の発散枝を源供給から排除。既に閉じた枝を再検査して新成果に数えない。無条件絶対上界は未証明。
