@@ -1,0 +1,123 @@
+{
+  "X20_R2": 2,
+  "X20_composite_a_cap": 17298,
+  "all_parity_excluded_prime_divisors": [
+    7,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149
+  ],
+  "all_parity_repeated_and_mixed_exclusions": [
+    15,
+    25,
+    27,
+    33,
+    55,
+    121
+  ],
+  "anchored_R2_eq_2_transfer_candidates": [
+    2,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20,
+    23,
+    26,
+    29,
+    32
+  ],
+  "anchored_X_cap": 32,
+  "anchored_Y_cap": 74,
+  "anchored_composite_a_cap": 44402,
+  "exact_source_controls": {
+    "11": {
+      "F": "1024000/838861",
+      "X": 4
+    },
+    "3": {
+      "F": "16/13",
+      "X": 1
+    },
+    "5": {
+      "F": "64/41",
+      "X": 2
+    },
+    "9": {
+      "F": "102400/52429",
+      "X": 3
+    }
+  },
+  "excluded_prime_divisors": [
+    5,
+    7,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149
+  ],
+  "integer_spacing_checks": 5150,
+  "negative_half_leaf_checks": 380,
+  "partition_dp_checked_through": 100,
+  "repeated_and_mixed_exclusions_odd_e": [
+    9,
+    33,
+    121
+  ],
+  "signed_quotient_checks": 780,
+  "status": "DIVISOR_CHAIN_CAP_EXACT_CONTROLS_ACCEPTED"
+}
