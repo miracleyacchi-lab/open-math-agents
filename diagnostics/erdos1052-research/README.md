@@ -166,3 +166,9 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [Research report](reports/source_height_20261202/README.md), [integer audit](reports/source_height_20261202/audit.py), [independent verifier](reports/source_height_20261202/verify_envelope.py), [verification summary](reports/source_height_20261202/verification_summary.json).
 - M: effective conditional upper bounds for a from binary roots/direct children, including high-dyadic case without a separate root-count cap under sublinear child-product assumption; elementary companion bound for e. C: exact parity-branch envelope recheck and a relaxed-class limitation witness. P: Lean candidate uncompiled, no new kernel acceptance. O: unconditional H2 remains open; no new lower-bound-only campaign.
 - Fixed report commit `694d844e19bd9e128d31efe769d597b5fe6fc02a`; exact code commits `0d822e84c33d4aaa5a63401448b28ff11f87a91d`, `ac703630651aa75415673eee378739bb6e23ab54`; results `80ae2f2cd701ba7612f350fb18fdf15a8a142653`. Ledger append commit `b81b2ccecef7c435ef49fc561b067e238762cceb`. Full local materials not all uploaded; published report is condensed. Reproduce with Python 3.10+ by running audit.py to verification.json and then verify_envelope.py.
+
+
+<!-- packet-child-cap-20261202-index -->
+### 2026-12-02 — Prime-power packet/direct-child cap
+
+[Proof and verification scope](reports/packet_child_cap_20261202/README.md). For selected direct-child product D_*, all parities satisfy a<=2*C(K,eps)*D_*^(1+eps), K=13 or 7. Every fixed sublinear D_* bound gives a computable a cap, with no root-count or X bound. The branch D_*^2<=a is excluded by 34 small-case congruences plus general proof. Two exact audits reproduced. Paper proof and uncompiled arithmetic candidate only; original H2 open. [Ledger update](https://github.com/miracleyacchi-lab/open-math-agents/commit/9f6cf9b4679965cc0a8e40657127e212ee0cf49a).
