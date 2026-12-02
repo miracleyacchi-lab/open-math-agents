@@ -1,0 +1,106 @@
+{
+  "status": "THREE_EXACT_ARITHMETIC_AUDITS_ACCEPTED",
+  "scope": "Arithmetic regressions and six exact polynomial-class comparisons; not an H2 proof or a Lean kernel verification.",
+  "primary": {
+    "packets": 22,
+    "rejected": 3,
+    "synthetic_gap_checks": 21120,
+    "mixed_leaf_shapes": 60,
+    "five_sources": 16,
+    "order_lifts": 198
+  },
+  "independent": {
+    "packets": 22,
+    "root_order_certificates": 33,
+    "synthetic_cross_product_checks": 30720,
+    "binary_modular_leaf_controls": [
+      19,
+      499,
+      1249,
+      31249
+    ],
+    "five_source_mixed_leaf_controls": [
+      [
+        1249,
+        4,
+        312
+      ],
+      [
+        31249,
+        6,
+        868
+      ]
+    ],
+    "order_lift_certificates": 198
+  },
+  "third_published": {
+    "status": "THIRD_EXACT_ROOT_CORE_AUDIT_ACCEPTED",
+    "packets": 22,
+    "rejected": 3,
+    "roots": 33,
+    "leafShapes": 60,
+    "mixed": [
+      [
+        "1249",
+        4,
+        "312"
+      ],
+      [
+        "31249",
+        6,
+        "868"
+      ]
+    ],
+    "five": 16,
+    "lift": 198,
+    "gaps": 30720,
+    "caps": [
+      {
+        "degree": 32,
+        "shift": 7,
+        "minimum_a": 318,
+        "five_core_power": 5
+      },
+      {
+        "degree": 21,
+        "shift": 3,
+        "minimum_a": 194,
+        "five_core_power": 3
+      }
+    ],
+    "code_commit": "002d494e0e2ff45ff2a6ca79c534fc972bf83f88",
+    "code_blob": "3199c41861f94264a71973d92f9592777da308af",
+    "readback_identical": true
+  },
+  "local_replay": "ALL_ROOT_CORE_PACKET_CERTIFICATES_REPRODUCED",
+  "known_balances_outside_H2": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "new_kernel_acceptances": 0,
+  "uncompiled_arithmetic_candidates": 3,
+  "external_inputs": [
+    "Matveev",
+    "Bugeaud–Corvaja–Zannier"
+  ],
+  "local_sha256": {
+    "readme": "a5fb4fd12475a2b615a554c05e28d7f0fdfe17585284966074d22603875ae213",
+    "audit_py": "ad7289226ccbb841aa0dcf5af8e5e59c47d74b371a93743977908b958639f0ec",
+    "verify_py": "7828db3f679d548b8bd96308471e4103f74fea855df0eb727d167b226574658f",
+    "verification_json": "f6add38b5c9fcbf4b59fa091f9e22ae14aed732c3abc0365ec05947514eec006",
+    "independent_json": "2dee47e6c26ee711bc8414d91e7cbceeaabf04226fca3b5f99a8b6916c3ebfcf",
+    "lean": "4ba8fb21fbd1d88185a2ae57b35425ef356529905b931cf3bfd3463931a0d",
+    "run": "d81713824642ffaf5c45868f01072128faf39a353127d281f6a7527ddb22b839"
+  },
+  "original_H2": "OPEN"
+}
