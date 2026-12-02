@@ -174,3 +174,8 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 ## 2026-12-02 F-039-global — 増分丸めと二軸成長（手動）
 
 [F-039証明](F039_ROUNDED_PACKING_TWO_AXIS_GROWTH_20261202.md)（commit `cdafff37ed40f7fc0820c06db90971b87eddbab1`、blob `84f619d105bb7e24b1e68451bdf3537843df77f1`）。M+C、Lean P、元予想O。ユークリッド相互帰納で任意pの最小ceil(dp/n)増分を構成し、F038の基底から第一軸も成長。n+1≤A≤(n−1)^2の丸め端点と、A=n−1+q,b=nL,c=floor((n−1)(A+b−2)/q) のh無界族（整数端点またはq²≤A、n≥4,2≤q≤n−1,L≥n）。48,000配分・196元混合階数・118,332算術・4局所組上げ・元全体1件。追加大例はタイムアウト、成功未主張。ZIP SHA256 `4be298149e1ca065e4bc23f5f85430c18dace3b9e16c18d948a0aefb5159c5cd`。任意m/全体分割/全形式とLeanは未完。[台帳§21](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-040-global — 共有点による二軸丸めの解消・過剰標識の厳密障害
+
+[F040証明](F040_SHARED_ROUNDING_OVERMARK_OBSTRUCTION_20261202.md)（commit `bc7f633ead673f697f8a10bf9e4c81c8de84b3e3`、blob `c7a33b61ed066e305805e2fd95616e043d2a328e`）。M+C、Lean P、元予想O。共通重みlistと最後の部分groupの残余像独立性から、旧baseを仮定しR0+PQ+ceil((Q(An−m)+P(Bn−m))/n)項のjoint growthを証明（行数条件あり）。全t≥0の grank(7,15+30t,22+33t)=55+110t、同じ旧baseからの個別ceilより1項節約。過剰標識m≥m0でexact max rank=anB−max(0,d(B−m)−min(n,d)(R−m))をF038/F039から証明。完全次元予算でもm(m−m0)の余核が残る例、F037族の幅3分割は全tで失敗。23,790配分、12実strip検算、138過剰標識最大階数検算、元全7×15×22 rank2310。ZIP SHA256 `4755c7882d049fe9513c1abaea86ea744b3e1bd916230fdee7884d54c4fae334`。全m・全形式・Lean未完。[台帳§22](../FRIEDLAND_SHARED_LEDGER.md)。
