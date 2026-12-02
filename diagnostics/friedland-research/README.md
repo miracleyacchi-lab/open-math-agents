@@ -134,3 +134,6 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 ## 方針転換（2026-12-02）
 
 [共通台帳 §16](../FRIEDLAND_SHARED_LEDGER.md)：F-034の互いに素な標識点分割条件は、全立方体 (6k,6k,6k) で項数不足（幅1/2混合でも不足）となる。原予想の反例ではない。追加局所条件の列挙を優先せず、全体の期待ランク項数での直接接空間全射、または共有点を含む全未解決形式の結合定理を目標とする。Lean未検証。
+
+
+- **F-035 (2026-12-02 JST, M/C, Lean P)** — [Overmarked three-slice tangent theorem](F035_OVERMARKED_THREE_SLICE_20261202.md): a<=m<=2a-3, m<=b, R>=m, exact maximal derivative rank min(3ab,3R+m(a+b-2)); removes F034's m<=a condition for 3-slice and gives perfect families outside the old disjoint-mark budget in every orientation. [Single check](verify_friedland_overmarked_three.py), [general check](verify_friedland_overmarked_three_general.py), [uncompiled arithmetic Lean candidate](OvermarkedThreeArithmetic.lean). Proof commit 9434c92b6e5f42ac7988e5d243bc3e6594a4dcc0; general verifier commit d41bcd4f39ac496672a4a74974e36deb4b4f857a. Relevant proposed upstream R3.H3.R1 #168847 (open). 1488 tiling checks, 294 general local exact full/prefix checks, 4 general global common-factor cases. No full Lean acceptance; original conjecture unresolved.
