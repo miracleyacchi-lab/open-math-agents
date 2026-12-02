@@ -152,3 +152,10 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学的証明](reports/even_packet_ratio_gap_20261202/README.md)：原H2の偶数e=b*u,b=2,4で各非基底円分成分H>=7、H≠8,9,11,13。b2の正符号平方自由r成分は集合的にΣH>=14r−4 (r>=1)。Y>=h0+7(τ(u)−1)、b2では追加max(0,7r−4)。ω(u)>=3ならX>=31 (b2) 又は24 (b4)。絶対上界は未証明。
 - [有理数再現コード](reports/even_packet_ratio_gap_20261202/ratio_audit.py)・[検証概要と原本SHA256](reports/even_packet_ratio_gap_20261202/verification_summary.json)。実行コードの公開blob一致、全3ローカルプログラムの再現成功、原本全件の公開とは区別。Lean候補3未コンパイル、新規Kゼロ。
 - 共同台帳追記commit 59573a884858f841c091cae3716ff387a989cead、blob 327564692a6362b4b2fc722f60eeed818b2122af。公式H2・担当変更なし。
+
+<!-- erdos1052-two-level-cap-20261202 -->
+### 2026-12-02：二進源・直下一段からの条件付き指数上界（M/C、原H2はO）
+
+- [数学報告](reports/two_level_cap_20261202/README.md)：原H2と追加条件 C_H（H超通常根が高々1個、源自体が素数ならその次代も高々1個）の下で、3≤H≤2^21、L=floor((H−1)/2)ならa≤max(10,L²+1)。X,e,葉数,深さの上界不要。H=91のクラス全域排除。C_Hの一様性は未証明。
+- [厳密計算コード](reports/two_level_cap_20261202/audit.py)・[検証要約・原本ハッシュ](reports/two_level_cap_20261202/verification_summary.json)。13種の奇数指数素因数、11種の偶数指数、2種類の閉包探索が一致。既存の符号付き半因子定理とX≥16を利用、今回のLean受理0。
+- [共同台帳更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/1c65e03c4888dd87bc55ea8fa0062ff8e888c988)。研究方針は絶対上界・発散列排除優先に更新。公式提出・リース変更なし。
