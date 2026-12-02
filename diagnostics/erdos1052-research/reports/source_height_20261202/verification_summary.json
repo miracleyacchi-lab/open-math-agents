@@ -1,0 +1,94 @@
+{
+  "status": "EXACT_SOURCE_HEIGHT_AND_ENVELOPE_REGRESSIONS_ACCEPTED",
+  "binary_source_tests": 32,
+  "binary_steps": 74,
+  "five_source_tests": 18,
+  "five_steps": 49,
+  "synthetic_tests": 1000,
+  "synthetic_steps": 4506,
+  "root_leaf_t_range": [
+    1,
+    18
+  ],
+  "root_leaf_prime_tests": [
+    {
+      "p": 1249,
+      "t": 4,
+      "v2ord2": 2
+    },
+    {
+      "p": 31249,
+      "t": 6,
+      "v2ord2": 2
+    },
+    {
+      "p": 305175781249,
+      "t": 16,
+      "v2ord2": 1
+    }
+  ],
+  "b2_envelope": {
+    "U": "216692167867637029691762423163539476142419377051905607033912557568/109057860421227506674652437189342085805702291278889179229736328125",
+    "vertices": 69,
+    "options": 19
+  },
+  "b4_relaxed_witness": {
+    "U": "1733537342941096237534099385308315809139355016415244856271300460544/863369980228273287190257634455187066641971312306787967681884765625",
+    "vertices": 110,
+    "options": 21,
+    "witness_F": "472236648286964521369600000000000000000000000/235981201904107097257008520698278659552011651",
+    "witness": [
+      3,
+      7,
+      13,
+      19,
+      31,
+      37,
+      61,
+      73,
+      79,
+      103,
+      127,
+      157,
+      199,
+      313,
+      397,
+      487,
+      499,
+      823,
+      997,
+      1249,
+      1279,
+      1459,
+      1993,
+      1999,
+      2539,
+      2557,
+      2917,
+      4999,
+      5077,
+      5113,
+      5119,
+      8191,
+      9739
+    ]
+  },
+  "independent": {
+    "b2_envelope": {
+      "U_exact_match": true,
+      "options": 19,
+      "packing_states": 8192,
+      "vertices": 69
+    },
+    "b4_relaxed_witness": {
+      "U_exact_match": true,
+      "options": 21,
+      "packing_states": 8192,
+      "vertices": 110
+    }
+  },
+  "local_run": "ALL_SOURCE_HEIGHT_CERTIFICATES_REPRODUCED",
+  "lean_kernel_accepted": 0,
+  "axiom_audit": "not executed",
+  "scope": "regression results; not universal H2 proof; run python audit.py > verification.json then python verify_envelope.py"
+}
