@@ -179,3 +179,7 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 ## 2026-12-02 F-040-global — 共有点による二軸丸めの解消・過剰標識の厳密障害
 
 [F040証明](F040_SHARED_ROUNDING_OVERMARK_OBSTRUCTION_20261202.md)（commit `bc7f633ead673f697f8a10bf9e4c81c8de84b3e3`、blob `c7a33b61ed066e305805e2fd95616e043d2a328e`）。M+C、Lean P、元予想O。共通重みlistと最後の部分groupの残余像独立性から、旧baseを仮定しR0+PQ+ceil((Q(An−m)+P(Bn−m))/n)項のjoint growthを証明（行数条件あり）。全t≥0の grank(7,15+30t,22+33t)=55+110t、同じ旧baseからの個別ceilより1項節約。過剰標識m≥m0でexact max rank=anB−max(0,d(B−m)−min(n,d)(R−m))をF038/F039から証明。完全次元予算でもm(m−m0)の余核が残る例、F037族の幅3分割は全tで失敗。23,790配分、12実strip検算、138過剰標識最大階数検算、元全7×15×22 rank2310。ZIP SHA256 `4755c7882d049fe9513c1abaea86ea744b3e1bd916230fdee7884d54c4fae334`。全m・全形式・Lean未完。[台帳§22](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-041-global — 小さい共通配分による最適二軸成長
+[F041証明](F041_SMALLER_COMMON_PACKING_20261202.md)（commit `860fc0e36d596da0b83dfab84ccb8affc1923b95`、blob `51ba1ef153989ee63656326f7664465bbd458223`）。M+C、Lean P、元予想O。F040の行数条件をk+n/gcd(n,s)≤min(A,B)へ改善し、全F038基底(h0=0,1)の任意二軸成長にexact ceilの最小項数を証明。混合幅十分条件と全n,P,K0の完全次元族、grank(7,15+10t,30+15t)=63+42t。56,480配分、17,841共有、9,960旧予算不成立、12元strip・6元base・元全(7,15,30)3150×3276 rank3150 GF1013。ZIP SHA256 `a60c42f66543385689d837573ddf83e03bcaeea63c0bef3f7dd3655b31d4e3e2`。任意m基底・全形式・Lean未完。[台帳§23](../FRIEDLAND_SHARED_LEDGER.md)。
