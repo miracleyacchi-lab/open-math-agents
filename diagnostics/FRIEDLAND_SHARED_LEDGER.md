@@ -206,3 +206,10 @@ a=n、b=n+2、c=n²−n−1、r=n²−2、n≥4 のとき r(a+b+c−2)−abc=2�
 - **C-new：F031の n=9,10 全38有限seed**。n9のC/X各9（M=9..17）、n10のC/X各10（M=10..19）をGF1009完全階数・Cのprefix独立性まで再現。最大C(9,17):1904/1904(prefix1899)、C(10,19):2736/2736(prefix2730)、X(9,17):1071/1071、X(10,19):1520/1520。C(n,M)のdeterministic平坦Vandermonde因子を含み、Xには元行列とΦの独立監査。元mark局所 n9 a11 b18 R165 rank1782/1782、n10 a12 b20 R204 rank2400/2400。**F031の紙上の全marked数/外部幅への還元を仮定した場合**、n≤10の全seed前提が成立し、例えば `(11,18+9t,135+72t)` の `r=165+88t`、`(12,20+10t,170+90t)` の `r=204+108t` (t≥0) という無限の厳密長方形系列へ適用可能。ただし先行F031のLean形式化・元定義への全接続は未受理。
 
 **残存:** C(n,n+j),X(n,n+j)（1≤j<n）の一般n証明、交差Φの一般非退化性、F031全証明の元Leanカーネル受理、Friedland元予想の他の分岐。上流PR #169348と定期タスク設定は変更していない。
+
+
+### F-032 追記：全nの X(n,n) を非数値の摂動証明で閉じ、C(n,n+j) の双対余核を縮約
+
+[更新済み定理A–E原稿](https://github.com/miracleyacchi-lab/open-math-agents/blob/f0efcb3d5883d6f35d7a8332379afd73111ea588/diagnostics/friedland-f032-universal-core-cross-20261202/THEOREMS.md)（commit `f0efcb3d5883d6f35d7a8332379afd73111ea588`, blob `e60ea475cec56d8bafc951baae14606c447a5b56`）。**D：全n≥3のX(n,n)は無条件の紙上数学証明**。第三因子を行mark `z_i=e_i`、列mark `w_j=e_j+εe_(j+1 mod n)` とするとε=0の双対核はn次元、疎Vandermondeの各許容座標が非零。εを有理関数とみてdet恒等零を仮定すると先頭係数H0はこの核に属するが、対角のrow/column markから各 `H_(j,j,j+1)=0` が強制されてn個の核係数が全滅し矛盾。det次数≤n²、したがって `1≤ε≤n²+1` の正整数から有効な証人が選べる。元接ヤコビのGF1009 n=3..13ではε=0 corank n、ε=1,2 full、縮約n²行列n=3..31でも再現。元F031に必要な一般位置は非零多項式の開集合の交差で処理可能で、任意nのX(n,n)が数学的に成立するがLean未受理。
+
+**E：全n≥3,j≥0,M=n+j** でFlat Vandermonde dummy `R=ceil((n−2)M(M−1)/n)`を用いたC(n,M)の双対余核次元は `≤n*floor(2j(n+j−1)/n)`。証明は各mark評価pで許容単項式数 `(M−1)(M−2)`、R個の正実根に対する一般化Vandermonde階数とn個のmark第三因子の一次独立性。特にC(n,n+1)は余核≤2nだが全射は未証明。整数恒等式n3..99全jを検算。**元Friedland予想未解決、公式Lean新規受理なし。**
