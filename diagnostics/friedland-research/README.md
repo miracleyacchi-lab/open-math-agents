@@ -148,3 +148,11 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 
 
 ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice theorem (historical filename F035_OVERMARKED_THREE_SLICE_20261202.md); the concurrent manual F-035 global diagonal perturbation record is distinct and preserved. Both are restricted mathematical results, not a full proof.
+
+
+## 2026-12-02 F-036-global — 大域的な補対格子と非均一長方形の証明（手動）
+
+[F-036-global証明](F036_GLOBAL_COMPLEMENT_RECTANGLES_20261202.md)（commit `ec0eaee482d263d68b83ebce518b37b7bfde5129`、blob `4e91c746a71ecc79188c175db82b1afc01a55160`）。M+C、Lean P、元予想O。
+- 互いに素な空き長方形を持つ全体格子のr点接空間を、2パラメータによる四式消去で大域的に張る。均一群 `a=kA,b=kB,r=k(k−1)AB,c≤(k−1)(k(A+B)−2)`、非均一の均衡シフト `c≤min_g(2+(r−a)/A_g+(r−b)/B_g)`。全t≥1の厳密長方形系列 (30t+12,30t+18,750t²+665t+139) で r=900t²+828t+180。局所定理に依存しない。
+- 元Jacobianの4形式全行階数、非均一(12,12,77)の4個の472次余核全可逆、旧2失敗形式の別軸・random z再検算も記録（有限、一般不可能性ではない）。disjoint-hole幾何の制約を明記。ZIP SHA256 `a1da1282985db1d8f8f357e43ae093c226d0266bd9cd0fd079ab434813ab99ab`。
+- 全形式の証明・Lean未完。詳細[共通台帳§18](../FRIEDLAND_SHARED_LEDGER.md)。
