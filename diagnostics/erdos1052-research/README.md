@@ -172,3 +172,9 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 ### 2026-12-02 — Prime-power packet/direct-child cap
 
 [Proof and verification scope](reports/packet_child_cap_20261202/README.md). For selected direct-child product D_*, all parities satisfy a<=2*C(K,eps)*D_*^(1+eps), K=13 or 7. Every fixed sublinear D_* bound gives a computable a cap, with no root-count or X bound. The branch D_*^2<=a is excluded by 34 small-case congruences plus general proof. Two exact audits reproduced. Paper proof and uncompiled arithmetic candidate only; original H2 open. [Ledger update](https://github.com/miracleyacchi-lab/open-math-agents/commit/9f6cf9b4679965cc0a8e40657127e212ee0cf49a).
+
+
+<!-- high-dyadic-two-source-prefix-20261202-index -->
+### 2026-12-02 — High-dyadic two-source prefix certificate and limitation
+
+[Proof, exact verification and reproducibility](reports/high_dyadic_two_source_prefix_20261202/README.md) ([pinned full bundle](https://github.com/miracleyacchi-lab/open-math-agents/tree/d6763ef3f64387304d770ce504c3e453d4ebc7b0/diagnostics/erdos1052-research/reports/high_dyadic_two_source_prefix_20261202)). For 4|a, e=4 mod8 the all-prime upper envelope leaves 1667 of 110481408 finite prefix packings. Mandatory source-root constraints prove 313 is the only ordinary five-source prime <=10000 on this branch; no limit on a,e,X or large prime sizes imposed. A relaxed two-source interval witness permits arbitrarily large X,a,e, so this is NOT a proof of H2 or an unconditional a cap. Independent exact audits match all 97 order groups, and all nine published blobs match local originals. Lean unavailable, no K increment. [Ledger update](https://github.com/miracleyacchi-lab/open-math-agents/commit/2c0c8ad232f690e642c6ac963fa02882b51ff9e2).
