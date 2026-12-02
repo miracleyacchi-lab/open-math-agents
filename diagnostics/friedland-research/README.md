@@ -196,3 +196,8 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 
 ## F-044-global — 全rのnormal spanとGale微分剛性
 [F044証明](F044_GALE_RIGIDITY_UNIFORM_NORMAL_SPAN_20261202.md)（commit `f1cab3dcb97b3cec806996b1523360e50640106b`、blob `ca2059efed80dc8993d9e2de698909d7ff9e3ea5`）。M+C、Lean P、元予想O。q1で全a,b≥4のnormal-lineの任意d個独立を反対称cycle微分から証明、全c≤rのr項期待rank。全3≤r≤(a−1)(b−1)でΣN_i=V（3個またはd1個のspan）を一般証明。Gale左右核全成分直交からtallの欠損なら各kernel block射影は非零真部分空間、δ≤r ell、σ+δ≤hk(q−ell)。q1以外の全排除は未証明。18 line-span/8元J/50一般span/4例外Gale検算、特殊greedy群の失敗記録。ZIP SHA256 `95e25147bac67e2ab67dddef640bdd404af46a809b9162ecf7f5b88aeed6e43a`。[台帳§26](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## F-045-global — 構造的相殺障害・左右Gale核・全形式product-code同値
+
+[F045証明](F045_STRUCTURAL_OBSTRUCTIONS_TWO_SIDED_GALE_CODE_20261202.md)（commit `3b55909a996e1b81366625aa0b62542c9903f7ea`, blob `39eca349203be5f554b890790b16b820206dd5c0`）。M+C、Lean P、元予想O。全奇数d≥5の抽象2plane配置で全subset rank・全W Hall・generic hyperplane section独立でもodd skew相殺によりrank2d−1。実Segreの反例ではない。同期第一第二power-vector nodesの元corank下界が全4≤a≤b≤cの期待rで正を証明。左右Gale核のfull-sparkからδ≤c ell、δ+σ≤h muとcomponent spans直交、2以上d−2以下。4,308形式で旧表示2不等式を強化、**新規ゼロ上界0**。元問題≡3独立generic subspacesのtensor productが全添字相異なるentry支持空間と交わらないこと。8抽象/12同期/14元J-Gale-code、GF5全42,176 subspacesのHall例、同期算術298,392件。ZIP SHA256 `e877dcc7fe9eae701985de9140c3174b1efe386c74dc587a93cc802f081c7ee1`。全予想・Lean未完。[台帳§27](../FRIEDLAND_SHARED_LEDGER.md)。
