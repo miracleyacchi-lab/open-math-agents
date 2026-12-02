@@ -144,3 +144,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [証明全文（公開圧縮版）](reports/even_packet_digits_20261202/README.md)：偶数 e=b u、u奇数、d>1,d|u の各円分成分の完全森で、二進付値総和 H_d≥5 を全指数について紙上証明。原H2の b=2,4 なら Y≥h0+5(τ(u)−1)、h0=4,6。X/a絶対上界は未証明。終端の複数根の最小付値逆算、二根の代数候補高々4も導出。
 - [単独再現プログラム](reports/even_packet_digits_20261202/reproduce.py)・[実行ログ](reports/even_packet_digits_20261202/public_verification.json)：2069546緩和付値ベクトルの低予算検証、X=20,b=2 の全分岐厳密排除（6261状態、41700候補、独立計数一致）。b=1,4は未完了。コードとログの公開blobは実行原本一致。
 - 共同台帳追記commit 90a1157516afba96389a519bfb077cddf31d37e2、blob 8a2c6f982eb402586fa21aef3e7227034cbfb007。原本ZIPは erdos1052_even_packet_digits_20261202.zip。Lean候補3未コンパイル、既存監査宣言数増分なし。原H2未証明。
+
+
+<!-- erdos1052-even-packet-ratio-gap-20261202-index -->
+### 偶数五進指数の全非基底成分の付値下界7と集合的制約（2026-12-02）
+
+- [数学的証明](reports/even_packet_ratio_gap_20261202/README.md)：原H2の偶数e=b*u,b=2,4で各非基底円分成分H>=7、H≠8,9,11,13。b2の正符号平方自由r成分は集合的にΣH>=14r−4 (r>=1)。Y>=h0+7(τ(u)−1)、b2では追加max(0,7r−4)。ω(u)>=3ならX>=31 (b2) 又は24 (b4)。絶対上界は未証明。
+- [有理数再現コード](reports/even_packet_ratio_gap_20261202/ratio_audit.py)・[検証概要と原本SHA256](reports/even_packet_ratio_gap_20261202/verification_summary.json)。実行コードの公開blob一致、全3ローカルプログラムの再現成功、原本全件の公開とは区別。Lean候補3未コンパイル、新規Kゼロ。
+- 共同台帳追記commit 59573a884858f841c091cae3716ff387a989cead、blob 327564692a6362b4b2fc722f60eeed818b2122af。公式H2・担当変更なし。
