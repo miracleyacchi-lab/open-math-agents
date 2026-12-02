@@ -178,3 +178,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 ### 2026-12-02 — High-dyadic two-source prefix certificate and limitation
 
 [Proof, exact verification and reproducibility](reports/high_dyadic_two_source_prefix_20261202/README.md) ([pinned full bundle](https://github.com/miracleyacchi-lab/open-math-agents/tree/d6763ef3f64387304d770ce504c3e453d4ebc7b0/diagnostics/erdos1052-research/reports/high_dyadic_two_source_prefix_20261202)). For 4|a, e=4 mod8 the all-prime upper envelope leaves 1667 of 110481408 finite prefix packings. Mandatory source-root constraints prove 313 is the only ordinary five-source prime <=10000 on this branch; no limit on a,e,X or large prime sizes imposed. A relaxed two-source interval witness permits arbitrarily large X,a,e, so this is NOT a proof of H2 or an unconditional a cap. Independent exact audits match all 97 order groups, and all nine published blobs match local originals. Lean unavailable, no K increment. [Ledger update](https://github.com/miracleyacchi-lab/open-math-agents/commit/2c0c8ad232f690e642c6ac963fa02882b51ff9e2).
+
+
+<!-- root-core-packet-cap-20261202-index -->
+### 2026-12-02 — Coupled root cores and leaf-order packet caps
+
+- [Proof and exact assumptions](reports/root_core_packet_cap_20261202/README.md): new mixed five-source leaf product divisibility M5|gcd(5^e+1,2^e-1); elementary coupled bounds 2^a<2^7 B2 C5^5 and (a even) 2^a<2^3 B2 C5^3. Sublinear log-core height yields an explicit upper bound on a with no X cap. Entire classes B2 C5^5<=a^32 and even-a B2 C5^3<=a^21 excluded by six integer checks and induction, not finite a search. BCZ gives log M5=o(e).
+- Packet theorem: arbitrary root count, sub-power nonleaf packet height + multiplicative-order threshold yields an explicit uniform a cap via two Matveev estimates; bounded X needs no order threshold, and b>=4 needs a base-height cap. Large cores and low-order packets remain open. Original H2 not solved.
+- [Executed BigInt audit](reports/root_core_packet_cap_20261202/reproduce.js) and [verification summary](reports/root_core_packet_cap_20261202/verification_summary.json). Three exact arithmetic audits, no new Lean acceptance. Full original local proof/code/log archive retained. [Ledger commit](https://github.com/miracleyacchi-lab/open-math-agents/commit/1df06d2986df00128044fb0592c900b1550f4587).
