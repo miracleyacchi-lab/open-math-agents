@@ -1,0 +1,56 @@
+{
+  "status": "ALL_FOUR_EXECUTED_SEARCHES_CLOSED",
+  "X": 20,
+  "Y": 46,
+  "e_branch": "4 mod 8",
+  "runs": [
+    {
+      "mode": 0,
+      "implementation": "primary",
+      "nodes": 37667,
+      "tested": 335737,
+      "pending": 0,
+      "survivors": []
+    },
+    {
+      "mode": 1,
+      "implementation": "primary",
+      "nodes": 2874004,
+      "tested": 29961437,
+      "pending": 0,
+      "survivors": []
+    },
+    {
+      "mode": 0,
+      "implementation": "independent",
+      "nodes": 49299,
+      "tested": 172343,
+      "pending": 0,
+      "survivors": []
+    },
+    {
+      "mode": 1,
+      "implementation": "independent",
+      "nodes": 2874003,
+      "tested": 29961437,
+      "pending": 0,
+      "survivors": []
+    }
+  ],
+  "primary_mode0_replayed_exact": true,
+  "independent_mode0_replayed_exact": true,
+  "mode1_two_independent_completed_runs": true,
+  "mode1_fresh_replay_not_run": true,
+  "max_derived_bound": "2186102549226814231",
+  "max_admitted_label": "1192092895507812499",
+  "no_three_upper": "2048000000000000/1191113679313701",
+  "R2_parity": "R2(X)=2 implies 3 in D5 and a=2 mod4",
+  "archive_sha256": "31e9dab765a54d5bc9317e56c29068a0a9835980b7fc53be92ba22b1bafa44e2",
+  "local_exact_source_sha256": {
+    "search": "51aff1b50954d37740b606bdcc16bb1830b83b018d459cb41519a4043854d3ac",
+    "verify_mode0": "32f9ca3677ebb68ecd12ea18d5e8b3b534c09c0ce3cc74e8d358e7b18054c118",
+    "verify_mode1": "da01405f7727c5a11667f26c19138463360cba4bcdc99251b0e3875f801fceb4"
+  },
+  "original_H2_proved": false,
+  "new_kernel_acceptances": 0
+}
