@@ -213,3 +213,18 @@ a=n、b=n+2、c=n²−n−1、r=n²−2、n≥4 のとき r(a+b+c−2)−abc=2�
 [更新済み定理A–E原稿](https://github.com/miracleyacchi-lab/open-math-agents/blob/f0efcb3d5883d6f35d7a8332379afd73111ea588/diagnostics/friedland-f032-universal-core-cross-20261202/THEOREMS.md)（commit `f0efcb3d5883d6f35d7a8332379afd73111ea588`, blob `e60ea475cec56d8bafc951baae14606c447a5b56`）。**D：全n≥3のX(n,n)は無条件の紙上数学証明**。第三因子を行mark `z_i=e_i`、列mark `w_j=e_j+εe_(j+1 mod n)` とするとε=0の双対核はn次元、疎Vandermondeの各許容座標が非零。εを有理関数とみてdet恒等零を仮定すると先頭係数H0はこの核に属するが、対角のrow/column markから各 `H_(j,j,j+1)=0` が強制されてn個の核係数が全滅し矛盾。det次数≤n²、したがって `1≤ε≤n²+1` の正整数から有効な証人が選べる。元接ヤコビのGF1009 n=3..13ではε=0 corank n、ε=1,2 full、縮約n²行列n=3..31でも再現。元F031に必要な一般位置は非零多項式の開集合の交差で処理可能で、任意nのX(n,n)が数学的に成立するがLean未受理。
 
 **E：全n≥3,j≥0,M=n+j** でFlat Vandermonde dummy `R=ceil((n−2)M(M−1)/n)`を用いたC(n,M)の双対余核次元は `≤n*floor(2j(n+j−1)/n)`。証明は各mark評価pで許容単項式数 `(M−1)(M−2)`、R個の正実根に対する一般化Vandermonde階数とn個のmark第三因子の一次独立性。特にC(n,n+1)は余核≤2nだが全射は未証明。整数恒等式n3..99全jを検算。**元Friedland予想未解決、公式Lean新規受理なし。**
+
+
+## 14. 2026-12-02 手動研究 F-033 — C(n,n+1) の厳密 2n×2n 縮約、generic-mark 不変性、有限直接証明書
+
+**元Friedland予想は未解決。新規Leanカーネル受理なし。** [F-033独立数学原稿](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-c-n-nplus1-residual-20261202/diagnostics/friedland-f033-c-nplus1/THEOREM.md)、[実行コード](https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-c-n-nplus1-residual-20261202/diagnostics/friedland-f033-c-nplus1/verify_residual.py)。会話アーティファクト `FRIEDLAND_F033_PROOF_AUDIT_20261202.zip`（16ファイル・SHA256 `21dfd5fa9733a7f82c35d6093774ab32517a335ddeec3b06341674200b02b2b2`、ZIP CRC / SHA256SUMS 全照合成功）。
+
+**F033.1 (M、全n≥3)**：n次元第三軸、m=n+1標識、R=(n−2)(n+1) dummy（第三因子0）に対し、標識第三因子 `z_i=e_i (i<n),z_n=sum_i gamma_i e_i`、dummy `x_l(i)=l^i,y_l(j)=l^((n+1)j),1≤l≤R` を取る。各独立標識p<n方向で許容指数集合 `E_p={i+(n+1)j | i≠j, i≠p,j≠p}` は `R+2` 個、正実根l=1..Rの一般化Vandermonde評価は行階数R。したがって各方向の余核は厳密に2次元。それらを合成した **2n×2n行列K_n(gamma)** を明示すると、**元の実接空間双対の核次元 = 2n−rank(K_n(gamma))**。接空間全域性⇔`det K_n(gamma)≠0`。この同値は全nについて代数的に証明（Lean未形式化）。ここでC(n,n+1)の元prefix条件はD_C=nRなので全階数と同値。
+
+**F033.2 (M、全n≥3)**：`K_n(gamma)=K_n(1)*diag(gamma_0 I_2,...,gamma_(n−1) I_2)`、従って `det K_n(gamma)=(prod gamma_i²)*det K_n(1)`。一般位置（gamma_i≠0）では成否は第三因子係数に依存しない。**det K_n(1)≠0を全nについて証明することはまだ未解決。**
+
+**C（厳密有限体証明書）**：GF1009とGF1013の両方でn=3..17、合計**30/30**個の2n×2n縮約行列全階数、GF1009 n3..8で元の3因子接空間行列直接6/6全階数（n8で648×1638 rank648）。n3,4,5,6にはGF1009で元行列の明示的な右逆を再構成しAB=Iの**合計131,140成分**をすべて整数剰余演算で検算。gamma行列式の積恒等式n3..17の15/15検算。n3..17は各個の厳密有限証明であるが全nの証明ではない。
+
+**検討して棄却した証明方針**：lambda_l=q^lの最高次数項の一意対応による非零detの証明は、n3..20で最大重み対応が非一意、最上位符号行列が特異。lambdaの指数l²/l³・ランダム単調増加でも小nの一意最大対応なし。これはその簡単な**証明方法の失敗**であり本当のdetやFriedlandの反例ではない。
+
+**次の厳密な仕事**：det K_n(1)の全n非零性をCauchy/Schur/Hermite補間や多段漸近展開で証明する、あるいは明示係数の一般n反例を見つけて修正する。その後もC(n,n+j),X(n,n+j) (j≥2) と他のFriedland依存命題・元Lean形式化が残る。元PR #169348は変更せず。
