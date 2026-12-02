@@ -101,3 +101,15 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 ## 2026-12-02 F-031（自動研究） — 任意標識数・両外部幅
 
 - **F-031（M-cond/C、n=2..8 は M/C、Lean P）** [一般有限種還元の証明](F031_MARKED_SEED_REDUCTION_20261202.md)、[再現コード](verify_friedland_mark_seed_reduction.py)、[検証ログ](F031_SEED_VERIFICATION_LOG.txt)、[Lean算術候補](MarkedSeedReductionArithmetic.lean) — commit `4a77f7398c6e19d3e3ab7fa36853ca9a517b996a`。固定nの2n個の core/cross有限種から任意m>=n,a,b>=m,R>=mの局所最大階数へ還元。GF1009全70種（n=2..8）を検証し、同範囲の全mを紙上証明。n=3はLタイル別証明。元H3には幅2..8の混合分割による十分条件を導出。元予想全体、任意n、共有点、Lean受理は未完。詳細は[台帳 F-031](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-032：全次元の中核・交差基底の数学的証明と新しい38件の有限証明書
+
+[完全なF-032証明](https://github.com/miracleyacchi-lab/open-math-agents/blob/756985343e9f9693caa79e6ac2ce775a99784bdb/diagnostics/friedland-f032-universal-core-cross-20261202/THEOREMS.md)、[共通台帳§13](../FRIEDLAND_SHARED_LEDGER.md)。**M（無条件の一般数学定理）＋C（有限正確階数）、新Lean P、元予想O。**
+
+- 全n≥3について `C(n,n)`（(n−1)(n−2)個の0-third dummy、疎一般化Vandermonde）および `X(n,n)`（n(n−2)個の0-third dummy、循環1パラメータ摂動）が**数式による無条件の数学的証明**を得た。二者とも新規Lean受理ではない。
+- 全n≥d≥1（n≥3）においてd(n−2) dummyでn×d交差を張る方式は余核≥max(0,d(n−2d))であり、n>2dでは不可能。元交差接空間の双対は、平坦Vandermonde dummyに対しnd×nd以下の商行列へ厳密縮約できる。
+- 新規 F031 seed：n=9の18件・n=10の20件、計38有限条件をGF1009で最大階数かつCのprefix独立性まで確認。n≤10の全seed条件が揃い、F031の既存紙上還元を使用した無限長方形系列への適用が可能（形式Lean未受理）。
+- 検証27ファイルZIP SHA256 `2d8148ec4e046587a373cc51a65200ae89a6a8656835bfafd520fd95b76f5524`。新規公式PR・本流マージ・Leanチェックの成功は主張しない。
+
+残存：`C(n,n+j),X(n,n+j)` (1≤j<n) の一様証明、F031/F032のLean形式化、元Friedland予想の全依存。
