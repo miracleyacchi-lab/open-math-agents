@@ -164,3 +164,8 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - F035の指定一次摂動系は任意支持・全係数で核≥max(0,ΣG(e_j))。短い2軸の向きで旧失敗例(5,15,35)≥50、(6,18,49)≥45、無限の近傍形式も一般証明。別構成・高次摂動・Friedlandそのものの不可能性ではない。
 - 同一標識因子に対する有限基底と反復幅増分を用い、全t≥2の grank(5,3t,6t+6)=10t、全k≥0の grank(6,18+66k,50+150k)=75+275k および等階数plateauを元テンソル全体で証明。以前の2失敗形式を数学的に解決。
 - GF1009の基底・増分3組、2小例の元行列を直接検証、同一係数のGF1013縮約検算も成立。ローカル証明・literal係数・コード・ログZIP SHA256 `5b1b1840a0a5586a185a6f034456539dd836833cbe612b21f84f9aa4682c58fe`。公式Lean受理なし、全形式の証明未完。[共通台帳§19](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-038-global — ユークリッド最適増分と2標識帯の一般証明
+
+[F-038証明](F038_EUCLIDEAN_INCREMENT_TWO_BANDS_20261202.md)（commit `a4ba752f18e247b713ab46cfc89272da4c454ff7`、blob `726f9ad12cbeffb0242d55d9e753ef0e4b32944b`）。M+C、Lean P、元予想O。最適増分を整数配分で一様構成し、m=(a−1)(n−1)+1−h (h=0,1)の開始条件を差Vandermondeで厳密証明。n≥3,a≥n+1,b≥a,n|b,c=m(a+b−2)/(an−m)が整数なら grank(a,b,c)=mb/n。第一軸も無界の完全次元系列、有限開始探索なし。1425配分・4602行予算、20基底＋20増分＋旧6増分の正確な2素数検証、全元行列2件。ZIP SHA256 `0626d9250870f6a06c9a219078c2ceb825e28b045c9fcbfe06e2fa8a7f47602d`。一般h≥2・丸め・全予想・Lean未完。[台帳§20](../FRIEDLAND_SHARED_LEDGER.md)。
