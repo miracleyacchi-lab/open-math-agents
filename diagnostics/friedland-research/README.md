@@ -169,3 +169,8 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 ## 2026-12-02 F-038-global — ユークリッド最適増分と2標識帯の一般証明
 
 [F-038証明](F038_EUCLIDEAN_INCREMENT_TWO_BANDS_20261202.md)（commit `a4ba752f18e247b713ab46cfc89272da4c454ff7`、blob `726f9ad12cbeffb0242d55d9e753ef0e4b32944b`）。M+C、Lean P、元予想O。最適増分を整数配分で一様構成し、m=(a−1)(n−1)+1−h (h=0,1)の開始条件を差Vandermondeで厳密証明。n≥3,a≥n+1,b≥a,n|b,c=m(a+b−2)/(an−m)が整数なら grank(a,b,c)=mb/n。第一軸も無界の完全次元系列、有限開始探索なし。1425配分・4602行予算、20基底＋20増分＋旧6増分の正確な2素数検証、全元行列2件。ZIP SHA256 `0626d9250870f6a06c9a219078c2ceb825e28b045c9fcbfe06e2fa8a7f47602d`。一般h≥2・丸め・全予想・Lean未完。[台帳§20](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-039-global — 増分丸めと二軸成長（手動）
+
+[F-039証明](F039_ROUNDED_PACKING_TWO_AXIS_GROWTH_20261202.md)（commit `cdafff37ed40f7fc0820c06db90971b87eddbab1`、blob `84f619d105bb7e24b1e68451bdf3537843df77f1`）。M+C、Lean P、元予想O。ユークリッド相互帰納で任意pの最小ceil(dp/n)増分を構成し、F038の基底から第一軸も成長。n+1≤A≤(n−1)^2の丸め端点と、A=n−1+q,b=nL,c=floor((n−1)(A+b−2)/q) のh無界族（整数端点またはq²≤A、n≥4,2≤q≤n−1,L≥n）。48,000配分・196元混合階数・118,332算術・4局所組上げ・元全体1件。追加大例はタイムアウト、成功未主張。ZIP SHA256 `4be298149e1ca065e4bc23f5f85430c18dace3b9e16c18d948a0aefb5159c5cd`。任意m/全体分割/全形式とLeanは未完。[台帳§21](../FRIEDLAND_SHARED_LEDGER.md)。
