@@ -251,7 +251,7 @@ N=6k (k≥1), a=b=c=N, r=ceil(N³/(3N−2)), d=N²−r, s=2N−2 とする。N²
 優先課題：全体の正確な接空間全射を期待ランクr項で直接構成する、または共有標識点の一般的結合定理を証明し、その適用条件が全未解決形式を覆うことまで示す。各点の行列接空間の商像U_t⊂Q=(C^a⊗C^b)/span{x_t⊗y_t} を用いるなら、任意の許容形式に対して Σ_t U_t⊗span(z_t)=Q⊗C^c を証明する必要がある。単なる条件付き還元、追加局所補題、個別有限例を原予想の解決としない。元予想は未解決。
 
 
-### F-035 | 2026-12-02 JST | Overmarked three-slice tangents (M/C; Lean P)
+### F-035-local | 2026-12-02 JST | Overmarked three-slice tangents (M/C; Lean P)
 
 - Target: `Arxiv.0805.3777.isGenericRank_of_le_critical`, R3.H3 and proposed R3.H3.R1 (#168847). Paper theorem: A>=3, k,E>=0, a=A+k, m=A+2k, b=m+E, R>=m. For a*b*3 with m marked nonzero third factors and R-m zero third factors, maximum derivative rank = min(3ab,3R+m(a+b-2)). In particular a<=m<=2a-3, m<=b. Unlike F031/F034, permits m>a. Proof uses double-mark first-order perturbation, 9 finite core tilings, external triple elimination, balanced-support Vandermonde completion and nonzero minors. No assumed unbounded seed condition.
 - Global consequence (paper): ordered critical a>=4, r=ceil(abc/(a+b+c-2)), d=ab-r, s=a+b-2. If 3|c, m=max(3,ceil(3d/s)), cm<=3r, m<=b, m<=2a-3, then generic rank r (F034 handles m<=a). Perfect subfamily: a>=4, 1<=k<a/2, m=a+k, gcd(m,3)=1, t>=6a, mt=2-a mod 3; b=mt,c=(3a-m)t-a+2,r=mc/3. All three orientations fail prior disjoint local-mark budget with m_i<=min(external dimensions). Not a novelty claim against all known methods.
@@ -269,3 +269,6 @@ N=6k (k≥1), a=b=c=N, r=ceil(N³/(3N−2)), d=N²−r, s=2N−2 とする。N²
 - 任意のrセル格子配置Sに対し行列次数d_i,e_j、初期余核D=sum_missing max(0,c−d_i−e_j)、同じ行/列の順序付き既存点ペアの一次摂動方程式数E=sum d_i(d_i−1)+sum e_j(e_j−1)。恒等式 E−D=r(a+b+c−2)−abc−sum_missing max(0,d_i+e_j−c)。期待rで3≤a≤b≤c,c≥10なら均衡次数配置によりd_i+e_j≤c、従って方程式数不足は生じない。ただし共有される係数差と同じzの評価の独立性は全形式で未証明。一次摂動行列単射は十分条件であり必要ではない。
 - 実行済み：対角大域構成の8形式GF1009で元Jacobian全階数、2形式GF1013再検算、7つの大きいパラメータで全一次行列検算。任意配置の15形式では11全一次階数、(6,6,6)216/216、(7,8,9)504/504、(8,9,10)720/720を元行列でも直接確認。失敗(3,3,3),(3,5,5)に加え(5,15,35)最大495/545、(6,18,49)最大1026/1071（試した配置・係数に限る、原予想の反例でも一般一次法の不可能性でもない）。会話添付ZIP `FRIEDLAND_F035_GLOBAL_PERTURBATION.zip` SHA256 `d888cc3600f22dc9386cc3967e61701d6271516a2622f94fe54eb3f768372ba1`、6ファイル、CRC/manifest検証済み。実行コード・ログSHAは証明ノート参照。Leanなし、公式PR変更なし。
 - **残る核心：** 一般のa,b,rに対して全体の一次摂動行列単射、またはそれに代わる全形式の大域構成を確立。特に非整除形式・非均衡に近い形式。局所補題追加や有限検算の件数を完全証明と混同しない。
+
+
+ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice theorem (historical filename F035_OVERMARKED_THREE_SLICE_20261202.md); the concurrent manual F-035 global diagonal perturbation record is distinct and preserved. Both are restricted mathematical results, not a full proof.
