@@ -194,3 +194,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [証明](reports/divisor_chain_cap_20261202/README.md)：a=2s、R=R2(X) で Ω(s)≥R なら a≤2(2Y+1)^R。互いに素でない約数鎖にも適用。両e奇偶。R=2,Y≤74 の合成s分岐を全排除、sは151以上の素数。固定X不要でR=2ならgcd(s,165)=1。原H2の絶対上界は未証明。
 - [実行コード](reports/divisor_chain_cap_20261202/audit.py)・[検証結果](reports/divisor_chain_cap_20261202/verification.json)：両blobが実行版と一致、780符号付き商・31両奇偶素因数排除・6合成約数証明書等、二DPと再実行一致。新規Lean受理0。全原本ZIPはローカル保全。
 - 台帳追記commit 6715d0513373ae415f6d00043c2b7e125964f72e。先行group-no-carryの要約とチェックサム照合も回収。絶対上界優先、条件付き結果を完全H2と混同しない。
+
+
+<!-- erdos1052-anchor103-cap-20261202-index -->
+### 2026-12-02：二進源の103と無繰上げ最大長2の全域排除
+
+- [証明](reports/anchor103_cap_20261202/README.md)：全正指数完全収支で R2(X)=2 ⇒ 103∉D2。固定X・e奇偶・葉数・根数の仮定なし。仮定からX≤38、a≤38を導出し、残る10小指数を完全閉包で排除。奇数eのH2では既存103強制から103∈D5、T(X)<309/256、X20の全奇数e分岐を閉鎖。原H2の絶対上界は未証明。
+- [実行コード](reports/anchor103_cap_20261202/audit.py)・[検証要約](reports/anchor103_cap_20261202/verification_summary.json)：146784整数分割、10小指数のDFS/BFS、厳密分数評価。再実行完全一致、公開コードblobは実行版一致。完全JSONと全文はローカル原本。新規Lean受理0。
+- 台帳追記commit eaf0b75fd58cfcb6f753f314af3716749fe212c4。先行103強制・X≥20・偶数eの旧分岐排除を重複計上しない。
