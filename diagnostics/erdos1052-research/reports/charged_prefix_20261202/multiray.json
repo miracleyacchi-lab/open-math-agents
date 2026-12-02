@@ -1,0 +1,32 @@
+{
+  "C": "18014398509481984/95367431640625",
+  "X": 20,
+  "Y": 46,
+  "bits_checked": 192,
+  "composite_witness": 51,
+  "first_labels": [
+    [
+      7,
+      13,
+      51,
+      101
+    ],
+    [
+      31,
+      61,
+      121,
+      241
+    ]
+  ],
+  "interval_U": [
+    "1174419533770407/1200103759765625",
+    "4721329258128503/4801177978515625"
+  ],
+  "ray_lengths": [
+    103,
+    110
+  ],
+  "scope": "Only an odd-integer affine recurrence and limit identity; not prime closure or source balance.",
+  "status": "PASS",
+  "target": "95367431640625/70368744177664"
+}
