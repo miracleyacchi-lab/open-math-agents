@@ -159,3 +159,10 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [数学報告](reports/two_level_cap_20261202/README.md)：原H2と追加条件 C_H（H超通常根が高々1個、源自体が素数ならその次代も高々1個）の下で、3≤H≤2^21、L=floor((H−1)/2)ならa≤max(10,L²+1)。X,e,葉数,深さの上界不要。H=91のクラス全域排除。C_Hの一様性は未証明。
 - [厳密計算コード](reports/two_level_cap_20261202/audit.py)・[検証要約・原本ハッシュ](reports/two_level_cap_20261202/verification_summary.json)。13種の奇数指数素因数、11種の偶数指数、2種類の閉包探索が一致。既存の符号付き半因子定理とX≥16を利用、今回のLean受理0。
 - [共同台帳更新](https://github.com/miracleyacchi-lab/open-math-agents/commit/1c65e03c4888dd87bc55ea8fa0062ff8e888c988)。研究方針は絶対上界・発散列排除優先に更新。公式提出・リース変更なし。
+
+
+<!-- erdos1052-source-height-20261202 -->
+### 2026-12-02 — Direct source-height inequalities
+- [Research report](reports/source_height_20261202/README.md), [integer audit](reports/source_height_20261202/audit.py), [independent verifier](reports/source_height_20261202/verify_envelope.py), [verification summary](reports/source_height_20261202/verification_summary.json).
+- M: effective conditional upper bounds for a from binary roots/direct children, including high-dyadic case without a separate root-count cap under sublinear child-product assumption; elementary companion bound for e. C: exact parity-branch envelope recheck and a relaxed-class limitation witness. P: Lean candidate uncompiled, no new kernel acceptance. O: unconditional H2 remains open; no new lower-bound-only campaign.
+- Fixed report commit `694d844e19bd9e128d31efe769d597b5fe6fc02a`; exact code commits `0d822e84c33d4aaa5a63401448b28ff11f87a91d`, `ac703630651aa75415673eee378739bb6e23ab54`; results `80ae2f2cd701ba7612f350fb18fdf15a8a142653`. Ledger append commit `b81b2ccecef7c435ef49fc561b067e238762cceb`. Full local materials not all uploaded; published report is condensed. Reproduce with Python 3.10+ by running audit.py to verification.json and then verify_envelope.py.
