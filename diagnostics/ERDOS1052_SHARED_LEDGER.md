@@ -983,3 +983,18 @@ C：26有理端点、4976包絡回帰、399集計対照、16閾値。補助的�
 - [有理数再現コード](erdos1052-research/reports/even_packet_ratio_gap_20261202/ratio_audit.py) commit 517eb05455466fe905feacb153f03f1ff853a832、blob 7e247e3fe4c2354d0a246ef1304cdd4620432459（ローカル実行版一致）、python ratio_audit.py。
 - [検証概要と原本SHA256](erdos1052-research/reports/even_packet_ratio_gap_20261202/verification_summary.json) commit 9907a3649d5acea1cd2606973c0645f4a9c3823e、blob 91f5cfd0815bc5ba5d0724fec00a4e6c40a9c66b（原本JSONそのものではない）。
 - ローカル原本ZIP erdos1052_even_packet_ratio_gap_20261202.zip にREADME、3コード、全JSON、RUN.sh、Lean候補、SHA256SUMS、台帳差分を保全。全原本のGitHub公開と区別。次：許容Hと集合的F制約をX無界又は巨大単一素因数の排除につなぐ。
+
+
+<!-- erdos1052-two-level-cap-20261202 -->
+## 直接上界方向：二進源と素数源の直下一段による条件付き上界（2026-12-02）
+
+開始索引8081242b52c9be73944b47410aaa35d8b4eaee7e、台帳327564692a6362b4b2fc722f60eeed818b2122af、親blob bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8、原H2型b4cacd7f1dd8fc29de375938c713eb77fdb3a623照合。上流#42923 merged。手動成果・先行signed primitive half/transfer-prefixの適用条件を再取得。
+
+M: 原H2、3≤H≤2^21、L=floor((H−1)/2)。R_H(z) は z の2,5以外のH超素因数の種類数。追加条件 C_H: R_H(2^a+1)≤1、かつ2^a+1自体が5超の素数ならR_H(2^a+2)≤1。任意のX,e,L(P),K(P)について、C_Hの下でa≤max(10,L²+1)。奇数aはa≤L²、a≡2 mod4はa≤max(10,L)、4|aはa≤L²+1。円分packetの普通素因数は一意供給により正確な位数2bd。奇数源（親p+1の奇数部分も可）では3供給一意性、prime packetのh=2,t=0矛盾から各指数素因数q≤L、最大真約数d≤L、m≤L²。a≡2 mod4は既存符号付き原始半因子定理を利用。4|aなら親の除外によりb≥2^20、u>1は2大根、u=1はFermat素数源しか残らず、そのp+1=2(2^(a−1)+1)に奇数源補題を適用して上界。巨大Fermat数の合成数性は仮定しない。C_Hそのものは未証明。H>2^21の小b・巨大奇素数uは別残余。
+
+C: H=91,L=45でa≤2026。4|aはb≥2^20に矛盾。奇数aの全13指数素因数を厳密試し割り証明書で排除、a=1も比で矛盾。a≡2 mod4はa≤45、全11指数の完全二進閉包を試し割り、6衝突、5生存の(a,X)=(2,1),(6,1),(10,2),(18,3),(22,4)。既存transfer-prefix X≥16と結合しC_91全域を排除。DFS/BFSの11行一致、再実行バイト一致。既存証明自体は今回は再実行せず。Lean/lakeなし、算術候補2未コンパイル、K増分0。原H2は未証明。条件付き上界、無条件上界ではない。公式担当・提出・beat/note変更なし。研究自動タスクをユーザー指摘に沿って上界優先に更新、周期・既存制約維持。
+
+- [数学報告（公開要約）](erdos1052-research/reports/two_level_cap_20261202/README.md) commit f184cc35f3e6a4b463fa5d3bda09f9dd1630a80a, readback blob c9ccaa3c6479ce9e84bf15d43a0eee76afc3e664。
+- [厳密計算コード](erdos1052-research/reports/two_level_cap_20261202/audit.py) commit 6889d8e712c26c3477192813bd41a1b3ecaab68f, blob 6ea22bfa25ee43d2ca91a9478b7044af8c01477d（実行原本一致）。python audit.py > verification.json。
+- [検証要約・原本SHA256](erdos1052-research/reports/two_level_cap_20261202/verification_summary.json) commit 8ac6fe59989755fde41238fe9d8b86e846103e75。詳細JSON・Lean候補・全原本はローカル保全、全原本公開とは区別。
+- 次はC_Hの一様成立を証明するか、二個以上の巨大根/子を持つ相補分岐から直接矛盾を導く。単独下界の引上げは原則停止。既存条件付き結果を完全H2として報告しない。
