@@ -178,3 +178,18 @@ a=n、b=n+2、c=n²−n−1、r=n²−2、n≥4 のとき r(a+b+c−2)−abc=2�
 **F-026追加：** 共有点によるGF101元全テンソル階数検証は旧12件に大きい5件を追加し17件全成功。s≥2の独立標識点配置は各ブロック n−s 次元不足という一般障害は証明済み。Gale欠損 `ab-r-(a+b-2)=t+2` はtとともに無界であり、固定欠損の定理だけでは全系列を閉じられない。
 
 再現用ログは同セッションの会話アーティファクトに保存。**最重要未解決:** F-028明示係数の元接行列に全n,t,sで非零な最大小行列式があること、またはF-027 Hall条件と各局所余核一次元性を全次元で証明すること。原PR #169348／既存自動タスクの設定は変更しない。
+
+
+### F-029（索引に先行記録済み、台帳の照合追記）
+[F029原稿](friedland-research/F029_AUGMENTED_PENCIL_20261202.md) commit 56a5c11f1ad093d4f588018b506810234630e59e、blob 7ac9794e749278291faf7118c941216bd220a143 を今回再取得。任意 n>=2,a,b>=n+1,R>=n+1 の標識点 n+1 局所最大階数、混合幅分割、F026の基準余核次元の紙上証明。F029時点の検証・失敗・限定範囲は原稿参照。Lean新規受理なし。F031と重複する結果は独立に数えない。
+
+
+## 12. 2026-12-02 自動研究：F-031 — 任意標識点数の有限種還元
+
+**元予想未解決、公式Leanカーネル新規受理なし。** 対象 Arxiv.0805.3777.isGenericRank_of_le_critical、特に R3.H3。上流 main a27429dc549748dad6ffe07bd94f658b54f17757、fork main 2c51b93c40315f0d44015065a3363a1ce9b3503f、両規約 blob 228cc50c53b5296ba6ca69d9d7fd5c90efa884f2、原R3 blob 76e3cefaec3b6b47421241f4b27a01e9a56e0ac8 を確認。PR169348、110046、130198、109703、fork16 は open、36794 は merged。条件付き7-slice CI46203442290 success（既存12仮定を消去したことにはならない）。F029の局所余り1の原稿を再取得済み。公式提出ブランチは変更なし。
+
+- **M-cond（一般n）／M/C（n=2..8）:** n>=2、m>=n、a,b>=m、R>=m。標識第三因子は非空Zariski開集合から選ぶ（Vandermondeに制限しても一般位置で成立するが、相異なるパラメータなら常に成立するとは主張しない）。その他の第三因子0。最大実接空間階数 min(nab,nR+m(a+b-2))。m=Kn+j を n群と n+j 群に分け、局所 core C(n,M) と disjoint cross X(n,M)（M=n..2n-1）を条件とする。外部armの各残余を n-j 次元座標部分空間とし、循環配置で出現回数 q/q+1 に平衡化。中心剰余 w<n と結合し、Vandermonde係数による実rank-one dummyで全消去、最後以外の各n方程式の独立も証明。従って固定nの2n有限種から**任意 m,a,b,R** の局所定理へ帰納なしで到達。n自体は未解決。先行 Kn/Kn+1 と重複を除き、任意jと両外部幅・中心剰余同時処理が新しい到達点。
+- **厳密有限C:** n=2..8 の全70種（うちn=2の4種は0次元）をGF1009でrankと必要なrow-prefix rankまで検算、全attempt=1。最大 C(8,15) 1264×1260 rank1260 prefix1256、matrix SHA256 1b3cc29b012a46d2863100c9fd65db8de264ca9b2cb738cf46935eacbb946927。決定的SHA256 counterで実係数復元。有限証明と一般紙上還元の組合せで n<=8 の任意標識数・外部幅を証明。n=3は別途Lタイルで全種の紙上証明も記録。
+- **元形式への十分条件:** s=a+b-2,r=ceil(abc/(s+c)),d=ab-r。cを n_i∈[2,8] に分割し m_i=max(n_i,ceil(n_i*d/s))<=a、sum m_i<=r なら局所全射を互いに素な標識集合で結合し複素一般階数r。奇数 n∈{3,5,7}、奇数a>=n+2,b>=a、n|(a+b-2)、c=(n-1)b-a+2,r=ac/n は完全次元H3端点（全軸奇数で三pencil不適用）。他の研究との重複はあり得る。n=3の独立検算はGF1009局所108、GF101局所54、元形式7（全Jacobian4、直和ブロック3）。4<=a<=b<=40の端点の幅2/3算術スクリーン 112967中5072、うち2084でm3≡2 mod3。独立解決件数ではない。
+- **証拠:** [F031証明](friedland-research/F031_MARKED_SEED_REDUCTION_20261202.md)、[seed verifier](friedland-research/verify_friedland_mark_seed_reduction.py)、[ログ抜粋](friedland-research/F031_SEED_VERIFICATION_LOG.txt)、[Lean算術候補](friedland-research/MarkedSeedReductionArithmetic.lean)。4ファイル commit 4a77f7398c6e19d3e3ab7fa36853ca9a517b996a、proof blob 26772ef4a02378efe8cfcc15d9b532c807bf16fb、verifier f9048203ea575342a931619f6f1d9effa4b351cc、log 08a6510ca212d1ffbc3fcd93343b2137eaf8e534、Lean f35cd58b15aace067c3b47c153089306910ef3ac。全4ファイルを同commitから読み戻し確認。再現 cd diagnostics/friedland-research && python verify_friedland_mark_seed_reduction.py --max-n 8。全ログSHA256 c915fd4f8fc700a447457a536e7ab503396eb9f72f7d213e69764ae1b0e51dd9、ローカル完全原稿 b82038d8abbb1e87faec149bf7e667fa6f513d0f6236b4449106d1d3f55596ba。初回の遅いNumPy版の全体検算は時間切れ、整数Numba版へ変更し7件完了。新規Actions head_sha照会0 runs。Lean/lakeなし、候補は算術のみ、#print axioms 未実行。**新規Lean受理なし。**
+- **残存義務:** n>=9 の全C/X種を一様構成、分割予算不足・大欠損・共有点の一般構成、7-sliceの正確な12条件、全Lean橋渡しと元予想全依存のカーネル検証。上記をもって研究を完了としない。

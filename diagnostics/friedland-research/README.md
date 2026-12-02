@@ -96,3 +96,8 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 ## 2026-12-02 F-029（自動研究）
 
 - **F-029（M/C、Lean P）** [二外部幅の増補接空間・混合幅分割](F029_AUGMENTED_PENCIL_20261202.md) — commit `56a5c11f1ad093d4f588018b506810234630e59e`、blob `7ac9794e749278291faf7118c941216bd220a143` 読み戻し確認。任意n>=2,a,b>=n+1,R>=n+1でn+1標識点の局所最大階数を証明。F026の基準余核次元を全パラメータで決定し、s0=n-t-1 の二パラメータ部分族を混合幅分割で証明。旧Gale条件と重複あり。局所共有余核の全体独立性・全予想・Lean受理は未完。検証・失敗・残存課題はリンク先。コード・ログ・Lean候補は会話添付 friedland_augmented_pencil_20261202.zip（GitHubへの候補保存は未確認）。
+
+
+## 2026-12-02 F-031（自動研究） — 任意標識数・両外部幅
+
+- **F-031（M-cond/C、n=2..8 は M/C、Lean P）** [一般有限種還元の証明](F031_MARKED_SEED_REDUCTION_20261202.md)、[再現コード](verify_friedland_mark_seed_reduction.py)、[検証ログ](F031_SEED_VERIFICATION_LOG.txt)、[Lean算術候補](MarkedSeedReductionArithmetic.lean) — commit `4a77f7398c6e19d3e3ab7fa36853ca9a517b996a`。固定nの2n個の core/cross有限種から任意m>=n,a,b>=m,R>=mの局所最大階数へ還元。GF1009全70種（n=2..8）を検証し、同範囲の全mを紙上証明。n=3はLタイル別証明。元H3には幅2..8の混合分割による十分条件を導出。元予想全体、任意n、共有点、Lean受理は未完。詳細は[台帳 F-031](../FRIEDLAND_SHARED_LEDGER.md)。
