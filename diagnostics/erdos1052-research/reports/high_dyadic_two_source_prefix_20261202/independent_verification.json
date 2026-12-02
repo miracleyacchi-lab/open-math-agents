@@ -1,0 +1,9 @@
+{
+  "all_source_order_rows_agree": 97,
+  "full_prefixes": 110481408,
+  "high_prime_leaf_count": 25,
+  "reverse_search_nodes": 77735,
+  "status": "INDEPENDENT_EXACT_PREFIX_CERTIFICATE_ACCEPTED",
+  "survivors": 1667,
+  "witness_strictly_interior": true
+}
