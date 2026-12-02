@@ -1,0 +1,123 @@
+# Friedland research F-032 (manual): uniform marked core, cross-width obstruction, and compressed exact certificates
+
+**Date:** 2026-12-02 (JST). **Scope:** complete paper proofs of three unconditional linear-algebra statements; exact finite-field certificates extending F-031 to n=9 and n=10. **No new Lean kernel acceptance; the original Friedland conjecture remains open.**
+
+## Definitions and original tangent equation
+
+Fix a field K of characteristic zero (for the main existence theorem K=C), let V=K^n and A=K^p, B=K^d. The linearized rank-one tensor map at (x,y,z) has image
+
+    δx⊗y⊗z + x⊗δy⊗z + x⊗y⊗δz.
+
+In the F-031 marked-frame local model, nonzero-third marked points are indexed by row/column labels; other dummy points have third factor zero and contribute only x⊗y⊗δz. A tensor H in the dual annihilator vanishes on these tangent vectors. Nothing below substitutes an arbitrary independent matrix for the *rank-one* dummy products.
+
+## Theorem A: the marked core C(n,n) has an explicit witness for every n>=3
+
+Let the first two spaces have dimension n, and let z_0,...,z_(n-1) form any basis of K^n. Take n marked points
+
+    (e_i,e_i,z_i) for i=0,...,n-1.
+
+Put R=(n-1)(n-2). For every integer ℓ=1,...,R, add the dummy rank-one point
+
+    x_ℓ = (1,ℓ,ℓ²,...,ℓ^(n-1)),
+    y_ℓ = (1,ℓ^n,ℓ^(2n),...,ℓ^(n(n-1))),
+    z_ℓ = 0.
+
+The tangent spaces at these n+R points span the whole K^n⊗K^n⊗K^n. In particular, this discharges the exact mathematical C(n,n) seed of the F-031 marked-frame reduction for every n, and not just the former finite checks n<=8. Note that the n+R terms need not equal the critical rank of an n×n×n tensor; this is a *marked local seed*, not the full Friedland conjecture.
+
+**Proof.** Let H be a dual tensor annihilating all these tangents and write H_ij∈(K^n)* for its (i,j) cell. Marked third variations force H_ii=0. Marked first and second variations force H_ij(z_i)=H_ij(z_j)=0. For each p, form the one-variable polynomial
+
+    F_p(X) = Σ_{0<=i,j<n} H_ij(z_p) X^(i+n j).
+
+Every dummy's third variation gives F_p(ℓ)=0 for ℓ=1,...,R. The coefficient of X^(i+n j) vanishes whenever i=j or i=p or j=p. Thus F_p has at most (n-1)(n-2)=R possible distinct monomials. The generalized Vandermonde matrix of their exponents evaluated at the R positive distinct integers 1,...,R has full column rank over R, hence over C. (Elementary proof: a nonzero *real* polynomial with k monomials has at most k−1 positive real roots by Descartes' rule of signs; for complex coefficients separately apply this to its real and imaginary parts.) Therefore F_p≡0. Distinct exponents i+n j imply H_ij(z_p)=0 for all i,j,p. Since the z_p are a basis, H_ij=0, hence H=0. The tangent map is surjective. QED.
+
+The polynomial rank argument uses no random choices, genericity conjecture, finitely sampled n, or unverified third-factor independence. Over characteristic-p fields the same construction may be used when the stated generalized Vandermonde determinant remains nonzero; the proof over C is unconditional.
+
+## Theorem B: structural cross-width obstruction for every n>=max(d,3)
+
+Take n marked row labels and d marked column labels, with arbitrary third vectors z_i and w_j in K^n. On the n×d cross sector, marked variation equations for a dual H are H_ij(z_i)=0 and H_ij(w_j)=0. Introduce R=d(n-2) dummy points (x_t,y_t,0) with arbitrary first/second factors; their only equations are Σ_ij x_t(i)y_t(j)H_ij=0 as vectors of (K^n)*.
+
+Then, irrespective of the dummy and mark coefficients, the annihilator of the **full actual cross-sector tangent map** has dimension at least
+
+    max(0, d(n-2d)).
+
+In particular, when n>2d, no such rank-sharp d(n-2)-dummy cross seed can be full rank. Thus a proposed partition of the F-031 X(n,M) seed into separate column blocks with d<ceil(n/2) is *mathematically impossible* at the expected per-block term budget.
+
+**Proof.** Let S⊆K^(n×d) be the linear span of the R rank-one matrices x_t y_t^T, and put U=S^perp. As dim(S)≤R, h:=dim(U)≥nd−R=2d. Writing H in a third-mode basis as H=(H^(1),...,H^(n)), the dummy equations say each H^(k)∈U. This is an nh-dimensional space. All n row-mark constraints together impose at most nd scalar linear equations, leaving at least nh−nd dimensions. For a column mark j, the vector Σ_k (w_j)_k H^(k) lies in U and is required to vanish in its jth column. The jth-column projection of U has image dimension ≤h, so the d column marks impose at most dh further independent equations. Hence
+
+    dim kernel ≥ nh−nd−dh = (n−d)h−nd
+               ≥ (n−d)2d−nd = d(n−2d),
+
+since n≥d. If the right side is negative, replace it by the trivial lower bound zero. QED.
+
+**General R variant.** The same proof shows for arbitrary R dummy terms, n>d,
+
+    dim kernel ≥ max(0, (n−d)(nd−R)−nd).
+
+A necessary condition for full cross-sector rank is therefore
+
+    R ≥ ceil(nd − nd/(n−d)).
+
+At R=d(n−2) this condition is strictly stronger than the naive output dimension count exactly when n>2d.
+
+## Theorem C: exact n*d-dimensional quotient test for flat Vandermonde dummy factors
+
+Let p be a prime larger than max(n+d,N) and N=d(n−2); choose N distinct λ_l∈GF(p) and mark vectors z_i=(1,α_i,...,α_i^(n-1)) (i=0..n-1), w_j=(1,β_j,...,β_j^(n-1)) (j=0..d-1), with all n+d parameters distinct. Take the actual dummy rank-one factors
+
+    x_l(i)=λ_l^i, y_l(j)=λ_l^(n j), z_l=0.
+
+These N rank-one matrices are independent because their flattened rows are evaluations of every monomial of degree 0,...,nd−1 at distinct λ_l. Their annihilator U⊆GF(p)^(n×d) is naturally the 2d-dimensional polynomial space
+
+    { P(Z)G(Z) : deg G < 2d }, P(Z)=∏_l(Z−λ_l),
+
+under coefficient identification Z^(i+n j) ↔ matrix entry (i,j). If the first n mark vectors form a basis, work in the associated dual third-mode coordinates. Let
+
+    U_i={M∈U: ith row(M)=0},
+
+and express each w_j as w_j=Σ_i c_(j,i) z_i (Lagrange interpolation of monomial vectors). Then the actual cross-sector tangent matrix has full row rank **if and only if** the smaller linear map
+
+    Φ: ⊕_(i=0)^(n−1) U_i → ⊕_(j=0)^(d−1) K^n,
+    Φ((M_i))_j = Σ_i c_(j,i) column_j(M_i)
+
+is injective. This is an *exact kernel identification*: each original dual tensor annihilating dummies corresponds to n matrices in U; row marks impose U_i; column marks are precisely Φ=0. No approximation or assumption of a generic rank is used.
+
+For the concrete λ_l=l, α_i=i+1, β_j=n+j+1 in GF(1009), all tested row projections U→K^d are surjective, so dim U_i=d and Φ is an nd×nd square matrix. It is obtained from coefficients of P and nullspace bases of the d×2d row-projection matrices. The provided verifier constructs Φ and checks its exact rank. This compresses, for example, X(9,17) from a 1071×1071 residual determinant to a **153×153** determinant. Whether det Φ≠0 for every n≤2d with these explicit λ,α,β is still **open**.
+
+## New exact finite seed results: n=9,10
+
+The older F-031 proof reduces the *arbitrary number of marked points and exterior widths* at a fixed third-mode dimension n to 2n seed conditions C(n,M),X(n,M), n≤M≤2n−1, including the prefix-independence clause for C. This F-031 reduction is paper mathematics, not Lean-kernel acceptance.
+
+- At n=9, all 9 C(9,M) and all 9 X(9,M), M=9,...,17, passed exact GF(1009) rank verification: **18/18**. The C seed checks include the required prefix rank. Cross seeds use the *explicit* flat Vandermonde factors above; no randomized search. The largest C(9,17) has rank 1904/1904 and prefix rank 1899/1899; X(9,17) has 1071/1071.
+- At n=10, all 10 C(10,M) and all 10 X(10,M), M=10,...,19, passed exact GF(1009) rank verification: **20/20**. The C seeds use the same flat Vandermonde factor formula and include prefix ranks. The largest C(10,19) has rank 2736/2736 and prefix rank 2730/2730; X(10,19) has 1520/1520, and its compressed quotient test is 190/190.
+- For n=3,...,31 and d=ceil(n/2), the explicit quotient Φ with this factor formula has rank nd/nd over GF(1009). In all tested n>2d at d=2,3,4 up to n=15, actual deficiencies attain the rigorous lower bound d(n−2d). This is finite evidence, **not** proof that the Vandermonde construction works for all n,d.
+- Independent original cross-sector tangent matrices and quotient Φ agree in rank for (n,d)=(5,2),(7,3),(9,4),(9,5),(9,9). E.g. rank 320/324 at (9,4) and 405/405 at (9,5).
+- Original marked local tangent checks at n=9,a=11,b=18,R=165 and n=10,a=12,b=20,R=204 are full rank 1782/1782 and 2400/2400 over GF(1009). These are direct finite examples, not the infinite proof.
+
+**Conditional global implication of F-031.** If the all-mark-count/all-exterior-width reduction in F-031 is valid as stated, the new 18/20 modular certificates discharge its fixed n=9/10 finite hypotheses. It then gives, among other cases, the strict rectangular arithmetic families
+
+    n=9 : (a,b,c)=(11,18+9t,135+72t), r=165+88t;
+    n=10: (a,b,c)=(12,20+10t,170+90t), r=204+108t,
+    for all integers t>=0.
+
+For both, a+b+c−2=n*b, c is a multiple of n, the parameter-count ceiling equals r=a*c/n, and c<(a−1)(b−1). One partitions c into c/n blocks of n slices, with a disjoint marked labels per block; the F-031 local result plus polynomial simultaneous specialization gives the upper bound, and the standard dimension count gives the lower bound. The F-031 bridge and these statements have not been kernel-checked in the current session. Do not call them an unconditional full Friedland proof.
+
+## Reproduction
+
+All of the following files accompany this note (standard Python, NumPy and Numba):
+
+- friedland_cross_small_width_obstruction_audit.py and its log: GF(1009) full residual ranks for d=2,3,4, plus bound checks.
+- friedland_cross_quotient_certificate.py and friedland_compressed_large_validation.log: exact coefficient polynomial and Lagrange-based quotient matrices.
+- friedland_cross_original_restricted_verify.py and its log: original cross-sector Jacobian versus Φ.
+- friedland_cross_seed_n9_audit.py and friedland_cross_seed_n9_audit.log: the nine n=9 explicit X seeds.
+- friedland_core_n9_seed_audit.py and its log: the nine n=9 C seeds (deterministic SHA factors).
+- friedland_core_flat_probe.py, friedland_core_flat_n10.log, friedland_n10_core_m19.log: the ten n=10 C seeds (explicit flattened Vandermonde factors).
+- friedland_n10_cross_quotient_audit.py and its log: the ten n=10 X seeds in small quotient form.
+- friedland_local_marked_global_endpoint.py and its log: direct original local tangent matrices in two endpoint formats.
+
+All finite-field claims can be verified via a nonzero maximal minor mod p. No float-based rank computation, random matrix oracle, hidden Lean axiom, or checker bypass is involved. Polynomial root-count proofs above are characteristic zero; the explicit finite-field checks use p=1009. GitHub official PR #169348 remained open at the previous verified snapshot, and is unaffected by this research note.
+
+## Outstanding obligations
+
+1. Prove the exact reduced Φ for all n,d>=ceil(n/2) under a uniform explicit parameter choice, or find a formula counterexample; this would remove a substantial family of F-031 X seeds.
+2. Prove C(n,n+j) for arbitrary n and j=1,...,n−1; Theorem A closes only j=0. Sparse interpolation bounds show every p-evaluation has at most 2j(n+j−1)/n degrees of freedom but do not yet force zero.
+3. Formalize the core sparse-Vandermonde proof and cross quotient in Lean 4 under the original private marked/tangent definitions, ensure no sorry or additional axioms, and re-run the official checker.
+4. The original conjecture still needs all dimensions and all other reduction leaves; no full proof is claimed.
