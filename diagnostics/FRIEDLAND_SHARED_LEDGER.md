@@ -272,3 +272,15 @@ N=6k (k≥1), a=b=c=N, r=ceil(N³/(3N−2)), d=N²−r, s=2N−2 とする。N²
 
 
 ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice theorem (historical filename F035_OVERMARKED_THREE_SLICE_20261202.md); the concurrent manual F-035 global diagonal perturbation record is distinct and preserved. Both are restricted mathematical results, not a full proof.
+
+
+## 18. 2026-12-02 手動 F-036-global — 高密度・非均一長方形欠損の大域的直接構成
+
+**M（一般数学証明、制約付き形式）＋C（厳密有限検算）、Lean P、元予想O。** [証明](friedland-research/F036_GLOBAL_COMPLEMENT_RECTANGLES_20261202.md)、commit `ec0eaee482d263d68b83ebce518b37b7bfde5129`、blob `4e91c746a71ecc79188c175db82b1afc01a55160`（読戻し確認）。F031/F034の局所存在定理には依存しない。文献上の新規性は主張しない。
+- 行列格子全体を `I_g,J_g`（サイズ A_g,B_g≥2）に分割し、各 I_g×J_g だけを空けたr=ab−Σ A_g B_g点を用いる。任意の外部行/列→各空き長方形の循環局所添字写像F_g,G_gに対して、d_u,e_vを占有次数、m_g(i,j)を両写像がi,jである外部・外部占有点数とする。`N_g(i,j)=a+b−A_g−B_g+Σ_{F_g(u)=i}(d_u−1)+Σ_{G_g(v)=j}(e_v−1)−m_g(i,j)+m_g(i−1,j−1)`。**全c≤min N_gでr点の元3軸接空間全射**。元の第一摂動εによる式を第二摂動δで連動させる。重複評価に対応する4つの元方程式から `δ²(αβ'−βα') L_(i+1,j+1)(z_t)=0`、係数は同一の共通変数系で非零多項式積により選択可。δ=0の先頭係数に対しN_g個の相異なるVandermonde評価が得られ、全消去。δ,εとも有理数の非零特殊化が存在。
+- 同一サイズ A,B≥2 のk≥2群では `a=kA,b=kB,r=k(k−1)AB,c≤(k−1)(k(A+B)−2)`。最大幅で期待ランクと一致。δ=0で各欠損セル (k−1)(k−2) 次元不足、四式消去がこの重複を全て解消する。
+- 非均一サイズ：各異なる種類の個数t_hが他の種類の面積A_gB_gの倍数なら、全循環シフト対を均等に配分し `N_g=2+(r−a)/A_g+(r−b)/B_g`。従ってc≤min N_gで成立。例：任意t≥1で **grank(30t+12,30t+18,750t²+665t+139)=900t²+828t+180**（2×3を6t個、3×2を6t+6個、slack=36t+36）。またA,B≥2,AB|tならt個ずつ(A,B),(B,A)でN=t(A+B), r=N²−2tAB,c=(t(A+B)²/(AB)−2)(N−1)の完全次元系列。第一の厳密長方形系列は同じ2軸を均一な空き長方形へ分けるF036均一法やF035対角法と異なる項数を持つ。
+- 必要条件も証明：このdisjoint-hole supportの一次摂動ではc>N_gならhole gの方程式数E_gが余核次元D_g未満。Σ A_g B_g N_g=r(a+b−2)なのでperfect形式では全hole予算が一致する必要がある。例えばa=5かつ全hole高さ≥2ではr≤3bゆえ(5,15,35), r50に本定理は適用不可。元予想の反例ではない。
+- 実行済み：GF1009の元Jacobian4形式 (4,4,6) 96、(6,6,20)720、(6,9,26)1404、(8,8,42)2688 すべて全行階数。均一余核検査10件（8固有形式＋GF1013再検算2件）、12×12×110まで。非均一(12,12,77),r112は4個の472×472の元一次摂動余核行列すべて可逆、別逆順RREF一致（元11088行Jacobian直接計算とは区別）。厳密長方形系列t=1,2,3,5,10は写像・整数個数の検算。旧(5,15,35),(6,18,49)は全3軸順とcurve/random z、各3配置で試すも不足（原向き最高495/545,1026/1071）。1件初期z偶然特異は棄却・再生成。一般の一次摂動の不可能性は主張しない。
+- ローカル成果 `FRIEDLAND_F036_GLOBAL_AUDIT.zip` SHA256 `a1da1282985db1d8f8f357e43ae093c226d0266bd9cd0fd079ab434813ab99ab`、10ファイル（manifest込み）、CRC/SHA256照合済。完全原稿 `FRIEDLAND_F036_GLOBAL_THEOREMS.md` SHA256 `539f6e4b81c2e52102a4b8cf8ed141d09aaa77f98f9a1d808e26e42a85d129d9`。コード3本・依存2本・実行ログ3本あり。Lean/lakeなし、新規Lean受理なし、公式PR変更なし。
+- **残る全体問題：** 任意の期待ランクでdisjoint-hole supportが存在するわけではない。重なる空きセル・長方形を含む大域的構成、または一般の高次摂動を用いた全形式のrank証明を優先する。有限検算追加を完了と見なさない。
