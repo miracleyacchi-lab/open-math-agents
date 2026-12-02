@@ -1,6 +1,6 @@
 # Friedland research F-032 (manual): uniform marked core, cross-width obstruction, and compressed exact certificates
 
-**Date:** 2026-12-02 (JST). **Scope:** complete paper proofs of four unconditional linear-algebra statements; exact finite-field certificates extending F-031 to n=9 and n=10. **No new Lean kernel acceptance; the original Friedland conjecture remains open.**
+**Date:** 2026-12-02 (JST). **Scope:** complete paper proofs of five unconditional linear-algebra statements; exact finite-field certificates extending F-031 to n=9 and n=10. **No new Lean kernel acceptance; the original Friedland conjecture remains open.**
 
 ## Definitions and original tangent equation
 
@@ -105,6 +105,26 @@ The displayed witness may not itself satisfy the stronger `all n third marks of 
 
 **Independent exact checks:** For n=3,...,13, original n³×n³ GF(1009) cross tangent matrices have rank n³−n at ε=0 and rank n³ at ε=1 and ε=2. Separately the *compressed* n²×n² quotient test, with z_i=e_i and w_j=e_j+ε e_(j+1), has rank n²−n at ε=0 and n² at ε=1 for **all n=3,...,31**. These computations corroborate, but are not premises of, the infinite characteristic-zero proof.
 
+## Theorem E: a uniform small-cokernel bound for every larger core C(n,n+j)
+
+Fix n>=3, j>=0, M=n+j and R=ceil((n−2)*M*(M−1)/n). Choose M marked first/second factors (e_i,e_i) and any M third factors z_i such that some n of them are linearly independent (e.g. distinct generic Vandermonde vectors). Choose R zero-third dummy factors
+
+    x_ℓ(i)=ℓ^i, y_ℓ(j)=ℓ^(M*j),   ℓ=1,...,R.
+
+Then the exact dual annihilator of the actual marked-core tangent map has dimension at most
+
+    n * floor(2*j*(n+j−1)/n).
+
+In particular, for every n>=3, when j=1 the annihilator is at most 2n-dimensional. **This is a rigorous upper bound, not a claim that it is zero.** For j=0 it recovers the unconditional C(n,n) theorem.
+
+**Proof.** Fix any n indices p such that their marked z_p form a basis of the n-dimensional third space. For each such p, the polynomial F_p(Z)=Σ_(i,j) H_ij(z_p)Z^(i+M*j) is supported only on the (M−1)(M−2)=K off-diagonal cells not involving mark p. The R dummy derivative equations force it to vanish at all R distinct positive integers. Hence the subspace of possible coefficient vectors of F_p has dimension at most max(K−R,0) by full rank of the generalized Vandermonde evaluation matrix on any min(K,R) columns. The map from H to the n coefficient vectors F_p is injective because the selected z_p form a basis and the exponents i+M*j are unique. Thus dim ker(tangent dual)≤n max(K−R,0). Finally,
+
+    K−R = floor(K − (n−2)*M*(M−1)/n)
+        = floor(2*(M−n)*(M−1)/n)
+        = floor(2*j*(n+j−1)/n).
+
+QED. The integer identity was independently checked for 3≤n≤99 and all 0≤j<n; the proof is algebraic and holds for all n,j. This bound is the new starting point for proving C(n,n+1) with a reduced 2n-dimensional residual. No kernel acceptance or all-j nondefectivity is claimed.
+
 ## New exact finite seed results: n=9,10
 
 The older F-031 proof reduces the *arbitrary number of marked points and exterior widths* at a fixed third-mode dimension n to 2n seed conditions C(n,M),X(n,M), n≤M≤2n−1, including the prefix-independence clause for C. This F-031 reduction is paper mathematics, not Lean-kernel acceptance.
@@ -141,6 +161,6 @@ All finite-field claims can be verified via a nonzero maximal minor mod p. No fl
 ## Outstanding obligations
 
 1. Prove the exact reduced Φ for all n,d>n under a uniform explicit parameter choice (the d=n seed is now proved by Theorem D); in particular for n+1<=d<=2n−1 under a uniform explicit parameter choice, or find a formula counterexample; this would remove a substantial family of F-031 X seeds.
-2. Prove C(n,n+j) for arbitrary n and j=1,...,n−1; Theorem A closes j=0 while Theorem D closes X(n,n). Sparse interpolation bounds show every p-evaluation has at most 2j(n+j−1)/n degrees of freedom but do not yet force zero.
+2. Prove C(n,n+j) for arbitrary n and j=1,...,n−1; Theorem E bounds the remaining cokernel by n*floor(2j(n+j−1)/n) and by 2n when j=1, but has not killed it. Theorems A/D close j=0. Sparse interpolation bounds show every p-evaluation has at most 2j(n+j−1)/n degrees of freedom but do not yet force zero.
 3. Formalize the core sparse-Vandermonde proof and cross quotient in Lean 4 under the original private marked/tangent definitions, ensure no sorry or additional axioms, and re-run the official checker.
 4. The original conjecture still needs all dimensions and all other reduction leaves; no full proof is claimed.
