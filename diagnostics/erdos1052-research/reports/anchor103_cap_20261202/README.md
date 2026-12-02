@@ -1,0 +1,28 @@
+# Erdős 1052 — complete exclusion of the binary 103 anchor when R2(X)=2
+2026-12-02. M=paper proof, C=executed arithmetic, O=open. Original H2 unchanged. Start ledger 9fed01fa785c8e030f72ac0f86789bca13c47ea7, index 8981763f00646a8d0f063b1a77acaee6914574c2. Read back pinned target b4cacd7f1dd8fc29de375938c713eb77fdb3a623, UnaryArithmetic.lean cd9a2c6d7deea2813e68b4f448edbfcddf981b19, verification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b (integration 2e097d213e8b7e4447bcde38f84bdfc2da48dc40). Odd-e forcing of 103 is inherited from auto_integration_audit.md, blob 6f986825d8fb9010c25737aefcfdad93c008b667 at 4e083ca04741753b332511a8abee0e0e41d2d3cf, section 6. No fresh run of that certificate or Lean.
+
+## Theorem (M/C)
+Assume positive exact balance (E), distinct ordinary primes excluding 2,5, disjoint complete source forests D2,D5 and unique supply. X=v5(2^a+1)+sum_D2 t, Y=sum_D5 h=floor(log2(5^X)), l(w)=floor(log2(5^w)), T(w)=5^w/2^l(w). F(S)=prod(1+1/p). Exact T(X)=(1+2^-a)F(D2), 2/T(X)=(1+5^-e)F(D5), 1<T(X)<2. R2(X) is the maximum number of positive parts w_i summing to X with sum l(w_i)=Y.
+
+**R2(X)=2 and 103 in D2 are incompatible with positive exact balance.** No X, e, a, leaf, root, depth, or vertex-count cap is imposed. This is a closed branch, not original H2.
+
+If R2=2, X>=2 and T(X)<=25/16, since otherwise 1,1,X-2 give a no-carry partition. (For X=2 equality.) Closure 103->13->7 gives A=F({103,13,7})=128/103. If 3 in D2 then T(X)>(4/3)A>25/16. Thus 3 absent from D2. Odd a would have root3; 4|a means source 5-free and ordinary root product 2 mod3, so some root supplies3. Hence a=4m+2=2s, s=2m+1, and every D2 prime is 1 mod3 (absence of3 and closure), so h+t odd.
+
+T(19)^2<A<T(X). If X>38, T(X)/T(19)^2 is in (1,2) and is a 2,5-unit of five exponent X-38; it must equal T(X-38), giving a three-part partition. Therefore X<=38.
+
+For m>=10, split source into coprime halves A_±=2^s±2^(m+1)+1. Define R_±=A_±/2^s=1±x+x²/2, x=2^-m<=eps=1/1024; W_±=v5(A_±)+sum t of respective forest; H_±=sum h. Then U_±=R_±F_±=2^(H_±-s)5^W_±, product=T(X). U_±>1-eps since F>=1. For 0<=W<=38, largest normalized 2,5-unit below1 is T(W)/2; min(1-T(W)/2)=65753609792252635571/4722366482869645213696>eps (exact). Thus U_±>=1; since R_±<1/(1-eps), U_±<=25/[16(1-eps)]=1600/1023<2. W_+>0 by R_+>1. If W_-=0, U_-=1, H_-=s, A_- is 5-free. Its complete forest has >=2 leaves, because a one-leaf forest would make A_- an ordinary prime with unary closure, contrary to prior no_unary_uncharged_half (m>=3). Every pure Mersenne leaf has h>m by 1/(1-2^-h)<=F_-=1/R_-, so two leaves consume >=2m+2>s. Contradiction. Both W positive, U=T(W), and they form a no-carry partition. No new Matveev invocation.
+
+Exact DP and independent integer-partition enumeration give all X<=38 with R2=2,T(X)>A: 2,5,8,11,14,17,20,23,26,29. In all their no-carry splits the only part W with T(W)/(1-eps)>=A is W=1. Thus the half containing103 has W=1 and its required abundance lies between L=(5/4)/(1+eps+eps²/2)=2621440/2099201 and H=(5/4)/(1-eps)=1280/1023.
+
+At most one mixed vertex, t=1. Primes 19,31,79,127 absent in this half because A(1+1/p)>H. Partition forest into upward paths by selecting one child at each internal node. For q parent of chosen child p, q>=2p-1, hence (q+1)/q<=[p/(p-1)] [(q-1)/q]. Full path starting at leaf p has ratio <=(p+1)/(p-1). Path containing7,13,103 has next parent >=823 if any: pure unary has odd h, h=1 gives205 composite, h>=3 gives>=823; branch gives >=2*103*7-1; mixed unary has t=1 and even h>=2. Path bound A*824/822. Other pure leaves are distinct Mersenne primes with odd h>=13 (7 used,31 and127 excluded, 511=7*73,2047=23*89). Combined path ratio <=1/(1-sum_(odd h>=13)2^(1-h))=3072/3071. At most one mixed leaf 5*2^h-1, h positive even, h=2,4 excluded, h=6 gives319=11*29; hence >=1279, path ratio <=1280/1278. Thus
+
+    F_half <= A*(824/822)*(3072/3071)*(1280/1278)
+            =335544320/268844553 <2621440/2099201=L.
+
+Contradiction for m>=10, so a<=38. Only ten a=2 mod4 in this proven range. Complete trial factorization and DFS/BFS agree: a=2,6,10,18,22 valid binary closures, none containing103; a=14,26,30,34,38 violate unique ordinary supply. Thus no such positive exact balance at any a. This finite check is made after an actual upper bound, not an assumed cutoff.
+
+## H2 consequences
+Inherited odd-e forcing implies 103 in P and 3 in D5. New theorem with R2(X)=2 forces 103 in D5; thus T(X)<2/[(4/3)(128/103)]=309/256. This excludes X=20 for the entire odd-e H2 branch (R2(20)=2). More generally R2=2 and odd e require X>=35, using inherited X>=20. This is not an unconditional X lower bound. Also 3 in D2 and R2=2 imply X<=38 by T(19)^2<4/3, and then X=20 by inherited X>=20 and exact DP. Prior even e=2 mod4,X20 exclusion not counted again. Even e=4 mod8,X20, large X with R2=2, and R2>2 remain open. The original a cap remains open.
+
+## Reproduction and provenance
+Run python audit.py > verification.json. Actually executed twice, byte identical; 146784 exhaustive unordered partitions through 38 independently checked against DP, ten complete source checks with DFS/BFS and verified trial division, exact rational comparisons. Source SHA256 c6af4d3f9b232730ef8d8fcb11f16d3620c831fc80d26b5a6956a5c9bfe349a0, Git blob 6b89d32f9bee55a1e6ad2a8a50a535d496e4d12b. Exact local verification JSON SHA256 d659bf56e4f1947fd0a4e7373297ea34d9df5245ddc0b1d24aab909fa5887d53, Git blob 1a2ecf966e50d0af659e556570d06e6cb21d9f57. Full local README SHA256 f8c2e7d9c5d30a42ae2030d5927aeb26509836d68ea431c301033cc15c9fddab (this public report is condensed). No new kernel acceptance, no axiom audit. No official submission, assignment, lease, beat/note change. Full original archive retained locally.
