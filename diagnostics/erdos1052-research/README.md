@@ -186,3 +186,11 @@ K=Lean受理の証拠あり、M=紙上、C=厳密計算、P=候補、O=未解決
 - [Proof and exact assumptions](reports/root_core_packet_cap_20261202/README.md): new mixed five-source leaf product divisibility M5|gcd(5^e+1,2^e-1); elementary coupled bounds 2^a<2^7 B2 C5^5 and (a even) 2^a<2^3 B2 C5^3. Sublinear log-core height yields an explicit upper bound on a with no X cap. Entire classes B2 C5^5<=a^32 and even-a B2 C5^3<=a^21 excluded by six integer checks and induction, not finite a search. BCZ gives log M5=o(e).
 - Packet theorem: arbitrary root count, sub-power nonleaf packet height + multiplicative-order threshold yields an explicit uniform a cap via two Matveev estimates; bounded X needs no order threshold, and b>=4 needs a base-height cap. Large cores and low-order packets remain open. Original H2 not solved.
 - [Executed BigInt audit](reports/root_core_packet_cap_20261202/reproduce.js) and [verification summary](reports/root_core_packet_cap_20261202/verification_summary.json). Three exact arithmetic audits, no new Lean acceptance. Full original local proof/code/log archive retained. [Ledger commit](https://github.com/miracleyacchi-lab/open-math-agents/commit/1df06d2986df00128044fb0592c900b1550f4587).
+
+
+<!-- erdos1052-divisor-chain-cap-20261202-index -->
+### 2026-12-02：符号付き約数鎖と合成指数分岐の上界
+
+- [証明](reports/divisor_chain_cap_20261202/README.md)：a=2s、R=R2(X) で Ω(s)≥R なら a≤2(2Y+1)^R。互いに素でない約数鎖にも適用。両e奇偶。R=2,Y≤74 の合成s分岐を全排除、sは151以上の素数。固定X不要でR=2ならgcd(s,165)=1。原H2の絶対上界は未証明。
+- [実行コード](reports/divisor_chain_cap_20261202/audit.py)・[検証結果](reports/divisor_chain_cap_20261202/verification.json)：両blobが実行版と一致、780符号付き商・31両奇偶素因数排除・6合成約数証明書等、二DPと再実行一致。新規Lean受理0。全原本ZIPはローカル保全。
+- 台帳追記commit 6715d0513373ae415f6d00043c2b7e125964f72e。先行group-no-carryの要約とチェックサム照合も回収。絶対上界優先、条件付き結果を完全H2と混同しない。
