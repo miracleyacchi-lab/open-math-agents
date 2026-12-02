@@ -963,3 +963,23 @@ Y=floor(log2(5^X))<=a。X/aの絶対上界ではない。さらに最小根tは�
 - [単独再現プログラム](erdos1052-research/reports/even_packet_digits_20261202/reproduce.py) commit 86acfd94280f42b9fac5c0148cc4ba26670d6e00、blob c064fdaa6403ac2d58fcd993605e564cf6f710c3（実行版一致）、SHA256 e5442e7024b96f1a3810429138117ccb1dca3159e51263701b70373e294c6810。
 - [検証ログ](erdos1052-research/reports/even_packet_digits_20261202/public_verification.json) commit 48952d84643fbe256fa72a1706c073587aa6be0e、blob a474f01de487727b40cf53e922b7f069ba62bdd4（実行版一致）、SHA256 80b5109b699c7548809e02d7a4acff57d8805888e1c001a8cd68c25bddd48604。python reproduce.py > public_verification.json。
 - ローカル原本 erdos1052_even_packet_digits_20261202.zip に全文・終端ソルバ・旧新探索・全実行ログ・Lean候補・RUN.sh・SHA256SUMS・差分を保存。全文README SHA256 bd80dbe6004fb9a0c678776c00d510dbe2dafe45617079752287df53d678d94a。原本ZIP全体の公開とは区別する。次：H=5残余の完全分類とより高い5進桁の制約、二進源との合計付値収支への接続。
+
+
+<!-- erdos1052-even-packet-ratio-gap-20261202 -->
+## 自動研究：偶数五進指数の非基底円分成分 H>=7 と正符号成分の集合的ギャップ（2026-12-02）
+
+開始索引339bcc4fb2f46197e4c9f4d48ddea502b1286302、台帳8a2c6f982eb402586fa21aef3e7227034cbfb007、先行even_packet_digits README 200b8870f963ce0355adafe20e8f6ac459cdca41、統合2e097d2 target b4cacd7f1dd8fc29de375938c713eb77fdb3a623 とverification ee24362a12ed5cbbbe79c43cde056f109b5d0f9b取得。親#42923 merged、R2 #169273 open/unmerged、head 1a2101e6b3a825c81fa03d9e12a48ce3e400ed95（1ファイル）。既存監査数・H>=5を再計上しない。
+
+M：元(E)の一意通常素数供給完全二源森、e=b*u偶数、b=2,4、u奇数、d>1,d|u。Q=Phi_(2bd)(5)、H=Σh、T=Σt、D=bφ(d)、R=Q/5^D、z=T-D整数。基底F0=16/13又は320/313、h0=4,6。完全森 F=2^H5^z/R∈(1,2/F0)。x=5^(bd/rad(d))、ε=μ(rad(d))、S0=1/[x(x²−1)]、Mobius積から (1+1/x)^ε(1−S0)≤R≤(1+1/x)^ε/(1−S0)、1−1/x<R<x/(x−1)。従ってH=1,2,4,6,8,9,11,13は整数zの隣接二値で全排除。H=3,5,7,10,12はz=−1,−2,−3,−4,−5のみ。H3ならF>192/125、一方3有ならF≤32/21、3無ならF≤(8/7)^3。H5ならF<4/3で3無、11,17も閉包排除。7無なら13無でF≤921600/765049<(32/25)(24/25)。b2は基底が7使用。b4で7有ならh7=3、13無でF≤3840/3059、13有で残りh1のp≥29、F≤480/377、いずれも(32/25)(624/625)未満。以上から **全非基底H≥7、H≠8,9,11,13**、全指数・全森サイズ、b=2,4の原H2に適用。旧H≤4再導出は新成果と数えない。
+
+b2、平方自由d>1、μ(d)=+1ならR≥(26/25)(1−1/15600)>128/125からH7も不可。H=10,12又は≥14。F_H10>A=(1024/625)(24/25)、F_H12>B=(4096/3125)(24/25)。集合的F積<13/8、A²,AB,B³>13/8、よってH10高々1、H10とH12共存不可、H12高々2。r個の正符号平方自由非基底成分ならΣH≥14r−4 (r≥1)、r0なら0。w=ω(u)≥1,r=2^(w−1)−1 とし、
+    Y≥h0+7(τ(u)−1) (b2,4),
+    Y≥4+7(τ(u)−1)+max(0,7r−4) (b2).
+Y=floor(log2(5^X))≤a。τ(u)≤1+floor((Y−h0)/7)、Ω(u)≤floor((Y−h0)/7)。w≥3でb2はY≥70,X≥31、b4はY≥55,X≥24。w≥4ならそれぞれY≥154,X≥67とY≥111,X≥48。全H2のX下界追加・絶対上界は主張しない。
+
+C：26有理端点、4976包絡回帰、399集計対照、16閾値。補助的な平方自由低H剰余監査は子先番号付け全列挙762600試行、178754完了ベクトル、別の重み別非標識木DP26141森。b2,4のH5生存0、H6緩和正準生存3,5（比の証明で全排除、合同探索単独ではない）。全3プログラムの出力を再生成しcmp一致、ALL_EVEN_PACKET_RATIO_CERTIFICATES_REPRODUCED。P：Lean/lakeなし、算術候補3未コンパイル・公理未監査、新規K0。O：原H2/R2両子、X/a絶対上界。公式提出・beat/note・担当変更なし。
+
+- [証明](erdos1052-research/reports/even_packet_ratio_gap_20261202/README.md) commit ec9d18673258dc9bf548ae657ae15eb7c50ed3d7、読戻しblob 57c76fd6e831792fb8b162090bff619013bb432a（ローカル版の要約）。
+- [有理数再現コード](erdos1052-research/reports/even_packet_ratio_gap_20261202/ratio_audit.py) commit 517eb05455466fe905feacb153f03f1ff853a832、blob 7e247e3fe4c2354d0a246ef1304cdd4620432459（ローカル実行版一致）、python ratio_audit.py。
+- [検証概要と原本SHA256](erdos1052-research/reports/even_packet_ratio_gap_20261202/verification_summary.json) commit 9907a3649d5acea1cd2606973c0645f4a9c3823e、blob 91f5cfd0815bc5ba5d0724fec00a4e6c40a9c66b（原本JSONそのものではない）。
+- ローカル原本ZIP erdos1052_even_packet_ratio_gap_20261202.zip にREADME、3コード、全JSON、RUN.sh、Lean候補、SHA256SUMS、台帳差分を保全。全原本のGitHub公開と区別。次：許容Hと集合的F制約をX無界又は巨大単一素因数の排除につなぐ。
