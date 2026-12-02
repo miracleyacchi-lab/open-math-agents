@@ -188,3 +188,11 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 ## 2026-12-02 F-042-global — 任意形式の余核幾何と構成上界
 
 [F042証明](F042_GLOBAL_ANNIHILATOR_GEOMETRY_20261202.md)（commit `3082cc27e234c94655fe72b2ef46cde299cd2d2a`、blob `3de8476223e923a028bb01ec9267b23bca768bd3`）。M+C、Lean P、元予想O。全critical形式の元接空間余核≅実Gale map kernel、任意部分集合のintersection dimensionとmin nonzero matrix rankを厳密決定、全軸flattening rank1障害を排除。全subset次元予算は既知欠損例でも成立するため十分でない。高rank tuple rowspace Y_kのincidenceを大域研究対象とする。F034の先行紙上証明を用いると低qのflattening rank≥min(a,floor(d/q)) (同値の3以上)および全critical形式の明示上界Rplus=min(B+1,R+ceil((L−1)s/(s+C)))。詳細式・証明・依存を原稿に記載。232,990整数形式、399万予算検算、元J/Gale14件一致、670intersection検算。ZIP SHA256 `07aba5aa81d40f8480de903d812cbaa8e009c1e1d4d202468a9dacc2937f5c7f`。完全証明・Lean未完。[台帳§24](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## F-043-global（前回429の復旧）— 微分剛性と高次Schur
+[F043証明](F043_DIFFERENTIAL_RIGIDITY_AND_HIGH_RANK_20261202.md)（commit `ad0c02d3d07b3a90940951ccee93adc866f97d5c`、blob `6183e0742f36bc839e54329dc695c6b51418063d`）。M+C、Lean P、元予想O。Hessian共通核、最終項条件、実二次Schur階数増加、同時flattening-rank incidence。12微分/8二次検算、基本rank条件通過25,774候補中2,148追加排除（形式数ではない）。8,131形式のbridge screenでは旧F034を越える例0。ZIP SHA256 `7e29f91576efb1a9710c6c4172d35fde93ccfe91ed89f719f5f917b18755ba0f`。[台帳§25](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## F-044-global — 全rのnormal spanとGale微分剛性
+[F044証明](F044_GALE_RIGIDITY_UNIFORM_NORMAL_SPAN_20261202.md)（commit `f1cab3dcb97b3cec806996b1523360e50640106b`、blob `ca2059efed80dc8993d9e2de698909d7ff9e3ea5`）。M+C、Lean P、元予想O。q1で全a,b≥4のnormal-lineの任意d個独立を反対称cycle微分から証明、全c≤rのr項期待rank。全3≤r≤(a−1)(b−1)でΣN_i=V（3個またはd1個のspan）を一般証明。Gale左右核全成分直交からtallの欠損なら各kernel block射影は非零真部分空間、δ≤r ell、σ+δ≤hk(q−ell)。q1以外の全排除は未証明。18 line-span/8元J/50一般span/4例外Gale検算、特殊greedy群の失敗記録。ZIP SHA256 `95e25147bac67e2ab67dddef640bdd404af46a809b9162ecf7f5b88aeed6e43a`。[台帳§26](../FRIEDLAND_SHARED_LEDGER.md)。
