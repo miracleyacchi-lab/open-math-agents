@@ -1,0 +1,55 @@
+{
+  "status": "ANCHOR103_CAP_EXACT_CONTROLS_ACCEPTED",
+  "executed_twice_byte_identical": true,
+  "partitions_tested": 146784,
+  "dp_checked_through": 38,
+  "transfer_candidates": [
+    2,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20,
+    23,
+    26,
+    29
+  ],
+  "eligible_anchor_budget": 1,
+  "conditional_a_cap": 38,
+  "small_sources_tested": [
+    2,
+    6,
+    10,
+    14,
+    18,
+    22,
+    26,
+    30,
+    34,
+    38
+  ],
+  "valid_without_103": [
+    2,
+    6,
+    10,
+    18,
+    22
+  ],
+  "duplicate_supply": [
+    14,
+    26,
+    30,
+    34,
+    38
+  ],
+  "all_size_half_cap": "335544320/268844553",
+  "target_lower": "2621440/2099201",
+  "strict_gap": "384892928000/564358754502153",
+  "audit_sha256": "c6af4d3f9b232730ef8d8fcb11f16d3620c831fc80d26b5a6956a5c9bfe349a0",
+  "full_local_verification_sha256": "d659bf56e4f1947fd0a4e7373297ea34d9df5245ddc0b1d24aab909fa5887d53",
+  "full_local_verification_git_blob": "1a2ecf966e50d0af659e556570d06e6cb21d9f57",
+  "summary_not_full_original": true,
+  "original_H2_proved": false,
+  "new_lean_acceptances": 0
+}
