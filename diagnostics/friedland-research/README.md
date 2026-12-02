@@ -183,3 +183,8 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 
 ## 2026-12-02 F-041-global — 小さい共通配分による最適二軸成長
 [F041証明](F041_SMALLER_COMMON_PACKING_20261202.md)（commit `860fc0e36d596da0b83dfab84ccb8affc1923b95`、blob `51ba1ef153989ee63656326f7664465bbd458223`）。M+C、Lean P、元予想O。F040の行数条件をk+n/gcd(n,s)≤min(A,B)へ改善し、全F038基底(h0=0,1)の任意二軸成長にexact ceilの最小項数を証明。混合幅十分条件と全n,P,K0の完全次元族、grank(7,15+10t,30+15t)=63+42t。56,480配分、17,841共有、9,960旧予算不成立、12元strip・6元base・元全(7,15,30)3150×3276 rank3150 GF1013。ZIP SHA256 `a60c42f66543385689d837573ddf83e03bcaeea63c0bef3f7dd3655b31d4e3e2`。任意m基底・全形式・Lean未完。[台帳§23](../FRIEDLAND_SHARED_LEDGER.md)。
+
+
+## 2026-12-02 F-042-global — 任意形式の余核幾何と構成上界
+
+[F042証明](F042_GLOBAL_ANNIHILATOR_GEOMETRY_20261202.md)（commit `3082cc27e234c94655fe72b2ef46cde299cd2d2a`、blob `3de8476223e923a028bb01ec9267b23bca768bd3`）。M+C、Lean P、元予想O。全critical形式の元接空間余核≅実Gale map kernel、任意部分集合のintersection dimensionとmin nonzero matrix rankを厳密決定、全軸flattening rank1障害を排除。全subset次元予算は既知欠損例でも成立するため十分でない。高rank tuple rowspace Y_kのincidenceを大域研究対象とする。F034の先行紙上証明を用いると低qのflattening rank≥min(a,floor(d/q)) (同値の3以上)および全critical形式の明示上界Rplus=min(B+1,R+ceil((L−1)s/(s+C)))。詳細式・証明・依存を原稿に記載。232,990整数形式、399万予算検算、元J/Gale14件一致、670intersection検算。ZIP SHA256 `07aba5aa81d40f8480de903d812cbaa8e009c1e1d4d202468a9dacc2937f5c7f`。完全証明・Lean未完。[台帳§24](../FRIEDLAND_SHARED_LEDGER.md)。
