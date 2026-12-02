@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "H": 11,
+      "closure_checks": 61326,
+      "emax": 28,
+      "feasible_partitions": 3,
+      "product_cap": 7938783664608283349041,
+      "retained_states": 4631,
+      "status": "CERTIFIED_CLOSED_SUPERSET",
+      "unary": false,
+      "witnesses": {
+        "factor": 32686,
+        "mr": 8450,
+        "residue": 15564,
+        "size": 1
+      }
+    },
+    {
+      "H": 193,
+      "closure_checks": 33859,
+      "emax": 4,
+      "feasible_partitions": 0,
+      "product_cap": 1,
+      "retained_states": 691,
+      "status": "CERTIFIED_CLOSED_SUPERSET",
+      "unary": true,
+      "witnesses": {
+        "factor": 24471,
+        "mr": 8745,
+        "size": 1
+      }
+    }
+  ],
+  "status": "ALL_PURE_TREE_UPPER_BOUND_CERTIFICATES_ACCEPTED"
+}
