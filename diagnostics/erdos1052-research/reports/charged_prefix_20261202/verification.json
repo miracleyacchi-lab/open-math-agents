@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "charged_recurrence": 1540,
+    "geometric_tail": 960,
+    "integer_cost": 10208,
+    "real_five_forest": 3,
+    "target_gap": 2100
+  },
+  "scope": "Arithmetic regressions and known controls only; no H2 solution or Lean acceptance.",
+  "status": "PASS"
+}
