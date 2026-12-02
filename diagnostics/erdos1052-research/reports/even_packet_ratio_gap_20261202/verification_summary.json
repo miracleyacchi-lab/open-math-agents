@@ -1,0 +1,50 @@
+{
+  "status": "ALL_EVEN_PACKET_RATIO_CERTIFICATES_REPRODUCED",
+  "date": "2026-12-02",
+  "method": "Executed local Python standard-library audits, repeated all three and compared output byte-for-byte with cmp. Paper proof is separate from finite regressions.",
+  "ratio_endpoint_rows": 26,
+  "envelope_regressions": 4976,
+  "aggregate_count_controls": 399,
+  "threshold_rows": 16,
+  "numbered_residue_trials": 762600,
+  "complete_numbered_residue_forests": 178754,
+  "independent_canonical_forests": 26141,
+  "canonical_survivors": [
+    {
+      "b": 2,
+      "H": 5,
+      "count": 0
+    },
+    {
+      "b": 2,
+      "H": 6,
+      "count": 3
+    },
+    {
+      "b": 4,
+      "H": 5,
+      "count": 0
+    },
+    {
+      "b": 4,
+      "H": 6,
+      "count": 5
+    }
+  ],
+  "notes": "H6 residue survivors are not solutions and are eliminated by the paper ratio bound. No unconditional X exclusion.",
+  "lean": {
+    "new_kernel_accepted": 0,
+    "candidates": 3,
+    "axiom_audit": "not executed; lean/lake unavailable"
+  },
+  "source_and_output_sha256": {
+    "README.md": "b33be04af03fe36872e354baa6284de609a2f51e7cc6ca0354063d78cf6d885c",
+    "audit.py": "434a0fb6b27d0072f52c439ddc41d6fc6b4509eb11ae89c09c059e50fa42026a",
+    "verify.py": "5d764aa6a5963005b6b267d39e94b6ae585caa1f4595e4104785b2b73630580e",
+    "ratio_audit.py": "b09d476ea688a32073d463c64c37202a1e4461a33780477b0be1dad93641230b",
+    "result.json": "fea9334e71f0611901e5c59dd396147aa911f401683c3bd358f4807d2f18da36",
+    "verification.json": "cac206a6a766c68f6a390547b9eb976039e3361eef3f10b99ac19fad8ca1e6f0",
+    "ratio_verification.json": "6b311132efbff3c99175f5d9af3401f5665c31a8e70c6d1f01b7b9e04a5c0604"
+  },
+  "publication": "This is a publication summary of executed local logs, not the original JSON outputs. Public ratio_audit.py blob 7e247e3fe4c2354d0a246ef1304cdd4620432459 matches executed source; regenerate ratio_verification.json with python ratio_audit.py."
+}
