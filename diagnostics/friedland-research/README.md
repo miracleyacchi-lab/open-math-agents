@@ -137,3 +137,11 @@ Gale dual general / heterogeneous Cauchy / uniform short-axis はルート一覧
 
 
 - **F-035 (2026-12-02 JST, M/C, Lean P)** — [Overmarked three-slice tangent theorem](F035_OVERMARKED_THREE_SLICE_20261202.md): a<=m<=2a-3, m<=b, R>=m, exact maximal derivative rank min(3ab,3R+m(a+b-2)); removes F034's m<=a condition for 3-slice and gives perfect families outside the old disjoint-mark budget in every orientation. [Single check](verify_friedland_overmarked_three.py), [general check](verify_friedland_overmarked_three_general.py), [uncompiled arithmetic Lean candidate](OvermarkedThreeArithmetic.lean). Proof commit 9434c92b6e5f42ac7988e5d243bc3e6594a4dcc0; general verifier commit d41bcd4f39ac496672a4a74974e36deb4b4f857a. Relevant proposed upstream R3.H3.R1 #168847 (open). 1488 tiling checks, 294 general local exact full/prefix checks, 4 general global common-factor cases. No full Lean acceptance; original conjecture unresolved.
+
+
+## 2026-12-02 F-035 — 大域的対角群摂動（手動）
+
+[F-035数学的証明・任意配置の予算・検証](F035_GLOBAL_DIAGONAL_PERTURBATION_20261202.md)（commit `73f5139e8a514f33f2b67df232e9361caf964314`、blob `ca30a038a674b438b73e949524e15efdecf19dfa`）。M+C、Lean P、元予想O。
+- a=kA,b=kB,r=kAB,c≤A+B+floor((A+B−2)/(k−1))に対するr点元接空間全射の直接証明。完全次元形式では期待階数。奇数m≥3の(3m−1,3m,3m)は旧互いに素な分割法の全軸障害を越える。
+- 任意配置で一次摂動方程式Eと余核Dの厳密予算を導出、c≥10では均衡配置により期待rでE≥D。ただし係数の独立性未証明。15形式の実験11成功・4失敗、7×8×9の元Jacobianも全行階数。一般の全形式への拡張が次の本質的課題。
+- 証明・実行コード・実行ログZIP SHA256 `d888cc3600f22dc9386cc3967e61701d6271516a2622f94fe54eb3f768372ba1`。詳細[共通台帳§17](../FRIEDLAND_SHARED_LEDGER.md)。
